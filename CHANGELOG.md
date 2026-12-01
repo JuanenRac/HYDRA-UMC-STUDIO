@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- **The assistant answers "what am I missing" and "what is wrong":** asked in words in any of the eight languages, it answers from the same data as the next steps of the start screen (what the server and the fleet report), lists what is still to do or what asks for attention, takes the person to the screen where it is solved, and says plainly which steps the server does not report yet instead of counting them as done or pending. Long answers are read aloud in pieces, and the speed of the voice (slow, normal, fast) can be chosen next to the reading button. The voice stays off by default. Eight languages, tests added.
+
 - **Next steps on the start screen:** a list of what is done and what is still to do in this installation (the server answers, a controller, a robot, two-step sign-in, a camera for a robot, the phone and a copy of the settings), with what asks for attention first (the server does not answer, robots without a connection, a newer release of Studio) and a button in the top bar with the number still pending that opens the same list in a side panel. Each step opens the screen where it is done and can be put off for a day or marked as not applicable, in this browser only. What the server does not report yet (the phone and the copy of the settings) is shown with a question mark and counted neither as done nor as pending. In the eight languages. Nothing here changes the machine.
 
 - The server client and the recorded server answers now come from SDK 0.7.8, and the continuous integration fetches that tag.

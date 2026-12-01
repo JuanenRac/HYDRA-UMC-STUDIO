@@ -1710,7 +1710,17 @@
     "back": "返回",
     "see_also": "另见",
     "try": "试着问",
-    "step_of": "第 {{step}} 步，共 {{total}} 步"
+    "step_of": "第 {{step}} 步，共 {{total}} 步",
+    "status_loading": "正在查看服务器报告的内容……",
+    "status_all_fine": "一切正常：服务器有响应，没有需要注意的事项。",
+    "status_none_missing": "没有缺少的内容：服务器报告的所有步骤都已完成。",
+    "status_unknown": "有 {{count}} 个步骤服务器尚未报告，因此既不算已完成，也不算待办。",
+    "status_wrong_lead": "现在需要注意的事项（{{count}}）：",
+    "status_missing_lead": "还要做的事（{{count}}）：",
+    "rate": "语音速度",
+    "rate_slow": "慢",
+    "rate_normal": "正常",
+    "rate_fast": "快"
   },
   "serverErrors": {
     "login_failed": "登录失败",

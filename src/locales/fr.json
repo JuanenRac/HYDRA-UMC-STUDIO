@@ -1710,7 +1710,17 @@
     "back": "Retour",
     "see_also": "Voir aussi",
     "try": "Essayez de demander",
-    "step_of": "Étape {{step}} sur {{total}}"
+    "step_of": "Étape {{step}} sur {{total}}",
+    "status_loading": "Je regarde ce que le serveur indique...",
+    "status_all_fine": "Rien ne va mal : le serveur répond et rien ne demande d'attention.",
+    "status_none_missing": "Il ne manque rien : toutes les étapes indiquées par le serveur sont faites.",
+    "status_unknown": "Le serveur n'indique pas encore {{count}} étape(s) : elles ne sont comptées ni comme faites ni comme à faire.",
+    "status_wrong_lead": "Ce qui demande de l'attention maintenant ({{count}}) :",
+    "status_missing_lead": "Ce qu'il reste à faire ({{count}}) :",
+    "rate": "Vitesse de la voix",
+    "rate_slow": "lente",
+    "rate_normal": "normale",
+    "rate_fast": "rapide"
   },
   "serverErrors": {
     "login_failed": "Échec de la connexion",

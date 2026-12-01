@@ -15,10 +15,12 @@ export type AssistantPrefs = {
   assistantY: number | null;
   assistantSize: 'small' | 'normal' | 'large';
   assistantAutoOpen: boolean;
+  /** How fast the voice reads. */
+  assistantRate: 'slow' | 'normal' | 'fast';
 };
 
 const KEY = 'hydra_assistant_prefs';
-const DEFAULTS: AssistantPrefs = { assistant: true, assistantSpeak: false, assistantPinned: false, assistantX: null, assistantY: null, assistantSize: 'normal', assistantAutoOpen: false };
+const DEFAULTS: AssistantPrefs = { assistant: true, assistantSpeak: false, assistantPinned: false, assistantX: null, assistantY: null, assistantSize: 'normal', assistantAutoOpen: false, assistantRate: 'normal' };
 
 // The rules (one validator per field, a storage that fails, the defaults) are the ones of the shared kit. The preferences are read the first time
 // they are needed, not when this file loads.
@@ -37,6 +39,7 @@ function store(): Prefs<AssistantPrefs> {
       assistantY: nullableFraction,
       assistantSize: oneOf('small', 'normal', 'large'),
       assistantAutoOpen: bool,
+      assistantRate: oneOf('slow', 'normal', 'fast'),
     },
   });
   return prefs;

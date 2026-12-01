@@ -1710,7 +1710,17 @@
     "back": "Indietro",
     "see_also": "Vedi anche",
     "try": "Prova a chiedere",
-    "step_of": "Passo {{step}} di {{total}}"
+    "step_of": "Passo {{step}} di {{total}}",
+    "status_loading": "Guardo cosa riporta il server...",
+    "status_all_fine": "Non c'è nulla che non va: il server risponde e nulla richiede attenzione.",
+    "status_none_missing": "Non manca nulla: tutti i passi riportati dal server sono fatti.",
+    "status_unknown": "Il server non riporta ancora {{count}} passo/i: non sono contati né come fatti né come da fare.",
+    "status_wrong_lead": "Cosa richiede attenzione ora ({{count}}):",
+    "status_missing_lead": "Cosa resta da fare ({{count}}):",
+    "rate": "Velocità della voce",
+    "rate_slow": "lenta",
+    "rate_normal": "normale",
+    "rate_fast": "veloce"
   },
   "serverErrors": {
     "login_failed": "Accesso non riuscito",
