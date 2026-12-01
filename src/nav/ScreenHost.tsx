@@ -8,6 +8,7 @@ import React from 'react';
 import type { CanOtaTier } from '../lib/canOta';
 import type { ViewId } from './navModel';
 import { OverviewView } from '../views/OverviewView';
+import type { NextStepsState } from '../lib/useNextSteps';
 import { Config } from '../components/Config';
 import { useFleet } from '../storeContexts';
 
@@ -91,11 +92,14 @@ type Props = {
   /** The embedded 3D view of the phone app: only the robot. */
   hideUI: boolean;
   onNavigateToRobot: (id: number) => void;
+  /** The next steps of the start screen, and how a step opens its screen. */
+  nextSteps: NextStepsState;
+  onGo: (screen: string) => void;
 };
 
-export function ScreenHost({ view, selectedRobotId, hideUI, onNavigateToRobot }: Props) {
+export function ScreenHost({ view, selectedRobotId, hideUI, onNavigateToRobot, nextSteps, onGo }: Props) {
   const { robots } = useFleet();
-  if (view === 'overview') return hideUI ? null : <OverviewView />;
+  if (view === 'overview') return hideUI ? null : <OverviewView nextSteps={nextSteps} onGo={onGo} />;
   if (view === 'robot') {
     const robot = robots.find(r => r.id === selectedRobotId);
     return robot ? <RobotDetail key={robot.id} robot={robot} viewportOnly={hideUI} onNavigateToRobot={onNavigateToRobot} /> : null;
