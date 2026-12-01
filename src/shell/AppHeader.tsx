@@ -6,7 +6,7 @@
 // The top bar: product name, the global STOP, configuration, help, about, the link to the server and the controller selector.
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { HelpCircle, Info, Menu, Settings } from 'lucide-react';
+import { HelpCircle, Info, ListChecks, Menu, Settings } from 'lucide-react';
 import HydraIcon from '../assets/HYDRA_UMC_ICON.svg';
 import { cn } from '../components/robotDetail/shared';
 import { StopAllButton, StopStateBadge } from '../components/StopAll';
@@ -19,9 +19,11 @@ type Props = {
   onAbout: () => void;
   /** The catalogue keys of the group and the screen shown (not in the classic menu). */
   title?: { group: string; screen: string };
+  /** The button of the next steps: how many are still to do or ask for attention, and what opens the drawer. */
+  nextSteps?: { count: number; onOpen: () => void };
 };
 
-export function AppHeader({ onToggleSidebar, onSettings, onHelp, onAbout, title }: Props) {
+export function AppHeader({ onToggleSidebar, onSettings, onHelp, onAbout, title, nextSteps }: Props) {
   const { t } = useTranslation();
   const { serverReachable, settingsSaveError, settingsLocalOnly } = useServerStatus();
   const { flushSettingsSave } = useSettingsStore();
@@ -43,6 +45,7 @@ export function AppHeader({ onToggleSidebar, onSettings, onHelp, onAbout, title 
         {/* The global STOP: one click, every robot, always in sight (Ctrl+Shift+Space does the same). */}
         <StopStateBadge />
         <span data-tour="stop" className="inline-flex"><StopAllButton variant="header" /></span>
+        {nextSteps && <IconButton onClick={nextSteps.onOpen} icon={<ListChecks size={18}/>} label={t('nextSteps.button', { count: nextSteps.count })} tour="next-steps" />}
         <IconButton onClick={onSettings} icon={<Settings size={18}/>} label={t('dashboard.configure')} tour="settings" />
         <IconButton onClick={onHelp} icon={<HelpCircle size={18}/>} label={t('dashboard.help')} tour="help" />
         <IconButton onClick={onAbout} icon={<Info size={18}/>} label={t('dashboard.about')} />

@@ -31,6 +31,8 @@ import { ScreenHost } from './nav/ScreenHost';
 import { AppHeader } from './shell/AppHeader';
 import { AppFooter } from './shell/AppFooter';
 import { useSettingsStore } from './storeContexts';
+import { NextStepsDrawer } from './components/NextStepsPanel';
+import { useNextSteps } from './lib/useNextSteps';
 
 /** Suspense fallback for the lazy-loaded panels below. */
 function PanelLoadingFallback() {
@@ -40,6 +42,11 @@ function PanelLoadingFallback() {
       <RefreshCw size={18} className="animate-spin mr-2" /> {t('common.loading')}
     </div>
   );
+}
+
+/** Whether the page was opened as the embedded view of the phone app (the same test as `hideUI` below, which is read after the hooks). */
+function hideUiAtStart(): boolean {
+  return typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('hideUI') === 'true';
 }
 
 export default function Dashboard() {
@@ -55,6 +62,7 @@ export default function Dashboard() {
   const openHelp = (tab?: string, topic?: string) => { setHelpStart({ tab, topic }); setIsHelpOpen(true); };
   const [isSidebarOpen, setIsSidebarOpen] = useState(true);
   const { classicMenu } = useStudioPrefs();
+  const [isStepsOpen, setIsStepsOpen] = useState(false);
   // the configuration is a window in the classic menu and a screen in the grouped one
   const openSettings = () => { if (classicMenu) setIsSettingsOpen(true); else setActiveTab('settings'); };
   const goToView = (view: string) => { if (view === 'settings') openSettings(); else setActiveTab(view); };
@@ -64,6 +72,8 @@ export default function Dashboard() {
     setIsSettingsOpen(true);
   }
   const current = classicMenu ? undefined : entryOf(activeTab);
+  // the embedded view of the phone app shows only the robot and reads nothing for the next steps
+  const nextSteps = useNextSteps(!hideUiAtStart());
 
   const hideUI = useMemo(() => {
     if (typeof window === 'undefined') return false;
@@ -118,9 +128,10 @@ export default function Dashboard() {
 
       {isSettingsOpen && <Config onClose={() => setIsSettingsOpen(false)} />}
 
-      {!hideUI && <AppHeader title={current && { group: `nav.group_${current.group}`, screen: current.label }} onToggleSidebar={() => setIsSidebarOpen(!isSidebarOpen)} onSettings={openSettings} onHelp={() => openHelp()} onAbout={() => setIsAboutOpen(true)} />}
+      {!hideUI && <AppHeader title={current && { group: `nav.group_${current.group}`, screen: current.label }} onToggleSidebar={() => setIsSidebarOpen(!isSidebarOpen)} onSettings={openSettings} onHelp={() => openHelp()} onAbout={() => setIsAboutOpen(true)} nextSteps={{ count: nextSteps.badge, onOpen: () => setIsStepsOpen(!isStepsOpen) }} />}
 
-      <div className="flex flex-1 overflow-hidden">
+      <div className="flex flex-1 overflow-hidden relative">
+        {!hideUI && isStepsOpen && <NextStepsDrawer state={nextSteps} onGo={goToView} onClose={() => setIsStepsOpen(false)} />}
         {/* Sidebar Nav */}
         {!hideUI && (classicMenu
           ? <ClassicSidebar open={isSidebarOpen} view={activeTab} setView={setActiveTab} selectedRobotId={selectedRobotId} />
@@ -140,7 +151,7 @@ export default function Dashboard() {
           <ErrorBoundary key={activeTab}>
           <React.Suspense fallback={<PanelLoadingFallback />}>
             <div className={cn("w-full flex-1 min-h-0 overflow-hidden flex flex-col", !hideUI && "pt-8 px-8 pb-4")}>
-              <ScreenHost view={activeTab} selectedRobotId={selectedRobotId} hideUI={hideUI} onNavigateToRobot={(id) => { setSelectedRobotId(id); setActiveTab('robot'); }} />
+              <ScreenHost view={activeTab} selectedRobotId={selectedRobotId} hideUI={hideUI} onNavigateToRobot={(id) => { setSelectedRobotId(id); setActiveTab('robot'); }} nextSteps={nextSteps} onGo={goToView} />
             </div>
           </React.Suspense>
           </ErrorBoundary>

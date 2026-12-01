@@ -10,9 +10,11 @@ import { ROBOT_MANUFACTURERS } from '../store';
 import { labelWithColon } from '../lib/labelColon';
 import { cn } from '../components/robotDetail/shared';
 import { useFleet } from '../storeContexts';
+import { NextStepsPanel } from '../components/NextStepsPanel';
+import type { NextStepsState } from '../lib/useNextSteps';
 
 /** The start screen: one card per robot with its module matrix. */
-export function OverviewView() {
+export function OverviewView({ nextSteps, onGo }: { nextSteps: NextStepsState; onGo: (screen: string) => void }) {
   const { t } = useTranslation();
   const { robots, updateRobot, cameras, sendRobotCommand } = useFleet();
 
@@ -23,6 +25,7 @@ export function OverviewView() {
       </div>
 
       <div className="flex-1 overflow-y-auto custom-scrollbar pr-4 pb-20 px-4 scroll-smooth">
+        <div data-tour="next-steps-card" className="pt-6"><NextStepsPanel state={nextSteps} onGo={onGo} /></div>
         <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4 gap-8 pt-10">
           {robots.map((r) => {
             // assignedRobotId, NOT c.id === r.id - Config.tsx lets the owner
