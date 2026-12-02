@@ -3307,6 +3307,44 @@
         }
       }
     },
+    "GET /api/robot/{id}/guard-abort": {
+      "200": {
+        "minimal": {
+          "robotId": 0,
+          "abort": {
+            "code": "not-finite",
+            "index": 0,
+            "detail": "sample",
+            "at": "sample"
+          }
+        },
+        "full": {
+          "robotId": 0,
+          "abort": {
+            "code": "not-finite",
+            "index": 0,
+            "detail": "sample",
+            "at": "sample"
+          }
+        }
+      },
+      "404": {
+        "minimal": {
+          "error": "sample"
+        },
+        "full": {
+          "error": "sample"
+        }
+      },
+      "409": {
+        "minimal": {
+          "error": "sample"
+        },
+        "full": {
+          "error": "sample"
+        }
+      }
+    },
     "POST /api/robot/{id}/heartbeat": {
       "200": {
         "minimal": {

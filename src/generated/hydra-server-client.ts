@@ -1180,6 +1180,11 @@ export class HydraServerClient {
     return this.transport({ method: "POST", path: fillPath("/api/robot/{id}/command", args?.path), query: {}, headers: queryOf(args?.headers), body: args?.body, access: "user" }) as Promise<{ success: boolean; affectedCount?: number; revision: string; operation_id?: string; operation?: Record<string, unknown>; lifecycle?: Record<string, unknown>; applied?: Record<string, unknown>; warnings?: unknown[] }>;
   }
 
+  /** GET /api/robot/{id}/guard-abort (access: user) */
+  getRobotByIdGuardAbort(args: { path: { id: number } }): Promise<{ robotId: number; abort: { code: "not-finite" | "joint-out-of-range" | "position-out-of-range" | "start-too-far" | "step-too-large" | "point-unusable"; index: number; detail: string; at: string } }> {
+    return this.transport({ method: "GET", path: fillPath("/api/robot/{id}/guard-abort", args?.path), query: {}, headers: {}, body: undefined, access: "user" }) as Promise<{ robotId: number; abort: { code: "not-finite" | "joint-out-of-range" | "position-out-of-range" | "start-too-far" | "step-too-large" | "point-unusable"; index: number; detail: string; at: string } }>;
+  }
+
   /** POST /api/robot/{id}/heartbeat (access: user) */
   postRobotByIdHeartbeat(args: { path: { id: number } }): Promise<Success> {
     return this.transport({ method: "POST", path: fillPath("/api/robot/{id}/heartbeat", args?.path), query: {}, headers: {}, body: undefined, access: "user" }) as Promise<Success>;
@@ -1548,6 +1553,7 @@ export const HYDRA_CLIENT_OPERATIONS: readonly string[] = [
   "getRobotById",
   "postRobotByIdClaim",
   "postRobotByIdCommand",
+  "getRobotByIdGuardAbort",
   "postRobotByIdHeartbeat",
   "postRobotByIdJogArm",
   "postRobotByIdRelease",
