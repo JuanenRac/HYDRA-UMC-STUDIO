@@ -2791,10 +2791,43 @@
     "step_backup_hint": "Administration > Serveur et superviseur. Le serveur ne dit pas encore s’il y en a une.",
     "unknown_note": "Le serveur ne signale pas encore ceci : ce n’est compté ni comme fait ni comme à faire.",
     "do_it": "Le faire",
+    "guide_me": "Me guider",
     "later": "Plus tard",
     "not_applicable": "Sans objet",
     "hidden_title": "Étapes masquées : {{count}}",
     "show_again": "Afficher à nouveau",
     "all_done": "Toutes les étapes sont faites."
+  },
+  "guides": {
+    "close": "Fermer le guide",
+    "position": "Étape {{current}} sur {{total}}",
+    "open_screen": "Ouvrir cet écran",
+    "back": "Retour",
+    "next": "Suivant",
+    "done": "Terminé",
+    "add_controller": {
+      "title": "Ajouter un contrôleur",
+      "step_1": "Ouvrez la configuration et allez dans Mon > Contrôleurs.",
+      "step_2": "Choisissez Ajouter un nœud et saisissez le nom et l'adresse IP de la carte.",
+      "step_3": "Enregistrez. Le contrôleur apparaît alors sur l'écran d'accueil et l'étape est terminée."
+    },
+    "set_up_robot": {
+      "title": "Configurer un robot",
+      "step_1": "Ouvrez Piloter > Robots.",
+      "step_2": "Choisissez un emplacement de robot libre du contrôleur.",
+      "step_3": "Choisissez le modèle et l'outil du robot, puis enregistrez."
+    },
+    "assign_camera": {
+      "title": "Affecter une caméra à un robot",
+      "step_1": "Ouvrez l'écran des caméras.",
+      "step_2": "Ajoutez la caméra avec son adresse, ou choisissez-en une déjà listée.",
+      "step_3": "Affectez-la au robot qu'elle regarde, puis enregistrez."
+    },
+    "secure_account": {
+      "title": "Activer la connexion en deux étapes",
+      "step_1": "Ouvrez la configuration et allez dans Personnes et avis > Sécurité.",
+      "step_2": "Activez la connexion en deux étapes et scannez le code avec votre application d'authentification.",
+      "step_3": "Notez les codes de secours en lieu sûr et saisissez le premier code pour confirmer."
+    }
   }
 }

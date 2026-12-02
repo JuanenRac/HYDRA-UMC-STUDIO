@@ -2791,10 +2791,43 @@
     "step_backup_hint": "Administração > Servidor e supervisor. O servidor ainda não diz se existe uma.",
     "unknown_note": "O servidor ainda não informa isto, por isso não conta nem como feito nem como pendente.",
     "do_it": "Fazê-lo",
+    "guide_me": "Guia-me",
     "later": "Mais tarde",
     "not_applicable": "Não se aplica",
     "hidden_title": "Passos ocultos: {{count}}",
     "show_again": "Mostrar outra vez",
     "all_done": "Todos os passos estão concluídos."
+  },
+  "guides": {
+    "close": "Fechar o guia",
+    "position": "Passo {{current}} de {{total}}",
+    "open_screen": "Abrir este ecrã",
+    "back": "Voltar",
+    "next": "Seguinte",
+    "done": "Concluído",
+    "add_controller": {
+      "title": "Adicionar um controlador",
+      "step_1": "Abra a configuração e vá a Meu > Controladores.",
+      "step_2": "Escolha Adicionar nó e escreva o nome e o endereço IP da placa.",
+      "step_3": "Guarde. O controlador aparece então no ecrã inicial e o passo fica concluído."
+    },
+    "set_up_robot": {
+      "title": "Configurar um robô",
+      "step_1": "Abra Operar > Robôs.",
+      "step_2": "Escolha uma ranhura de robô livre do controlador.",
+      "step_3": "Escolha o modelo e a ferramenta do robô e guarde."
+    },
+    "assign_camera": {
+      "title": "Atribuir uma câmara a um robô",
+      "step_1": "Abra o ecrã das câmaras.",
+      "step_2": "Adicione a câmara com o seu endereço, ou escolha uma já listada.",
+      "step_3": "Atribua-a ao robô que ela observa e guarde."
+    },
+    "secure_account": {
+      "title": "Ativar o início de sessão em dois passos",
+      "step_1": "Abra a configuração e vá a Pessoas e avisos > Segurança.",
+      "step_2": "Ative o início de sessão em dois passos e leia o código com a sua aplicação de autenticação.",
+      "step_3": "Anote os códigos de recuperação num local seguro e introduza o primeiro código para confirmar."
+    }
   }
 }

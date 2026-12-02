@@ -9,6 +9,7 @@ import type { CanOtaTier } from '../lib/canOta';
 import type { ViewId } from './navModel';
 import { OverviewView } from '../views/OverviewView';
 import type { NextStepsState } from '../lib/useNextSteps';
+import type { GuideId } from '../lib/guides';
 import { Config } from '../components/Config';
 import { useFleet } from '../storeContexts';
 
@@ -95,11 +96,13 @@ type Props = {
   /** The next steps of the start screen, and how a step opens its screen. */
   nextSteps: NextStepsState;
   onGo: (screen: string) => void;
+  /** Opens a step by step guide. */
+  onGuide?: (id: GuideId) => void;
 };
 
-export function ScreenHost({ view, selectedRobotId, hideUI, onNavigateToRobot, nextSteps, onGo }: Props) {
+export function ScreenHost({ view, selectedRobotId, hideUI, onNavigateToRobot, nextSteps, onGo, onGuide }: Props) {
   const { robots } = useFleet();
-  if (view === 'overview') return hideUI ? null : <OverviewView nextSteps={nextSteps} onGo={onGo} />;
+  if (view === 'overview') return hideUI ? null : <OverviewView nextSteps={nextSteps} onGo={onGo} onGuide={onGuide} />;
   if (view === 'robot') {
     const robot = robots.find(r => r.id === selectedRobotId);
     return robot ? <RobotDetail key={robot.id} robot={robot} viewportOnly={hideUI} onNavigateToRobot={onNavigateToRobot} /> : null;
