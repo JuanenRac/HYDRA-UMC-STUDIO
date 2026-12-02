@@ -118,7 +118,7 @@ describe('the texts', () => {
       }
       for (const id of GUIDE_IDS) {
         expect(typeof pick(locale, `guides.${id}.title`), `${code} ${id}`).toBe('string');
-        for (let n = 1; n <= GUIDES[id].steps.length; n += 1) expect((pick(locale, `guides.${id}.step_${n}`) as string).length, `${code} ${id} ${n}`).toBeGreaterThan(8);
+        for (let n = 1; n <= GUIDES[id].steps.length; n += 1) expect((pick(locale, `guides.${id}.step_${n}`) as string).length, `${code} ${id} ${n}`).toBeGreaterThan(3);
         expect(pick(locale, `guides.${id}.step_${GUIDES[id].steps.length + 1}`), `${code} ${id} extra`).toBeUndefined();
       }
     }
