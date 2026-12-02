@@ -463,6 +463,16 @@
     "notifications": "Notifiche",
     "history": "Cronologia"
   },
+  "guard_abort": {
+    "title": "La protezione di sicurezza ha fermato l'ultima riproduzione",
+    "code_not_finite": "Un valore non è un numero finito",
+    "code_joint_out_of_range": "Un giunto è fuori dal suo intervallo consentito",
+    "code_position_out_of_range": "Una posizione è fuori dal suo intervallo consentito",
+    "code_start_too_far": "Il percorso non inizia dove si trova il robot",
+    "code_step_too_large": "Un passo del percorso è troppo grande",
+    "code_point_unusable": "Un punto del percorso non è utilizzabile",
+    "point": "Punto {{index}}"
+  },
   "robot_detail": {
     "status": {
       "connected": "Online"

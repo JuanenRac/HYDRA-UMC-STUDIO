@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- **The robot window says why the safety guard stopped the last playback (read only):** when the trajectory guard of the server is on and has refused or stopped a playback, a notice names the cause (a value that is not finite, a joint or a position out of range, a path that does not start where the robot is, a step that is too large, an unusable point), the point and the time, in the eight languages. It reads `GET /api/robot/{id}/guard-abort`, shows nothing while the guard is off (404) or has refused nothing, and changes nothing on the server.
+
 - **Next steps on the start screen:** a list of what is done and what is still to do in this installation (the server answers, a controller, a robot, two-step sign-in, a camera for a robot, the phone and a copy of the settings), with what asks for attention first (the server does not answer, robots without a connection, a newer release of Studio) and a button in the top bar with the number still pending that opens the same list in a side panel. Each step opens the screen where it is done and can be put off for a day or marked as not applicable, in this browser only. What the server does not report yet (the phone and the copy of the settings) is shown with a question mark and counted neither as done nor as pending. In the eight languages. Nothing here changes the machine.
 
 - The server client and the recorded server answers now come from SDK 0.7.8, and the continuous integration fetches that tag.

@@ -23,6 +23,7 @@ import { useReachGate } from '../hooks/useReachGate';
 import { usePlayback } from '../hooks/usePlayback';
 import { useTrajectoryLoading } from '../hooks/useTrajectoryLoading';
 import { RobotAccessBar } from './RobotAccessBar';
+import { GuardAbortNotice } from './GuardAbortNotice';
 import { useCommandFeedback, useFleet, useSession, useSettingsStore } from '../storeContexts';
 import { useWorkFiles } from '../hooks/useWorkFiles';
 import { SaveNameDialog } from './robotDetail/SaveNameDialog';
@@ -196,6 +197,8 @@ export function RobotDetail({ robot, viewportOnly = false, onNavigateToRobot }: 
           <RobotAccessBar robot={robot} />
         </div>
       )}
+
+      {!viewportOnly && <GuardAbortNotice robotId={robot.id} playing={robot.playbackState?.isPlaying === true} />}
 
       <div className="flex-1 flex overflow-hidden pt-2 px-2 pb-0 gap-2 min-h-0">
         {/* Left Panel: 3D View */}
