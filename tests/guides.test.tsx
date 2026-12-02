@@ -22,7 +22,7 @@ import de from '../src/locales/de.json';
 import en from '../src/locales/en.json';
 import es from '../src/locales/es.json';
 import fr from '../src/locales/fr.json';
-import it from '../src/locales/it.json';
+import itLocale from '../src/locales/it.json';
 import ja from '../src/locales/ja.json';
 import pt from '../src/locales/pt.json';
 import zh from '../src/locales/zh.json';
@@ -108,7 +108,7 @@ describe('what is remembered in this browser', () => {
 });
 
 describe('the texts', () => {
-  const locales: Record<string, unknown> = { en, es, de, fr, it, ja, zh, pt };
+  const locales: Record<string, unknown> = { en, es, de, fr, it: itLocale, ja, zh, pt };
   const pick = (locale: unknown, path: string): unknown => path.split('.').reduce<unknown>((node, key) => (node && typeof node === 'object' ? (node as Record<string, unknown>)[key] : undefined), locale);
 
   it('exist in the eight languages for every guide and every step', () => {
