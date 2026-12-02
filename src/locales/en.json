@@ -2839,5 +2839,51 @@
       "step_2": "Turn on two-step sign-in and scan the code with your authenticator app.",
       "step_3": "Write the recovery codes down in a safe place and enter the first code to confirm."
     }
+  },
+  "helpBook": {
+    "label": "Help book",
+    "heading": "Help book",
+    "intro": "One chapter for each screen of the menu and three general chapters. Pick a level, or read all of them.",
+    "search": "Search the book...",
+    "none": "No chapter matches.",
+    "go": "Take me to the screen",
+    "read": "Read it aloud",
+    "stop_read": "Stop reading",
+    "level_note": "This chapter has no text at this level yet. The nearest one is shown.",
+    "guides_link": "Step-by-step guides",
+    "level_medium": "Medium",
+    "group_general": "General",
+    "chapters": {
+      "first_steps": {
+        "title": "First steps",
+        "basic": [
+          "Studio shows what your installation is doing and lets you set it up. Start with the next steps on the start screen: they list what is done and what is still to do.",
+          "Add a controller, set up a robot and assign a camera. Each of these has a Guide me button that walks you through it."
+        ],
+        "technical": [
+          "Studio reads everything from the server it is connected to. What the server does not report is shown with a question mark and is never counted as done."
+        ]
+      },
+      "safety_stop": {
+        "title": "Safety and STOP",
+        "basic": [
+          "The STOP button is always in the top bar, over every window. One click stops every robot. Ctrl+Shift+Space does the same.",
+          "Studio never starts a movement by itself. The assistant and the guides only explain: they do not move anything."
+        ],
+        "technical": [
+          "The global STOP asks the server to stop every robot. How each machine stops is decided by the server and the controller, and STOP does not replace the physical emergency stop of the machine."
+        ]
+      },
+      "when_it_fails": {
+        "title": "If something fails",
+        "basic": [
+          "If the server does not answer, check that it is running and that the address is right. The next steps tell you when the server does not answer.",
+          "A robot without a connection is listed under Needs attention on the start screen."
+        ],
+        "technical": [
+          "Open Administration > Logs and audit to read what the server recorded. An account that is not an administrator does not see the Administration group."
+        ]
+      }
+    }
   }
 }

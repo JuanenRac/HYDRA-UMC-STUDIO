@@ -2839,5 +2839,51 @@
       "step_2": "Activa el inicio de sesión en dos pasos y escanea el código con tu aplicación de autenticación.",
       "step_3": "Anota los códigos de recuperación en un lugar seguro e introduce el primer código para confirmar."
     }
+  },
+  "helpBook": {
+    "label": "Libro de ayuda",
+    "heading": "Libro de ayuda",
+    "intro": "Un capítulo por cada pantalla del menú y tres capítulos generales. Elige un nivel o léelos todos.",
+    "search": "Buscar en el libro...",
+    "none": "Ningún capítulo coincide.",
+    "go": "Llévame a la pantalla",
+    "read": "Leer en voz alta",
+    "stop_read": "Dejar de leer",
+    "level_note": "Este capítulo aún no tiene texto en este nivel. Se muestra el más cercano.",
+    "guides_link": "Guías paso a paso",
+    "level_medium": "Medio",
+    "group_general": "General",
+    "chapters": {
+      "first_steps": {
+        "title": "Primeros pasos",
+        "basic": [
+          "Studio muestra lo que hace tu instalación y te deja configurarla. Empieza por los siguientes pasos de la pantalla de inicio: listan lo que está hecho y lo que falta.",
+          "Añade un controlador, configura un robot y asigna una cámara. Cada uno tiene un botón Guíame que te acompaña paso a paso."
+        ],
+        "technical": [
+          "Studio lee todo del servidor al que está conectado. Lo que el servidor no informa se muestra con un signo de interrogación y nunca se cuenta como hecho."
+        ]
+      },
+      "safety_stop": {
+        "title": "Seguridad y PARO",
+        "basic": [
+          "El botón de PARO está siempre en la barra superior, sobre cualquier ventana. Un clic detiene todos los robots. Ctrl+Mayús+Espacio hace lo mismo.",
+          "Studio nunca inicia un movimiento por sí solo. El asistente y las guías solo explican: no mueven nada."
+        ],
+        "technical": [
+          "El PARO global pide al servidor que detenga todos los robots. Cómo se detiene cada máquina lo deciden el servidor y el controlador, y el PARO no sustituye a la parada de emergencia física de la máquina."
+        ]
+      },
+      "when_it_fails": {
+        "title": "Si algo falla",
+        "basic": [
+          "Si el servidor no responde, comprueba que está en marcha y que la dirección es correcta. Los siguientes pasos te avisan cuando el servidor no responde.",
+          "Un robot sin conexión aparece en Requiere atención en la pantalla de inicio."
+        ],
+        "technical": [
+          "Abre Administración > Registros y auditoría para leer lo que anotó el servidor. Una cuenta que no es administradora no ve el grupo Administración."
+        ]
+      }
+    }
   }
 }

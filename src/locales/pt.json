@@ -2839,5 +2839,51 @@
       "step_2": "Ative o início de sessão em dois passos e leia o código com a sua aplicação de autenticação.",
       "step_3": "Anote os códigos de recuperação num local seguro e introduza o primeiro código para confirmar."
     }
+  },
+  "helpBook": {
+    "label": "Livro de ajuda",
+    "heading": "Livro de ajuda",
+    "intro": "Um capítulo para cada ecrã do menu e três capítulos gerais. Escolha um nível ou leia todos.",
+    "search": "Pesquisar no livro...",
+    "none": "Nenhum capítulo corresponde.",
+    "go": "Levar-me ao ecrã",
+    "read": "Ler em voz alta",
+    "stop_read": "Parar a leitura",
+    "level_note": "Este capítulo ainda não tem texto neste nível. É mostrado o mais próximo.",
+    "guides_link": "Guias passo a passo",
+    "level_medium": "Médio",
+    "group_general": "Geral",
+    "chapters": {
+      "first_steps": {
+        "title": "Primeiros passos",
+        "basic": [
+          "O Studio mostra o que a sua instalação está a fazer e deixa-o configurá-la. Comece pelos próximos passos do ecrã inicial: listam o que está feito e o que falta.",
+          "Adicione um controlador, configure um robô e atribua uma câmara. Cada um tem um botão Guia-me que o acompanha passo a passo."
+        ],
+        "technical": [
+          "O Studio lê tudo do servidor a que está ligado. O que o servidor não comunica é mostrado com um ponto de interrogação e nunca conta como feito."
+        ]
+      },
+      "safety_stop": {
+        "title": "Segurança e PARAGEM",
+        "basic": [
+          "O botão de PARAGEM está sempre na barra superior, sobre qualquer janela. Um clique pára todos os robôs. Ctrl+Maiús+Espaço faz o mesmo.",
+          "O Studio nunca inicia um movimento por si. O assistente e os guias só explicam: não movem nada."
+        ],
+        "technical": [
+          "A PARAGEM global pede ao servidor que pare todos os robôs. Como cada máquina pára é decidido pelo servidor e pelo controlador, e a PARAGEM não substitui a paragem de emergência física da máquina."
+        ]
+      },
+      "when_it_fails": {
+        "title": "Se algo falhar",
+        "basic": [
+          "Se o servidor não responder, verifique se está em funcionamento e se o endereço está correto. Os próximos passos avisam quando o servidor não responde.",
+          "Um robô sem ligação aparece em Precisa de atenção no ecrã inicial."
+        ],
+        "technical": [
+          "Abra Administração > Registos e auditoria para ler o que o servidor registou. Uma conta que não é administradora não vê o grupo Administração."
+        ]
+      }
+    }
   }
 }

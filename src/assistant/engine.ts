@@ -19,8 +19,9 @@ export function normalize(text: string): string {
   return text.normalize("NFD").replace(/[̀-ͯ]/g, "").normalize("NFC").toLowerCase().replace(/œ/g, "oe").replace(/æ/g, "ae").replace(/ß/g, "ss").replace(/[^\p{L}\p{N}\p{M}]+/gu, " ").trim();
 }
 
-const CJK = /[⺀-鿿豈-﫿]/;
-const hasCjk = (text: string): boolean => CJK.test(text);
+/** Han characters, kana and CJK symbols, written as separate blocks with explicit code points. */
+const CJK = /[\u2E80-\u2FDF]|[\u3000-\u30FF]|[\u3100-\u312F]|[\u3400-\u4DBF]|[\u4E00-\u9FFF]|[\uF900-\uFAFF]/;
+export const hasCjk = (text: string): boolean => CJK.test(text);
 
 type Term = { text: string; weight: number };
 type Prepared = { topic: Topic; terms: Term[]; questions: string[] };

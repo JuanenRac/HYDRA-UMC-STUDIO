@@ -2839,5 +2839,51 @@
       "step_2": "Attiva l'accesso in due passaggi e scansiona il codice con la tua app di autenticazione.",
       "step_3": "Annota i codici di ripristino in un luogo sicuro e inserisci il primo codice per confermare."
     }
+  },
+  "helpBook": {
+    "label": "Libro della guida",
+    "heading": "Libro della guida",
+    "intro": "Un capitolo per ogni schermata del menu e tre capitoli generali. Scegli un livello o leggili tutti.",
+    "search": "Cerca nel libro...",
+    "none": "Nessun capitolo corrisponde.",
+    "go": "Portami alla schermata",
+    "read": "Leggi ad alta voce",
+    "stop_read": "Interrompi la lettura",
+    "level_note": "Questo capitolo non ha ancora testo a questo livello. Viene mostrato il più vicino.",
+    "guides_link": "Guide passo passo",
+    "level_medium": "Medio",
+    "group_general": "Generale",
+    "chapters": {
+      "first_steps": {
+        "title": "Primi passi",
+        "basic": [
+          "Studio mostra cosa fa la tua installazione e ti permette di configurarla. Inizia dai prossimi passi nella schermata iniziale: elencano ciò che è fatto e ciò che resta da fare.",
+          "Aggiungi un controller, configura un robot e assegna una telecamera. Ognuno ha un pulsante Guidami che ti accompagna passo passo."
+        ],
+        "technical": [
+          "Studio legge tutto dal server a cui è connesso. Ciò che il server non riporta è mostrato con un punto interrogativo e non è mai contato come fatto."
+        ]
+      },
+      "safety_stop": {
+        "title": "Sicurezza e STOP",
+        "basic": [
+          "Il pulsante STOP è sempre nella barra in alto, sopra ogni finestra. Un clic ferma tutti i robot. Ctrl+Maiusc+Spazio fa lo stesso.",
+          "Studio non avvia mai un movimento da solo. L'assistente e le guide si limitano a spiegare: non muovono nulla."
+        ],
+        "technical": [
+          "Lo STOP globale chiede al server di fermare tutti i robot. Come si ferma ogni macchina lo decidono il server e il controller, e lo STOP non sostituisce l'arresto di emergenza fisico della macchina."
+        ]
+      },
+      "when_it_fails": {
+        "title": "Se qualcosa non funziona",
+        "basic": [
+          "Se il server non risponde, controlla che sia in funzione e che l'indirizzo sia corretto. I prossimi passi ti dicono quando il server non risponde.",
+          "Un robot senza connessione compare sotto Richiede attenzione nella schermata iniziale."
+        ],
+        "technical": [
+          "Apri Amministrazione > Registri e audit per leggere ciò che il server ha registrato. Un account che non è amministratore non vede il gruppo Amministrazione."
+        ]
+      }
+    }
   }
 }

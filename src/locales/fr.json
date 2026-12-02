@@ -2839,5 +2839,51 @@
       "step_2": "Activez la connexion en deux étapes et scannez le code avec votre application d'authentification.",
       "step_3": "Notez les codes de secours en lieu sûr et saisissez le premier code pour confirmer."
     }
+  },
+  "helpBook": {
+    "label": "Livre d'aide",
+    "heading": "Livre d'aide",
+    "intro": "Un chapitre pour chaque écran du menu et trois chapitres généraux. Choisissez un niveau ou lisez-les tous.",
+    "search": "Rechercher dans le livre...",
+    "none": "Aucun chapitre ne correspond.",
+    "go": "M'emmener à l'écran",
+    "read": "Lire à voix haute",
+    "stop_read": "Arrêter la lecture",
+    "level_note": "Ce chapitre n'a pas encore de texte à ce niveau. Le plus proche est affiché.",
+    "guides_link": "Guides pas à pas",
+    "level_medium": "Moyen",
+    "group_general": "Général",
+    "chapters": {
+      "first_steps": {
+        "title": "Premiers pas",
+        "basic": [
+          "Studio montre ce que fait votre installation et vous laisse la configurer. Commencez par les prochaines étapes de l'écran d'accueil : elles listent ce qui est fait et ce qui reste à faire.",
+          "Ajoutez un contrôleur, configurez un robot et affectez une caméra. Chacun a un bouton Me guider qui vous accompagne pas à pas."
+        ],
+        "technical": [
+          "Studio lit tout depuis le serveur auquel il est connecté. Ce que le serveur ne signale pas est affiché avec un point d'interrogation et n'est jamais compté comme fait."
+        ]
+      },
+      "safety_stop": {
+        "title": "Sécurité et ARRÊT",
+        "basic": [
+          "Le bouton ARRÊT est toujours dans la barre du haut, au-dessus de toutes les fenêtres. Un clic arrête tous les robots. Ctrl+Maj+Espace fait la même chose.",
+          "Studio ne lance jamais un mouvement de lui-même. L'assistant et les guides ne font qu'expliquer : ils ne déplacent rien."
+        ],
+        "technical": [
+          "L'ARRÊT global demande au serveur d'arrêter tous les robots. La manière dont chaque machine s'arrête est décidée par le serveur et le contrôleur, et l'ARRÊT ne remplace pas l'arrêt d'urgence physique de la machine."
+        ]
+      },
+      "when_it_fails": {
+        "title": "Si quelque chose échoue",
+        "basic": [
+          "Si le serveur ne répond pas, vérifiez qu'il tourne et que l'adresse est correcte. Les prochaines étapes vous disent quand le serveur ne répond pas.",
+          "Un robot sans connexion figure sous Demande de l'attention sur l'écran d'accueil."
+        ],
+        "technical": [
+          "Ouvrez Administration > Journaux et audit pour lire ce que le serveur a enregistré. Un compte qui n'est pas administrateur ne voit pas le groupe Administration."
+        ]
+      }
+    }
   }
 }

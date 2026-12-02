@@ -2839,5 +2839,51 @@
       "step_2": "Schalte die Anmeldung in zwei Schritten ein und scanne den Code mit deiner Authenticator-App.",
       "step_3": "Schreibe die Wiederherstellungscodes an einem sicheren Ort auf und gib zur Bestätigung den ersten Code ein."
     }
+  },
+  "helpBook": {
+    "label": "Hilfebuch",
+    "heading": "Hilfebuch",
+    "intro": "Ein Kapitel für jede Ansicht des Menüs und drei allgemeine Kapitel. Wähle eine Stufe oder lies alle.",
+    "search": "Im Buch suchen...",
+    "none": "Kein Kapitel passt.",
+    "go": "Zur Ansicht",
+    "read": "Vorlesen",
+    "stop_read": "Vorlesen beenden",
+    "level_note": "Dieses Kapitel hat auf dieser Stufe noch keinen Text. Die nächstliegende wird gezeigt.",
+    "guides_link": "Schritt-für-Schritt-Anleitungen",
+    "level_medium": "Mittel",
+    "group_general": "Allgemein",
+    "chapters": {
+      "first_steps": {
+        "title": "Erste Schritte",
+        "basic": [
+          "Studio zeigt, was deine Anlage tut, und lässt dich sie einrichten. Beginne mit den nächsten Schritten auf der Startseite: Sie listen auf, was erledigt ist und was noch fehlt.",
+          "Füge eine Steuerung hinzu, richte einen Roboter ein und weise eine Kamera zu. Jeder dieser Schritte hat eine Schaltfläche Anleiten, die dich Schritt für Schritt begleitet."
+        ],
+        "technical": [
+          "Studio liest alles vom verbundenen Server. Was der Server nicht meldet, wird mit einem Fragezeichen gezeigt und nie als erledigt gezählt."
+        ]
+      },
+      "safety_stop": {
+        "title": "Sicherheit und STOPP",
+        "basic": [
+          "Die STOPP-Schaltfläche ist immer in der oberen Leiste, über jedem Fenster. Ein Klick hält alle Roboter an. Strg+Umschalt+Leertaste tut dasselbe.",
+          "Studio startet nie von selbst eine Bewegung. Der Assistent und die Anleitungen erklären nur: Sie bewegen nichts."
+        ],
+        "technical": [
+          "Das globale STOPP bittet den Server, alle Roboter anzuhalten. Wie jede Maschine anhält, entscheiden Server und Steuerung, und STOPP ersetzt nicht den physischen Not-Halt der Maschine."
+        ]
+      },
+      "when_it_fails": {
+        "title": "Wenn etwas fehlschlägt",
+        "basic": [
+          "Antwortet der Server nicht, prüfe, ob er läuft und die Adresse stimmt. Die nächsten Schritte sagen dir, wenn der Server nicht antwortet.",
+          "Ein Roboter ohne Verbindung steht auf der Startseite unter Braucht Aufmerksamkeit."
+        ],
+        "technical": [
+          "Öffne Verwaltung > Protokolle und Prüfprotokoll, um zu lesen, was der Server aufgezeichnet hat. Ein Konto ohne Administratorrechte sieht die Gruppe Verwaltung nicht."
+        ]
+      }
+    }
   }
 }
