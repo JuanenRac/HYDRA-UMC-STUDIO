@@ -463,6 +463,16 @@
     "notifications": "Notifications",
     "history": "History"
   },
+  "guard_abort": {
+    "title": "The safety guard stopped the last playback",
+    "code_not_finite": "A value is not a finite number",
+    "code_joint_out_of_range": "A joint is beyond its allowed range",
+    "code_position_out_of_range": "A position is beyond its allowed range",
+    "code_start_too_far": "The path does not start where the robot is",
+    "code_step_too_large": "A step of the path is too large",
+    "code_point_unusable": "A point of the path cannot be used",
+    "point": "Point {{index}}"
+  },
   "robot_detail": {
     "status": {
       "connected": "Online"

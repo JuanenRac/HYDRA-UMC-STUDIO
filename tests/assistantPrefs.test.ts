@@ -33,7 +33,7 @@ async function freshPrefs() {
   return import('../src/assistant/prefs');
 }
 
-const DEFAULTS = { assistant: true, assistantSpeak: false, assistantPinned: false, assistantX: null, assistantY: null, assistantSize: 'normal', assistantAutoOpen: false };
+const DEFAULTS = { assistant: true, assistantSpeak: false, assistantPinned: false, assistantX: null, assistantY: null, assistantSize: 'normal', assistantAutoOpen: false, assistantRate: 'normal' };
 
 beforeEach(() => { stubStorage(); });
 afterEach(() => { vi.unstubAllGlobals(); });
@@ -61,7 +61,7 @@ describe('assistant preferences', () => {
   it('keeps what was saved, and ignores any field of the wrong type', async () => {
     stubStorage({ [KEY]: JSON.stringify({ assistant: false, assistantSpeak: true, assistantPinned: 'yes', assistantX: 0.25, assistantY: 'top', assistantSize: 'large', assistantAutoOpen: 1 }) });
     const { getPrefs } = await freshPrefs();
-    expect(getPrefs()).toEqual({ assistant: false, assistantSpeak: true, assistantPinned: false, assistantX: 0.25, assistantY: null, assistantSize: 'large', assistantAutoOpen: false });
+    expect(getPrefs()).toEqual({ assistant: false, assistantSpeak: true, assistantPinned: false, assistantX: 0.25, assistantY: null, assistantSize: 'large', assistantAutoOpen: false, assistantRate: 'normal' });
   });
 
   it('keeps the position only when it is a fraction of the window', async () => {

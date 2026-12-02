@@ -463,6 +463,16 @@
     "notifications": "通知",
     "history": "历史记录"
   },
+  "guard_abort": {
+    "title": "安全防护已停止上一次回放",
+    "code_not_finite": "某个值不是有限数",
+    "code_joint_out_of_range": "某个关节超出允许范围",
+    "code_position_out_of_range": "某个位置超出允许范围",
+    "code_start_too_far": "路径不是从机器人当前位置开始",
+    "code_step_too_large": "路径的某一步过大",
+    "code_point_unusable": "路径中的某个点无法使用",
+    "point": "第 {{index}} 点"
+  },
   "robot_detail": {
     "status": {
       "connected": "在线"

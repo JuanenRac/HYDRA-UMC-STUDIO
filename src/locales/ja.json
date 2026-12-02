@@ -463,6 +463,16 @@
     "notifications": "通知",
     "history": "履歴"
   },
+  "guard_abort": {
+    "title": "安全ガードが直前の再生を停止しました",
+    "code_not_finite": "値が有限の数ではありません",
+    "code_joint_out_of_range": "関節が許容範囲を超えています",
+    "code_position_out_of_range": "位置が許容範囲を超えています",
+    "code_start_too_far": "経路がロボットの現在位置から始まっていません",
+    "code_step_too_large": "経路のステップが大きすぎます",
+    "code_point_unusable": "経路の点が使用できません",
+    "point": "点 {{index}}"
+  },
   "robot_detail": {
     "status": {
       "connected": "オンライン"

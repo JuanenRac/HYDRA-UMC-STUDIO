@@ -463,6 +463,16 @@
     "notifications": "Benachrichtigungen",
     "history": "Verlauf"
   },
+  "guard_abort": {
+    "title": "Die Sicherheitsprüfung hat die letzte Wiedergabe gestoppt",
+    "code_not_finite": "Ein Wert ist keine endliche Zahl",
+    "code_joint_out_of_range": "Ein Gelenk liegt außerhalb seines erlaubten Bereichs",
+    "code_position_out_of_range": "Eine Position liegt außerhalb ihres erlaubten Bereichs",
+    "code_start_too_far": "Der Pfad beginnt nicht dort, wo der Roboter steht",
+    "code_step_too_large": "Ein Schritt des Pfads ist zu groß",
+    "code_point_unusable": "Ein Punkt des Pfads ist unbrauchbar",
+    "point": "Punkt {{index}}"
+  },
   "robot_detail": {
     "status": {
       "connected": "Online"
