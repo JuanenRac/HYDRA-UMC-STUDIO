@@ -1720,7 +1720,17 @@
     "back": "Zurück",
     "see_also": "Siehe auch",
     "try": "Fragen Sie zum Beispiel",
-    "step_of": "Schritt {{step}} von {{total}}"
+    "step_of": "Schritt {{step}} von {{total}}",
+    "status_loading": "Ich sehe nach, was der Server meldet...",
+    "status_all_fine": "Nichts ist falsch: Der Server antwortet und nichts verlangt Aufmerksamkeit.",
+    "status_none_missing": "Nichts fehlt: Alle vom Server gemeldeten Schritte sind erledigt.",
+    "status_unknown": "{{count}} Schritt(e) meldet der Server noch nicht; sie zählen weder als erledigt noch als offen.",
+    "status_wrong_lead": "Was jetzt Aufmerksamkeit braucht ({{count}}):",
+    "status_missing_lead": "Was noch zu tun ist ({{count}}):",
+    "rate": "Sprechgeschwindigkeit",
+    "rate_slow": "langsam",
+    "rate_normal": "normal",
+    "rate_fast": "schnell"
   },
   "serverErrors": {
     "login_failed": "Anmeldung fehlgeschlagen",

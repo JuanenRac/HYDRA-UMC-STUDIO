@@ -10,13 +10,18 @@ import { setPrefs, usePrefs } from './prefs';
 import { placeBubble, type Side } from './placement';
 import { answer as answerQuestion, localeOf, suggestions, type Answer } from './engine';
 import { TOPICS, type Topic } from './knowledge';
-import { speak, speechAvailable, stopSpeech } from './speech';
+import { speak, speechAvailable, stopSpeech, type SpeechRate } from './speech';
+import { statusIntent, statusReport, statusText, type StatusKind } from './statusAnswers';
+import { useNextSteps } from '../lib/useNextSteps';
 import { HELP_TABS, helpTabOf, paragraphsOfTab } from './helpTabs';
 import './assistant.css';
 
 const SCALE = { small: 0.8, normal: 1, large: 1.35 } as const;
 const clamp = (value: number, low: number, high: number): number => Math.min(high, Math.max(low, value));
 const LOCALES = ['en', 'es', 'de', 'fr', 'it', 'ja', 'zh', 'pt'] as const;
+/** What can be answered: a task, a paragraph of the Help, or the state of the installation ("what am I missing", "what is wrong"). */
+type Reply = Answer | { kind: 'status'; status: StatusKind };
+const RATES: readonly SpeechRate[] = ['slow', 'normal', 'fast'];
 
 export function Mascot({ talking, speaking = false, scale = 1 }: { talking: boolean; speaking?: boolean; scale?: number }) {
   return (
@@ -53,7 +58,8 @@ export function Assistant({ view, go, openHelp, openSettings }: Props) {
   const [open, setOpen] = useState(false);
   const [tip, setTip] = useState(0);
   const [question, setQuestion] = useState('');
-  const [reply, setReply] = useState<{ asked: string; answer: Answer } | null>(null);
+  const [reply, setReply] = useState<{ asked: string; answer: Reply } | null>(null);
+  const next = useNextSteps(prefs.assistant && open);
   const [guide, setGuide] = useState<{ topic: Topic; step: number } | null>(null);
   const [seed, setSeed] = useState(0);
   const [live, setLive] = useState<{ left: number; top: number } | null>(null);   // while it is being dragged
@@ -135,16 +141,17 @@ export function Assistant({ view, go, openHelp, openSettings }: Props) {
 
   const topicText = (topic: Topic): string => topic.a[index] ?? topic.a[0];
   const steps = guide ? topicText(guide.topic).split('\n') : [];
-  const replyText = (item: Answer): string => item.kind === 'topic' || item.kind === 'help' ? item.text : item.kind === 'hello' ? t('assistant.hi') : item.kind === 'thanks' ? t('assistant.thanks') : t('assistant.none');
+  const statusOf = (kind: StatusKind) => statusReport(kind, next.steps, next.attention);
+  const replyText = (item: Reply): string => item.kind === 'status' ? statusText(statusOf(item.status), next.loaded, (key, params) => String(t(key, params))) : item.kind === 'topic' || item.kind === 'help' ? item.text : item.kind === 'hello' ? t('assistant.hi') : item.kind === 'thanks' ? t('assistant.thanks') : t('assistant.none');
 
   // what the bubble says now, to be read aloud when the person asked for it
   const sayNow = !prefs.assistant || !open ? '' : guide ? steps[guide.step] ?? '' : reply ? replyText(reply.answer) : `${heading}. ${short}`;
   const speakOn = prefs.assistantSpeak && !hidden && speechAvailable();
   useEffect(() => {
     if (!speakOn || !sayNow) { stopSpeech(); setSpeaking(false); return; }
-    speak(sayNow, language, { onStart: () => setSpeaking(true), onEnd: () => setSpeaking(false) });
+    speak(sayNow, language, { onStart: () => setSpeaking(true), onEnd: () => setSpeaking(false) }, prefs.assistantRate);
     return () => { stopSpeech(); setSpeaking(false); };
-  }, [speakOn, sayNow, language]);
+  }, [speakOn, sayNow, language, prefs.assistantRate]);
 
   if (!prefs.assistant) return null;
   const style = { left: where.left, top: where.top, width: mascotWidth, height: mascotHeight };
@@ -157,11 +164,13 @@ export function Assistant({ view, go, openHelp, openSettings }: Props) {
     setQuestion('');
     setSeed(current => current + 1);
     setGuide(null);
-    setReply({ asked, answer: answerQuestion(asked, language, HELP_TABS, key => paragraphsOfTab(t, key)) });
+    const status = statusIntent(asked);
+    setReply({ asked, answer: status ? { kind: 'status', status } : answerQuestion(asked, language, HELP_TABS, key => paragraphsOfTab(t, key)) });
   };
   const showTopic = (topic: Topic) => { setGuide(null); setReply({ asked: topic.q[index] ?? topic.q[0], answer: { kind: 'topic', topic, text: topicText(topic), others: [] } }); };
   const goTo = (target: string) => { if (target === 'settings') openSettings(); else go(target); };
   const targetTopic = reply?.answer.kind === 'topic' ? reply.answer.topic : null;
+  const statusScreen = reply?.answer.kind === 'status' && next.loaded ? statusOf(reply.answer.status).lines[0]?.screen ?? null : null;
   const here = TOPICS.filter(item => item.view === view);
 
   if (hidden) {
@@ -199,6 +208,7 @@ export function Assistant({ view, go, openHelp, openSettings }: Props) {
               {(reply.answer.kind === 'none' || reply.answer.kind === 'hello' || reply.answer.kind === 'thanks') && <div className="assistant-chips">{examples.map(example => <button key={example} type="button" onClick={() => ask(example)}>{example}</button>)}</div>}
               {reply.answer.kind === 'topic' && reply.answer.others.length > 0 && <div className="assistant-chips"><small>{t('assistant.see_also')}</small>{reply.answer.others.map(other => <button key={other.id} type="button" onClick={() => showTopic(other)}>{other.q[index]}</button>)}</div>}
               <div className="assistant-actions">
+                {statusScreen && <button type="button" className="primary" onClick={() => goTo(statusScreen)}>{t('assistant.goto')}</button>}
                 {targetTopic && <button type="button" className="primary" onClick={() => setGuide({ topic: targetTopic, step: 0 })}>{t('assistant.show')}</button>}
                 {targetTopic && targetTopic.view !== view && <button type="button" onClick={() => goTo(targetTopic.view)}>{t('assistant.goto')}</button>}
                 <button type="button" onClick={() => openHelp(reply.answer.kind === 'help' ? reply.answer.view : undefined, targetTopic?.id)}>{t('assistant.help')}</button>
@@ -222,6 +232,10 @@ export function Assistant({ view, go, openHelp, openSettings }: Props) {
             {speechAvailable() && (
               <button type="button" className={prefs.assistantSpeak ? 'on' : ''} aria-pressed={prefs.assistantSpeak} title={prefs.assistantSpeak ? t('assistant.speak_on') : t('assistant.speak_off')} aria-label={prefs.assistantSpeak ? t('assistant.speak_on') : t('assistant.speak_off')}
                 onClick={() => { if (prefs.assistantSpeak) { stopSpeech(); setSpeaking(false); } setPrefs({ assistantSpeak: !prefs.assistantSpeak }); }}>{prefs.assistantSpeak ? '🔊' : '🔇'}</button>
+            )}
+            {speechAvailable() && prefs.assistantSpeak && (
+              <button type="button" title={`${t('assistant.rate')}: ${t(`assistant.rate_${prefs.assistantRate}`)}`} aria-label={`${t('assistant.rate')}: ${t(`assistant.rate_${prefs.assistantRate}`)}`}
+                onClick={() => setPrefs({ assistantRate: RATES[(RATES.indexOf(prefs.assistantRate) + 1) % RATES.length]! })}>{prefs.assistantRate === 'slow' ? '🐢' : prefs.assistantRate === 'fast' ? '🐇' : '▶'}</button>
             )}
             <button type="button" className={prefs.assistantPinned ? 'on' : ''} aria-pressed={prefs.assistantPinned} title={prefs.assistantPinned ? t('assistant.unpin') : t('assistant.pin')} aria-label={prefs.assistantPinned ? t('assistant.unpin') : t('assistant.pin')}
               onClick={() => { if (!prefs.assistantPinned && !free) { const box = document.querySelector<HTMLElement>('.assistant')?.getBoundingClientRect(); if (box) place(box.left, box.top); } setPrefs({ assistantPinned: !prefs.assistantPinned }); }}>📌</button>

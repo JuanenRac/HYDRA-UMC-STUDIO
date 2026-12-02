@@ -1720,7 +1720,17 @@
     "back": "Back",
     "see_also": "See also",
     "try": "Try asking",
-    "step_of": "Step {{step}} of {{total}}"
+    "step_of": "Step {{step}} of {{total}}",
+    "status_loading": "Looking at what the server reports...",
+    "status_all_fine": "Nothing is wrong: the server answers and nothing asks for attention.",
+    "status_none_missing": "Nothing is missing: every step the server reports is done.",
+    "status_unknown": "{{count}} step(s) are not reported by the server yet, so they are counted neither as done nor as pending.",
+    "status_wrong_lead": "What asks for attention now ({{count}}):",
+    "status_missing_lead": "What is still to do ({{count}}):",
+    "rate": "Voice speed",
+    "rate_slow": "slow",
+    "rate_normal": "normal",
+    "rate_fast": "fast"
   },
   "serverErrors": {
     "login_failed": "Login failed",

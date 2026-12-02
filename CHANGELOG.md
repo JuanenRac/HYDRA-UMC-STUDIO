@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- **The assistant answers "what am I missing" and "what is wrong":** asked in words in any of the eight languages, it answers from the same data as the next steps of the start screen (what the server and the fleet report), lists what is still to do or what asks for attention, takes the person to the screen where it is solved, and says plainly which steps the server does not report yet instead of counting them as done or pending. Long answers are read aloud in pieces, and the speed of the voice (slow, normal, fast) can be chosen next to the reading button. The voice stays off by default. Eight languages, tests added.
+
 - **Step by step guides for the next steps:** a step of the next steps that is still to do (add a controller, set up a robot, assign a camera, turn on two-step sign-in) now has a Guide me button that opens a small window with the steps of that task, what to do in each and a button that opens the screen where it is done. The step reached is remembered in this browser and nothing is sent to the server. In the eight languages. Nothing here changes the machine.
 
 - **The robot window says why the safety guard stopped the last playback (read only):** when the trajectory guard of the server is on and has refused or stopped a playback, a notice names the cause (a value that is not finite, a joint or a position out of range, a path that does not start where the robot is, a step that is too large, an unusable point), the point and the time, in the eight languages. It reads `GET /api/robot/{id}/guard-abort`, shows nothing while the guard is off (404) or has refused nothing, and changes nothing on the server.

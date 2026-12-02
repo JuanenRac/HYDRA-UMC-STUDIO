@@ -1720,7 +1720,17 @@
     "back": "戻る",
     "see_also": "関連項目",
     "try": "こんな質問を",
-    "step_of": "手順 {{step}} / {{total}}"
+    "step_of": "手順 {{step}} / {{total}}",
+    "status_loading": "サーバーが報告している内容を確認しています...",
+    "status_all_fine": "問題はありません。サーバーは応答しており、注意が必要なものはありません。",
+    "status_none_missing": "足りないものはありません。サーバーが報告しているステップはすべて完了しています。",
+    "status_unknown": "{{count}} 件のステップはまだサーバーから報告されないため、完了にも未完了にも数えません。",
+    "status_wrong_lead": "今、注意が必要なもの（{{count}}）:",
+    "status_missing_lead": "まだ残っていること（{{count}}）:",
+    "rate": "音声の速さ",
+    "rate_slow": "ゆっくり",
+    "rate_normal": "ふつう",
+    "rate_fast": "速い"
   },
   "serverErrors": {
     "login_failed": "ログインに失敗しました",
