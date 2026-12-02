@@ -1720,7 +1720,17 @@
     "back": "Atrás",
     "see_also": "Ver también",
     "try": "Prueba a preguntar",
-    "step_of": "Paso {{step}} de {{total}}"
+    "step_of": "Paso {{step}} de {{total}}",
+    "status_loading": "Mirando lo que informa el servidor...",
+    "status_all_fine": "No va nada mal: el servidor responde y nada pide atención.",
+    "status_none_missing": "No falta nada: todos los pasos que informa el servidor están hechos.",
+    "status_unknown": "El servidor aún no informa de {{count}} paso(s), así que no se cuentan ni como hechos ni como pendientes.",
+    "status_wrong_lead": "Lo que pide atención ahora ({{count}}):",
+    "status_missing_lead": "Lo que queda por hacer ({{count}}):",
+    "rate": "Velocidad de la voz",
+    "rate_slow": "lenta",
+    "rate_normal": "normal",
+    "rate_fast": "rápida"
   },
   "serverErrors": {
     "login_failed": "Error al iniciar sesión",
