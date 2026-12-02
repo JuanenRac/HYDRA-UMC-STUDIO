@@ -26,6 +26,7 @@ import { ClassicSidebar } from './nav/ClassicSidebar';
 import { GroupedSidebar } from './nav/GroupedSidebar';
 import { ScreenChooser } from './nav/ScreenChooser';
 import { entryOf } from './nav/navModel';
+import { chapterOfView } from './lib/helpBook';
 import { useStudioPrefs } from './lib/studioPrefs';
 import { ScreenHost } from './nav/ScreenHost';
 import { AppHeader } from './shell/AppHeader';
@@ -123,7 +124,7 @@ export default function Dashboard() {
 
       {isAboutOpen && <About onClose={() => setIsAboutOpen(false)} />}
 
-      {isHelpOpen && <HelpModal onClose={() => setIsHelpOpen(false)} initialTab={helpStart.tab} initialTopic={helpStart.topic} onGo={goToView} onStartTour={startTour} screenTour={tourForView(activeTab)?.id} />}
+      {isHelpOpen && <HelpModal onClose={() => setIsHelpOpen(false)} initialTab={helpStart.tab} initialTopic={helpStart.topic} initialChapter={helpStart.tab || helpStart.topic ? undefined : chapterOfView(activeTab).id} onGo={goToView} onStartTour={startTour} screenTour={tourForView(activeTab)?.id} />}
 
       {!hideUI && <TourHost view={activeTab} setView={setActiveTab} />}
 

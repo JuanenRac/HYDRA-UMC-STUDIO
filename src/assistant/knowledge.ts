@@ -8,7 +8,7 @@
  */
 export type Locale = "en" | "es" | "de" | "fr" | "it" | "ja" | "zh" | "pt";
 export type Eight = readonly [string, string, string, string, string, string, string, string];
-export type Level = "basic" | "advanced" | "technical";
+export type Level = "basic" | "medium" | "advanced" | "technical";
 export type Topic = { id: string; view: string; level: Level; kw: Eight; q: Eight; a: Eight };
 
 export const TOPICS: readonly Topic[] = [

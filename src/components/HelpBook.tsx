@@ -1,0 +1,123 @@
+// =============================================================================
+// HYDRA-UMC STUDIO - Help book: components/HelpBook.tsx
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
+// GPL-3.0-or-later - see LICENSE
+// =============================================================================
+// The Help as a book (lib/helpBook.ts): an index of chapters grouped like the menu, a search box, a choice of level and the text of the chapter. Reading aloud is a button that
+// only shows when the person turned the voice of the assistant on (off by default) and the browser has a voice. It only explains and leads to a screen.
+import { useMemo, useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { Search, Volume2, VolumeX } from 'lucide-react';
+import { BOOK_LEVELS, CHAPTERS, chapterById, levelsOf, nearestLevel, paragraphsAt, searchBook, type BookLevel, type Chapter, type ReadParagraphs } from '../lib/helpBook';
+import { NAV_GROUPS } from '../nav/navModel';
+import { localeOf } from '../assistant/engine';
+import { usePrefs } from '../assistant/prefs';
+import { speak, speechAvailable, stopSpeech } from '../assistant/speech';
+
+type Props = {
+  /** The chapter to open. */
+  initialChapter?: string;
+  /** The level the person prefers; "all" shows every level the chapter has. */
+  level: BookLevel | 'all';
+  onLevel: (level: BookLevel | 'all') => void;
+  onGo?: (view: string) => void;
+  onClose: () => void;
+  /** Opens the tab of the step-by-step guides. */
+  onGuides: () => void;
+};
+
+export function HelpBook({ initialChapter, level, onLevel, onGo, onClose, onGuides }: Props) {
+  const { t, i18n } = useTranslation();
+  const prefs = usePrefs();
+  const [chapterId, setChapterId] = useState(chapterById(initialChapter ?? '')?.id ?? CHAPTERS[0].id);
+  const [search, setSearch] = useState('');
+  const [reading, setReading] = useState(false);
+
+  const read: ReadParagraphs = useMemo(() => (key) => {
+    if (!i18n.exists(key)) return undefined;
+    const value = t(key, { returnObjects: true }) as unknown;
+    return Array.isArray(value) ? value.filter((item): item is string => typeof item === 'string') : undefined;
+  }, [t, i18n]);
+  const titleOf = (chapter: Chapter): string => (chapter.kind === 'general' ? t(`helpBook.chapters.${chapter.id}.title`) : t(chapter.label));
+
+  const found = useMemo(() => searchBook(read, titleOf, search), [read, search, t]);
+  const chapter = chapterById(chapterId) ?? CHAPTERS[0];
+  const available = levelsOf(read, chapter);
+  const shown: BookLevel[] = level === 'all' ? available : [nearestLevel(available, level)].filter((item): item is BookLevel => item !== undefined);
+  const substituted = level !== 'all' && available.length > 0 && !available.includes(level);
+  const canRead = speechAvailable() && prefs.assistantSpeak;
+  const allText = shown.flatMap((item) => paragraphsAt(read, chapter, item) ?? []).join('\n');
+
+  const pick = (id: string) => { stopSpeech(); setReading(false); setChapterId(id); };
+  const toggleReading = () => {
+    if (reading) { stopSpeech(); setReading(false); return; }
+    setReading(true);
+    speak(allText, localeOf(i18n.language), { onStart: () => setReading(true), onEnd: () => setReading(false) });
+  };
+
+  const generalFound = found.filter((item) => item.kind === 'general');
+  return (
+    <div data-testid="help-book" className="flex gap-4 h-full">
+      <nav aria-label={t('helpBook.label')} className="w-52 shrink-0 space-y-3 overflow-y-auto custom-scrollbar pr-1">
+        <div className="relative">
+          <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500" />
+          <input data-testid="help-book-search" value={search} onChange={(e) => setSearch(e.target.value)} placeholder={t('helpBook.search')} aria-label={t('helpBook.search')}
+            className="w-full bg-slate-950 border border-slate-800 rounded-lg pl-8 pr-2 py-2 text-xs text-slate-200 outline-none focus:border-sky-400" />
+        </div>
+        {found.length === 0 && <p data-testid="help-book-none" className="text-xs text-slate-500 italic">{t('helpBook.none')}</p>}
+        {generalFound.length > 0 && (
+          <div>
+            <p className="text-[10px] font-black uppercase tracking-widest text-slate-500 pb-1">{t('helpBook.group_general')}</p>
+            {generalFound.map((item) => <ChapterButton key={item.id} id={item.id} title={titleOf(item)} active={item.id === chapter.id} onPick={pick} />)}
+          </div>
+        )}
+        {NAV_GROUPS.map((group) => {
+          const items = found.filter((item) => item.kind === 'screen' && item.group === group);
+          return items.length === 0 ? null : (
+            <div key={group}>
+              <p className="text-[10px] font-black uppercase tracking-widest text-slate-500 pb-1">{t(`nav.group_${group}`)}</p>
+              {items.map((item) => <ChapterButton key={item.id} id={item.id} title={titleOf(item)} active={item.id === chapter.id} onPick={pick} />)}
+            </div>
+          );
+        })}
+        <button type="button" data-testid="help-book-guides" onClick={onGuides} className="w-full text-left px-2 py-2 text-xs font-bold text-sky-300 underline">{t('helpBook.guides_link')}</button>
+      </nav>
+
+      <article className="flex-1 min-w-0 space-y-4" data-testid="help-book-chapter" data-chapter={chapter.id}>
+        <header className="flex flex-wrap items-center gap-2">
+          <h4 className="flex-1 text-base font-bold text-slate-100">{titleOf(chapter)}</h4>
+          {canRead && allText && (
+            <button type="button" data-testid="help-book-read" onClick={toggleReading} className="min-h-9 px-3 rounded-lg border border-slate-700 text-xs font-bold text-slate-200 inline-flex items-center gap-1">
+              {reading ? <VolumeX size={14} /> : <Volume2 size={14} />} {reading ? t('helpBook.stop_read') : t('helpBook.read')}
+            </button>
+          )}
+          {chapter.kind === 'screen' && onGo && (
+            <button type="button" data-testid="help-book-go" onClick={() => { onGo(chapter.view); onClose(); }} className="min-h-9 px-3 rounded-lg bg-sky-500 text-slate-950 text-xs font-bold border border-sky-400 uppercase">{t('helpBook.go')}</button>
+          )}
+        </header>
+        <div className="flex flex-wrap gap-2" role="group" aria-label={t('prefs.help_level')}>
+          {(['all', ...BOOK_LEVELS] as const).map((item) => (
+            <button key={item} type="button" data-testid={`help-book-level-${item}`} aria-pressed={level === item} onClick={() => onLevel(item)}
+              className={`px-3 py-1.5 rounded-full text-xs font-bold border ${level === item ? 'bg-sky-500 text-slate-950 border-sky-400' : 'bg-slate-950 text-slate-400 border-slate-800 hover:border-slate-600'}`}>
+              {item === 'medium' ? t('helpBook.level_medium') : t(item === 'all' ? 'help.guides.level_all' : `help.guides.level_${item}`)}
+            </button>
+          ))}
+        </div>
+        {substituted && <p data-testid="help-book-level-note" className="text-xs text-amber-300">{t('helpBook.level_note')}</p>}
+        {shown.map((item) => (
+          <section key={item} data-testid={`help-book-text-${item}`} className="space-y-2">
+            {level === 'all' && <h5 className="text-[10px] font-black uppercase tracking-widest text-slate-500">{item === 'medium' ? t('helpBook.level_medium') : t(`help.guides.level_${item}`)}</h5>}
+            {(paragraphsAt(read, chapter, item) ?? []).map((text, i) => <p key={i} className="text-sm text-slate-300 leading-relaxed">{text}</p>)}
+          </section>
+        ))}
+      </article>
+    </div>
+  );
+}
+
+function ChapterButton({ id, title, active, onPick }: { id: string; title: string; active: boolean; onPick: (id: string) => void }) {
+  return (
+    <button type="button" data-testid={`help-chapter-${id}`} aria-current={active ? 'page' : undefined} onClick={() => onPick(id)}
+      className={`w-full text-left px-2 py-1.5 rounded text-xs ${active ? 'bg-slate-800 text-sky-400 font-bold' : 'text-slate-300 hover:bg-slate-900'}`}>{title}</button>
+  );
+}

@@ -37,7 +37,7 @@ export function PreferencesTab() {
         {HELP_LEVELS.map((level) => (
           <label key={level} className="flex items-center gap-2 text-xs text-slate-300">
             <input type="radio" name="help-level" data-testid={`prefs-level-${level}`} checked={prefs.helpLevel === level} onChange={() => setStudioPrefs({ helpLevel: level })} />
-            {t(`prefs.level_${level}`)}
+            {level === 'medium' ? t('helpBook.level_medium') : t(`prefs.level_${level}`)}
           </label>
         ))}
       </fieldset>

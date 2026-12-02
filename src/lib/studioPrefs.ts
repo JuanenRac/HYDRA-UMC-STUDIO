@@ -20,7 +20,7 @@ export const originList: Validator<string[]> = (value) => {
 /** A short version text (or empty); anything else takes the default. */
 export const versionText: Validator<string> = (value) => (typeof value === 'string' && value.length <= 40 ? value : undefined);
 
-export const HELP_LEVELS = ['all', 'basic', 'advanced', 'technical'] as const;
+export const HELP_LEVELS = ['all', 'basic', 'medium', 'advanced', 'technical'] as const;
 export const DENSITIES = ['comfortable', 'compact'] as const;
 export type StudioPrefs = {
   helpLevel: (typeof HELP_LEVELS)[number];

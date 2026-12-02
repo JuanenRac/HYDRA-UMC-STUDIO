@@ -7,20 +7,23 @@
 import { useTourPrefs } from '../tour/tourPrefs';
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { HelpCircle, Rocket, Bot, Route, LayoutGrid, Video, Cpu, ShieldCheck, Boxes, ListChecks, Search } from 'lucide-react';
+import { HelpCircle, Rocket, Bot, Route, LayoutGrid, Video, Cpu, ShieldCheck, Boxes, ListChecks, Search, BookOpen } from 'lucide-react';
 import { clsx, type ClassValue } from 'clsx';
 import { twMerge } from 'tailwind-merge';
 import { TOPICS, type Level } from '../assistant/knowledge';
 import { localeOf, normalize } from '../assistant/engine';
 import { setPrefs, usePrefs } from '../assistant/prefs';
 import { speechAvailable } from '../assistant/speech';
-import { getStudioPrefs } from '../lib/studioPrefs';
+import { getStudioPrefs, setStudioPrefs } from '../lib/studioPrefs';
+import { HelpBook } from './HelpBook';
+import type { BookLevel } from '../lib/helpBook';
 
 function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
 }
 
 const TABS = [
+  { key: 'book', icon: BookOpen },
   { key: 'guides', icon: ListChecks },
   { key: 'start', icon: Rocket },
   { key: 'robots', icon: Bot },
@@ -41,13 +44,17 @@ const LOCALES = ['en', 'es', 'de', 'fr', 'it', 'ja', 'zh', 'pt'] as const;
  * level (basic, advanced, technical), a search box and a button that goes to the screen where the task is done. The same guides are what the assistant walks a person through.
  * All the text is translated (see locales/*.json's "help" namespace and assistant/knowledge.ts) and follows the app's own language setting.
  */
-export function HelpModal({ onClose, initialTab, initialTopic, onGo, onStartTour, screenTour }: { onClose: () => void; initialTab?: string; initialTopic?: string; onGo?: (view: string) => void; onStartTour?: (id: string) => void; screenTour?: string }) {
+export function HelpModal({ onClose, initialTab, initialTopic, initialChapter, onGo, onStartTour, screenTour }: { onClose: () => void; initialTab?: string; initialTopic?: string; initialChapter?: string; onGo?: (view: string) => void; onStartTour?: (id: string) => void; screenTour?: string }) {
   const { t, i18n } = useTranslation();
   const prefs = usePrefs();
   const tourPrefs = useTourPrefs();
   const startTourNow = (id: string) => { onClose(); onStartTour?.(id); };
-  const [tab, setTab] = useState<TabKey>(initialTopic ? 'guides' : TABS.some(item => item.key === initialTab) ? initialTab as TabKey : 'start');
-  const [level, setLevel] = useState<Level | 'all'>(() => getStudioPrefs().helpLevel);
+  const [tab, setTab] = useState<TabKey>(initialTopic ? 'guides' : initialChapter ? 'book' : TABS.some(item => item.key === initialTab) ? initialTab as TabKey : 'start');
+  const [bookLevel, setBookLevel] = useState<BookLevel | 'all'>(() => getStudioPrefs().helpLevel);
+  // the guides have no text at the medium level: that preference shows all of them
+  const level: Level | 'all' = bookLevel === 'medium' ? 'all' : bookLevel;
+  const setLevel = (item: Level | 'all') => setBookLevel(item);
+  const changeBookLevel = (item: BookLevel | 'all') => { setBookLevel(item); setStudioPrefs({ helpLevel: item }); };
   const [search, setSearch] = useState('');
   const [openGuide, setOpenGuide] = useState<string | null>(initialTopic ?? null);
   const index = Math.max(0, LOCALES.indexOf(localeOf(i18n.language)));
@@ -58,8 +65,8 @@ export function HelpModal({ onClose, initialTab, initialTopic, onGo, onStartTour
       && (!wanted || normalize(`${topic.q[index]} ${topic.a[index]} ${topic.kw[index]}`).includes(wanted)));
   }, [level, search, index]);
 
-  const heading = tab === 'guides' ? t('help.guides.heading') : t(`help.tabs.${tab}.heading`);
-  const paragraphs = tab === 'guides' ? [] : t(`help.tabs.${tab}.paragraphs`, { returnObjects: true }) as string[];
+  const heading = tab === 'book' ? t('helpBook.heading') : tab === 'guides' ? t('help.guides.heading') : t(`help.tabs.${tab}.heading`);
+  const paragraphs = tab === 'guides' || tab === 'book' ? [] : t(`help.tabs.${tab}.paragraphs`, { returnObjects: true }) as string[];
 
   return (
     <div data-stop-clear className="absolute inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-6">
@@ -93,14 +100,16 @@ export function HelpModal({ onClose, initialTab, initialTopic, onGo, onStartTour
                 )}
               >
                 <Icon size={16} className="shrink-0" />
-                <span>{key === 'guides' ? t('help.guides.label') : t(`help.tabs.${key}.label`)}</span>
+                <span>{key === 'book' ? t('helpBook.label') : key === 'guides' ? t('help.guides.label') : t(`help.tabs.${key}.label`)}</span>
               </button>
             ))}
           </div>
 
           <div className="flex-1 p-6 overflow-y-auto custom-scrollbar bg-slate-900">
             <h3 className="text-base font-bold text-slate-100 mb-4">{heading}</h3>
-            {tab === 'guides' ? (
+            {tab === 'book' ? (
+              <HelpBook initialChapter={initialChapter} level={bookLevel} onLevel={changeBookLevel} onGo={onGo} onClose={onClose} onGuides={() => setTab('guides')} />
+            ) : tab === 'guides' ? (
               <div className="space-y-4">
                 <p className="text-sm text-slate-400 leading-relaxed">{t('help.guides.intro')}</p>
 
