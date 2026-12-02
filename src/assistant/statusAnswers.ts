@@ -3,7 +3,7 @@
  * report), never from a guess. A step the server does not report is said to be unknown, it is not counted as done or as pending. Nothing here reads the server or changes anything.
  * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0
  */
-import { normalize } from './engine';
+import { hasCjk, normalize } from './engine';
 import type { AttentionItem, NextStep } from '../lib/nextSteps';
 
 export type StatusKind = 'missing' | 'wrong';
@@ -32,7 +32,6 @@ const PHRASES: Record<StatusKind, readonly string[]> = {
   ],
 };
 
-const CJK = /[⺀-鿿豈-﫿]/;
 
 /** Whether the question asks what is missing or what is wrong (the second wins when both are in it, as a problem is more urgent); null when it asks neither. */
 export function statusIntent(question: string): StatusKind | null {
@@ -40,7 +39,7 @@ export function statusIntent(question: string): StatusKind | null {
   if (query.trim() === '') return null;
   for (const kind of ['wrong', 'missing'] as const) {
     for (const phrase of PHRASES[kind]) {
-      if (CJK.test(phrase) ? query.includes(phrase) : query.includes(` ${phrase} `)) return kind;
+      if (hasCjk(phrase) ? query.includes(phrase) : query.includes(` ${phrase} `)) return kind;
     }
   }
   return null;
