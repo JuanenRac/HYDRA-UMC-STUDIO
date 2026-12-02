@@ -2791,10 +2791,43 @@
     "step_backup_hint": "Administración > Servidor y supervisor. El servidor todavía no dice si hay una.",
     "unknown_note": "El servidor todavía no informa de esto, así que no se cuenta ni como hecho ni como pendiente.",
     "do_it": "Hacerlo",
+    "guide_me": "Guíame",
     "later": "Más tarde",
     "not_applicable": "No aplica",
     "hidden_title": "Pasos ocultos: {{count}}",
     "show_again": "Mostrar otra vez",
     "all_done": "Todos los pasos están hechos."
+  },
+  "guides": {
+    "close": "Cerrar la guía",
+    "position": "Paso {{current}} de {{total}}",
+    "open_screen": "Abrir esta pantalla",
+    "back": "Atrás",
+    "next": "Siguiente",
+    "done": "Hecho",
+    "add_controller": {
+      "title": "Añadir un controlador",
+      "step_1": "Abre la configuración y ve a Mía > Controladores.",
+      "step_2": "Elige Añadir nodo y escribe el nombre y la dirección IP de la placa.",
+      "step_3": "Guárdalo. El controlador aparece entonces en la pantalla de inicio y el paso queda hecho."
+    },
+    "set_up_robot": {
+      "title": "Configurar un robot",
+      "step_1": "Abre Operar > Robots.",
+      "step_2": "Elige una ranura de robot libre del controlador.",
+      "step_3": "Elige el modelo y la herramienta del robot y guarda."
+    },
+    "assign_camera": {
+      "title": "Asignar una cámara a un robot",
+      "step_1": "Abre la pantalla de cámaras.",
+      "step_2": "Añade la cámara con su dirección, o elige una que ya esté en la lista.",
+      "step_3": "Asígnala al robot que mira y guarda."
+    },
+    "secure_account": {
+      "title": "Activar el inicio de sesión en dos pasos",
+      "step_1": "Abre la configuración y ve a Personas y avisos > Seguridad.",
+      "step_2": "Activa el inicio de sesión en dos pasos y escanea el código con tu aplicación de autenticación.",
+      "step_3": "Anota los códigos de recuperación en un lugar seguro e introduce el primer código para confirmar."
+    }
   }
 }

@@ -2791,10 +2791,43 @@
     "step_backup_hint": "Amministrazione > Server e supervisore. Il server non dice ancora se ce n’è una.",
     "unknown_note": "Il server non lo segnala ancora, quindi non è contato né come fatto né come da fare.",
     "do_it": "Fallo",
+    "guide_me": "Guidami",
     "later": "Più tardi",
     "not_applicable": "Non applicabile",
     "hidden_title": "Passi nascosti: {{count}}",
     "show_again": "Mostra di nuovo",
     "all_done": "Tutti i passi sono fatti."
+  },
+  "guides": {
+    "close": "Chiudi la guida",
+    "position": "Passo {{current}} di {{total}}",
+    "open_screen": "Apri questa schermata",
+    "back": "Indietro",
+    "next": "Avanti",
+    "done": "Fatto",
+    "add_controller": {
+      "title": "Aggiungere un controllore",
+      "step_1": "Apri la configurazione e vai a Mio > Controllori.",
+      "step_2": "Scegli Aggiungi nodo e scrivi il nome e l'indirizzo IP della scheda.",
+      "step_3": "Salva. Il controllore compare allora nella schermata iniziale e il passo è completato."
+    },
+    "set_up_robot": {
+      "title": "Configurare un robot",
+      "step_1": "Apri Operare > Robot.",
+      "step_2": "Scegli uno slot robot libero del controllore.",
+      "step_3": "Scegli il modello e l'utensile del robot e salva."
+    },
+    "assign_camera": {
+      "title": "Assegnare una telecamera a un robot",
+      "step_1": "Apri la schermata delle telecamere.",
+      "step_2": "Aggiungi la telecamera con il suo indirizzo, o scegline una già elencata.",
+      "step_3": "Assegnala al robot che inquadra e salva."
+    },
+    "secure_account": {
+      "title": "Attivare l'accesso in due passaggi",
+      "step_1": "Apri la configurazione e vai a Persone e avvisi > Sicurezza.",
+      "step_2": "Attiva l'accesso in due passaggi e scansiona il codice con la tua app di autenticazione.",
+      "step_3": "Annota i codici di ripristino in un luogo sicuro e inserisci il primo codice per confermare."
+    }
   }
 }

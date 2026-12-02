@@ -9,8 +9,9 @@ import { useTranslation } from 'react-i18next';
 import { AlertTriangle, CheckCircle2, Circle, HelpCircle, RefreshCw, X } from 'lucide-react';
 import { isHidden, type NextStep, type NextStepId } from '../lib/nextSteps';
 import type { NextStepsState } from '../lib/useNextSteps';
+import { GUIDE_OF_STEP, type GuideId } from '../lib/guides';
 
-type Props = { state: NextStepsState; onGo: (screen: string) => void; now?: () => number };
+type Props = { state: NextStepsState; onGo: (screen: string) => void; onGuide?: (id: GuideId) => void; now?: () => number };
 
 function StepIcon({ state }: { state: NextStep['state'] }) {
   if (state === 'done') return <CheckCircle2 size={16} className="text-emerald-400 shrink-0" aria-hidden="true" />;
@@ -19,7 +20,7 @@ function StepIcon({ state }: { state: NextStep['state'] }) {
 }
 
 /** The list itself, used by the start screen and by the drawer. */
-export function NextStepsPanel({ state, onGo, now = Date.now }: Props) {
+export function NextStepsPanel({ state, onGo, onGuide, now = Date.now }: Props) {
   const { t } = useTranslation();
   const { steps, attention, hidden, loaded } = state;
   const moment = now();
@@ -62,6 +63,7 @@ export function NextStepsPanel({ state, onGo, now = Date.now }: Props) {
               {step.state !== 'done' && (
                 <div className="flex flex-wrap gap-2 pt-1">
                   <button type="button" data-testid={`next-step-go-${step.id}`} onClick={() => onGo(step.screen)} className="min-h-11 px-3 rounded-lg bg-sky-500/20 text-sky-200 font-bold">{t('nextSteps.do_it')}</button>
+                  {onGuide && GUIDE_OF_STEP[step.id] && <button type="button" data-testid={`next-step-guide-${step.id}`} onClick={() => onGuide(GUIDE_OF_STEP[step.id] as GuideId)} className="min-h-11 px-3 rounded-lg bg-sky-500/10 text-sky-300 font-bold">{t('nextSteps.guide_me')}</button>}
                   <button type="button" data-testid={`next-step-later-${step.id}`} onClick={() => state.hideStep(step.id, 'later')} className="min-h-11 px-3 rounded-lg text-slate-400 hover:text-slate-200">{t('nextSteps.later')}</button>
                   <button type="button" data-testid={`next-step-na-${step.id}`} onClick={() => state.hideStep(step.id, 'na')} className="min-h-11 px-3 rounded-lg text-slate-400 hover:text-slate-200">{t('nextSteps.not_applicable')}</button>
                 </div>
@@ -88,12 +90,12 @@ export function NextStepsPanel({ state, onGo, now = Date.now }: Props) {
 }
 
 /** The drawer opened from the top bar. */
-export function NextStepsDrawer({ state, onGo, onClose }: { state: NextStepsState; onGo: (screen: string) => void; onClose: () => void }) {
+export function NextStepsDrawer({ state, onGo, onGuide, onClose }: { state: NextStepsState; onGo: (screen: string) => void; onGuide?: (id: GuideId) => void; onClose: () => void }) {
   const { t } = useTranslation();
   return (
     <aside role="dialog" aria-label={t('nextSteps.title')} data-testid="next-steps-drawer" className="absolute right-0 top-0 bottom-0 z-30 w-full max-w-md overflow-y-auto bg-slate-900 border-l border-slate-800 shadow-2xl p-4 pt-14">
       <button type="button" data-testid="next-steps-close" onClick={onClose} aria-label={t('nextSteps.close')} title={t('nextSteps.close')} className="absolute right-3 top-3 min-w-11 min-h-11 inline-flex items-center justify-center text-slate-400 hover:text-white"><X size={18} /></button>
-      <NextStepsPanel state={state} onGo={(screen) => { onClose(); onGo(screen); }} />
+      <NextStepsPanel state={state} onGo={(screen) => { onClose(); onGo(screen); }} onGuide={onGuide && ((id) => { onClose(); onGuide(id); })} />
     </aside>
   );
 }

@@ -32,6 +32,8 @@ import { AppHeader } from './shell/AppHeader';
 import { AppFooter } from './shell/AppFooter';
 import { useSettingsStore } from './storeContexts';
 import { NextStepsDrawer } from './components/NextStepsPanel';
+import { GuideDialog } from './components/GuideDialog';
+import type { GuideId } from './lib/guides';
 import { useNextSteps } from './lib/useNextSteps';
 
 /** Suspense fallback for the lazy-loaded panels below. */
@@ -63,6 +65,7 @@ export default function Dashboard() {
   const [isSidebarOpen, setIsSidebarOpen] = useState(true);
   const { classicMenu } = useStudioPrefs();
   const [isStepsOpen, setIsStepsOpen] = useState(false);
+  const [guideId, setGuideId] = useState<GuideId | null>(null);
   // the configuration is a window in the classic menu and a screen in the grouped one
   const openSettings = () => { if (classicMenu) setIsSettingsOpen(true); else setActiveTab('settings'); };
   const goToView = (view: string) => { if (view === 'settings') openSettings(); else setActiveTab(view); };
@@ -126,12 +129,14 @@ export default function Dashboard() {
 
       {!hideUI && <Assistant view={activeTab} go={goToView} openHelp={openHelp} openSettings={openSettings} />}
 
+      {guideId && !hideUI && <GuideDialog id={guideId} onGo={(screen) => { setGuideId(null); goToView(screen); }} onClose={() => setGuideId(null)} />}
+
       {isSettingsOpen && <Config onClose={() => setIsSettingsOpen(false)} />}
 
       {!hideUI && <AppHeader title={current && { group: `nav.group_${current.group}`, screen: current.label }} onToggleSidebar={() => setIsSidebarOpen(!isSidebarOpen)} onSettings={openSettings} onHelp={() => openHelp()} onAbout={() => setIsAboutOpen(true)} nextSteps={{ count: nextSteps.badge, onOpen: () => setIsStepsOpen(!isStepsOpen) }} />}
 
       <div className="flex flex-1 overflow-hidden relative">
-        {!hideUI && isStepsOpen && <NextStepsDrawer state={nextSteps} onGo={goToView} onClose={() => setIsStepsOpen(false)} />}
+        {!hideUI && isStepsOpen && <NextStepsDrawer state={nextSteps} onGo={goToView} onGuide={setGuideId} onClose={() => setIsStepsOpen(false)} />}
         {/* Sidebar Nav */}
         {!hideUI && (classicMenu
           ? <ClassicSidebar open={isSidebarOpen} view={activeTab} setView={setActiveTab} selectedRobotId={selectedRobotId} />
@@ -151,7 +156,7 @@ export default function Dashboard() {
           <ErrorBoundary key={activeTab}>
           <React.Suspense fallback={<PanelLoadingFallback />}>
             <div className={cn("w-full flex-1 min-h-0 overflow-hidden flex flex-col", !hideUI && "pt-8 px-8 pb-4")}>
-              <ScreenHost view={activeTab} selectedRobotId={selectedRobotId} hideUI={hideUI} onNavigateToRobot={(id) => { setSelectedRobotId(id); setActiveTab('robot'); }} nextSteps={nextSteps} onGo={goToView} />
+              <ScreenHost view={activeTab} selectedRobotId={selectedRobotId} hideUI={hideUI} onNavigateToRobot={(id) => { setSelectedRobotId(id); setActiveTab('robot'); }} nextSteps={nextSteps} onGo={goToView} onGuide={setGuideId} />
             </div>
           </React.Suspense>
           </ErrorBoundary>
