@@ -2801,10 +2801,43 @@
     "step_backup_hint": "Verwaltung > Server und Supervisor. Der Server meldet noch nicht, ob es eine gibt.",
     "unknown_note": "Der Server meldet dies noch nicht und zählt es daher weder als erledigt noch als offen.",
     "do_it": "Erledigen",
+    "guide_me": "Anleiten",
     "later": "Später",
     "not_applicable": "Trifft nicht zu",
     "hidden_title": "Ausgeblendete Schritte: {{count}}",
     "show_again": "Wieder anzeigen",
     "all_done": "Alle Schritte sind erledigt."
+  },
+  "guides": {
+    "close": "Anleitung schließen",
+    "position": "Schritt {{current}} von {{total}}",
+    "open_screen": "Diese Ansicht öffnen",
+    "back": "Zurück",
+    "next": "Weiter",
+    "done": "Fertig",
+    "add_controller": {
+      "title": "Eine Steuerung hinzufügen",
+      "step_1": "Öffne die Konfiguration und gehe zu Meine > Steuerungen.",
+      "step_2": "Wähle Knoten hinzufügen und gib den Namen und die IP-Adresse der Platine ein.",
+      "step_3": "Speichere. Die Steuerung erscheint dann auf der Startseite und der Schritt ist erledigt."
+    },
+    "set_up_robot": {
+      "title": "Einen Roboter einrichten",
+      "step_1": "Öffne Bedienen > Roboter.",
+      "step_2": "Wähle einen freien Roboterplatz der Steuerung.",
+      "step_3": "Wähle Modell und Werkzeug des Roboters und speichere."
+    },
+    "assign_camera": {
+      "title": "Einem Roboter eine Kamera zuweisen",
+      "step_1": "Öffne die Kameraansicht.",
+      "step_2": "Füge die Kamera mit ihrer Adresse hinzu oder wähle eine bereits aufgelistete.",
+      "step_3": "Weise sie dem Roboter zu, den sie sieht, und speichere."
+    },
+    "secure_account": {
+      "title": "Anmeldung in zwei Schritten einschalten",
+      "step_1": "Öffne die Konfiguration und gehe zu Personen und Hinweise > Sicherheit.",
+      "step_2": "Schalte die Anmeldung in zwei Schritten ein und scanne den Code mit deiner Authenticator-App.",
+      "step_3": "Schreibe die Wiederherstellungscodes an einem sicheren Ort auf und gib zur Bestätigung den ersten Code ein."
+    }
   }
 }

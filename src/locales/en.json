@@ -2801,10 +2801,43 @@
     "step_backup_hint": "Administration > Server and supervisor. The server does not say yet whether there is one.",
     "unknown_note": "The server does not report this yet, so it is counted neither as done nor as pending.",
     "do_it": "Do it",
+    "guide_me": "Guide me",
     "later": "Later",
     "not_applicable": "Does not apply",
     "hidden_title": "Hidden steps: {{count}}",
     "show_again": "Show again",
     "all_done": "All the steps are done."
+  },
+  "guides": {
+    "close": "Close the guide",
+    "position": "Step {{current}} of {{total}}",
+    "open_screen": "Open this screen",
+    "back": "Back",
+    "next": "Next",
+    "done": "Done",
+    "add_controller": {
+      "title": "Add a controller",
+      "step_1": "Open the configuration and go to Mine > Controllers.",
+      "step_2": "Choose Add node and write the name and the IP address of the board.",
+      "step_3": "Save it. The controller then shows on the start screen and the step is done."
+    },
+    "set_up_robot": {
+      "title": "Set up a robot",
+      "step_1": "Open Operate > Robots.",
+      "step_2": "Pick a free robot slot of the controller.",
+      "step_3": "Choose the model and the tool of the robot and save."
+    },
+    "assign_camera": {
+      "title": "Assign a camera to a robot",
+      "step_1": "Open the cameras screen.",
+      "step_2": "Add the camera with its address, or pick one that is already listed.",
+      "step_3": "Assign it to the robot it looks at and save."
+    },
+    "secure_account": {
+      "title": "Turn on two-step sign-in",
+      "step_1": "Open the configuration and go to People and notices > Security.",
+      "step_2": "Turn on two-step sign-in and scan the code with your authenticator app.",
+      "step_3": "Write the recovery codes down in a safe place and enter the first code to confirm."
+    }
   }
 }
