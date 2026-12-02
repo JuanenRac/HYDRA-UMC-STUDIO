@@ -463,6 +463,16 @@
     "notifications": "Notificaciones",
     "history": "Historial"
   },
+  "guard_abort": {
+    "title": "La guarda de seguridad detuvo la última reproducción",
+    "code_not_finite": "Un valor no es un número finito",
+    "code_joint_out_of_range": "Una articulación está fuera de su rango permitido",
+    "code_position_out_of_range": "Una posición está fuera de su rango permitido",
+    "code_start_too_far": "La trayectoria no empieza donde está el robot",
+    "code_step_too_large": "Un paso de la trayectoria es demasiado grande",
+    "code_point_unusable": "Un punto de la trayectoria no se puede usar",
+    "point": "Punto {{index}}"
+  },
   "robot_detail": {
     "status": {
       "connected": "En línea"
