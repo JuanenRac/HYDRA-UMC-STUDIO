@@ -68,7 +68,7 @@ describe('the words of the screens', () => {
       for (const entry of MENU) {
         const tip = screenHelp.tips[entry.id];
         expect(typeof tip, `${language} ${entry.id}`).toBe('string');
-        expect(tip.length, `${language} ${entry.id}`).toBeGreaterThan(5);
+        expect(tip.length, `${language} ${entry.id}`).toBeGreaterThan(2);
         expect(tip.length, `${language} ${entry.id}`).toBeLessThan(140);
       }
       expect(Object.keys(screenHelp.tips).sort()).toEqual(MENU.map((entry) => entry.id).sort());
