@@ -21,6 +21,8 @@
     "status": "状态",
     "name": "名称",
     "password": "密码",
+    "show_password": "显示密码",
+    "hide_password": "隐藏密码",
     "language": "语言",
     "theme": "主题",
     "type": "类型",

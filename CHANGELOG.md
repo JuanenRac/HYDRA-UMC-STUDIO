@@ -2,6 +2,7 @@
 
 ## [Unreleased]
 
+- **Every password, token and key field has an eye:** the sign-in, the users page, the camera passwords, the second-factor and the signing-key fields can show what was typed and hide it again (hidden by default, label in the eight languages, password managers keep working). One shared field does it, a test fails when a bare password input is added, and a new check (`tools/check_password_eye.py`, run by its own workflow) does the same in CI.
 - The server client and the recorded server answers now come from SDK 0.7.9, and the continuous integration fetches that tag.
 
 - **The test for Japanese and Chinese text in the assistant uses explicit blocks of code points** instead of one very wide range, so it no longer triggers the code scanning alert about overly large ranges, and it has its own test. The assistant answers the same as before.

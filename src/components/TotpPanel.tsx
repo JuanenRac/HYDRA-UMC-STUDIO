@@ -11,6 +11,7 @@ import { useTranslation } from 'react-i18next';
 import { KeyRound, ShieldCheck, ShieldOff } from 'lucide-react';
 import { encodeQr, qrSvgPath } from '../lib/qrCode';
 import { groupedKey, RECOVERY_LOW, totpApi, type TotpEnrolment, type TotpFailure, type TotpStatus } from '../lib/totpApi';
+import { PasswordInput } from './PasswordInput';
 
 type Step = 'loading' | 'unsupported' | 'off' | 'enrolling' | 'recovery' | 'on';
 
@@ -132,7 +133,7 @@ export function TotpPanel() {
         <div className="space-y-2">
           <p className="text-[10px] text-slate-500">{t('totp.status_off')}</p>
           <label className="text-xs font-bold text-slate-200" htmlFor="totp-password">{t('totp.password_label')}</label>
-          <input id="totp-password" type="password" autoComplete="current-password" value={password} disabled={busy} onChange={e => setPassword(e.target.value)} className={inputClass} />
+          <PasswordInput id="totp-password" autoComplete="current-password" value={password} disabled={busy} onChange={e => setPassword(e.target.value)} className={inputClass} />
           <button onClick={begin} disabled={busy || !password} className={buttonClass}><KeyRound size={14} /> {t('totp.start')}</button>
         </div>
       )}
@@ -169,7 +170,7 @@ export function TotpPanel() {
           <p className="text-[10px] text-emerald-400">{t('totp.status_on', { count: status?.recoveryLeft ?? 0 })}</p>
           {(status?.recoveryLeft ?? 0) <= RECOVERY_LOW && <p role="status" data-testid="totp-low-codes" className="text-[10px] text-amber-400">{t('totp.regenerate_hint', { count: status?.recoveryLeft ?? 0 })}</p>}
           <label className="text-xs font-bold text-slate-200" htmlFor="totp-password">{t('totp.password_label')}</label>
-          <input id="totp-password" type="password" autoComplete="current-password" value={password} disabled={busy} onChange={e => setPassword(e.target.value)} className={inputClass} />
+          <PasswordInput id="totp-password" autoComplete="current-password" value={password} disabled={busy} onChange={e => setPassword(e.target.value)} className={inputClass} />
           <label className="text-xs font-bold text-slate-200" htmlFor="totp-code">{t('totp.turn_off_code')}</label>
           <input id="totp-code" autoComplete="one-time-code" value={code} disabled={busy} onChange={e => setCode(e.target.value)} className={inputClass} />
           <p className="text-[10px] text-slate-500">{t('totp.regenerate_help')}</p>

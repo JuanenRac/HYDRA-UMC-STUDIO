@@ -21,6 +21,8 @@
     "status": "Stato",
     "name": "Nome",
     "password": "Password",
+    "show_password": "Mostra password",
+    "hide_password": "Nascondi password",
     "language": "Lingua",
     "theme": "Tema",
     "type": "Tipo",

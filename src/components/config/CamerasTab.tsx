@@ -11,6 +11,7 @@ import { RTSP_DEFAULT_PORT, ipStreamLabels } from '../../store';
 import { useFleet, useSettingsStore } from '../../storeContexts';
 import type { CameraTools } from '../../hooks/useCameraTools';
 import { cn } from '../robotDetail/shared';
+import { PasswordInput } from '../PasswordInput';
 
 export function CamerasTab({ tools }: { tools: CameraTools }) {
   const { t } = useTranslation();
@@ -289,8 +290,7 @@ export function CamerasTab({ tools }: { tools: CameraTools }) {
                     </div>
                     <div className="space-y-1">
                       <label className="text-[9px] font-bold text-slate-500 uppercase tracking-[0.2em]">{t('common.password')}</label>
-                      <input
-                        type="password"
+                      <PasswordInput
                         value={c.ipPassword || ""}
                         onChange={e => updateCamera(c.id, { ipPassword: e.target.value })}
                         className="w-full bg-slate-950 border border-slate-800 rounded-lg p-2 text-xs font-mono text-slate-200 outline-none focus:border-sky-500 transition-all"
