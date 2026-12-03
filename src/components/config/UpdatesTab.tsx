@@ -13,6 +13,7 @@ import studioPackage from '../../../package.json';
 import { failureKey, panelCall, type PanelFailure } from '../../lib/panelApi';
 import { SelfUpdatePanel } from './SelfUpdatePanel';
 import { FleetUpdatePanel } from './FleetUpdatePanel';
+import { UpdateSwitchesCard } from './UpdateSwitchesCard';
 import { parseInstalled, parseServerInfo, uptimeText, versionedCount, type InstalledProject, type ServerInfo } from '../../lib/updatesView';
 
 export const STUDIO_VERSION = studioPackage.version;
@@ -23,6 +24,8 @@ export function UpdatesTab() {
   const [projects, setProjects] = useState<InstalledProject[] | null>(null);
   const [failure, setFailure] = useState<PanelFailure | null>(null);
   const [busy, setBusy] = useState(false);
+  // a switch of the server changed: the two panels below read the server again (they remount)
+  const [generation, setGeneration] = useState(0);
 
   const load = useCallback(async () => {
     setBusy(true);
@@ -77,9 +80,11 @@ export function UpdatesTab() {
         {projects && projects.length > 0 && <p data-testid="updates-count" className="px-4 py-2 border-t border-slate-800 text-[10px] text-slate-600">{t('updates.count', { with: versionedCount(projects), total: projects.length })}</p>}
       </div>
 
-      <SelfUpdatePanel />
+      <UpdateSwitchesCard onChanged={() => setGeneration((value) => value + 1)} />
 
-      <FleetUpdatePanel />
+      <SelfUpdatePanel key={`self-${generation}`} />
+
+      <FleetUpdatePanel key={`fleet-${generation}`} />
 
       <p data-testid="updates-no-source" className="text-[10px] text-slate-500 leading-relaxed border border-slate-800 rounded-xl p-4">{t('updates.no_source')}</p>
     </div>
