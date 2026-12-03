@@ -2928,5 +2928,89 @@
     "menu": "A entrada deste ecrã no menu",
     "stage": "A zona do ecrã",
     "stop": "O botão de PARAGEM, sempre à vista"
+  },
+  "helpScreens": {
+    "overview": {
+      "basic": [
+        "O ecrã inicial mostra os próximos passos e o que precisa de atenção, e depois um cartão para cada robô com os seus módulos.",
+        "Tudo o que configura é guardado no servidor, por isso sobrevive aos reinícios e é partilhado por todos os navegadores que abrem o painel."
+      ]
+    },
+    "robot": {
+      "basic": [
+        "Cada robô tem uma vista 3D em direto e um botão e um cursor para cada articulação (J1 a J6). Arraste qualquer um para mover essa articulação; a vista 3D acompanha de imediato.",
+        "HOME leva o robô para uma pose de referência segura e alcançável. PARAGEM, na barra superior, pára todos os robôs sem confirmação."
+      ],
+      "medium": [
+        "O seletor de ferramenta atribui uma ferramenta URTC, como um ferro de soldar, um doseador, uma chave de parafusos ou uma pinça, à extremidade do robô, e o modelo 3D mostra-a na ponta.",
+        "Se o robô tiver uma mesa XY acoplada, os controlos TX e TY aparecem junto das articulações e HOME XY repõe apenas a mesa.",
+        "Combinar com robô mostra um segundo robô na mesma vista 3D; o seu movimento continua a ser definido no seu próprio painel."
+      ],
+      "advanced": [
+        "O Parol6, o Faze4, o AR3 e o AR4 estão modelados com a sua malha real e a cadeia de articulações do fabricante, e respeitam os limites de articulação que o robô define. O modelo Genérico é um braço simplificado de dois elos sem limites fixos."
+      ]
+    },
+    "cameras": {
+      "basic": [
+        "O ecrã das câmaras mostra até oito transmissões em direto lado a lado, de câmaras USB normais ou térmicas (MLX90640, MLX90641 e MLX90642), com o estado da gravação e da inferência em direto.",
+        "Atribua uma câmara a um robô para que o robô tenha visão. Os próximos passos avisam quando não há nenhuma câmara atribuída."
+      ],
+      "medium": [
+        "Um comando USB ou Bluetooth pode ser mapeado para mover robôs e acionar ações: defina os botões e os eixos em Configuração > Comando."
+      ]
+    },
+    "cameraMedia": {
+      "basic": [
+        "Aqui encontra as capturas e as gravações feitas pelas câmaras."
+      ]
+    },
+    "pickandplace": {
+      "basic": [
+        "O painel de pegar e colocar tem o seu próprio movimento de posição, velocidade e ferramenta ou trabalho ativo.",
+        "Mostra Não atribuído até o ativar para um robô nas definições de Modelo e ferramentas desse robô."
+      ]
+    },
+    "cnc": {
+      "basic": [
+        "O painel CNC tem o seu próprio movimento de posição, velocidade e ferramenta ou trabalho ativo.",
+        "Mostra Não atribuído até o ativar para um robô nas definições de Modelo e ferramentas desse robô."
+      ]
+    },
+    "laser": {
+      "basic": [
+        "O painel do laser tem o seu próprio movimento de posição, velocidade e ferramenta ou trabalho ativo.",
+        "Mostra Não atribuído até o ativar para um robô nas definições de Modelo e ferramentas desse robô."
+      ]
+    },
+    "xytable": {
+      "basic": [
+        "Defina o tamanho de uma plataforma XY motorizada e mova-a em separado, ou acople-a por baixo de um robô para trabalhos de pegar e colocar.",
+        "Mostra Não atribuído até o ativar para um robô nas definições de Modelo e ferramentas desse robô."
+      ]
+    },
+    "atctools": {
+      "basic": [
+        "Defina as ranhuras do trocador de ferramentas e os seus desvios, para que um robô possa pegar e trocar automaticamente entre ferramentas físicas.",
+        "Mostra Não atribuído até o ativar para um robô nas definições de Modelo e ferramentas desse robô."
+      ]
+    },
+    "rack": {
+      "basic": [
+        "Organize os racks e as caixas de armazenamento que as rotinas de pegar e colocar usam.",
+        "Mostra Não atribuído até o ativar para um robô nas definições de Modelo e ferramentas desse robô."
+      ]
+    },
+    "vacuumtable": {
+      "basic": [
+        "Controle o estado da bomba e das válvulas e vigie a pressão, para trabalhos fixados por vácuo.",
+        "Mostra Não atribuído até o ativar para um robô nas definições de Modelo e ferramentas desse robô."
+      ]
+    },
+    "heatedbed": {
+      "basic": [
+        "Defina uma temperatura alvo e vigie a temperatura real da cama, para trabalhos ao estilo da impressão 3D.",
+        "Mostra Não atribuído até o ativar para um robô nas definições de Modelo e ferramentas desse robô."
+      ]
+    }
   }
 }

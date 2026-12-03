@@ -2928,5 +2928,89 @@
     "menu": "La voce di questa schermata nel menu",
     "stage": "L'area della schermata",
     "stop": "Il pulsante STOP, sempre in vista"
+  },
+  "helpScreens": {
+    "overview": {
+      "basic": [
+        "La schermata iniziale mostra i prossimi passi e ciò che richiede attenzione, poi una scheda per ogni robot con i suoi moduli.",
+        "Tutto ciò che configuri viene salvato sul server, quindi sopravvive ai riavvii ed è condiviso da ogni browser che apre la dashboard."
+      ]
+    },
+    "robot": {
+      "basic": [
+        "Ogni robot ha una vista 3D in tempo reale e una manopola e un cursore per ogni giunto (da J1 a J6). Trascina l'uno o l'altro per muovere quel giunto; la vista 3D lo segue subito.",
+        "HOME porta il robot in una posa di riferimento sicura e raggiungibile. STOP, nella barra in alto, ferma tutti i robot senza conferma."
+      ],
+      "medium": [
+        "Il selettore dell'utensile assegna all'estremità del robot un utensile URTC, come un saldatore, un dosatore, un cacciavite o una pinza, e il modello 3D lo mostra sulla punta.",
+        "Se al robot è collegata una tavola XY, i suoi controlli TX e TY compaiono accanto ai giunti e HOME XY reimposta solo la tavola.",
+        "Combina con robot mostra un secondo robot nella stessa vista 3D; il suo movimento si imposta comunque dal suo pannello."
+      ],
+      "advanced": [
+        "Parol6, Faze4, AR3 e AR4 sono modellati con la loro mesh reale e la catena di giunti del costruttore, e rispettano i limiti di giunto definiti dal robot. Il modello Generico è un braccio semplificato a due segmenti senza limiti fissi."
+      ]
+    },
+    "cameras": {
+      "basic": [
+        "La schermata delle telecamere mostra fino a otto flussi in tempo reale affiancati, da telecamere USB standard o termiche (MLX90640, MLX90641 e MLX90642), con lo stato della registrazione e dell'inferenza in tempo reale.",
+        "Assegna una telecamera a un robot perché abbia la visione. I prossimi passi ti dicono quando nessuna telecamera è assegnata."
+      ],
+      "medium": [
+        "Un gamepad USB o Bluetooth può essere associato per muovere i robot e avviare azioni: imposta pulsanti e assi in Configurazione > Gamepad."
+      ]
+    },
+    "cameraMedia": {
+      "basic": [
+        "Qui trovi le istantanee e le registrazioni fatte dalle telecamere."
+      ]
+    },
+    "pickandplace": {
+      "basic": [
+        "Il pannello pick and place ha il proprio movimento di posizione, la velocità e l'utensile o il lavoro attivo.",
+        "Mostra Non assegnato finché non lo abiliti per un robot nelle impostazioni Modello e utensili di quel robot."
+      ]
+    },
+    "cnc": {
+      "basic": [
+        "Il pannello CNC ha il proprio movimento di posizione, la velocità e l'utensile o il lavoro attivo.",
+        "Mostra Non assegnato finché non lo abiliti per un robot nelle impostazioni Modello e utensili di quel robot."
+      ]
+    },
+    "laser": {
+      "basic": [
+        "Il pannello del laser ha il proprio movimento di posizione, la velocità e l'utensile o il lavoro attivo.",
+        "Mostra Non assegnato finché non lo abiliti per un robot nelle impostazioni Modello e utensili di quel robot."
+      ]
+    },
+    "xytable": {
+      "basic": [
+        "Imposta le dimensioni di una piattaforma XY motorizzata e muovila da sola, oppure collegala sotto un robot per lavori di pick and place.",
+        "Mostra Non assegnato finché non lo abiliti per un robot nelle impostazioni Modello e utensili di quel robot."
+      ]
+    },
+    "atctools": {
+      "basic": [
+        "Definisci gli slot del cambio utensile e i loro offset, così che un robot possa prendere e cambiare automaticamente gli utensili fisici.",
+        "Mostra Non assegnato finché non lo abiliti per un robot nelle impostazioni Modello e utensili di quel robot."
+      ]
+    },
+    "rack": {
+      "basic": [
+        "Organizza i rack e i contenitori di stoccaggio usati dalle routine di pick and place.",
+        "Mostra Non assegnato finché non lo abiliti per un robot nelle impostazioni Modello e utensili di quel robot."
+      ]
+    },
+    "vacuumtable": {
+      "basic": [
+        "Controlla lo stato della pompa e delle valvole e osserva la pressione, per i lavori trattenuti dal vuoto.",
+        "Mostra Non assegnato finché non lo abiliti per un robot nelle impostazioni Modello e utensili di quel robot."
+      ]
+    },
+    "heatedbed": {
+      "basic": [
+        "Imposta una temperatura obiettivo e osserva la temperatura reale del piano, per lavori in stile stampa 3D.",
+        "Mostra Non assegnato finché non lo abiliti per un robot nelle impostazioni Modello e utensili di quel robot."
+      ]
+    }
   }
 }
