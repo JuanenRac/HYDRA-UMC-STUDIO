@@ -11,6 +11,20 @@
 // =============================================================================
 
 export interface JogLimits { maxAmount: number; maxAbsolute: number }
+
+export type MotionPresetName = 'slow' | 'medium' | 'fast';
+export type MotionTypeName = 'joint' | 'jog' | 'home' | 'stop_ramp';
+/**
+ * The motion request of version 2.0 as the server reports it (the `motion` section of its safety file). Off as shipped: while `enabled` is false the
+ * server refuses version 2.0 requests. Only the ceiling of the speed of the tool of each preset is edited here; the other values of a preset stay the server's.
+ */
+export interface MotionSettings {
+  enabled: boolean;
+  maxPreset: MotionPresetName;
+  defaultPreset: MotionPresetName;
+  allowedTypes: MotionTypeName[];
+  tcpSpeedMmS: Record<MotionPresetName, number>;
+}
 export interface TemperatureLimits { bedMaxC: number }
 
 export interface SafetyLimitsConfig {
@@ -19,6 +33,8 @@ export interface SafetyLimitsConfig {
   claims: { requireControllerId: boolean };
   /** How often a stream of jog commands is written to the audit record (seconds; 0 leaves the stream out). */
   audit: { motionIntervalSeconds: number };
+  /** The motion request of version 2.0 (off as shipped). */
+  motion: MotionSettings;
 }
 
 export interface HardLimits {
@@ -41,6 +57,7 @@ export const FALLBACK_LIMITS: SafetyLimitsConfig = {
   temperature: { default: { bedMaxC: 110 }, models: {} },
   claims: { requireControllerId: false },
   audit: { motionIntervalSeconds: 10 },
+  motion: { enabled: false, maxPreset: 'slow', defaultPreset: 'slow', allowedTypes: ['joint', 'jog', 'home', 'stop_ramp'], tcpSpeedMmS: { slow: 50, medium: 150, fast: 250 } },
 };
 
 export const FALLBACK_HARD_LIMITS: HardLimits = {
@@ -93,6 +110,31 @@ const pickTemp = (e: Record<string, unknown>): Partial<TemperatureLimits> => {
   return out;
 };
 
+export const MOTION_PRESETS: readonly MotionPresetName[] = ['slow', 'medium', 'fast'];
+export const MOTION_TYPES: readonly MotionTypeName[] = ['joint', 'jog', 'home', 'stop_ramp'];
+/** The ceiling of the speed of the tool that no file and no request can pass (mm/s); the server reports the same number. */
+export const MOTION_TCP_HARD_MM_S = 250;
+
+function readMotion(raw: unknown, fallback: MotionSettings): MotionSettings {
+  if (!isObject(raw)) return fallback;
+  const presets = isObject(raw.presets) ? raw.presets : {};
+  const tcp = { ...fallback.tcpSpeedMmS };
+  for (const name of MOTION_PRESETS) {
+    const entry = presets[name];
+    const value = isObject(entry) ? positive(entry.tcp_speed_limit_mm_s) : null;
+    if (value !== null && value <= MOTION_TCP_HARD_MM_S) tcp[name] = value;
+  }
+  const preset = (v: unknown, keep: MotionPresetName): MotionPresetName => (MOTION_PRESETS as readonly unknown[]).includes(v) ? (v as MotionPresetName) : keep;
+  const types = Array.isArray(raw.allowedTypes) ? raw.allowedTypes.filter((t): t is MotionTypeName => (MOTION_TYPES as readonly unknown[]).includes(t)) : fallback.allowedTypes;
+  return {
+    enabled: raw.enabled === true,
+    maxPreset: preset(raw.maxPreset, fallback.maxPreset),
+    defaultPreset: preset(raw.defaultPreset, fallback.defaultPreset),
+    allowedTypes: [...new Set(types)],
+    tcpSpeedMmS: tcp,
+  };
+}
+
 function readConfig(raw: unknown, fallback: SafetyLimitsConfig): SafetyLimitsConfig {
   if (!isObject(raw)) return fallback;
   const jog = isObject(raw.jog) ? raw.jog : {};
@@ -112,6 +154,7 @@ function readConfig(raw: unknown, fallback: SafetyLimitsConfig): SafetyLimitsCon
     },
     claims: { requireControllerId: typeof claims.requireControllerId === 'boolean' ? claims.requireControllerId : fallback.claims.requireControllerId },
     audit: { motionIntervalSeconds: wholeInRange(audit.motionIntervalSeconds, 0, 3600) ?? fallback.audit.motionIntervalSeconds },
+    motion: readMotion(raw.motion, fallback.motion),
   };
 }
 
