@@ -9,11 +9,24 @@
 # pictures and copy the ones you want into images/screenshots.
 #
 #   gh workflow run screenshots.yml --repo JuanenRac/HYDRA-UMC-STUDIO --ref main
+#   gh workflow run screenshots.yml --repo JuanenRac/HYDRA-UMC-STUDIO --ref main -f help_images=true -f languages=en,es
+#
+# With help_images it takes the pictures of the Help book instead (one for each entry of the menu in each language, plus help/index.json with where three parts of the page are);
+# look at them and copy the folder help/ into public/ (tests/helpImages.test.tsx keeps it under its size limit and checks every picture has its marks).
 
 name: Screenshots (manual)
 
 on:
   workflow_dispatch:
+    inputs:
+      help_images:
+        description: Take the pictures of the Help book instead of the ones of the README
+        type: boolean
+        default: false
+      languages:
+        description: Languages of the Help pictures, separated by commas
+        type: string
+        default: en,es,de,fr,it,ja,zh,pt
 
 permissions:
   contents: read
@@ -78,7 +91,14 @@ jobs:
         env:
           HYDRA_SHOTS_CHANNEL: chromium
           PLAYWRIGHT_DIR: ${{ runner.temp }}/playwright
-        run: node tools/capture_screenshots.mjs --out "$RUNNER_TEMP/screenshots"
+          HELP_IMAGES: ${{ inputs.help_images }}
+          HELP_LANGUAGES: ${{ inputs.languages }}
+        run: |
+          if [ "$HELP_IMAGES" = "true" ]; then
+            node tools/capture_screenshots.mjs --help-images --langs "$HELP_LANGUAGES" --out "$RUNNER_TEMP/screenshots"
+          else
+            node tools/capture_screenshots.mjs --out "$RUNNER_TEMP/screenshots"
+          fi
 
       - name: List the pictures
         run: |
@@ -87,8 +107,8 @@ jobs:
             echo
             echo "| file | bytes |"
             echo "| --- | --- |"
-            for picture in "$RUNNER_TEMP"/screenshots/*.png; do
-              echo "| $(basename "$picture") | $(stat -c %s "$picture") |"
+            find "$RUNNER_TEMP/screenshots" -type f \( -name '*.png' -o -name '*.jpg' \) | sort | while read -r picture; do
+              echo "| ${picture#"$RUNNER_TEMP"/screenshots/} | $(stat -c %s "$picture") |"
             done
           } | tee -a "$GITHUB_STEP_SUMMARY"
 

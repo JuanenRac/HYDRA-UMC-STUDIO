@@ -2923,5 +2923,10 @@
       "stage_t": "O que mostra {{screen}}",
       "stage_b": "Esta zona é o ecrã {{screen}}. O botão Ajuda da barra superior abre o capítulo que o explica."
     }
+  },
+  "helpMarks": {
+    "menu": "A entrada deste ecrã no menu",
+    "stage": "A zona do ecrã",
+    "stop": "O botão de PARAGEM, sempre à vista"
   }
 }
