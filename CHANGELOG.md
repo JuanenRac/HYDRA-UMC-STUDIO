@@ -1,5 +1,9 @@
 # Changelog
 
+## [Unreleased]
+
+- **The motion request of version 2.0 has a section in Safety limits, off by default:** the administrator turns it on (with a confirmation, because it lowers a protection), chooses the highest preset allowed (`slow` until raised), the default preset, the types the machine takes (joint, jog, home and stop ramp) and the ceiling of the speed of the tool of each preset (at most 250 mm/s, a faster preset never lower than a slower one). Only what changed is sent to `PUT /api/admin/safety-limits`; the server clips every request and refuses a value it does not understand. Eight languages. Studio does not send version 2.0 requests yet.
+
 ## [0.8.2.7] - Help book texts, guided tours, password and one-time code before updating, and the update switches
 
 - **The panel of the installed programs warns before the update which release tags are not expected to verify:** a program that is to be updated and whose tag will not verify (the device has no trusted signing keys, the tag is not an annotated one, or it carries no signature) shows the reason under its action, so the person knows before pressing update which program the device will stop. Texts in the eight languages.
@@ -7,7 +11,6 @@
 - **Every password, token and key field has an eye:** the sign-in, the users page, the camera passwords, the second-factor and the signing-key fields can show what was typed and hide it again (hidden by default, label in the eight languages, password managers keep working). One shared field does it, a test fails when a bare password input is added, and a new check (`tools/check_password_eye.py`, run by its own workflow) does the same in CI.
 - The server client and the recorded server answers now come from SDK 0.7.9, and the continuous integration fetches that tag.
 
-- **The motion request of version 2.0 has a section in Safety limits, off by default:** the administrator turns it on (with a confirmation, because it lowers a protection), chooses the highest preset allowed (`slow` until raised), the default preset, the types the machine takes (joint, jog, home and stop ramp) and the ceiling of the speed of the tool of each preset (at most 250 mm/s, a faster preset never lower than a slower one). Only what changed is sent to `PUT /api/admin/safety-limits`; the server clips every request and refuses a value it does not understand. Eight languages. Studio does not send version 2.0 requests yet.
 - **The test for Japanese and Chinese text in the assistant uses explicit blocks of code points** instead of one very wide range, so it no longer triggers the code scanning alert about overly large ranges, and it has its own test. The assistant answers the same as before.
 
 - **The Help is a book:** a Help book tab with one chapter for each entry of the menu and three general chapters (first steps, safety and STOP, if something fails), an index grouped like the menu, a search over the whole book and a choice among four levels (basic, medium, advanced and technical, now also in the preferences). A chapter without text of its own at the basic level shows the Help tab of its screen, a level with no text is not offered, and asking for one a chapter does not have shows the nearest. The Help button of the top bar opens the chapter of the screen on view; each chapter has a button to go to its screen and the 27 step-by-step guides stay in their own tab. Reading a chapter aloud is a button that only appears when the voice of the assistant is on, which it is not by default. In the eight languages. Nothing here changes the machine.
