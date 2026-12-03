@@ -21,6 +21,8 @@
     "status": "状態",
     "name": "名前",
     "password": "パスワード",
+    "show_password": "パスワードを表示",
+    "hide_password": "パスワードを隠す",
     "language": "言語",
     "theme": "テーマ",
     "type": "種類",

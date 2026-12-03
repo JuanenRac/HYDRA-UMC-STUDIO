@@ -21,6 +21,8 @@
     "status": "Status",
     "name": "Name",
     "password": "Passwort",
+    "show_password": "Passwort anzeigen",
+    "hide_password": "Passwort verbergen",
     "language": "Sprache",
     "theme": "Thema",
     "type": "Typ",

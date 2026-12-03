@@ -21,6 +21,8 @@
     "status": "Estado",
     "name": "Nome",
     "password": "Palavra-passe",
+    "show_password": "Mostrar palavra-passe",
+    "hide_password": "Ocultar palavra-passe",
     "language": "Idioma",
     "theme": "Tema",
     "type": "Tipo",

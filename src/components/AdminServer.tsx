@@ -40,6 +40,7 @@ import { WatchNoticePanel } from './WatchNoticePanel';
 import { DeveloperNodeStatusPanel } from './DeveloperNodeStatusPanel';
 import { bridgeOptionId, bridgesPatch, bridgesChangeNeedsConfirmation, type BridgeValue, type BridgesPatchBody, RATE_LIMIT_KEYS, rateLimitsPatch, rateLimitsChangeNeedsConfirmation, rateLimitTextsValid, type RateLimitKey, type RateLimitsPatchBody, bleChangeNeedsConfirmation, blePatch, infoAuthChangeNeedsConfirmation, isLocked, knownWarnings, parseSecurityState, tlsPatch, tlsChangeNeedsConfirmation, trustedNetworksChangeNeedsConfirmation, mqttPatch, mqttChangeNeedsConfirmation, voicePatch, voiceChangeNeedsConfirmation, robotsPatch, robotsChangeNeedsConfirmation, readOnlyPatch, readOnlyChangeNeedsConfirmation, connectionsPatch, connectionsChangeNeedsConfirmation, productionPatch, asymmetricSignaturePatch, productionChangeNeedsConfirmation, healthPatch, bridgeGatewayPatch, trustedNetworksPatch, ecosystemHealthPatch, nodeHealthPatch, twinRelayPatch, rulPatch, exposurePatch, exposureChangeNeedsConfirmation, installPatch, installChangeNeedsConfirmation, healthChangeNeedsConfirmation, authPatch, authChangeNeedsConfirmation, JWT_ALGORITHMS, type JwtAlgorithm, safetyPatch, stopSigningPatch, removeStopKeyPatch, validStopKey, type StopSigningPatchBody, framEraseChangeNeedsConfirmation, parseEstopWatchText, mavlinkPatch, mavlinkChangeNeedsConfirmation, type VoicePatchBody, type ExposureValues, type ExposurePatchBody, type InstallValues, type InstallPatchBody, type MavlinkPatchBody, type BleMode, type MqttMode, type SecurityState, jobDispatcherPatch, jobDispatcherChangeNeedsConfirmation, jobExecutorGoesLive, parseRobotMapText, robotMapToText, type JobDispatcherPatchBody, SILENT_ROBOT_CHOICES, type SilentRobot } from '../lib/serverSecurity';
 import { useSession } from '../storeContexts';
+import { PasswordInput } from './PasswordInput';
 
 type ServerConfigPatch = NonNullable<Parameters<typeof serverClient.putAdminServerConfig>[0]>['body'];
 /** What the answers of the configuration route are read for: the refusal text, the port and the warnings. */
@@ -1343,8 +1344,7 @@ export function AdminServer() {
                       <div className="text-[10px] text-slate-500" data-testid="stop-signing-stored">{t(security.safety.globalStopSigning.keyStored ? 'ecosystem.admin_security_stopsign_key_stored' : 'ecosystem.admin_security_stopsign_key_none')}</div>
                       <label className="flex items-center gap-2 text-xs font-bold text-slate-200">
                         {t('ecosystem.admin_security_stopsign_key_label')}
-                        <input
-                          type="password"
+                        <PasswordInput
                           autoComplete="new-password"
                           spellCheck={false}
                           data-testid="stop-signing-key"
