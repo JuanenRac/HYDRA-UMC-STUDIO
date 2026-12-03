@@ -2541,6 +2541,44 @@
     "status": "Der Zwilling meldet: {{code}}",
     "vehicles": "Fahrzeuge: {{count}} ({{stale}} mit altem Bericht)"
   },
+  "guard": {
+    "hint": "Zum Aktualisieren melden Sie sich erneut an: mit Ihrem Passwort und, falls verlangt, dem Einmalcode Ihres Kontos.",
+    "password_label": "Ihr Passwort",
+    "code_label": "Einmalcode Ihres Kontos",
+    "reauth_invalid": "Das Passwort oder der Code ist nicht richtig.",
+    "reauth_locked": "Zu viele falsche Codes. Warten Sie einen Moment und versuchen Sie es erneut.",
+    "reauth_refused": "Der Server hat die Anmeldung abgelehnt.",
+    "reauth_network": "Der Server war nicht erreichbar.",
+    "reauth_no_account": "Melden Sie sich zuerst erneut bei Studio an: Das Konto konnte nicht gelesen werden.",
+    "start_reauth": "Der Server verlangt eine aktuelle Anmeldung: Geben Sie Ihr Passwort ein.",
+    "start_second_factor": "Der Server verlangt bei der Anmeldung einen Einmalcode: Geben Sie ihn zusammen mit Ihrem Passwort ein.",
+    "start_second_factor_missing": "Zum Aktualisieren ist der zweite Faktor Ihres Kontos nötig. Schalten Sie ihn zuerst in der Sicherheit Ihres Kontos ein."
+  },
+  "updsw": {
+    "title": "Update-Schalter des Servers",
+    "intro": "Was diesen Server neue Versionen suchen und installieren lässt und was er vorher von Ihnen verlangt. Alles ist aus oder streng, bis Sie es ändern. Es werden nur Release-Tags mit gültiger Signatur installiert; Programme ohne Signatur bleiben unverändert, und das Feld darunter nennt den Grund.",
+    "look_title": "Nach neueren Versionen suchen",
+    "look_hint": "Standardmäßig aus. Ein: Der Server fragt bei GitHub die neueste Version jedes Programms ab. Dadurch wird nichts installiert.",
+    "apply_title": "Dem Server erlauben, Updates anzuwenden",
+    "apply_hint": "Standardmäßig aus. Ein: Ein Administrator kann ein Programm aktualisieren oder die frühere Version zurückholen, immer nach einer Bestätigung. Das Einschalten verlangt eine Bestätigung.",
+    "reauth_title": "Vor dem Aktualisieren erneut nach dem Passwort fragen",
+    "reauth_hint": "Standardmäßig ein. Eine an einem Bildschirm offen gelassene Sitzung kann kein Update starten.",
+    "totp_title": "Vor dem Aktualisieren einen Einmalcode verlangen",
+    "totp_hint": "Standardmäßig ein. Ihr Konto braucht den eingeschalteten zweiten Faktor.",
+    "seconds_label": "Sekunden, die eine Anmeldung als aktuell gilt",
+    "seconds_save": "Speichern",
+    "seconds_range": "Von {{min}} bis {{max}}.",
+    "saved": "Gespeichert.",
+    "confirm_title": "Änderung bestätigen",
+    "confirm_apply": "Soll dieser Server seine Programme von Studio aus installieren und ersetzen dürfen? Jedes Update verlangt weiterhin eine Bestätigung und eine erneute Anmeldung.",
+    "confirm_weaken": "Den Nachweis vor dem Aktualisieren abschwächen? Jeder mit einer offenen Administratorsitzung könnte dann das Gerät aktualisieren.",
+    "confirm_yes": "Bestätigen",
+    "confirm_no": "Abbrechen",
+    "error_forbidden": "Nur ein Administrator kann das ändern; melden Sie sich erneut an.",
+    "error_locked": "Die Umgebung des Servers legt diesen Schalter fest; er lässt sich hier nicht ändern.",
+    "error_refused": "Der Server hat die Änderung abgelehnt.",
+    "error_network": "Der Server war nicht erreichbar."
+  },
   "selfupdate": {
     "title": "HYDRA-UMC-Updates",
     "intro": "Der Server, dieses Studio und der Agent des Betriebssystems im Vergleich mit dem neuesten signierten Release von jedem. Der Server lädt Paket, Hash und Signatur aus dem Release, prüft sie mit der Signaturprüfung der HYDRA-UMC-Releases und installiert das Programm neben dem laufenden, das als vorheriges Release erhalten bleibt. Nur das geänderte Programm wird neu gestartet, nie die Maschine.",
@@ -2614,6 +2652,8 @@
     "err_interrupted": "Der Server wurde neu gestartet, bevor das Paket an seinem Platz war. Es wurde nichts installiert."
   },
   "fleet": {
+    "signed_on": "Es werden nur Programme aktualisiert, deren Release-Tag eine gültige Signatur hat; die übrigen bleiben unverändert, und der Grund wird angezeigt.",
+    "signed_off": "Signierte Release-Tags werden auf diesem Gerät nicht für jedes Programm verlangt (Einstellung des Geräts).",
     "title": "Auf dieser Maschine installierte Programme",
     "intro": "Jedes auf dem Gerät installierte Programm (die Dienste unter /opt/hydra-umc und der Server mit seinem Studio) im Vergleich mit seinem neuesten Release. Das Gerät schaut nach, sichert jedes Programm mit seinen Unit-Dateien, installiert das neueste Release mit dem Installer des Programms, prüft es und stellt das vorherige wieder her, wenn es nicht hält. Ein Programm nach dem anderen, in der Reihenfolge der Abhängigkeiten, und beim ersten Fehler wird angehalten. Nur das aktualisierte Programm wird neu gestartet, nie die Maschine.",
     "unsupported": "Dieser Server bietet die Aktualisierung aller installierten Programme nicht an: Ein Administrator muss in der Server-Administration die Abfrage der neuesten Versionen einschalten (und zum Anwenden die Wartungsrouten).",

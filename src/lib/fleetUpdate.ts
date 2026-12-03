@@ -9,6 +9,7 @@
 // staying stuck.
 import { asObject, asText } from './panelApi';
 import { ServerHttpError, serverClient } from './serverClient';
+import { guardReasonOf } from './updateGuard';
 
 export const FLEET_STATES = ['planned', 'running', 'done', 'failed', 'blocked', 'interrupted'] as const;
 export type FleetState = (typeof FLEET_STATES)[number];
@@ -97,7 +98,7 @@ export const diskLowForServer = (report: FleetReport | null): boolean => {
   return free < SERVER_NEEDS_MB;
 };
 
-export type Outcome = { ok: true; status: FleetStatus } | { ok: false; status: number; reason: 'disabled' | 'forbidden' | 'busy' | 'refused' | 'network' };
+export type Outcome = { ok: true; status: FleetStatus } | { ok: false; status: number; reason: 'disabled' | 'forbidden' | 'busy' | 'refused' | 'network' | 'reauth' | 'second_factor' | 'second_factor_missing' };
 
 async function send(run: () => Promise<unknown>): Promise<Outcome> {
   try {
@@ -106,6 +107,9 @@ async function send(run: () => Promise<unknown>): Promise<Outcome> {
     if (!(error instanceof ServerHttpError)) return { ok: false, status: 0, reason: 'network' };
     const status = error.status;
     if (status === 404) return { ok: false, status: 404, reason: 'disabled' };
+    // the proof of a recent sign-in the server asks before applying (src/lib/updateGuard.ts) is told apart from a plain refusal
+    const guard = status === 403 ? guardReasonOf(error.body) : null;
+    if (guard) return { ok: false, status, reason: guard };
     if (status === 401 || status === 403) return { ok: false, status, reason: 'forbidden' };
     if (status === 409) return { ok: false, status: 409, reason: 'busy' };
     return { ok: false, status, reason: 'refused' };
