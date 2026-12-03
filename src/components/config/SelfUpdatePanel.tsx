@@ -13,6 +13,7 @@ import { useTranslation } from 'react-i18next';
 import { RefreshCw, ShieldCheck, Undo2, Download } from 'lucide-react';
 import { failureKey as panelFailureKey, panelCall, type PanelFailure } from '../../lib/panelApi';
 import { setStudioPrefs, useStudioPrefs } from '../../lib/studioPrefs';
+import { UpdateProofFields, useUpdateProof } from './UpdateProof';
 import {
   PROGRESS_STEPS, failureKey, followJob, jobRunning, parseSelfUpdateStatus, progressIndex, readJob, startSelfUpdate,
   type FollowEnd, type SelfUpdateComponent, type SelfUpdateItem, type SelfUpdateJob, type SelfUpdateStatus,
@@ -32,6 +33,7 @@ export function SelfUpdatePanel() {
   const [gaveUp, setGaveUp] = useState(false);
   const [pending, setPending] = useState<Pending | null>(null);
   const [message, setMessage] = useState<string | null>(null);
+  const proof = useUpdateProof();
   const following = useRef<string | null>(null);
   const alive = useRef(true);
 
@@ -80,11 +82,25 @@ export function SelfUpdatePanel() {
   const confirm = async () => {
     if (!pending) return;
     const { action, item } = pending;
-    setPending(null);
     setMessage(null);
+    // the proof of a recent sign-in the server asks before it applies: the password (and the code) again, kept in the dialog until it is right
+    const proven = await proof.prove();
+    if (!alive.current) return;
+    if (!proven.ok) { setMessage(t(`guard.reauth_${proven.reason}`)); return; }
+    setPending(null);
+    proof.clear();
     const started = await startSelfUpdate(action, item.id);
     if (!alive.current) return;
-    if (!started.ok) { setMessage(t(`selfupdate.start_${started.reason}`)); return; }
+    if (!started.ok) {
+      if (started.reason === 'reauth' || started.reason === 'second_factor' || started.reason === 'second_factor_missing') {
+        proof.reveal(started.reason);
+        if (started.reason !== 'second_factor_missing') setPending({ action, item });
+        setMessage(t(`guard.start_${started.reason}`));
+        return;
+      }
+      setMessage(t(`selfupdate.start_${started.reason}`));
+      return;
+    }
     setJob(started.job);
     void follow(started.job.id);
   };
@@ -147,8 +163,9 @@ export function SelfUpdatePanel() {
         <div role="alertdialog" aria-label={t('selfupdate.confirm_title')} data-testid="selfupdate-confirm" className="border border-amber-500/40 rounded-xl p-4 space-y-3 bg-slate-950">
           <p className="text-xs text-slate-200">{t(pending.action === 'apply' ? 'selfupdate.confirm_apply' : 'selfupdate.confirm_rollback', { program: label(pending.item.id), versions: versionLine(pending.item, pending.action) })}</p>
           <p className="text-[10px] text-slate-500">{t('selfupdate.confirm_note')}</p>
+          <UpdateProofFields needs={proof.needs} proof={proof.proof} onChange={proof.setProof} prefix="selfupdate" />
           <div className="flex gap-3">
-            <button type="button" data-testid="selfupdate-confirm-yes" onClick={() => void confirm()} className="px-3 py-1 rounded bg-sky-600 text-white text-xs">{t('selfupdate.confirm_yes')}</button>
+            <button type="button" data-testid="selfupdate-confirm-yes" disabled={!proof.ready} onClick={() => void confirm()} className="px-3 py-1 rounded bg-sky-600 text-white text-xs disabled:opacity-40">{t('selfupdate.confirm_yes')}</button>
             <button type="button" data-testid="selfupdate-confirm-no" onClick={() => setPending(null)} className="px-3 py-1 rounded border border-slate-700 text-slate-300 text-xs">{t('selfupdate.confirm_no')}</button>
           </div>
         </div>
