@@ -13,6 +13,7 @@ import { useTranslation } from 'react-i18next';
 import { HardDrive, RefreshCw, Download, RotateCcw, Undo2 } from 'lucide-react';
 import { failureKey as panelFailureKey, type PanelFailure } from '../../lib/panelApi';
 import { useStudioPrefs } from '../../lib/studioPrefs';
+import { UpdateProofFields, useUpdateProof } from './UpdateProof';
 import {
   SERVER_NEEDS_MB, applyFleet, confirmationOf, diskLowForServer, errorKey, followFleet, planFleet, readFleet, reasonKey, refusalKey, resumable, resumeFleet, rollbackFleet, runActive,
   stepProgress, summary, updatable, type FleetRow, type FleetStatus,
@@ -33,6 +34,7 @@ export function FleetUpdatePanel({ pollMs, silenceMs, reloadMs }: FleetUpdatePan
   const [gaveUp, setGaveUp] = useState(false);
   const [confirming, setConfirming] = useState<{ kind: 'update' | 'resume' | 'rollback'; names: string[] } | null>(null);
   const [code, setCode] = useState('');
+  const proof = useUpdateProof();
   const [message, setMessage] = useState<string | null>(null);
   const [serverUpdated, setServerUpdated] = useState(false);
   const following = useRef(false);
@@ -98,11 +100,25 @@ export function FleetUpdatePanel({ pollMs, silenceMs, reloadMs }: FleetUpdatePan
 
   const start = async (kind: 'update' | 'resume' | 'rollback', names: string[]) => {
     const confirmation = confirmationOf(report, code);
-    setConfirming(null); setMessage(null); setCode('');
+    setMessage(null);
+    // the proof of a recent sign-in the server asks before it applies: the password (and the code of the account) again, kept in the dialog until it is right
+    const proven = await proof.prove();
+    if (!alive.current) return;
+    if (!proven.ok) { setMessage(t(`guard.reauth_${proven.reason}`)); return; }
+    setConfirming(null); setCode(''); proof.clear();
     serverWasUpdating.current = names.includes('server');
     const result = kind === 'update' ? await applyFleet(names, confirmation) : kind === 'resume' ? await resumeFleet(names[0], confirmation) : await rollbackFleet(names[0], confirmation);
     if (!alive.current) return;
-    if (!result.ok) { setMessage(t(`fleet.start_${result.reason}`)); return; }
+    if (!result.ok) {
+      if (result.reason === 'reauth' || result.reason === 'second_factor' || result.reason === 'second_factor_missing') {
+        proof.reveal(result.reason);
+        if (result.reason !== 'second_factor_missing') { setConfirming({ kind, names }); setCode(code); }
+        setMessage(t(`guard.start_${result.reason}`));
+        return;
+      }
+      setMessage(t(`fleet.start_${result.reason}`));
+      return;
+    }
     setStatus(result.status);
     void follow();
   };
@@ -155,7 +171,7 @@ export function FleetUpdatePanel({ pollMs, silenceMs, reloadMs }: FleetUpdatePan
                       ) : null}
                     </td>
                     <td className="px-4 py-2 text-right whitespace-nowrap">
-                      {resumable(row) && <button type="button" data-testid={`fleet-resume-${row.name}`} disabled={!canApply} onClick={() => (needsCode ? ask('resume', [row.name]) : void start('resume', [row.name]))} className="inline-flex items-center gap-1 text-[10px] text-sky-400 disabled:opacity-30"><RotateCcw size={12} /> {t('fleet.resume')}</button>}
+                      {resumable(row) && <button type="button" data-testid={`fleet-resume-${row.name}`} disabled={!canApply} onClick={() => (needsCode || proof.needs.password ? ask('resume', [row.name]) : void start('resume', [row.name]))} className="inline-flex items-center gap-1 text-[10px] text-sky-400 disabled:opacity-30"><RotateCcw size={12} /> {t('fleet.resume')}</button>}
                       {report.helper === 'root' && row.previous && !running && <button type="button" data-testid={`fleet-rollback-${row.name}`} disabled={!canApply} onClick={() => ask('rollback', [row.name])} className="ml-3 inline-flex items-center gap-1 text-[10px] text-slate-400 disabled:opacity-30"><Undo2 size={12} /> {t('fleet.go_back')}</button>}
                     </td>
                   </tr>
@@ -166,6 +182,7 @@ export function FleetUpdatePanel({ pollMs, silenceMs, reloadMs }: FleetUpdatePan
           {report && report.rootFreeMb !== null && <p className="px-4 py-2 border-t border-slate-800 text-[10px] text-slate-600" data-testid="fleet-disk">{t('fleet.disk_line', { root: report.rootFreeMb, workspace: report.workspaceFreeMb ?? '?' })}</p>}
           {diskLowForServer(report) && <p role="alert" className="px-4 py-2 text-[10px] text-amber-400" data-testid="fleet-disk-low">{t('fleet.disk_low', { need: SERVER_NEEDS_MB })}</p>}
           <p className="px-4 py-2 border-t border-slate-800 text-[10px] text-slate-600" data-testid="fleet-mode">{!prefs.selfUpdateApply ? t('fleet.mode_check_only') : status.applyEnabled ? '' : t('fleet.mode_server_off')}</p>
+          {report && report.helper !== 'root' && <p className={`px-4 py-2 border-t border-slate-800 text-[10px] ${report.requireSignedTags ? 'text-slate-500' : 'text-amber-400'}`} data-testid="fleet-signed">{t(report.requireSignedTags ? 'fleet.signed_on' : 'fleet.signed_off')}</p>}
         </div>
       )}
 
@@ -178,8 +195,9 @@ export function FleetUpdatePanel({ pollMs, silenceMs, reloadMs }: FleetUpdatePan
               <input type="text" inputMode="numeric" autoComplete="one-time-code" maxLength={6} value={code} data-testid="fleet-code" onChange={(event) => setCode(event.target.value.replace(/[^0-9]/g, ''))} className="mt-1 block w-32 rounded border border-slate-700 bg-slate-900 px-2 py-1 font-mono text-sm text-slate-200" />
             </label>
           )}
+          <UpdateProofFields needs={proof.needs} proof={proof.proof} onChange={proof.setProof} prefix="fleet" />
           <div className="flex gap-3">
-            <button type="button" data-testid="fleet-confirm-yes" disabled={needsCode && code.length !== 6} onClick={() => void start(confirming.kind, confirming.names)} className="px-3 py-1 rounded bg-sky-600 text-white text-xs disabled:opacity-40">{confirming.kind === 'rollback' ? t('fleet.go_back') : confirming.kind === 'resume' ? t('fleet.resume') : t('fleet.confirm_yes')}</button>
+            <button type="button" data-testid="fleet-confirm-yes" disabled={(needsCode && code.length !== 6) || !proof.ready} onClick={() => void start(confirming.kind, confirming.names)} className="px-3 py-1 rounded bg-sky-600 text-white text-xs disabled:opacity-40">{confirming.kind === 'rollback' ? t('fleet.go_back') : confirming.kind === 'resume' ? t('fleet.resume') : t('fleet.confirm_yes')}</button>
             <button type="button" data-testid="fleet-confirm-no" onClick={() => setConfirming(null)} className="px-3 py-1 rounded border border-slate-700 text-slate-300 text-xs">{t('fleet.confirm_no')}</button>
           </div>
         </div>

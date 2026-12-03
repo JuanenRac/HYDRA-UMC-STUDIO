@@ -8,6 +8,7 @@
 // asking (a short interval, a limit of time with a message, never a screen that waits for ever) and ends when the job ends, whatever it says.
 import { asObject, asText } from './panelApi';
 import { ServerHttpError, serverClient } from './serverClient';
+import { guardReasonOf } from './updateGuard';
 
 export const SELF_UPDATE_COMPONENTS = ['server', 'studio', 'os-agent'] as const;
 export type SelfUpdateComponent = (typeof SELF_UPDATE_COMPONENTS)[number];
@@ -70,7 +71,7 @@ export function progressIndex(job: SelfUpdateJob): number {
 /** The translation key of the sentence that says why a job failed. */
 export const failureKey = (code: string | null): string => (code !== null && (SELF_UPDATE_FAILURES as readonly string[]).includes(code) ? `selfupdate.err_${code}` : 'selfupdate.err_generic');
 
-export type StartResult = { ok: true; job: SelfUpdateJob } | { ok: false; status: number; reason: 'disabled' | 'forbidden' | 'busy' | 'refused' | 'network' };
+export type StartResult = { ok: true; job: SelfUpdateJob } | { ok: false; status: number; reason: 'disabled' | 'forbidden' | 'busy' | 'refused' | 'network' | 'reauth' | 'second_factor' | 'second_factor_missing' };
 
 /** Asks the server to start an update (or a way back) of one program. The confirmation travels with it; Studio asks the person before it calls this. */
 export async function startSelfUpdate(action: 'apply' | 'rollback', component: SelfUpdateComponent): Promise<StartResult> {
@@ -83,6 +84,8 @@ export async function startSelfUpdate(action: 'apply' | 'rollback', component: S
     if (!(error instanceof ServerHttpError)) return { ok: false, status: 0, reason: 'network' };
     const status = error.status;
     if (status === 404) return { ok: false, status: 404, reason: 'disabled' };
+    const guard = status === 403 ? guardReasonOf(error.body) : null;
+    if (guard) return { ok: false, status, reason: guard };
     if (status === 401 || status === 403) return { ok: false, status, reason: 'forbidden' };
     if (status === 409) return { ok: false, status: 409, reason: 'busy' };
     return { ok: false, status, reason: 'refused' };
