@@ -25,7 +25,9 @@ export const FLEET_ERRORS = ['low_disk', 'fetch_failed', 'tag_mismatch', 'tag_un
   'units_failed', 'account_failed', 'migration_failed', 'write_failed', 'download_failed', 'layout_unknown', 'no_earlier_release', 'rollback_failed'] as const;
 /** Why the root helper did nothing with a request (the look on screen stays, with a new identifier). */
 export const FLEET_REFUSALS = ['confirmation_needed', 'plan_old', 'plan_changed', 'totp_not_set_up', 'totp_locked', 'totp_required', 'totp_invalid'] as const;
-export const FLEET_REASONS = ['special_stack', 'no_release', 'version_unreadable', 'installed_newer', 'unit_inactive', 'repo_dirty', 'goes_with_server', 'not_asked', 'no_checkout', 'migrated_needs_packages', 'migrated_no_package', 'own_package', 'needs_newer_rustc', 'no_signed_package', 'first_install'] as const;
+export const FLEET_REASONS = ['special_stack', 'no_release', 'version_unreadable', 'installed_newer', 'unit_inactive', 'repo_dirty', 'goes_with_server', 'not_asked', 'no_checkout', 'migrated_needs_packages', 'migrated_no_package', 'own_package', 'needs_newer_rustc', 'no_signed_package', 'first_install',
+  // a warning on a program that is to be updated: its release tag is expected not to verify (the run still decides)
+  'no_trusted_keys', 'tag_not_annotated', 'tag_not_signed'] as const;
 /** What the server needs free to build and install, in MB (the device checks the same numbers). */
 export const SERVER_NEEDS_MB = 2500;
 
