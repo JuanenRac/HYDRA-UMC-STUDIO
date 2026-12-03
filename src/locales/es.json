@@ -2541,6 +2541,44 @@
     "status": "El gemelo informa: {{code}}",
     "vehicles": "Vehículos: {{count}} ({{stale}} con un informe antiguo)"
   },
+  "guard": {
+    "hint": "Para actualizar, inicia sesión de nuevo: tu contraseña y, si se pide, el código de un solo uso de tu cuenta.",
+    "password_label": "Tu contraseña",
+    "code_label": "Código de un solo uso de tu cuenta",
+    "reauth_invalid": "La contraseña o el código no son correctos.",
+    "reauth_locked": "Demasiados códigos erróneos. Espera un momento e inténtalo de nuevo.",
+    "reauth_refused": "El servidor ha rechazado el inicio de sesión.",
+    "reauth_network": "No se pudo contactar con el servidor.",
+    "reauth_no_account": "Inicia sesión de nuevo en Studio antes: no se pudo leer la cuenta.",
+    "start_reauth": "El servidor pide un inicio de sesión reciente: escribe tu contraseña.",
+    "start_second_factor": "El servidor pide un código de un solo uso en el inicio de sesión: escríbelo junto con tu contraseña.",
+    "start_second_factor_missing": "Actualizar necesita el segundo factor de tu cuenta. Actívalo antes en la seguridad de tu cuenta."
+  },
+  "updsw": {
+    "title": "Interruptores de actualización del servidor",
+    "intro": "Lo que permite a este servidor buscar e instalar versiones nuevas y lo que te pide antes. Todo está apagado o estricto hasta que lo cambies. Solo se instalan etiquetas de versión con firma válida; los programas sin ella se quedan como están y el panel de abajo dice por qué.",
+    "look_title": "Buscar versiones más nuevas",
+    "look_hint": "Apagado por defecto. Encendido: el servidor pregunta a GitHub por la versión más nueva de cada programa. Esto no instala nada.",
+    "apply_title": "Permitir que el servidor aplique actualizaciones",
+    "apply_hint": "Apagado por defecto. Encendido: un administrador puede actualizar un programa o volver al anterior, siempre tras una confirmación. Encenderlo pide que lo confirmes.",
+    "reauth_title": "Pedir la contraseña de nuevo antes de actualizar",
+    "reauth_hint": "Encendido por defecto. Una sesión olvidada abierta en una pantalla no puede iniciar una actualización.",
+    "totp_title": "Pedir un código de un solo uso antes de actualizar",
+    "totp_hint": "Encendido por defecto. Tu cuenta necesita el segundo factor activado.",
+    "seconds_label": "Segundos que un inicio de sesión cuenta como reciente",
+    "seconds_save": "Guardar",
+    "seconds_range": "De {{min}} a {{max}}.",
+    "saved": "Guardado.",
+    "confirm_title": "Confirma el cambio",
+    "confirm_apply": "¿Permitir que este servidor instale y sustituya sus programas desde Studio? Cada actualización seguirá pidiendo confirmación y un nuevo inicio de sesión.",
+    "confirm_weaken": "¿Rebajar la prueba que se pide antes de actualizar? Cualquiera con una sesión de administrador abierta podría entonces actualizar el equipo.",
+    "confirm_yes": "Confirmar",
+    "confirm_no": "Cancelar",
+    "error_forbidden": "Solo un administrador puede cambiar esto; inicia sesión de nuevo.",
+    "error_locked": "El entorno del servidor fija este interruptor; no se puede cambiar aquí.",
+    "error_refused": "El servidor ha rechazado el cambio.",
+    "error_network": "No se pudo contactar con el servidor."
+  },
   "selfupdate": {
     "title": "Actualizaciones de HYDRA-UMC",
     "intro": "El servidor, este Studio y el agente del sistema operativo, comparados con la última versión firmada de cada uno. El servidor descarga de la release el paquete, su hash y su firma, los comprueba con la verificación de firmas de las releases de HYDRA-UMC e instala el programa junto al que está en uso, que se conserva como versión anterior. Solo se reinicia el programa que cambia, nunca la máquina.",
@@ -2614,6 +2652,8 @@
     "err_interrupted": "El servidor se reinició antes de dejar el paquete en su sitio. No se instaló nada."
   },
   "fleet": {
+    "signed_on": "Solo se actualizan los programas cuya etiqueta de versión tiene una firma válida; los demás se quedan como están y se muestra el motivo.",
+    "signed_off": "No se exigen etiquetas de versión firmadas para todos los programas de este equipo (ajuste del equipo).",
     "title": "Programas instalados en esta máquina",
     "intro": "Cada programa instalado en el dispositivo (los servicios de /opt/hydra-umc y el servidor con su Studio) frente a su última versión. El dispositivo mira, guarda una copia de cada programa con sus ficheros de unidad, instala la última versión con el instalador del programa, la comprueba y repone la anterior si no aguanta. Un programa cada vez, en el orden de las dependencias, y se detiene en el primer fallo. Solo se reinicia el programa que se actualiza, nunca la máquina.",
     "unsupported": "Este servidor no ofrece la actualización de todo lo instalado: un administrador debe activar la consulta de las versiones más nuevas en Administración del servidor (y, para aplicar, las rutas de mantenimiento).",
