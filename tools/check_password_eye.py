@@ -41,9 +41,9 @@ RULES = [
     ("html-password",
      re.compile(r"""type\s*[=:]\s*\{?\s*["']password["']""", re.I),
      re.compile(r"""\.type\s*=(?!=)|setAttribute\(\s*["']type["']|showPass|show-pass|toggle[-_ ]?(pass|secret|token|vis|reveal)|"""
-                r"""reveal|pw-?eye|password-eye|\beye(-?off|-?toggle)?\b|\bEye(Off)?\b|visibility|showSecret|showToken|\bshow\b.*\bhide\b|aria-pressed""", re.I)),
+                r"""reveal|pw-?eye|password-eye|eyeRow|pwEye|PasswordInput|passwordField|\beye(-?off|-?toggle)?\b|\bEye(Off)?\b|visibility|showSecret|showToken|\bshow\b.*\bhide\b|aria-pressed""", re.I)),
     ("compose-password",
-     re.compile(r"PasswordVisualTransformation|KeyboardType\.Password"),
+     re.compile(r"PasswordVisualTransformation\(\)"),
      re.compile(r"VisualTransformation\.None|Visibility(Off)?\b|showPassword|passwordVisible|\brevealed\b", re.I)),
     ("android-view-password",
      re.compile(r"""inputType\s*=\s*["'][^"']*[pP]assword|passwordToggle|endIconMode\s*=\s*["']password_toggle"""),
@@ -60,13 +60,16 @@ RULES = [
     ("tk-show",
      re.compile(r"""show\s*=\s*["']\*["']"""),
      re.compile(r"""show\s*=\s*["']{2}|\[\s*["']show["']\s*\]""")),
+    ("flutter-obscure",
+     re.compile(r"obscureText\s*:\s*(?!false)"),
+     re.compile(r"_show\w*|_visible|_reveal\w*|Icons\.visibility|visibility_?off|_obscure", re.I)),
     ("cli-getpass",
      re.compile(r"\bgetpass\.getpass\("),
      re.compile(r"NEVER_MATCH_CLI")),
 ]
-PREFILTER = re.compile(r"assword|echoMode|EchoMode|show\s*=|SecureField|getpass")
-WINDOWS = {"html-password": 16, "compose-password": 8, "swiftui-secure": 8, "qml-echomode": 12, "qt-echomode": 12, "tk-show": 8}
-OWN_EYE = re.compile(r"eyeRow\(|PasswordInput|passwordField\(|withEye\(")
+PREFILTER = re.compile(r"assword|echoMode|EchoMode|show\s*=|SecureField|getpass|obscureText")
+WINDOWS = {"html-password": 16, "compose-password": 8, "swiftui-secure": 8, "qml-echomode": 12, "qt-echomode": 12, "tk-show": 8, "flutter-obscure": 7}
+OWN_EYE = re.compile(r"eyeRow\(|PasswordInput|passwordField\(|withEye\(|pwEye\(|[-_]eye[\"' >]")
 ALLOW_INLINE = re.compile(r"password-eye:\s*allow", re.I)
 
 
@@ -129,7 +132,7 @@ def scan(root: str, include_tests: bool = False):
                     # the field line counts as its own eye only for patterns that carry the
                     # toggle on the same line (ternary echoMode, Compose conditional)
                     has_eye = any(eye.search(w) for j, w in enumerate(win) if lo + j != i)
-                    if kind in ("compose-password", "qml-echomode", "android-view-password"):
+                    if kind in ("compose-password", "qml-echomode", "android-view-password", "flutter-obscure"):
                         has_eye = has_eye or eye.search(line) is not None
                     if kind == "html-password" and OWN_EYE.search(line):
                         has_eye = True  # the helper that adds the eye wraps the field on this very line
