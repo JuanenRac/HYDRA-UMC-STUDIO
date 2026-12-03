@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- The server client and the recorded server answers now come from SDK 0.7.9, and the continuous integration fetches that tag.
+
 - **The test for Japanese and Chinese text in the assistant uses explicit blocks of code points** instead of one very wide range, so it no longer triggers the code scanning alert about overly large ranges, and it has its own test. The assistant answers the same as before.
 
 - **The Help is a book:** a Help book tab with one chapter for each entry of the menu and three general chapters (first steps, safety and STOP, if something fails), an index grouped like the menu, a search over the whole book and a choice among four levels (basic, medium, advanced and technical, now also in the preferences). A chapter without text of its own at the basic level shows the Help tab of its screen, a level with no text is not offered, and asking for one a chapter does not have shows the nearest. The Help button of the top bar opens the chapter of the screen on view; each chapter has a button to go to its screen and the 27 step-by-step guides stay in their own tab. Reading a chapter aloud is a button that only appears when the voice of the assistant is on, which it is not by default. In the eight languages. Nothing here changes the machine.
