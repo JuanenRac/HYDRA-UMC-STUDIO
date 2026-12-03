@@ -1105,6 +1105,11 @@ export class HydraServerClient {
     return this.transport({ method: "GET", path: fillPath("/api/models/{category}/{slug}/download", args?.path), query: {}, headers: {}, body: undefined, access: "public" }) as Promise<void>;
   }
 
+  /** GET /api/motion/capability (access: user) */
+  getMotionCapability(): Promise<{ motion_v2: boolean; allowed_types?: ("joint" | "linear" | "circular" | "jog" | "home" | "stop_ramp")[]; max_preset?: "slow" | "medium" | "fast" }> {
+    return this.transport({ method: "GET", path: "/api/motion/capability", query: {}, headers: {}, body: undefined, access: "user" }) as Promise<{ motion_v2: boolean; allowed_types?: ("joint" | "linear" | "circular" | "jog" | "home" | "stop_ramp")[]; max_preset?: "slow" | "medium" | "fast" }>;
+  }
+
   /** POST /api/operator/confirmations (access: user) */
   postOperatorConfirmations(args: { body: { action: string; job_id: string; confirm: true; ttl_seconds?: number } }): Promise<{ token: string; action: string; job_id: string; expires_at: number; ttl_seconds: number; single_use: true }> {
     return this.transport({ method: "POST", path: "/api/operator/confirmations", query: {}, headers: {}, body: args?.body, access: "user" }) as Promise<{ token: string; action: string; job_id: string; expires_at: number; ttl_seconds: number; single_use: true }>;
@@ -1180,6 +1185,11 @@ export class HydraServerClient {
     return this.transport({ method: "POST", path: fillPath("/api/robot/{id}/command", args?.path), query: {}, headers: queryOf(args?.headers), body: args?.body, access: "user" }) as Promise<{ success: boolean; affectedCount?: number; revision: string; operation_id?: string; operation?: Record<string, unknown>; lifecycle?: Record<string, unknown>; applied?: Record<string, unknown>; warnings?: unknown[] }>;
   }
 
+  /** GET /api/robot/{id}/guard-abort (access: user) */
+  getRobotByIdGuardAbort(args: { path: { id: number } }): Promise<{ robotId: number; abort: { code: "not-finite" | "joint-out-of-range" | "position-out-of-range" | "start-too-far" | "step-too-large" | "point-unusable"; index: number; detail: string; at: string } }> {
+    return this.transport({ method: "GET", path: fillPath("/api/robot/{id}/guard-abort", args?.path), query: {}, headers: {}, body: undefined, access: "user" }) as Promise<{ robotId: number; abort: { code: "not-finite" | "joint-out-of-range" | "position-out-of-range" | "start-too-far" | "step-too-large" | "point-unusable"; index: number; detail: string; at: string } }>;
+  }
+
   /** POST /api/robot/{id}/heartbeat (access: user) */
   postRobotByIdHeartbeat(args: { path: { id: number } }): Promise<Success> {
     return this.transport({ method: "POST", path: fillPath("/api/robot/{id}/heartbeat", args?.path), query: {}, headers: {}, body: undefined, access: "user" }) as Promise<Success>;
@@ -1188,6 +1198,11 @@ export class HydraServerClient {
   /** POST /api/robot/{id}/jog-arm (access: user) */
   postRobotByIdJogArm(args: { path: { id: number }; headers?: { "X-Controller-Id"?: string }; body: { armed: boolean; ttlMs?: number; controllerId?: string } }): Promise<{ success: boolean; armed: boolean; expiresAt?: number; ttlMs?: number }> {
     return this.transport({ method: "POST", path: fillPath("/api/robot/{id}/jog-arm", args?.path), query: {}, headers: queryOf(args?.headers), body: args?.body, access: "user" }) as Promise<{ success: boolean; armed: boolean; expiresAt?: number; ttlMs?: number }>;
+  }
+
+  /** POST /api/robot/{id}/motion (access: user) */
+  postRobotByIdMotion(args: { path: { id: number }; headers?: { "If-Match"?: string; "X-Controller-Id"?: string; "X-Correlation-Id"?: string }; body: { schema_version: string; motion_type: string; target: Record<string, unknown> } }): Promise<{ success: boolean; revision: string; request_id: string; operation_id?: string; operation?: Record<string, unknown>; lifecycle?: Record<string, unknown>; effective: Record<string, unknown>; clipped: { field: string; requested: unknown; applied: unknown; reason: string }[] }> {
+    return this.transport({ method: "POST", path: fillPath("/api/robot/{id}/motion", args?.path), query: {}, headers: queryOf(args?.headers), body: args?.body, access: "user" }) as Promise<{ success: boolean; revision: string; request_id: string; operation_id?: string; operation?: Record<string, unknown>; lifecycle?: Record<string, unknown>; effective: Record<string, unknown>; clipped: { field: string; requested: unknown; applied: unknown; reason: string }[] }>;
   }
 
   /** POST /api/robot/{id}/release (access: user) */
@@ -1535,6 +1550,7 @@ export const HYDRA_CLIENT_OPERATIONS: readonly string[] = [
   "getModels",
   "postModelsSubmit",
   "getModelsByCategoryBySlugDownload",
+  "getMotionCapability",
   "postOperatorConfirmations",
   "getOperatorPresence",
   "postOperatorPresence",
@@ -1548,8 +1564,10 @@ export const HYDRA_CLIENT_OPERATIONS: readonly string[] = [
   "getRobotById",
   "postRobotByIdClaim",
   "postRobotByIdCommand",
+  "getRobotByIdGuardAbort",
   "postRobotByIdHeartbeat",
   "postRobotByIdJogArm",
+  "postRobotByIdMotion",
   "postRobotByIdRelease",
   "getRobotsLiveness",
   "getRos2BridgeSettings",

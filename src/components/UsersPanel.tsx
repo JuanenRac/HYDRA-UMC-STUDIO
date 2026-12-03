@@ -21,6 +21,7 @@ import { ServerHttpError, serverClient } from '../lib/serverClient';
 import { ConfirmDialog } from './ConfirmDialog';
 import { totpApi } from '../lib/totpApi';
 import { useSession } from '../storeContexts';
+import { PasswordInput } from './PasswordInput';
 
 interface StoredUserSummary {
   username: string;
@@ -173,7 +174,7 @@ export function UsersPanel() {
         </select>
         <div className="grid grid-cols-2 gap-3">
           <input value={renameNewName} onChange={e => setRenameNewName(e.target.value)} placeholder={t('config.users_new_username')} className="bg-slate-900 border border-slate-800 rounded-lg p-2 text-sm text-slate-200 outline-none focus:border-sky-500" />
-          <input value={renamePassword} onChange={e => setRenamePassword(e.target.value)} type="password" placeholder={t('config.users_new_password')} className="bg-slate-900 border border-slate-800 rounded-lg p-2 text-sm text-slate-200 outline-none focus:border-sky-500" />
+          <PasswordInput value={renamePassword} onChange={e => setRenamePassword(e.target.value)} placeholder={t('config.users_new_password')} className="w-full bg-slate-900 border border-slate-800 rounded-lg p-2 text-sm text-slate-200 outline-none focus:border-sky-500" />
         </div>
         <button type="submit" disabled={!renameTarget} className="w-full py-2.5 bg-sky-500/20 hover:bg-sky-500/30 disabled:opacity-40 text-sky-400 border border-sky-500/30 rounded-lg text-xs font-black uppercase tracking-widest transition-colors">
           {t('config.users_apply')}
@@ -185,7 +186,7 @@ export function UsersPanel() {
         <h4 className="text-xs font-black text-slate-400 uppercase tracking-[0.2em] flex items-center gap-2"><UserPlus size={14} /> {t('config.users_create_title')}</h4>
         <div className="grid grid-cols-2 gap-3">
           <input value={newUsername} onChange={e => setNewUsername(e.target.value)} placeholder={t('config.users_username')} className="bg-slate-900 border border-slate-800 rounded-lg p-2 text-sm text-slate-200 outline-none focus:border-sky-500" />
-          <input value={newPassword} onChange={e => setNewPassword(e.target.value)} type="password" placeholder={t('config.users_new_password')} className="bg-slate-900 border border-slate-800 rounded-lg p-2 text-sm text-slate-200 outline-none focus:border-sky-500" />
+          <PasswordInput value={newPassword} onChange={e => setNewPassword(e.target.value)} placeholder={t('config.users_new_password')} className="w-full bg-slate-900 border border-slate-800 rounded-lg p-2 text-sm text-slate-200 outline-none focus:border-sky-500" />
         </div>
         <select value={newRole} onChange={e => setNewRole(e.target.value as 'admin' | 'operator' | 'viewer')} className="w-full bg-slate-900 border border-slate-800 rounded-lg p-2 text-sm text-slate-200 outline-none focus:border-sky-500">
           <option value="operator">{t('config.users_role_operator')}</option>
