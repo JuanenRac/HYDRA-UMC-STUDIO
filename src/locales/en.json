@@ -2885,5 +2885,43 @@
         ]
       }
     }
+  },
+  "screenHelp": {
+    "tips": {
+      "overview": "The start screen: your robots, the next steps and what needs attention.",
+      "robot": "Control and watch one robot: its joints, its speed and its 3D view.",
+      "cameras": "The cameras of the cell and the robot each one watches.",
+      "cameraMedia": "The snapshots and recordings taken by the cameras.",
+      "pickandplace": "The pick and place module of the cell.",
+      "cnc": "The CNC module of the cell.",
+      "laser": "The laser module of the cell.",
+      "robots": "The catalogue of robot models.",
+      "xytable": "The XY table module.",
+      "atctools": "The tool changer and its tools.",
+      "rack": "The rack module.",
+      "vacuumtable": "The vacuum table module.",
+      "heatedbed": "The heated bed module.",
+      "hydraFlasher": "Load firmware onto a HYDRA board.",
+      "hydraTester": "Run tests on a HYDRA board.",
+      "kinematicBrainStage": "The kinematic brain stage of the controller.",
+      "flasher": "Load firmware onto a URTC board.",
+      "tester": "Run tests on a URTC board.",
+      "ecosystemServices": "The services of the ecosystem and whether they answer.",
+      "ecosystemMap": "A map of the services of the ecosystem and how they connect.",
+      "ecosystemHealth": "The health of the services of the ecosystem.",
+      "ecosystemPlanning": "The planning of the ecosystem.",
+      "ecosystemTelemetry": "The telemetry the system reports.",
+      "aiFamilyStatus": "The state of the AI services and their dashboard.",
+      "adminClients": "Who is connected to the server.",
+      "adminLogs": "The logs of the server and its audit record.",
+      "adminSafety": "The safety limits the server applies.",
+      "adminServer": "The server and the supervisor of the machine.",
+      "settings": "The configuration of Studio, of your account and of the cell."
+    },
+    "tour": {
+      "menu_b": "Click {{screen}} in the menu to open this screen.",
+      "stage_t": "What {{screen}} shows",
+      "stage_b": "This area is the screen {{screen}}. The Help button of the top bar opens the chapter that explains it."
+    }
   }
 }

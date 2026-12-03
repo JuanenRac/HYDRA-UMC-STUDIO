@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- **A guided tour for every screen of the menu, and a tooltip on every entry:** each entry of the menu now has a short, sober tour (the entry is lit up in the menu with a card that says how to open it, then the area of the screen with a pointer to its chapter of the Help), made from the menu so that a new screen has its tour from the start; the three tours written by hand are kept. Every entry of the side menu shows a one-line tooltip that says what the screen is for. Tours stay behind their switch in the preferences. In the eight languages. Nothing here changes the machine.
+
 - **The test for Japanese and Chinese text in the assistant uses explicit blocks of code points** instead of one very wide range, so it no longer triggers the code scanning alert about overly large ranges, and it has its own test. The assistant answers the same as before.
 
 - **The Help is a book:** a Help book tab with one chapter for each entry of the menu and three general chapters (first steps, safety and STOP, if something fails), an index grouped like the menu, a search over the whole book and a choice among four levels (basic, medium, advanced and technical, now also in the preferences). A chapter without text of its own at the basic level shows the Help tab of its screen, a level with no text is not offered, and asking for one a chapter does not have shows the nearest. The Help button of the top bar opens the chapter of the screen on view; each chapter has a button to go to its screen and the 27 step-by-step guides stay in their own tab. Reading a chapter aloud is a button that only appears when the voice of the assistant is on, which it is not by default. In the eight languages. Nothing here changes the machine.

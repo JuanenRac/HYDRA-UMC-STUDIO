@@ -2885,5 +2885,43 @@
         ]
       }
     }
+  },
+  "screenHelp": {
+    "tips": {
+      "overview": "スタート画面：ロボット、次のステップ、対応が必要なこと。",
+      "robot": "1台のロボットを操作して見守ります：関節、速度、3D表示。",
+      "cameras": "セルのカメラと、それぞれが映すロボット。",
+      "cameraMedia": "カメラで撮ったスナップショットと録画。",
+      "pickandplace": "セルのピック＆プレースモジュール。",
+      "cnc": "セルのCNCモジュール。",
+      "laser": "セルのレーザーモジュール。",
+      "robots": "ロボットモデルのカタログ。",
+      "xytable": "XYテーブルモジュール。",
+      "atctools": "ツールチェンジャーとそのツール。",
+      "rack": "ラックモジュール。",
+      "vacuumtable": "真空テーブルモジュール。",
+      "heatedbed": "加熱ベッドモジュール。",
+      "hydraFlasher": "HYDRAボードにファームウェアを書き込みます。",
+      "hydraTester": "HYDRAボードでテストを実行します。",
+      "kinematicBrainStage": "コントローラーの運動学ブレインのステージ。",
+      "flasher": "URTCボードにファームウェアを書き込みます。",
+      "tester": "URTCボードでテストを実行します。",
+      "ecosystemServices": "エコシステムのサービスと、応答しているかどうか。",
+      "ecosystemMap": "エコシステムのサービスとその接続のマップ。",
+      "ecosystemHealth": "エコシステムのサービスの状態。",
+      "ecosystemPlanning": "エコシステムの計画。",
+      "ecosystemTelemetry": "システムが報告するテレメトリ。",
+      "aiFamilyStatus": "AIサービスの状態とそのダッシュボード。",
+      "adminClients": "サーバーに接続している人。",
+      "adminLogs": "サーバーのログと監査記録。",
+      "adminSafety": "サーバーが適用する安全限界。",
+      "adminServer": "サーバーと機械のスーパーバイザー。",
+      "settings": "Studio、アカウント、セルの設定。"
+    },
+    "tour": {
+      "menu_b": "メニューの「{{screen}}」をクリックすると、この画面が開きます。",
+      "stage_t": "「{{screen}}」の表示内容",
+      "stage_b": "この領域は「{{screen}}」の画面です。上部バーのヘルプボタンで、説明の章が開きます。"
+    }
   }
 }
