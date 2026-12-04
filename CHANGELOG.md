@@ -1,5 +1,9 @@
 # Changelog
 
+## [Unreleased]
+
+- **A guided tour for every screen of the menu, and a tooltip on every entry:** each entry of the menu now has a short, sober tour (the entry is lit up in the menu with a card that says how to open it, then the area of the screen with a pointer to its chapter of the Help), made from the menu so that a new screen has its tour from the start; the three tours written by hand are kept. Every entry of the side menu shows a one-line tooltip that says what the screen is for. Tours stay behind their switch in the preferences. In the eight languages. Nothing here changes the machine.
+
 ## [0.8.2.7] - Help book texts, guided tours, password and one-time code before updating, and the update switches
 
 - **The panel of the installed programs warns before the update which release tags are not expected to verify:** a program that is to be updated and whose tag will not verify (the device has no trusted signing keys, the tag is not an annotated one, or it carries no signature) shows the reason under its action, so the person knows before pressing update which program the device will stop. Texts in the eight languages.

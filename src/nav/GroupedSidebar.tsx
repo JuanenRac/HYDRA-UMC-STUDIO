@@ -67,7 +67,7 @@ export function GroupedSidebar({ open, view, go }: Props) {
               const Icon = ICONS[item.id]!;
               const active = (item.views as readonly string[]).includes(view);
               return (
-                <button key={item.id} type="button" data-nav={item.id} data-tour={item.tour} aria-current={active ? 'page' : undefined}
+                <button key={item.id} type="button" data-nav={item.id} data-tour={item.tour} title={t(`screenHelp.tips.${item.id}`)} aria-current={active ? 'page' : undefined}
                   onClick={() => { if (!active) go(item.views[0]!); }}
                   className={cn("w-full min-h-11 flex items-center gap-3 px-3 rounded-xl border text-left text-sm font-semibold transition-colors", active ? "bg-sky-500 border-sky-300 text-slate-950" : "border-transparent text-slate-400 hover:bg-slate-800 hover:text-slate-200")}>
                   <Icon size={16} className={cn("shrink-0", active ? "text-slate-950" : "text-sky-500/80")} />

@@ -7,6 +7,8 @@
 // `data-tour` attribute). The words of a step are in the catalogs under `tour.<id>_<n>_t` (title) and `tour.<id>_<n>_b` (body), in the eight languages, so a
 // step cannot exist without its sentences (tests/tours.test.ts checks it).
 // =============================================================================
+import { MENU } from '../nav/navModel';
+
 export type Placement = 'right' | 'left' | 'top' | 'bottom';
 export type TourStep = {
   /** The screen to be in for this step (the `activeTab` of the dashboard); the tour opens it by itself. */
@@ -15,7 +17,14 @@ export type TourStep = {
   target?: string;
   placement?: Placement;
 };
-export type Tour = { id: string; /** The view this tour belongs to, if it explains one screen. */ view?: string; steps: readonly TourStep[] };
+export type Tour = {
+  id: string;
+  /** The view this tour belongs to, if it explains one screen. */
+  view?: string;
+  /** A tour made for a screen of the menu: its words come from the name of the screen and the Help chapter (not from `tour.<id>_<n>_t`). `label` is the catalogue key of the name. */
+  generated?: { label: string };
+  steps: readonly TourStep[];
+};
 
 export const TOURS: readonly Tour[] = [
   {
@@ -34,13 +43,24 @@ export const TOURS: readonly Tour[] = [
   { id: 'cameras', view: 'cameras', steps: [{ view: 'cameras', target: 'nav-cameras', placement: 'right' }, { view: 'cameras', target: 'stage', placement: 'left' }] },
 ];
 
+/** One sober tour for each entry of the menu that has none of its own: the entry lit up in the menu, then the area of the screen. Made from the menu, so a new screen has its tour. */
+export const SCREEN_TOURS: readonly Tour[] = MENU.filter((entry) => !TOURS.some((tour) => tour.view === entry.views[0])).map((entry): Tour => ({
+  id: entry.id,
+  view: entry.views[0],
+  generated: { label: entry.label },
+  steps: [{ view: entry.views[0], target: entry.tour, placement: 'right' }, { view: entry.views[0], target: 'stage', placement: 'left' }],
+}));
+
+/** Every tour: the ones written by hand and one for each other screen of the menu. */
+export const ALL_TOURS: readonly Tour[] = [...TOURS, ...SCREEN_TOURS];
+
 export function tourById(id: string): Tour | undefined {
-  return TOURS.find((tour) => tour.id === id);
+  return ALL_TOURS.find((tour) => tour.id === id);
 }
 
 /** The tour that explains the screen `view`, if there is one. */
 export function tourForView(view: string): Tour | undefined {
-  return TOURS.find((tour) => tour.view === view);
+  return ALL_TOURS.find((tour) => tour.view === view);
 }
 
 /** The key of the catalog for the title (`t`) or the body (`b`) of a step. */

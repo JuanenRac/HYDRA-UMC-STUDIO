@@ -69,7 +69,8 @@ export type MenuEntry = {
   tour?: string;
 };
 
-const entry = (group: NavGroup, label: string, ...views: [ViewId, ...ViewId[]]): MenuEntry => ({ id: views[0], group, label, views });
+/** Every entry can be lit up by a tour: its mark is `nav-` and its id. */
+const entry = (group: NavGroup, label: string, ...views: [ViewId, ...ViewId[]]): MenuEntry => ({ id: views[0], group, label, views, tour: `nav-${views[0]}` });
 
 /** The grouped side menu, in order. */
 export const MENU: readonly MenuEntry[] = [

@@ -2930,5 +2930,43 @@
         ]
       }
     }
+  },
+  "screenHelp": {
+    "tips": {
+      "overview": "L'écran d'accueil : vos robots, les prochaines étapes et ce qui demande de l'attention.",
+      "robot": "Piloter et observer un robot : ses axes, sa vitesse et sa vue 3D.",
+      "cameras": "Les caméras de la cellule et le robot que chacune observe.",
+      "cameraMedia": "Les instantanés et enregistrements pris par les caméras.",
+      "pickandplace": "Le module de prise et dépose de la cellule.",
+      "cnc": "Le module CNC de la cellule.",
+      "laser": "Le module laser de la cellule.",
+      "robots": "Le catalogue des modèles de robot.",
+      "xytable": "Le module de la table XY.",
+      "atctools": "Le changeur d'outils et ses outils.",
+      "rack": "Le module du rack.",
+      "vacuumtable": "Le module de la table à vide.",
+      "heatedbed": "Le module du plateau chauffant.",
+      "hydraFlasher": "Charger le firmware sur une carte HYDRA.",
+      "hydraTester": "Lancer des tests sur une carte HYDRA.",
+      "kinematicBrainStage": "L'étage du cerveau cinématique du contrôleur.",
+      "flasher": "Charger le firmware sur une carte URTC.",
+      "tester": "Lancer des tests sur une carte URTC.",
+      "ecosystemServices": "Les services de l'écosystème et s'ils répondent.",
+      "ecosystemMap": "Une carte des services de l'écosystème et de leurs liens.",
+      "ecosystemHealth": "La santé des services de l'écosystème.",
+      "ecosystemPlanning": "La planification de l'écosystème.",
+      "ecosystemTelemetry": "La télémétrie que le système signale.",
+      "aiFamilyStatus": "L'état des services d'IA et leur tableau de bord.",
+      "adminClients": "Qui est connecté au serveur.",
+      "adminLogs": "Les journaux du serveur et son registre d'audit.",
+      "adminSafety": "Les limites de sécurité que le serveur applique.",
+      "adminServer": "Le serveur et le superviseur de la machine.",
+      "settings": "La configuration de Studio, de votre compte et de la cellule."
+    },
+    "tour": {
+      "menu_b": "Cliquez sur {{screen}} dans le menu pour ouvrir cet écran.",
+      "stage_t": "Ce que montre {{screen}}",
+      "stage_b": "Cette zone est l'écran {{screen}}. Le bouton Aide de la barre du haut ouvre le chapitre qui l'explique."
+    }
   }
 }
