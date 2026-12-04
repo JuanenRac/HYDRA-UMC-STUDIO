@@ -36,7 +36,7 @@ export function chapterOfView(view: string): Chapter {
 /** Reads the paragraphs of a key of the catalogue: undefined when there is none (the function of the interface that knows the language). */
 export type ReadParagraphs = (key: string) => string[] | undefined;
 
-const keyOf = (chapter: Chapter, level: BookLevel): string => (chapter.kind === 'general' ? `helpBook.chapters.${chapter.id}.${level}` : `helpBook.screens.${chapter.id}.${level}`);
+const keyOf = (chapter: Chapter, level: BookLevel): string => (chapter.kind === 'general' ? `helpBook.chapters.${chapter.id}.${level}` : `helpScreens.${chapter.id}.${level}`);
 
 /** The paragraphs of a chapter at a level, or undefined when it has none. Basic falls back to the Help tab of the screen. */
 export function paragraphsAt(read: ReadParagraphs, chapter: Chapter, level: BookLevel): string[] | undefined {

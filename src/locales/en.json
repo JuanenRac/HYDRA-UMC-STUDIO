@@ -2973,5 +2973,89 @@
     "menu": "The entry of this screen in the menu",
     "stage": "The area of the screen",
     "stop": "The STOP button, always in view"
+  },
+  "helpScreens": {
+    "overview": {
+      "basic": [
+        "The start screen shows the next steps and what needs attention, then one card for each robot with its modules.",
+        "Everything you configure is saved on the server, so it survives restarts and is shared by every browser that opens the dashboard."
+      ]
+    },
+    "robot": {
+      "basic": [
+        "Each robot has a live 3D view and one knob and one slider for each joint (J1 to J6). Drag either one to move that joint; the 3D view follows at once.",
+        "HOME sends the robot to a safe, reachable reference pose. STOP, in the top bar, halts every robot with no confirmation."
+      ],
+      "medium": [
+        "The Tool selector assigns a URTC tool, such as a soldering iron, a dispenser, a screwdriver or a gripper, to the end of the robot, and the 3D model shows it at the tool tip.",
+        "If the robot has an XY table attached, its TX and TY controls appear next to the joints and HOME XY resets only the table.",
+        "Combine with Robot shows a second robot in the same 3D view; its motion is still set from its own panel."
+      ],
+      "advanced": [
+        "Parol6, Faze4, AR3 and AR4 are modelled with their real mesh and the joint chain of their maker, and respect the joint limits the robot defines. The Generic model is a simplified two-link arm with no fixed limits."
+      ]
+    },
+    "cameras": {
+      "basic": [
+        "The cameras screen shows up to eight live feeds side by side, from standard USB cameras or thermal cameras (MLX90640, MLX90641 and MLX90642), with the state of the recording and of the live inference.",
+        "Assign a camera to a robot so that the robot has vision. The next steps tell you when no camera is assigned."
+      ],
+      "medium": [
+        "A USB or Bluetooth gamepad can be mapped to move robots and trigger actions: set its buttons and axes in Configuration > Gamepad."
+      ]
+    },
+    "cameraMedia": {
+      "basic": [
+        "Here you find the snapshots and the recordings taken by the cameras."
+      ]
+    },
+    "pickandplace": {
+      "basic": [
+        "The pick and place panel has its own position jog, speed and active tool or job.",
+        "It shows Not Assigned until you enable it for a robot in the Model and Tools settings of that robot."
+      ]
+    },
+    "cnc": {
+      "basic": [
+        "The CNC panel has its own position jog, speed and active tool or job.",
+        "It shows Not Assigned until you enable it for a robot in the Model and Tools settings of that robot."
+      ]
+    },
+    "laser": {
+      "basic": [
+        "The laser panel has its own position jog, speed and active tool or job.",
+        "It shows Not Assigned until you enable it for a robot in the Model and Tools settings of that robot."
+      ]
+    },
+    "xytable": {
+      "basic": [
+        "Set the size of a motorized XY platform and jog it on its own, or attach it under a robot for pick and place work.",
+        "It shows Not Assigned until you enable it for a robot in the Model and Tools settings of that robot."
+      ]
+    },
+    "atctools": {
+      "basic": [
+        "Define the slots of the tool changer and their offsets, so that a robot can pick up and swap between physical tools automatically.",
+        "It shows Not Assigned until you enable it for a robot in the Model and Tools settings of that robot."
+      ]
+    },
+    "rack": {
+      "basic": [
+        "Organise the storage racks and bins that the pick and place routines use.",
+        "It shows Not Assigned until you enable it for a robot in the Model and Tools settings of that robot."
+      ]
+    },
+    "vacuumtable": {
+      "basic": [
+        "Control the state of the pump and of the valves and watch the pressure, for work held down by vacuum.",
+        "It shows Not Assigned until you enable it for a robot in the Model and Tools settings of that robot."
+      ]
+    },
+    "heatedbed": {
+      "basic": [
+        "Set a target temperature and watch the real temperature of the bed, for work in the style of 3D printing.",
+        "It shows Not Assigned until you enable it for a robot in the Model and Tools settings of that robot."
+      ]
+    }
   }
 }
