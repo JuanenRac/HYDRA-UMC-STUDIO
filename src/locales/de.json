@@ -2994,5 +2994,89 @@
     "menu": "Der Eintrag dieser Ansicht im Menü",
     "stage": "Der Bereich der Ansicht",
     "stop": "Die STOPP-Schaltfläche, immer sichtbar"
+  },
+  "helpScreens": {
+    "overview": {
+      "basic": [
+        "Die Startseite zeigt die nächsten Schritte und was Aufmerksamkeit braucht, danach eine Karte für jeden Roboter mit seinen Modulen.",
+        "Alles, was du einstellst, wird auf dem Server gespeichert, übersteht also Neustarts und wird von jedem Browser geteilt, der das Dashboard öffnet."
+      ]
+    },
+    "robot": {
+      "basic": [
+        "Jeder Roboter hat eine 3D-Live-Ansicht sowie einen Drehregler und einen Schieberegler für jedes Gelenk (J1 bis J6). Zieh an einem von beiden, um das Gelenk zu bewegen; die 3D-Ansicht folgt sofort.",
+        "HOME fährt den Roboter in eine sichere, erreichbare Referenzstellung. STOPP in der oberen Leiste hält alle Roboter ohne Rückfrage an."
+      ],
+      "medium": [
+        "Die Werkzeugauswahl weist dem Ende des Roboters ein URTC-Werkzeug zu, etwa einen Lötkolben, einen Dispenser, einen Schrauber oder einen Greifer, und das 3D-Modell zeigt es an der Werkzeugspitze.",
+        "Ist ein XY-Tisch angebaut, erscheinen seine Regler TX und TY neben den Gelenken, und HOME XY setzt nur den Tisch zurück.",
+        "Mit Roboter kombinieren erscheint ein zweiter Roboter in derselben 3D-Ansicht; seine Bewegung stellst du weiterhin in seinem eigenen Panel ein."
+      ],
+      "advanced": [
+        "Parol6, Faze4, AR3 und AR4 sind mit ihrem echten Mesh und der Gelenkkette ihres Herstellers modelliert und beachten die Gelenkgrenzen, die der Roboter definiert. Das Generic-Modell ist ein vereinfachter Arm mit zwei Gliedern ohne feste Grenzen."
+      ]
+    },
+    "cameras": {
+      "basic": [
+        "Die Kameraansicht zeigt bis zu acht Live-Bilder nebeneinander, von Standard-USB-Kameras oder Wärmebildkameras (MLX90640, MLX90641 und MLX90642), mit dem Zustand der Aufnahme und der Live-Inferenz.",
+        "Weise einem Roboter eine Kamera zu, damit er sehen kann. Die nächsten Schritte sagen dir, wenn keine Kamera zugewiesen ist."
+      ],
+      "medium": [
+        "Ein USB- oder Bluetooth-Gamepad lässt sich belegen, um Roboter zu bewegen und Aktionen auszulösen: Tasten und Achsen stellst du unter Konfiguration > Gamepad ein."
+      ]
+    },
+    "cameraMedia": {
+      "basic": [
+        "Hier findest du die Schnappschüsse und Aufnahmen der Kameras."
+      ]
+    },
+    "pickandplace": {
+      "basic": [
+        "Das Pick-and-Place-Panel hat eigene Positionsbewegung, Geschwindigkeit und aktives Werkzeug oder aktiven Auftrag.",
+        "Es zeigt Nicht zugewiesen, bis du es in den Einstellungen Modell und Werkzeuge dieses Roboters für einen Roboter aktivierst."
+      ]
+    },
+    "cnc": {
+      "basic": [
+        "Das CNC-Panel hat eigene Positionsbewegung, Geschwindigkeit und aktives Werkzeug oder aktiven Auftrag.",
+        "Es zeigt Nicht zugewiesen, bis du es in den Einstellungen Modell und Werkzeuge dieses Roboters für einen Roboter aktivierst."
+      ]
+    },
+    "laser": {
+      "basic": [
+        "Das Laser-Panel hat eigene Positionsbewegung, Geschwindigkeit und aktives Werkzeug oder aktiven Auftrag.",
+        "Es zeigt Nicht zugewiesen, bis du es in den Einstellungen Modell und Werkzeuge dieses Roboters für einen Roboter aktivierst."
+      ]
+    },
+    "xytable": {
+      "basic": [
+        "Stelle die Größe einer motorisierten XY-Plattform ein und bewege sie einzeln, oder baue sie unter einen Roboter für Pick-and-Place-Arbeiten.",
+        "Es zeigt Nicht zugewiesen, bis du es in den Einstellungen Modell und Werkzeuge dieses Roboters für einen Roboter aktivierst."
+      ]
+    },
+    "atctools": {
+      "basic": [
+        "Lege die Plätze des Werkzeugwechslers und ihre Versätze fest, damit ein Roboter physische Werkzeuge automatisch aufnehmen und wechseln kann.",
+        "Es zeigt Nicht zugewiesen, bis du es in den Einstellungen Modell und Werkzeuge dieses Roboters für einen Roboter aktivierst."
+      ]
+    },
+    "rack": {
+      "basic": [
+        "Ordne die Lagerregale und Behälter, die die Pick-and-Place-Abläufe benutzen.",
+        "Es zeigt Nicht zugewiesen, bis du es in den Einstellungen Modell und Werkzeuge dieses Roboters für einen Roboter aktivierst."
+      ]
+    },
+    "vacuumtable": {
+      "basic": [
+        "Steuere den Zustand von Pumpe und Ventilen und beobachte den Druck, für Arbeiten mit Vakuumhalterung.",
+        "Es zeigt Nicht zugewiesen, bis du es in den Einstellungen Modell und Werkzeuge dieses Roboters für einen Roboter aktivierst."
+      ]
+    },
+    "heatedbed": {
+      "basic": [
+        "Lege eine Zieltemperatur fest und beobachte die tatsächliche Temperatur des Betts, für Arbeiten im Stil des 3D-Drucks.",
+        "Es zeigt Nicht zugewiesen, bis du es in den Einstellungen Modell und Werkzeuge dieses Roboters für einen Roboter aktivierst."
+      ]
+    }
   }
 }

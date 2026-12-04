@@ -2994,5 +2994,89 @@
     "menu": "L'entrée de cet écran dans le menu",
     "stage": "La zone de l'écran",
     "stop": "Le bouton ARRÊT, toujours visible"
+  },
+  "helpScreens": {
+    "overview": {
+      "basic": [
+        "L'écran d'accueil montre les prochaines étapes et ce qui demande de l'attention, puis une carte pour chaque robot avec ses modules.",
+        "Tout ce que vous configurez est enregistré sur le serveur : cela survit aux redémarrages et est partagé par chaque navigateur qui ouvre le tableau de bord."
+      ]
+    },
+    "robot": {
+      "basic": [
+        "Chaque robot a une vue 3D en direct, un bouton rotatif et un curseur pour chaque axe (J1 à J6). Faites glisser l'un ou l'autre pour déplacer cet axe ; la vue 3D suit aussitôt.",
+        "HOME envoie le robot dans une pose de référence sûre et atteignable. ARRÊT, dans la barre du haut, arrête tous les robots sans confirmation."
+      ],
+      "medium": [
+        "Le sélecteur d'outil affecte à l'extrémité du robot un outil URTC, comme un fer à souder, un doseur, un tournevis ou une pince, et le modèle 3D l'affiche au bout.",
+        "Si le robot a une table XY attachée, ses commandes TX et TY apparaissent près des axes et HOME XY ne réinitialise que la table.",
+        "Combiner avec un robot affiche un second robot dans la même vue 3D ; son mouvement se règle toujours depuis son propre panneau."
+      ],
+      "advanced": [
+        "Parol6, Faze4, AR3 et AR4 sont modélisés avec leur maillage réel et la chaîne d'axes de leur fabricant, et respectent les limites d'axes que le robot définit. Le modèle Générique est un bras simplifié à deux segments sans limites fixes."
+      ]
+    },
+    "cameras": {
+      "basic": [
+        "L'écran des caméras affiche jusqu'à huit flux en direct côte à côte, de caméras USB standard ou thermiques (MLX90640, MLX90641 et MLX90642), avec l'état de l'enregistrement et de l'inférence en direct.",
+        "Affectez une caméra à un robot pour qu'il ait de la vision. Les prochaines étapes vous disent quand aucune caméra n'est affectée."
+      ],
+      "medium": [
+        "Une manette USB ou Bluetooth peut être associée pour déplacer les robots et déclencher des actions : réglez ses boutons et ses axes dans Configuration > Manette."
+      ]
+    },
+    "cameraMedia": {
+      "basic": [
+        "Vous trouvez ici les instantanés et les enregistrements pris par les caméras."
+      ]
+    },
+    "pickandplace": {
+      "basic": [
+        "Le panneau de prise et dépose a son propre déplacement en position, sa vitesse et son outil ou travail actif.",
+        "Il affiche Non assigné tant que vous ne l'activez pas pour un robot dans les réglages Modèle et outils de ce robot."
+      ]
+    },
+    "cnc": {
+      "basic": [
+        "Le panneau CNC a son propre déplacement en position, sa vitesse et son outil ou travail actif.",
+        "Il affiche Non assigné tant que vous ne l'activez pas pour un robot dans les réglages Modèle et outils de ce robot."
+      ]
+    },
+    "laser": {
+      "basic": [
+        "Le panneau du laser a son propre déplacement en position, sa vitesse et son outil ou travail actif.",
+        "Il affiche Non assigné tant que vous ne l'activez pas pour un robot dans les réglages Modèle et outils de ce robot."
+      ]
+    },
+    "xytable": {
+      "basic": [
+        "Réglez la taille d'une plateforme XY motorisée et déplacez-la seule, ou attachez-la sous un robot pour des travaux de prise et dépose.",
+        "Il affiche Non assigné tant que vous ne l'activez pas pour un robot dans les réglages Modèle et outils de ce robot."
+      ]
+    },
+    "atctools": {
+      "basic": [
+        "Définissez les emplacements du changeur d'outils et leurs décalages, pour qu'un robot puisse prendre et échanger automatiquement des outils physiques.",
+        "Il affiche Non assigné tant que vous ne l'activez pas pour un robot dans les réglages Modèle et outils de ce robot."
+      ]
+    },
+    "rack": {
+      "basic": [
+        "Organisez les racks et bacs de stockage utilisés par les routines de prise et dépose.",
+        "Il affiche Non assigné tant que vous ne l'activez pas pour un robot dans les réglages Modèle et outils de ce robot."
+      ]
+    },
+    "vacuumtable": {
+      "basic": [
+        "Commandez l'état de la pompe et des vannes et surveillez la pression, pour les travaux maintenus par le vide.",
+        "Il affiche Non assigné tant que vous ne l'activez pas pour un robot dans les réglages Modèle et outils de ce robot."
+      ]
+    },
+    "heatedbed": {
+      "basic": [
+        "Réglez une température cible et surveillez la température réelle du plateau, pour des travaux de type impression 3D.",
+        "Il affiche Non assigné tant que vous ne l'activez pas pour un robot dans les réglages Modèle et outils de ce robot."
+      ]
+    }
   }
 }

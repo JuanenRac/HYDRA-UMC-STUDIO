@@ -2994,5 +2994,89 @@
     "menu": "La entrada de esta pantalla en el menú",
     "stage": "El área de la pantalla",
     "stop": "El botón de PARO, siempre a la vista"
+  },
+  "helpScreens": {
+    "overview": {
+      "basic": [
+        "La pantalla de inicio muestra los siguientes pasos y lo que requiere atención, y después una tarjeta por cada robot con sus módulos.",
+        "Todo lo que configuras se guarda en el servidor, así que sobrevive a los reinicios y lo comparte cada navegador que abre el panel."
+      ]
+    },
+    "robot": {
+      "basic": [
+        "Cada robot tiene una vista 3D en vivo y un mando y un deslizador por cada articulación (J1 a J6). Arrastra cualquiera de los dos para mover esa articulación; la vista 3D la sigue al instante.",
+        "HOME lleva el robot a una pose de referencia segura y alcanzable. PARO, en la barra superior, detiene todos los robots sin confirmación."
+      ],
+      "medium": [
+        "El selector de Herramienta asigna una herramienta URTC, como un soldador, un dosificador, un destornillador o una pinza, al extremo del robot, y el modelo 3D la muestra en la punta.",
+        "Si el robot tiene una mesa XY acoplada, sus controles TX y TY aparecen junto a las articulaciones y HOME XY reinicia solo la mesa.",
+        "Combinar con robot muestra un segundo robot en la misma vista 3D; su movimiento se sigue ajustando desde su propio panel."
+      ],
+      "advanced": [
+        "Parol6, Faze4, AR3 y AR4 están modelados con su malla real y la cadena de articulaciones de su fabricante, y respetan los límites de articulación que define el robot. El modelo Genérico es un brazo simplificado de dos eslabones sin límites fijos."
+      ]
+    },
+    "cameras": {
+      "basic": [
+        "La pantalla de cámaras muestra hasta ocho transmisiones en vivo una junto a otra, de cámaras USB estándar o térmicas (MLX90640, MLX90641 y MLX90642), con el estado de la grabación y de la inferencia en vivo.",
+        "Asigna una cámara a un robot para que el robot tenga visión. Los siguientes pasos te avisan cuando no hay ninguna cámara asignada."
+      ],
+      "medium": [
+        "Un mando USB o Bluetooth puede asignarse para mover robots y lanzar acciones: define sus botones y ejes en Configuración > Mando."
+      ]
+    },
+    "cameraMedia": {
+      "basic": [
+        "Aquí encuentras las instantáneas y las grabaciones hechas por las cámaras."
+      ]
+    },
+    "pickandplace": {
+      "basic": [
+        "El panel de recoger y colocar tiene su propio movimiento de posición, velocidad y herramienta o trabajo activo.",
+        "Muestra No asignado hasta que lo habilitas para un robot en los ajustes de Modelo y Herramientas de ese robot."
+      ]
+    },
+    "cnc": {
+      "basic": [
+        "El panel CNC tiene su propio movimiento de posición, velocidad y herramienta o trabajo activo.",
+        "Muestra No asignado hasta que lo habilitas para un robot en los ajustes de Modelo y Herramientas de ese robot."
+      ]
+    },
+    "laser": {
+      "basic": [
+        "El panel del láser tiene su propio movimiento de posición, velocidad y herramienta o trabajo activo.",
+        "Muestra No asignado hasta que lo habilitas para un robot en los ajustes de Modelo y Herramientas de ese robot."
+      ]
+    },
+    "xytable": {
+      "basic": [
+        "Define el tamaño de una plataforma XY motorizada y muévela por separado, o acóplala bajo un robot para trabajos de recoger y colocar.",
+        "Muestra No asignado hasta que lo habilitas para un robot en los ajustes de Modelo y Herramientas de ese robot."
+      ]
+    },
+    "atctools": {
+      "basic": [
+        "Define las ranuras del cambiador de herramientas y sus desplazamientos, para que un robot pueda recoger y cambiar entre herramientas físicas automáticamente.",
+        "Muestra No asignado hasta que lo habilitas para un robot en los ajustes de Modelo y Herramientas de ese robot."
+      ]
+    },
+    "rack": {
+      "basic": [
+        "Organiza los bastidores y cubetas de almacenamiento que usan las rutinas de recoger y colocar.",
+        "Muestra No asignado hasta que lo habilitas para un robot en los ajustes de Modelo y Herramientas de ese robot."
+      ]
+    },
+    "vacuumtable": {
+      "basic": [
+        "Controla el estado de la bomba y de las válvulas y vigila la presión, para trabajos sujetos por vacío.",
+        "Muestra No asignado hasta que lo habilitas para un robot en los ajustes de Modelo y Herramientas de ese robot."
+      ]
+    },
+    "heatedbed": {
+      "basic": [
+        "Fija una temperatura objetivo y vigila la temperatura real de la cama, para trabajos al estilo de la impresión 3D.",
+        "Muestra No asignado hasta que lo habilitas para un robot en los ajustes de Modelo y Herramientas de ese robot."
+      ]
+    }
   }
 }
