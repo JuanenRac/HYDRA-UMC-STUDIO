@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- **The Help book can show a picture of each screen in each language, with numbered marks:** a chapter shows the picture of its screen in the language of the interface, with a numbered mark over the entry in the menu, the area of the screen and the STOP button, and a translated legend. The pictures carry no drawing (the marks are drawn over them), a picture or an index that is not there is simply not shown, and a test keeps the pictures under a size limit and checks that each has its marks. The pictures are taken by hand-started runs on a GitHub runner (`screenshots.yml` with `help_images`, sample machines and a made-up administrator) and are looked at before they are copied into the repository; none is included yet. In the eight languages. Nothing here changes the machine.
+
 - **A guided tour for every screen of the menu, and a tooltip on every entry:** each entry of the menu now has a short, sober tour (the entry is lit up in the menu with a card that says how to open it, then the area of the screen with a pointer to its chapter of the Help), made from the menu so that a new screen has its tour from the start; the three tours written by hand are kept. Every entry of the side menu shows a one-line tooltip that says what the screen is for. Tours stay behind their switch in the preferences. In the eight languages. Nothing here changes the machine.
 
 ## [0.8.2.7] - Help book texts, guided tours, password and one-time code before updating, and the update switches

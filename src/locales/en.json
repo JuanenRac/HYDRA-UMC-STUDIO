@@ -2968,5 +2968,10 @@
       "stage_t": "What {{screen}} shows",
       "stage_b": "This area is the screen {{screen}}. The Help button of the top bar opens the chapter that explains it."
     }
+  },
+  "helpMarks": {
+    "menu": "The entry of this screen in the menu",
+    "stage": "The area of the screen",
+    "stop": "The STOP button, always in view"
   }
 }

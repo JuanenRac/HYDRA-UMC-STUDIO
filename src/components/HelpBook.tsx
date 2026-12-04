@@ -5,7 +5,7 @@
 // =============================================================================
 // The Help as a book (lib/helpBook.ts): an index of chapters grouped like the menu, a search box, a choice of level and the text of the chapter. Reading aloud is a button that
 // only shows when the person turned the voice of the assistant on (off by default) and the browser has a voice. It only explains and leads to a screen.
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Search, Volume2, VolumeX } from 'lucide-react';
 import { BOOK_LEVELS, CHAPTERS, chapterById, levelsOf, nearestLevel, paragraphsAt, searchBook, type BookLevel, type Chapter, type ReadParagraphs } from '../lib/helpBook';
@@ -13,6 +13,7 @@ import { NAV_GROUPS } from '../nav/navModel';
 import { localeOf } from '../assistant/engine';
 import { usePrefs } from '../assistant/prefs';
 import { speak, speechAvailable, stopSpeech } from '../assistant/speech';
+import { imageUrl, loadImageIndex, marksOf, type ImageIndex, type Mark } from '../lib/helpImages';
 
 type Props = {
   /** The chapter to open. */
@@ -32,6 +33,13 @@ export function HelpBook({ initialChapter, level, onLevel, onGo, onClose, onGuid
   const [chapterId, setChapterId] = useState(chapterById(initialChapter ?? '')?.id ?? CHAPTERS[0].id);
   const [search, setSearch] = useState('');
   const [reading, setReading] = useState(false);
+  const [images, setImages] = useState<ImageIndex | null>(null);
+  const [broken, setBroken] = useState<string[]>([]);
+  useEffect(() => {
+    let alive = true;
+    void loadImageIndex(import.meta.env.BASE_URL).then((index) => { if (alive) setImages(index); });
+    return () => { alive = false; };
+  }, []);
 
   const read: ReadParagraphs = useMemo(() => (key) => {
     if (!i18n.exists(key)) return undefined;
@@ -45,6 +53,8 @@ export function HelpBook({ initialChapter, level, onLevel, onGo, onClose, onGuid
   const available = levelsOf(read, chapter);
   const shown: BookLevel[] = level === 'all' ? available : [nearestLevel(available, level)].filter((item): item is BookLevel => item !== undefined);
   const substituted = level !== 'all' && available.length > 0 && !available.includes(level);
+  const language = localeOf(i18n.language);
+  const marks = chapter.kind === 'screen' && !broken.includes(`${language}/${chapter.id}`) ? marksOf(images, language, chapter.id) : undefined;
   const canRead = speechAvailable() && prefs.assistantSpeak;
   const allText = shown.flatMap((item) => paragraphsAt(read, chapter, item) ?? []).join('\n');
 
@@ -103,6 +113,7 @@ export function HelpBook({ initialChapter, level, onLevel, onGo, onClose, onGuid
             </button>
           ))}
         </div>
+        {marks && <ChapterPicture src={imageUrl(import.meta.env.BASE_URL, language, chapter.id)} marks={marks} onMissing={() => setBroken((list) => [...list, `${language}/${chapter.id}`])} />}
         {substituted && <p data-testid="help-book-level-note" className="text-xs text-amber-300">{t('helpBook.level_note')}</p>}
         {shown.map((item) => (
           <section key={item} data-testid={`help-book-text-${item}`} className="space-y-2">
@@ -112,6 +123,29 @@ export function HelpBook({ initialChapter, level, onLevel, onGo, onClose, onGuid
         ))}
       </article>
     </div>
+  );
+}
+
+/** The picture of a screen with a numbered mark over each part the capture found, and what each number means. Hidden by its owner when the file is missing. */
+function ChapterPicture({ src, marks, onMissing }: { src: string; marks: Mark[]; onMissing: () => void }) {
+  const { t } = useTranslation();
+  return (
+    <figure data-testid="help-book-picture" className="space-y-2">
+      <div className="relative w-full max-w-xl overflow-hidden rounded-lg border border-slate-800">
+        <img src={src} alt="" loading="lazy" onError={onMissing} className="block w-full h-auto" />
+        {marks.map((mark, index) => (
+          <span key={mark.part} data-testid={`help-book-mark-${mark.part}`} aria-hidden="true" className="absolute rounded border-2 border-amber-400"
+            style={{ left: `${mark.x * 100}%`, top: `${mark.y * 100}%`, width: `${mark.width * 100}%`, height: `${mark.height * 100}%` }}>
+            <b className="absolute -top-2.5 -left-2.5 h-5 w-5 rounded-full bg-amber-400 text-slate-950 text-[11px] leading-5 text-center">{index + 1}</b>
+          </span>
+        ))}
+      </div>
+      <figcaption>
+        <ol className="text-xs text-slate-400 space-y-0.5">
+          {marks.map((mark, index) => <li key={mark.part} data-testid={`help-book-legend-${mark.part}`}>{index + 1}. {t(`helpMarks.${mark.part}`)}</li>)}
+        </ol>
+      </figcaption>
+    </figure>
   );
 }
 
