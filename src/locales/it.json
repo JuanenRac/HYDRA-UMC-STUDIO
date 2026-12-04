@@ -2951,5 +2951,43 @@
         ]
       }
     }
+  },
+  "screenHelp": {
+    "tips": {
+      "overview": "La schermata iniziale: i tuoi robot, i prossimi passi e ciò che richiede attenzione.",
+      "robot": "Controlla e osserva un robot: giunti, velocità e vista 3D.",
+      "cameras": "Le telecamere della cella e il robot che ognuna inquadra.",
+      "cameraMedia": "Le istantanee e le registrazioni delle telecamere.",
+      "pickandplace": "Il modulo pick and place della cella.",
+      "cnc": "Il modulo CNC della cella.",
+      "laser": "Il modulo laser della cella.",
+      "robots": "Il catalogo dei modelli di robot.",
+      "xytable": "Il modulo della tavola XY.",
+      "atctools": "Il cambio utensile e i suoi utensili.",
+      "rack": "Il modulo del rack.",
+      "vacuumtable": "Il modulo della tavola a vuoto.",
+      "heatedbed": "Il modulo del piano riscaldato.",
+      "hydraFlasher": "Carica il firmware su una scheda HYDRA.",
+      "hydraTester": "Esegui test su una scheda HYDRA.",
+      "kinematicBrainStage": "Lo stadio del cervello cinematico del controller.",
+      "flasher": "Carica il firmware su una scheda URTC.",
+      "tester": "Esegui test su una scheda URTC.",
+      "ecosystemServices": "I servizi dell'ecosistema e se rispondono.",
+      "ecosystemMap": "Una mappa dei servizi dell'ecosistema e di come si collegano.",
+      "ecosystemHealth": "La salute dei servizi dell'ecosistema.",
+      "ecosystemPlanning": "La pianificazione dell'ecosistema.",
+      "ecosystemTelemetry": "La telemetria che il sistema riporta.",
+      "aiFamilyStatus": "Lo stato dei servizi di IA e la loro dashboard.",
+      "adminClients": "Chi è connesso al server.",
+      "adminLogs": "I registri del server e il suo registro di audit.",
+      "adminSafety": "I limiti di sicurezza che il server applica.",
+      "adminServer": "Il server e il supervisore della macchina.",
+      "settings": "La configurazione di Studio, del tuo account e della cella."
+    },
+    "tour": {
+      "menu_b": "Fai clic su {{screen}} nel menu per aprire questa schermata.",
+      "stage_t": "Cosa mostra {{screen}}",
+      "stage_b": "Quest'area è la schermata {{screen}}. Il pulsante Aiuto della barra in alto apre il capitolo che la spiega."
+    }
   }
 }

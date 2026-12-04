@@ -3,6 +3,7 @@
 ## [Unreleased]
 
 - **The motion request of version 2.0 has a section in Safety limits, off by default:** the administrator turns it on (with a confirmation, because it lowers a protection), chooses the highest preset allowed (`slow` until raised), the default preset, the types the machine takes (joint, jog, home and stop ramp) and the ceiling of the speed of the tool of each preset (at most 250 mm/s, a faster preset never lower than a slower one). Only what changed is sent to `PUT /api/admin/safety-limits`; the server clips every request and refuses a value it does not understand. Eight languages. Studio does not send version 2.0 requests yet.
+- **A guided tour for every screen of the menu, and a tooltip on every entry:** each entry of the menu now has a short, sober tour (the entry is lit up in the menu with a card that says how to open it, then the area of the screen with a pointer to its chapter of the Help), made from the menu so that a new screen has its tour from the start; the three tours written by hand are kept. Every entry of the side menu shows a one-line tooltip that says what the screen is for. Tours stay behind their switch in the preferences. In the eight languages. Nothing here changes the machine.
 
 ## [0.8.2.7] - Help book texts, guided tours, password and one-time code before updating, and the update switches
 

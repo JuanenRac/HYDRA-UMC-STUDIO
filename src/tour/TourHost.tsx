@@ -78,6 +78,11 @@ export function TourHost({ view, setView }: { view: string; setView: (view: stri
 
   if (!active || !tour || !step || !prefs.tours) return null;
   const last = active.index === tour.steps.length - 1;
+  // a tour made for a screen of the menu says its name, how to open it and what the area is; the others have their own words
+  const screenName = tour.generated ? t(tour.generated.label) : '';
+  const tourName = tour.generated ? screenName : t(`tour.name_${tour.id}`);
+  const title = tour.generated ? (active.index === 0 ? screenName : t('screenHelp.tour.stage_t', { screen: screenName })) : t(stepKey(tour.id, active.index, 't'));
+  const body = tour.generated ? t(active.index === 0 ? 'screenHelp.tour.menu_b' : 'screenHelp.tour.stage_b', { screen: screenName }) : t(stepKey(tour.id, active.index, 'b'));
   const placed = box ? placeCard(box, size, screen, step.placement ?? 'right') : { left: 0, top: 0, side: 'center' as const };
   const centred = !box;
   return (
@@ -92,9 +97,9 @@ export function TourHost({ view, setView }: { view: string; setView: (view: stri
         role="dialog" aria-modal="true" aria-labelledby="tour-title" aria-describedby="tour-body" tabIndex={-1} data-testid="tour-card"
       >
         <button onClick={() => stopTour()} className="absolute top-2 right-3 text-slate-400 hover:text-slate-200 text-lg leading-none" aria-label={t('tour.close')} title={t('tour.close')}>&times;</button>
-        <p className="text-[10px] font-black uppercase tracking-widest text-sky-400">{t(`tour.name_${tour.id}`)} · {t('tour.step', { current: active.index + 1, total: tour.steps.length })}</p>
-        <h3 id="tour-title" className="text-base font-bold text-slate-100">{t(stepKey(tour.id, active.index, 't'))}</h3>
-        <p id="tour-body" className="text-sm text-slate-300 leading-relaxed">{t(stepKey(tour.id, active.index, 'b'))}</p>
+        <p className="text-[10px] font-black uppercase tracking-widest text-sky-400">{tourName} · {t('tour.step', { current: active.index + 1, total: tour.steps.length })}</p>
+        <h3 id="tour-title" className="text-base font-bold text-slate-100">{title}</h3>
+        <p id="tour-body" className="text-sm text-slate-300 leading-relaxed">{body}</p>
         {step.target && !box && !searching && <p className="text-[11px] text-amber-400" data-testid="tour-missing">{t('tour.not_shown')}</p>}
         <div className="flex gap-1" aria-hidden="true">
           {tour.steps.map((_item, index) => <i key={index} className={`h-1.5 flex-1 rounded-full ${index === active.index ? 'bg-sky-400' : index < active.index ? 'bg-sky-700' : 'bg-slate-700'}`} />)}

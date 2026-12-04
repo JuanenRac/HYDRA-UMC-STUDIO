@@ -2951,5 +2951,43 @@
         ]
       }
     }
+  },
+  "screenHelp": {
+    "tips": {
+      "overview": "Die Startseite: deine Roboter, die nächsten Schritte und was Aufmerksamkeit braucht.",
+      "robot": "Einen Roboter steuern und beobachten: Gelenke, Geschwindigkeit und 3D-Ansicht.",
+      "cameras": "Die Kameras der Zelle und der Roboter, den jede beobachtet.",
+      "cameraMedia": "Die Schnappschüsse und Aufnahmen der Kameras.",
+      "pickandplace": "Das Pick-and-Place-Modul der Zelle.",
+      "cnc": "Das CNC-Modul der Zelle.",
+      "laser": "Das Lasermodul der Zelle.",
+      "robots": "Der Katalog der Robotermodelle.",
+      "xytable": "Das XY-Tisch-Modul.",
+      "atctools": "Der Werkzeugwechsler und seine Werkzeuge.",
+      "rack": "Das Rack-Modul.",
+      "vacuumtable": "Das Vakuumtisch-Modul.",
+      "heatedbed": "Das Modul des beheizten Betts.",
+      "hydraFlasher": "Firmware auf eine HYDRA-Platine laden.",
+      "hydraTester": "Tests auf einer HYDRA-Platine ausführen.",
+      "kinematicBrainStage": "Die Stufe des kinematischen Gehirns der Steuerung.",
+      "flasher": "Firmware auf eine URTC-Platine laden.",
+      "tester": "Tests auf einer URTC-Platine ausführen.",
+      "ecosystemServices": "Die Dienste des Ökosystems und ob sie antworten.",
+      "ecosystemMap": "Eine Karte der Dienste des Ökosystems und ihrer Verbindungen.",
+      "ecosystemHealth": "Der Zustand der Dienste des Ökosystems.",
+      "ecosystemPlanning": "Die Planung des Ökosystems.",
+      "ecosystemTelemetry": "Die Telemetrie, die das System meldet.",
+      "aiFamilyStatus": "Der Zustand der KI-Dienste und ihr Dashboard.",
+      "adminClients": "Wer mit dem Server verbunden ist.",
+      "adminLogs": "Die Protokolle des Servers und sein Prüfprotokoll.",
+      "adminSafety": "Die Sicherheitsgrenzen, die der Server anwendet.",
+      "adminServer": "Der Server und der Supervisor der Maschine.",
+      "settings": "Die Konfiguration von Studio, deines Kontos und der Zelle."
+    },
+    "tour": {
+      "menu_b": "Klicke im Menü auf {{screen}}, um diese Ansicht zu öffnen.",
+      "stage_t": "Was {{screen}} zeigt",
+      "stage_b": "Dieser Bereich ist die Ansicht {{screen}}. Die Hilfe-Schaltfläche in der oberen Leiste öffnet das Kapitel, das sie erklärt."
+    }
   }
 }

@@ -2951,5 +2951,43 @@
         ]
       }
     }
+  },
+  "screenHelp": {
+    "tips": {
+      "overview": "起始页：你的机器人、下一步以及需要关注的事项。",
+      "robot": "控制并观察一台机器人：关节、速度和 3D 视图。",
+      "cameras": "单元的摄像头，以及每个摄像头所看的机器人。",
+      "cameraMedia": "摄像头拍摄的快照和录像。",
+      "pickandplace": "单元的取放模块。",
+      "cnc": "单元的 CNC 模块。",
+      "laser": "单元的激光模块。",
+      "robots": "机器人型号目录。",
+      "xytable": "XY 工作台模块。",
+      "atctools": "换刀器及其工具。",
+      "rack": "机架模块。",
+      "vacuumtable": "真空台模块。",
+      "heatedbed": "加热床模块。",
+      "hydraFlasher": "向 HYDRA 板加载固件。",
+      "hydraTester": "在 HYDRA 板上运行测试。",
+      "kinematicBrainStage": "控制器的运动学大脑阶段。",
+      "flasher": "向 URTC 板加载固件。",
+      "tester": "在 URTC 板上运行测试。",
+      "ecosystemServices": "生态系统的各项服务及其是否响应。",
+      "ecosystemMap": "生态系统服务及其连接关系的地图。",
+      "ecosystemHealth": "生态系统各项服务的健康状况。",
+      "ecosystemPlanning": "生态系统的规划。",
+      "ecosystemTelemetry": "系统上报的遥测数据。",
+      "aiFamilyStatus": "AI 服务的状态及其仪表板。",
+      "adminClients": "谁连接到了服务器。",
+      "adminLogs": "服务器的日志及其审计记录。",
+      "adminSafety": "服务器应用的安全限制。",
+      "adminServer": "服务器和机器的监督程序。",
+      "settings": "Studio、你的账户和单元的配置。"
+    },
+    "tour": {
+      "menu_b": "在菜单中点击“{{screen}}”即可打开此界面。",
+      "stage_t": "“{{screen}}”显示什么",
+      "stage_b": "此区域是“{{screen}}”界面。顶部栏的帮助按钮会打开解释它的章节。"
+    }
   }
 }

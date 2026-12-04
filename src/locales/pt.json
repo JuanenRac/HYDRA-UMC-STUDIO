@@ -2951,5 +2951,43 @@
         ]
       }
     }
+  },
+  "screenHelp": {
+    "tips": {
+      "overview": "O ecrã inicial: os seus robôs, os próximos passos e o que precisa de atenção.",
+      "robot": "Controle e observe um robô: as articulações, a velocidade e a vista 3D.",
+      "cameras": "As câmaras da célula e o robô que cada uma observa.",
+      "cameraMedia": "As capturas e gravações feitas pelas câmaras.",
+      "pickandplace": "O módulo de pegar e colocar da célula.",
+      "cnc": "O módulo CNC da célula.",
+      "laser": "O módulo laser da célula.",
+      "robots": "O catálogo de modelos de robô.",
+      "xytable": "O módulo da mesa XY.",
+      "atctools": "O trocador de ferramentas e as suas ferramentas.",
+      "rack": "O módulo do rack.",
+      "vacuumtable": "O módulo da mesa de vácuo.",
+      "heatedbed": "O módulo da cama aquecida.",
+      "hydraFlasher": "Carregue o firmware numa placa HYDRA.",
+      "hydraTester": "Execute testes numa placa HYDRA.",
+      "kinematicBrainStage": "A fase do cérebro cinemático do controlador.",
+      "flasher": "Carregue o firmware numa placa URTC.",
+      "tester": "Execute testes numa placa URTC.",
+      "ecosystemServices": "Os serviços do ecossistema e se respondem.",
+      "ecosystemMap": "Um mapa dos serviços do ecossistema e de como se ligam.",
+      "ecosystemHealth": "A saúde dos serviços do ecossistema.",
+      "ecosystemPlanning": "O planeamento do ecossistema.",
+      "ecosystemTelemetry": "A telemetria que o sistema comunica.",
+      "aiFamilyStatus": "O estado dos serviços de IA e o seu painel.",
+      "adminClients": "Quem está ligado ao servidor.",
+      "adminLogs": "Os registos do servidor e o seu registo de auditoria.",
+      "adminSafety": "Os limites de segurança que o servidor aplica.",
+      "adminServer": "O servidor e o supervisor da máquina.",
+      "settings": "A configuração do Studio, da sua conta e da célula."
+    },
+    "tour": {
+      "menu_b": "Clique em {{screen}} no menu para abrir este ecrã.",
+      "stage_t": "O que mostra {{screen}}",
+      "stage_b": "Esta zona é o ecrã {{screen}}. O botão Ajuda da barra superior abre o capítulo que o explica."
+    }
   }
 }
