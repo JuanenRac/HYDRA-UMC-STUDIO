@@ -2989,5 +2989,10 @@
       "stage_t": "Was {{screen}} zeigt",
       "stage_b": "Dieser Bereich ist die Ansicht {{screen}}. Die Hilfe-Schaltfläche in der oberen Leiste öffnet das Kapitel, das sie erklärt."
     }
+  },
+  "helpMarks": {
+    "menu": "Der Eintrag dieser Ansicht im Menü",
+    "stage": "Der Bereich der Ansicht",
+    "stop": "Die STOPP-Schaltfläche, immer sichtbar"
   }
 }

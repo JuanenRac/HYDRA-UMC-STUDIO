@@ -7,6 +7,7 @@
  *   npm run build                                Studio built (dist/); the SERVER built next to it (npm ci && npm run build)
  *   node tools/capture_screenshots.mjs              writes images/screenshots/<name>.png at 1920x1080
  *   node tools/capture_screenshots.mjs --out DIR    writes them in DIR instead, to look at them before they replace the ones in the repository
+ *   node tools/capture_screenshots.mjs --help-images [--langs en,es,...] --out DIR   writes the pictures of the Help book instead (help/<language>/<chapter>.jpg and help/index.json)
  *
  * It needs Edge (the one Windows has; HYDRA_SHOTS_CHANNEL=chromium takes the Chromium of Playwright instead) and Playwright, which it takes from e2e/node_modules, or from PLAYWRIGHT_DIR (a folder that has node_modules/@playwright/test).
  * The server listens on port 3000 (the port the Studio preview forwards to): stop whatever uses it first. It takes no mouse or keyboard of the desktop: the
@@ -28,6 +29,9 @@ const serverDir = process.env.HYDRA_UMC_SERVER_DIR ?? path.join(root, "HYDRA-UMC
 const playwrightDir = process.env.PLAYWRIGHT_DIR ?? path.join(studio, "e2e");
 const require = createRequire(path.join(playwrightDir, "package.json"));
 const { chromium } = require("@playwright/test");
+const helpImages = process.argv.includes("--help-images");
+const langsIndex = process.argv.indexOf("--langs");
+const HELP_LANGS = (langsIndex > 0 ? process.argv[langsIndex + 1] : "en,es,de,fr,it,ja,zh,pt").split(",").filter(Boolean);
 const outIndex = process.argv.indexOf("--out");
 const out = path.resolve(outIndex > 0 ? process.argv[outIndex + 1] : path.join(studio, "images", "screenshots"));
 fs.mkdirSync(out, { recursive: true });
@@ -71,6 +75,39 @@ try {
     if ((await heading.getAttribute("aria-expanded")) === "false") await heading.evaluate(element => element.click());
     await page.locator(`[data-nav="${view}"]`).evaluate(element => element.click());
   };
+
+  if (helpImages) {
+    // One picture for each entry of the menu in each language, with where three parts of the page are (the entry in the menu, the area of the screen and the STOP) as fractions of
+    // the picture: the Help book draws numbered marks over them, so the pictures carry no drawing and the legend is translated. Sample machines only, a made-up administrator.
+    const WIDTH = 1280;
+    const HEIGHT = 720;
+    await page.setViewportSize({ width: WIDTH, height: HEIGHT });
+    const parts = [["menu", id => `nav-${id}`], ["stage", () => "stage"], ["stop", () => "stop"]];
+    const index = { size: { width: WIDTH, height: HEIGHT }, images: {} };
+    for (const language of HELP_LANGS) {
+      await open("admin", "settings")();
+      await page.locator("[data-testid=settings-language]").selectOption(language);
+      await page.waitForTimeout(2500);
+      for (const heading of await page.locator("[data-nav-group]").all()) if ((await heading.getAttribute("aria-expanded")) === "false") await heading.evaluate(element => element.click());
+      const entries = await page.locator("[data-nav]").evaluateAll(elements => elements.map(element => ({ id: element.getAttribute("data-nav"), group: element.closest("section")?.querySelector("[data-nav-group]")?.getAttribute("data-nav-group") })));
+      for (const entry of entries) {
+        await open(entry.group, entry.id)();
+        await page.waitForTimeout(2500);
+        await hideBanner();
+        await page.mouse.move(WIDTH - 5, HEIGHT - 5);
+        const marks = [];
+        for (const [name, mark] of parts) {
+          const box = await page.locator(`[data-tour="${mark(entry.id)}"]`).first().boundingBox().catch(() => null);
+          if (box && box.width > 0 && box.height > 0) marks.push({ part: name, x: box.x / WIDTH, y: box.y / HEIGHT, width: box.width / WIDTH, height: box.height / HEIGHT });
+        }
+        const folder = path.join(out, "help", language);
+        fs.mkdirSync(folder, { recursive: true });
+        await page.screenshot({ path: path.join(folder, `${entry.id}.jpg`), type: "jpeg", quality: 55 });
+        index.images[`${language}/${entry.id}`] = { marks };
+      }
+    }
+    fs.writeFileSync(path.join(out, "help", "index.json"), JSON.stringify(index, null, 1));
+  } else {
   await shot("overview", async () => { await page.waitForTimeout(3000); });
   await shot("robot-view", open("operate", "robot"));
   await shot("xy-table", open("equipment", "xytable"));
@@ -78,6 +115,7 @@ try {
   await shot("tester-center", open("boards", "tester"));
   await shot("safety-limits", open("admin", "adminSafety"));
   await shot("configuration", open("admin", "settings"));
+  }
 } finally {
   await browser?.close();
   for (const child of children) try { child.kill(); } catch { /* already gone */ }

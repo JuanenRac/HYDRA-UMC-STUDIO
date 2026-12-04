@@ -2989,5 +2989,10 @@
       "stage_t": "Cosa mostra {{screen}}",
       "stage_b": "Quest'area è la schermata {{screen}}. Il pulsante Aiuto della barra in alto apre il capitolo che la spiega."
     }
+  },
+  "helpMarks": {
+    "menu": "La voce di questa schermata nel menu",
+    "stage": "L'area della schermata",
+    "stop": "Il pulsante STOP, sempre in vista"
   }
 }

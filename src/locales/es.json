@@ -2989,5 +2989,10 @@
       "stage_t": "Qué muestra {{screen}}",
       "stage_b": "Esta zona es la pantalla {{screen}}. El botón de Ayuda de la barra superior abre el capítulo que la explica."
     }
+  },
+  "helpMarks": {
+    "menu": "La entrada de esta pantalla en el menú",
+    "stage": "El área de la pantalla",
+    "stop": "El botón de PARO, siempre a la vista"
   }
 }
