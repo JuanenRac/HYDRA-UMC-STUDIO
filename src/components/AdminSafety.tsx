@@ -14,7 +14,8 @@ import { useTranslation } from 'react-i18next';
 import { Plus, Save, ShieldAlert, Trash2, Undo2 } from 'lucide-react';
 import { setSafetyState, useSafetyState } from '../lib/accessStore';
 import { fetchSafetyLimits, putSafetyLimits } from '../lib/accessApi';
-import { buildPatch, changedOnly, formFromLimits, lowersProtection, modelKey, type FormProblem, type SafetyForm } from '../lib/safetyLimits';
+import { MOTION_PRESETS, MOTION_TCP_HARD_MM_S, MOTION_TYPES, buildPatch, changedOnly, formFromLimits, lowersProtection, modelKey, type FormProblem, type MotionPresetName, type SafetyForm } from '../lib/safetyLimits';
+import { buildMotionPatch, motionFormFromSettings, motionLowersProtection, type MotionForm } from '../lib/motionSettings';
 import { ConfirmDialog } from './ConfirmDialog';
 import { useFleet, useSession } from '../storeContexts';
 import { ToolArmsPanel } from './ToolArmsPanel';
@@ -27,6 +28,7 @@ export function AdminSafety() {
   const { robots } = useFleet();
   const state = useSafetyState();
   const [form, setForm] = useState<SafetyForm>(() => formFromLimits(state.limits));
+  const [motionForm, setMotionForm] = useState<MotionForm>(() => motionFormFromSettings(state.limits.motion));
   const [dirty, setDirty] = useState(false);
   const [notice, setNotice] = useState<string>('');
   const [error, setError] = useState<string>('');
@@ -48,7 +50,10 @@ export function AdminSafety() {
     return () => { cancelled = true; };
   }, []);
   useEffect(() => {
-    if (!dirty) setForm(formFromLimits(state.limits));
+    if (!dirty) {
+      setForm(formFromLimits(state.limits));
+      setMotionForm(motionFormFromSettings(state.limits.motion));
+    }
   }, [state.limits, dirty]);
 
   const knownModels = useMemo(() => [...new Set(robots.map((r) => modelKey(r.model)).filter(Boolean))], [robots]);
@@ -56,6 +61,7 @@ export function AdminSafety() {
   if (!isAdmin) return <p className="text-sm text-slate-400">{t('safety.admin_only')}</p>;
 
   const edit = (patch: Partial<SafetyForm>) => { setForm((f) => ({ ...f, ...patch })); setDirty(true); setNotice(''); setError(''); };
+  const editMotion = (patch: Partial<MotionForm>) => { setMotionForm((f) => ({ ...f, ...patch })); setDirty(true); setNotice(''); setError(''); };
   const editRow = (index: number, patch: Partial<SafetyForm['rows'][number]>) => edit({ rows: form.rows.map((r, i) => (i === index ? { ...r, ...patch } : r)) });
 
   const problemText = (problem: FormProblem, field: string | undefined) => t(`safety.problem_${problem}`, { field: field ?? '' });
@@ -70,6 +76,7 @@ export function AdminSafety() {
       }
       setSafetyState(saved);
       setForm(formFromLimits(saved.limits));
+      setMotionForm(motionFormFromSettings(saved.limits.motion));
       setDirty(false);
       setNotice(t('safety.saved'));
     } finally {
@@ -85,12 +92,19 @@ export function AdminSafety() {
     const read = formFromLimits(state.limits);
     const base = buildPatch(read, state.hardLimits);
     const patch = base.ok && base.patch ? changedOnly(base.patch, built.patch) : built.patch;
+    // The motion request of version 2.0 is a section of its own: it is sent only when something in it changed.
+    const motionBuilt = buildMotionPatch(motionForm);
+    if (!motionBuilt.ok || !motionBuilt.patch) { setError(t(`safety.motion_problem_${motionBuilt.problem ?? 'number'}`, { field: motionBuilt.field ?? '' })); return; }
+    const readMotion = motionFormFromSettings(state.limits.motion);
+    const motionBase = buildMotionPatch(readMotion);
+    const motionPatch = motionBase.ok && motionBase.patch ? changedOnly(motionBase.patch, motionBuilt.patch) : motionBuilt.patch;
+    if (Object.keys(motionPatch).length > 0) patch.motion = motionPatch;
     if (Object.keys(patch).length === 0) { setDirty(false); setNotice(t('safety.nothing_changed')); return; }
-    if (lowersProtection(read, form)) { setPendingLower(patch); return; }
+    if (lowersProtection(read, form) || motionLowersProtection(readMotion, motionForm)) { setPendingLower(patch); return; }
     await send(patch);
   };
 
-  const restoreDefaults = () => { setForm(formFromLimits(state.defaults)); setDirty(true); setNotice(''); setError(''); };
+  const restoreDefaults = () => { setForm(formFromLimits(state.defaults)); setMotionForm(motionFormFromSettings(state.defaults.motion)); setDirty(true); setNotice(''); setError(''); };
 
   const addModel = () => {
     const key = modelKey(newModel);
@@ -188,6 +202,53 @@ export function AdminSafety() {
           <datalist id="safety-known-models">{knownModels.map((m) => <option key={m} value={m} />)}</datalist>
           <button type="button" onClick={addModel} className="flex items-center gap-1 px-2 py-1.5 rounded-md text-[10px] font-black uppercase tracking-wider border border-slate-600 text-slate-300 hover:bg-slate-800"><Plus size={12} />{t('safety.add_model')}</button>
         </div>
+      </section>
+
+      <section className="rounded-xl border border-slate-800 bg-slate-900/60 p-4 flex flex-col gap-3" data-testid="motion-v2">
+        <h3 className="text-xs font-black uppercase tracking-widest text-slate-400">{t('safety.motion_title')}</h3>
+        <p className="text-[11px] text-slate-500">{t('safety.motion_hint', { ceiling: MOTION_TCP_HARD_MM_S })}</p>
+        <label className="flex items-start gap-2 text-xs">
+          <input type="checkbox" data-testid="motion-enabled" checked={motionForm.enabled} onChange={(e) => editMotion({ enabled: e.target.checked })} />
+          <span><span className="font-bold">{t('safety.motion_enabled')}</span><br /><span className="text-slate-500">{t('safety.motion_enabled_hint')}</span></span>
+        </label>
+        <div className="flex items-center gap-4 flex-wrap text-xs">
+          <label className="flex items-center gap-2">
+            <span>{t('safety.motion_max_preset')}</span>
+            <select className={input + ' max-w-[9rem]'} data-testid="motion-max-preset" value={motionForm.maxPreset} onChange={(e) => editMotion({ maxPreset: e.target.value as MotionPresetName })}>
+              {MOTION_PRESETS.map((name) => <option key={name} value={name}>{t(`safety.motion_preset_${name}`)}</option>)}
+            </select>
+          </label>
+          <label className="flex items-center gap-2">
+            <span>{t('safety.motion_default_preset')}</span>
+            <select className={input + ' max-w-[9rem]'} data-testid="motion-default-preset" value={motionForm.defaultPreset} onChange={(e) => editMotion({ defaultPreset: e.target.value as MotionPresetName })}>
+              {MOTION_PRESETS.map((name) => <option key={name} value={name}>{t(`safety.motion_preset_${name}`)}</option>)}
+            </select>
+          </label>
+        </div>
+        <div className="flex items-center gap-4 flex-wrap text-xs">
+          <span className="font-bold">{t('safety.motion_types')}</span>
+          {MOTION_TYPES.map((type) => (
+            <label key={type} className="flex items-center gap-1">
+              <input
+                type="checkbox"
+                data-testid={`motion-type-${type}`}
+                checked={motionForm.allowedTypes.includes(type)}
+                onChange={(e) => editMotion({ allowedTypes: e.target.checked ? [...motionForm.allowedTypes, type] : motionForm.allowedTypes.filter((x) => x !== type) })}
+              />
+              <span>{t(`safety.motion_type_${type}`)}</span>
+            </label>
+          ))}
+        </div>
+        <p className="text-[11px] text-slate-500 -mt-2">{t('safety.motion_types_hint')}</p>
+        <div className="flex items-center gap-4 flex-wrap text-xs">
+          {MOTION_PRESETS.map((name) => (
+            <label key={name} className="flex items-center gap-2">
+              <span>{t('safety.motion_tcp', { preset: t(`safety.motion_preset_${name}`) })}</span>
+              <input className={input + ' max-w-[6rem]'} inputMode="decimal" data-testid={`motion-tcp-${name}`} value={motionForm.tcpSpeedMmS[name]} onChange={(e) => editMotion({ tcpSpeedMmS: { ...motionForm.tcpSpeedMmS, [name]: e.target.value } })} aria-label={t('safety.motion_tcp', { preset: t(`safety.motion_preset_${name}`) })} />
+            </label>
+          ))}
+        </div>
+        <p className="text-[11px] text-slate-500">{t('safety.motion_evidence')}</p>
       </section>
 
       <section className="rounded-xl border border-slate-800 bg-slate-900/60 p-4">
