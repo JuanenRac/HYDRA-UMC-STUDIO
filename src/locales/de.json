@@ -2996,6 +2996,108 @@
     "stop": "Die STOPP-Schaltfläche, immer sichtbar"
   },
   "helpScreens": {
+    "robots": {
+      "basic": [
+        "Die Liste der Robotermodelle, die diese Software kennt, mit Filtern nach Hersteller und Anzahl der Gelenke und einer 3D-Vorschau des gewählten Modells.",
+        "Sie dient zum Ansehen: Ein Modell hier zu wählen bewegt nichts."
+      ]
+    },
+    "hydraFlasher": {
+      "basic": [
+        "Hier wird die Firmware der HYDRA-Platinen, des Kinematic Brain und der Robotersteuerplatinen, aktualisiert. Ein Protokoll zeigt jeden Schritt.",
+        "Prüfen Sie zuerst den Transport in der Konfiguration: In der Simulation wird an keine Platine etwas gesendet, mit Hardware wird die echte Firmware überschrieben."
+      ]
+    },
+    "hydraTester": {
+      "basic": [
+        "Prüfungen an den HYDRA-Platinen: Firmwareversion abfragen, sichere Selbsttests ausführen und den Bus beobachten.",
+        "Die Ansicht sagt, welche Prüfungen die echte Platine beantwortet und welche simuliert sind; lesen Sie diesen Hinweis, bevor Sie einem Ergebnis trauen."
+      ]
+    },
+    "kinematicBrainStage": {
+      "basic": [
+        "Das Bedienfeld der Achsen, die die Steuerplatine selbst antreibt: XY-Portal und Höhe, Heizbett, Werkzeugrevolver, Endschalter, Lüfter, Pumpen und Ventile.",
+        "Dieses Bedienfeld ist noch nicht mit der echten Platine verbunden: Eingaben ändern nur die hier angezeigten Werte. Das Einschalten der Heizung fragt dennoch zuerst nach."
+      ]
+    },
+    "flasher": {
+      "basic": [
+        "Aktualisiert die Firmware des URTC-Werkzeugkopfs und seiner Erweiterungsplatine, die über die Steuerplatine ihres Roboters erreicht werden.",
+        "In der Simulation wird an keine Platine etwas gesendet. Wählen Sie den Roboter und lesen Sie das Ziel, bevor Sie bestätigen."
+      ]
+    },
+    "tester": {
+      "basic": [
+        "Diagnose des URTC-Werkzeugkopfs eines Roboters: Leuchten und Anzeige, Speicher, Telemetrie des montierten Werkzeugs, ein sicherer Selbsttest und der Busmonitor.",
+        "Die sicheren Prüfungen betreiben nie ein Werkzeug mit nennenswerter Leistung. Die Ansicht sagt, welche Ergebnisse simuliert sind."
+      ]
+    },
+    "ecosystemServices": {
+      "basic": [
+        "Die Projekte, die der Server neben sich findet, mit einer Live-Prüfung derer, die einen Port angeben, und Kennzahlen des Rechners, auf dem der Server läuft.",
+        "Ein Administrator kann bei einem Dienst, der das vorsieht, Tasten zum Starten, Stoppen und Neustarten erhalten; Stoppen hält ihn sofort auf dem Serverrechner an."
+      ]
+    },
+    "ecosystemMap": {
+      "basic": [
+        "Eine Kachel je Projekt, nach Familien gruppiert und nach Zustand eingefärbt: läuft, Fehler, aus oder unbekannt, mit Summen und Suchfeld.",
+        "Die Ansicht ist nur lesend und aktualisiert sich selbst. Sie zeigt auch, woran jedes Projekt erprobt wurde, laut dem mit diesem Programm gelieferten Verzeichnis."
+      ]
+    },
+    "ecosystemHealth": {
+      "basic": [
+        "Eine Karte je Dienst: Zustand und Grund, die gemeldete Version gegenüber der erwarteten und wie lange die letzte Antwort her ist.",
+        "Sie bleibt leer, bis ein Administrator den Zustandsbericht in den Servereinstellungen einschaltet. Es wird nur gelesen."
+      ]
+    },
+    "ecosystemPlanning": {
+      "basic": [
+        "Ansichten und Probeläufe zur Planung: einen Plan ohne Ausführung prüfen, das Ende wartender Aufträge schätzen, die Restlebensdauer eines Teils schätzen und einen Aktualisierungsplan lesen.",
+        "Nichts auf dieser Seite bewegt einen Roboter, reiht einen Auftrag ein oder installiert eine Version. Ein abgeschalteter Dienst wird als aus angezeigt."
+      ]
+    },
+    "ecosystemTelemetry": {
+      "basic": [
+        "Abfrage der Messwerte, die der Datendienst speichert, als Liste von Punkten oder als Zusammenfassung über einen Zeitraum.",
+        "Für eine Zusammenfassung geben Sie Art, Feld, Beginn und Ende an. Die Daten werden über den Server abgefragt und nur gelesen."
+      ]
+    },
+    "aiFamilyStatus": {
+      "basic": [
+        "Der Zustand der Dienste für künstliche Intelligenz in zwei Familien: Sehen und Kognition. Ein zweiter Reiter zeigt ihr Dashboard.",
+        "Ein hier aufgeführter Dienst kann erst geplant oder abgeschaltet sein; sein Zustand sagt, was zutrifft."
+      ]
+    },
+    "adminClients": {
+      "basic": [
+        "Wer gerade mit dem Server verbunden ist und die letzten An- und Abmeldungen, die er gesehen hat. Nur für Administratoren.",
+        "Die Ansicht ist nur lesend und enthält weder Passwörter noch Zugangsschlüssel. Ein älterer Server bietet den Verlauf möglicherweise nicht an."
+      ]
+    },
+    "adminLogs": {
+      "basic": [
+        "Die letzten Zeilen des Serverprotokolls mit Pausentaste; ein zweiter Reiter zeigt das Prüfprotokoll der wichtigen Änderungen. Nur für Administratoren.",
+        "Jede Zeile des Prüfprotokolls ist mit der vorherigen verkettet, sodass die Ansicht prüfen kann, ob eine Zeile geändert oder entfernt wurde."
+      ]
+    },
+    "adminSafety": {
+      "basic": [
+        "Die Grenzen, die für jede App gelten: Schrittweite beim Tippbetrieb, Bereich absoluter Bewegungen, höchste Betttemperatur, Scharfschalten des Tippbetriebs und wer einen Roboter reservieren darf. Nur für Administratoren.",
+        "Die Grenzen liegen im Server, der jeden Wert erneut prüft. Die Voreinstellungen sind die vorsichtigen."
+      ]
+    },
+    "adminServer": {
+      "basic": [
+        "Einstellungen des Servers selbst, etwa der Port, an dem er lauscht, seine Sicherheitsschalter und ein Neustart; ein zweiter Reiter überwacht Prozessor, Speicher und Datenträger. Nur für Administratoren.",
+        "Ein Neustart oder Portwechsel trennt kurz alle verbundenen Apps. Führen Sie ihn aus, wenn kein Roboter arbeitet."
+      ]
+    },
+    "settings": {
+      "basic": [
+        "Die Einstellungen in vier Gruppen: eigene Vorlieben, Personen und Hinweise, Ihre Zelle (Steuerungen, Roboter, Kameras) und das System.",
+        "Prüfen Sie, welche Steuerung gewählt ist, bevor Sie etwas ändern, das zu einer Maschine gehört."
+      ]
+    },
     "overview": {
       "basic": [
         "Die Startseite zeigt die nächsten Schritte und was Aufmerksamkeit braucht, danach eine Karte für jeden Roboter mit seinen Modulen.",

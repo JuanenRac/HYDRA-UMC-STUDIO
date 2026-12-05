@@ -2996,6 +2996,108 @@
     "stop": "The STOP button, always in view"
   },
   "helpScreens": {
+    "robots": {
+      "basic": [
+        "A list of the robot models this software knows, with filters by manufacturer and number of joints and a 3D preview of the one selected.",
+        "It is for looking: choosing a model here moves nothing."
+      ]
+    },
+    "hydraFlasher": {
+      "basic": [
+        "Update the firmware of the HYDRA boards, the Kinematic Brain and the Robot Controller Boards, from here. A log shows each step.",
+        "Check the transport in Configuration first: in simulation nothing is sent to any board, in hardware the real firmware is overwritten."
+      ]
+    },
+    "hydraTester": {
+      "basic": [
+        "Run checks on the HYDRA boards: ask for the firmware version, run safe self-tests and watch the bus.",
+        "The screen says which checks are answered by the real board and which are simulated; read that note before trusting a result."
+      ]
+    },
+    "kinematicBrainStage": {
+      "basic": [
+        "The panel of the stage that the controller board drives itself: XY gantry and height, heated bed, tool revolver, endstops, fans, pumps and valves.",
+        "This panel is not linked to the real board yet: what you press changes only the values shown here. Switching the heater on still asks first."
+      ]
+    },
+    "flasher": {
+      "basic": [
+        "Update the firmware of the URTC tool head and its expansion board, which are reached through the controller board of their robot.",
+        "In simulation nothing is sent to any board. Choose the robot and read the target before you confirm."
+      ]
+    },
+    "tester": {
+      "basic": [
+        "Run diagnostics on the URTC tool head of a robot: lights and display, memory, telemetry of the fitted tool, a safe self-test and the bus monitor.",
+        "The safe checks never drive a tool at meaningful power. The screen says which results are simulated."
+      ]
+    },
+    "ecosystemServices": {
+      "basic": [
+        "The projects the server finds next to it, with a live check of those that declare a port, and figures of the computer the server runs on.",
+        "An administrator may get start, stop and restart buttons on a service that declares them; stopping one stops it on the server computer at once."
+      ]
+    },
+    "ecosystemMap": {
+      "basic": [
+        "One tile for each project, grouped by family and coloured by its state: up, in error, down or unknown, with totals and a search box.",
+        "It is read only and refreshes by itself. It also shows what each project has been tried on, according to the record shipped with this program."
+      ]
+    },
+    "ecosystemHealth": {
+      "basic": [
+        "One card for each service: its state and why, the version it reports against the one expected, and how long ago it last answered.",
+        "It stays empty until an administrator turns the health report on in the server settings. It only reads."
+      ]
+    },
+    "ecosystemPlanning": {
+      "basic": [
+        "Views and dry runs for planning: try a plan without executing it, estimate when queued jobs would end, estimate the remaining life of a part and read an update plan.",
+        "Nothing on this screen moves a robot, queues a job or installs a version. A service that is switched off is shown as off."
+      ]
+    },
+    "ecosystemTelemetry": {
+      "basic": [
+        "Query the history of measurements kept by the data service, as a list of points or as a summary over a period of time.",
+        "For a summary give the kind, the field, the start and the end. The data is asked through the server and is only read."
+      ]
+    },
+    "aiFamilyStatus": {
+      "basic": [
+        "The state of the artificial intelligence services, in two families: vision and cognition. A second tab shows their dashboard.",
+        "A service listed here may be planned or switched off; its state says which."
+      ]
+    },
+    "adminClients": {
+      "basic": [
+        "Who is connected to the server now and the latest sign-ins and sign-outs it has seen. Only for administrators.",
+        "It is read only and holds no password or token. An older server may not offer the history."
+      ]
+    },
+    "adminLogs": {
+      "basic": [
+        "The latest lines of the log of the server, with a pause button; a second tab shows the audit record of the changes that matter. Only for administrators.",
+        "Each line of the audit record is chained to the one before it, so the screen can check whether a line was changed or removed."
+      ]
+    },
+    "adminSafety": {
+      "basic": [
+        "The limits that every app is held to: size of a jog step, range of absolute moves, hottest bed temperature, arming of the jog and who may reserve a robot. Only for administrators.",
+        "The limits live in the server, which checks every value again. The defaults are the prudent ones."
+      ]
+    },
+    "adminServer": {
+      "basic": [
+        "Settings of the server itself, such as the port it listens on, its security switches and a restart; a second tab watches processor, memory and disk. Only for administrators.",
+        "A restart or a change of port cuts every connected app for a moment. Do it when no robot is working."
+      ]
+    },
+    "settings": {
+      "basic": [
+        "The settings in four groups: your own preferences, people and notices, your cell (controllers, robots, cameras) and the system.",
+        "Look at which controller is selected before you change anything that belongs to a machine."
+      ]
+    },
     "overview": {
       "basic": [
         "The start screen shows the next steps and what needs attention, then one card for each robot with its modules.",

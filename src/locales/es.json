@@ -2996,6 +2996,108 @@
     "stop": "El botón de PARO, siempre a la vista"
   },
   "helpScreens": {
+    "robots": {
+      "basic": [
+        "La lista de los modelos de robot que conoce este programa, con filtros por fabricante y número de articulaciones y una vista 3D del elegido.",
+        "Es para mirar: elegir un modelo aquí no mueve nada."
+      ]
+    },
+    "hydraFlasher": {
+      "basic": [
+        "Actualiza desde aquí el firmware de las placas HYDRA, el cerebro cinemático y las placas controladoras de robot. Un registro muestra cada paso.",
+        "Mira antes el transporte en Configuración: en simulación no se envía nada a ninguna placa, en hardware se sobrescribe el firmware real."
+      ]
+    },
+    "hydraTester": {
+      "basic": [
+        "Hace comprobaciones en las placas HYDRA: pedir la versión del firmware, ejecutar autopruebas seguras y observar el bus.",
+        "La pantalla dice qué comprobaciones responde la placa real y cuáles son simuladas; lee ese aviso antes de fiarte de un resultado."
+      ]
+    },
+    "kinematicBrainStage": {
+      "basic": [
+        "El panel de la mesa que mueve la propia placa de control: pórtico XY y altura, cama caliente, revólver de herramientas, finales de carrera, ventiladores, bombas y válvulas.",
+        "Este panel aún no está unido a la placa real: lo que pulses solo cambia los valores que se ven aquí. Encender el calentador sigue pidiendo confirmación."
+      ]
+    },
+    "flasher": {
+      "basic": [
+        "Actualiza el firmware del cabezal URTC y de su placa de expansión, a los que se llega a través de la placa controladora de su robot.",
+        "En simulación no se envía nada a ninguna placa. Elige el robot y lee el destino antes de confirmar."
+      ]
+    },
+    "tester": {
+      "basic": [
+        "Diagnostica el cabezal URTC de un robot: luces y pantalla, memoria, telemetría de la herramienta montada, una autoprueba segura y el monitor del bus.",
+        "Las comprobaciones seguras nunca accionan una herramienta con potencia apreciable. La pantalla dice qué resultados son simulados."
+      ]
+    },
+    "ecosystemServices": {
+      "basic": [
+        "Los proyectos que el servidor encuentra a su lado, con una comprobación en vivo de los que declaran un puerto, y las cifras del equipo donde corre el servidor.",
+        "Un administrador puede tener botones de arrancar, parar y reiniciar en un servicio que los declare; pararlo lo detiene en el acto en el equipo del servidor."
+      ]
+    },
+    "ecosystemMap": {
+      "basic": [
+        "Una ficha por proyecto, agrupadas por familia y coloreadas según su estado: en marcha, con error, caído o desconocido, con totales y un buscador.",
+        "Es de solo lectura y se actualiza sola. También muestra en qué se ha probado cada proyecto, según el registro que acompaña a este programa."
+      ]
+    },
+    "ecosystemHealth": {
+      "basic": [
+        "Una tarjeta por servicio: su estado y el motivo, la versión que declara frente a la esperada y cuánto hace que respondió por última vez.",
+        "Queda vacía hasta que un administrador activa el informe de salud en las opciones del servidor. Solo lee."
+      ]
+    },
+    "ecosystemPlanning": {
+      "basic": [
+        "Vistas y ensayos para planificar: probar un plan sin ejecutarlo, estimar cuándo acabarían los trabajos en cola, estimar la vida útil que queda a una pieza y leer un plan de actualización.",
+        "Nada de esta pantalla mueve un robot, encola un trabajo ni instala una versión. Un servicio apagado se muestra como apagado."
+      ]
+    },
+    "ecosystemTelemetry": {
+      "basic": [
+        "Consulta el historial de medidas que guarda el servicio de datos, como lista de puntos o como resumen de un periodo.",
+        "Para un resumen indica el tipo, el campo, el inicio y el fin. Los datos se piden a través del servidor y solo se leen."
+      ]
+    },
+    "aiFamilyStatus": {
+      "basic": [
+        "El estado de los servicios de inteligencia artificial, en dos familias: visión y cognición. Una segunda pestaña muestra su panel.",
+        "Un servicio de la lista puede estar solo previsto o apagado; su estado dice cuál."
+      ]
+    },
+    "adminClients": {
+      "basic": [
+        "Quién está conectado ahora al servidor y las últimas entradas y salidas de sesión que ha visto. Solo para administradores.",
+        "Es de solo lectura y no guarda contraseñas ni credenciales. Un servidor antiguo puede no ofrecer el historial."
+      ]
+    },
+    "adminLogs": {
+      "basic": [
+        "Las últimas líneas del registro del servidor, con un botón de pausa; una segunda pestaña muestra la auditoría de los cambios importantes. Solo para administradores.",
+        "Cada línea de la auditoría va encadenada a la anterior, así que la pantalla puede comprobar si se cambió o quitó alguna."
+      ]
+    },
+    "adminSafety": {
+      "basic": [
+        "Los límites que cumplen todas las aplicaciones: tamaño del paso de jog, recorrido de los movimientos absolutos, temperatura máxima de la cama, armado del jog y quién puede reservar un robot. Solo para administradores.",
+        "Los límites viven en el servidor, que vuelve a comprobar cada valor. Los valores de fábrica son los prudentes."
+      ]
+    },
+    "adminServer": {
+      "basic": [
+        "Ajustes del propio servidor, como el puerto en el que escucha, sus interruptores de seguridad y un reinicio; una segunda pestaña vigila procesador, memoria y disco. Solo para administradores.",
+        "Un reinicio o un cambio de puerto corta un momento todas las aplicaciones conectadas. Hazlo cuando ningún robot esté trabajando."
+      ]
+    },
+    "settings": {
+      "basic": [
+        "Los ajustes en cuatro grupos: tus preferencias, personas y avisos, tu célula (controladoras, robots, cámaras) y el sistema.",
+        "Mira qué controladora está elegida antes de cambiar algo que pertenece a una máquina."
+      ]
+    },
     "overview": {
       "basic": [
         "La pantalla de inicio muestra los siguientes pasos y lo que requiere atención, y después una tarjeta por cada robot con sus módulos.",

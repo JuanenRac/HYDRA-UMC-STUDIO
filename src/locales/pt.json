@@ -2996,6 +2996,108 @@
     "stop": "O botão de PARAGEM, sempre à vista"
   },
   "helpScreens": {
+    "robots": {
+      "basic": [
+        "A lista dos modelos de robô que este programa conhece, com filtros por fabricante e número de articulações e uma pré-visualização 3D do modelo escolhido.",
+        "Serve para consultar: escolher um modelo aqui não move nada."
+      ]
+    },
+    "hydraFlasher": {
+      "basic": [
+        "Atualize aqui o firmware das placas HYDRA, o cérebro cinemático e as placas controladoras de robô. Um registo mostra cada passo.",
+        "Verifique primeiro o transporte na configuração: em simulação nada é enviado para as placas, em hardware o firmware real é substituído."
+      ]
+    },
+    "hydraTester": {
+      "basic": [
+        "Faz verificações nas placas HYDRA: pedir a versão do firmware, executar autotestes seguros e observar o barramento.",
+        "O ecrã diz que verificações são respondidas pela placa real e quais são simuladas; leia essa nota antes de confiar num resultado."
+      ]
+    },
+    "kinematicBrainStage": {
+      "basic": [
+        "O painel da mesa movida pela própria placa de controlo: pórtico XY e altura, base aquecida, revólver de ferramentas, fins de curso, ventoinhas, bombas e válvulas.",
+        "Este painel ainda não está ligado à placa real: o que premir só altera os valores mostrados aqui. Ligar o aquecedor continua a pedir confirmação."
+      ]
+    },
+    "flasher": {
+      "basic": [
+        "Atualize o firmware da cabeça de ferramenta URTC e da sua placa de expansão, alcançadas através da placa controladora do respetivo robô.",
+        "Em simulação nada é enviado para as placas. Escolha o robô e leia o destino antes de confirmar."
+      ]
+    },
+    "tester": {
+      "basic": [
+        "Diagnostique a cabeça de ferramenta URTC de um robô: luzes e visor, memória, telemetria da ferramenta montada, um autoteste seguro e o monitor do barramento.",
+        "As verificações seguras nunca acionam uma ferramenta com potência significativa. O ecrã diz que resultados são simulados."
+      ]
+    },
+    "ecosystemServices": {
+      "basic": [
+        "Os projetos que o servidor encontra ao seu lado, com uma verificação em direto dos que declaram uma porta, e os valores do computador onde o servidor corre.",
+        "Um administrador pode ter botões de iniciar, parar e reiniciar num serviço que os declare; parar interrompe-o de imediato no computador do servidor."
+      ]
+    },
+    "ecosystemMap": {
+      "basic": [
+        "Um mosaico por projeto, agrupados por família e coloridos pelo estado: ativo, com erro, parado ou desconhecido, com totais e uma caixa de pesquisa.",
+        "É só de leitura e atualiza-se sozinha. Mostra também em que foi experimentado cada projeto, segundo o registo que acompanha este programa."
+      ]
+    },
+    "ecosystemHealth": {
+      "basic": [
+        "Um cartão por serviço: o estado e o motivo, a versão que declara face à esperada e há quanto tempo respondeu pela última vez.",
+        "Fica vazio até um administrador ativar o relatório de saúde nas definições do servidor. Apenas lê."
+      ]
+    },
+    "ecosystemPlanning": {
+      "basic": [
+        "Vistas e ensaios para planear: experimentar um plano sem o executar, estimar quando terminariam os trabalhos em fila, estimar a vida útil restante de uma peça e ler um plano de atualização.",
+        "Nada neste ecrã move um robô, põe um trabalho em fila ou instala uma versão. Um serviço desligado é mostrado como desligado."
+      ]
+    },
+    "ecosystemTelemetry": {
+      "basic": [
+        "Consulte o histórico de medições guardado pelo serviço de dados, como lista de pontos ou como resumo de um período.",
+        "Para um resumo indique o tipo, o campo, o início e o fim. Os dados são pedidos através do servidor e apenas lidos."
+      ]
+    },
+    "aiFamilyStatus": {
+      "basic": [
+        "O estado dos serviços de inteligência artificial, em duas famílias: visão e cognição. Um segundo separador mostra o respetivo painel.",
+        "Um serviço da lista pode estar apenas previsto ou desligado; o estado diz qual."
+      ]
+    },
+    "adminClients": {
+      "basic": [
+        "Quem está ligado agora ao servidor e as últimas entradas e saídas de sessão que registou. Só para administradores.",
+        "É só de leitura e não guarda palavras-passe nem tokens. Um servidor antigo pode não disponibilizar o histórico."
+      ]
+    },
+    "adminLogs": {
+      "basic": [
+        "As últimas linhas do registo do servidor, com um botão de pausa; um segundo separador mostra o registo de auditoria das alterações importantes. Só para administradores.",
+        "Cada linha da auditoria está encadeada à anterior, pelo que o ecrã pode verificar se alguma foi alterada ou removida."
+      ]
+    },
+    "adminSafety": {
+      "basic": [
+        "Os limites a que todas as aplicações estão sujeitas: tamanho do passo de jog, gama dos movimentos absolutos, temperatura máxima da base, armamento do jog e quem pode reservar um robô. Só para administradores.",
+        "Os limites residem no servidor, que volta a verificar cada valor. Os valores predefinidos são os prudentes."
+      ]
+    },
+    "adminServer": {
+      "basic": [
+        "Definições do próprio servidor, como a porta em que escuta, os seus interruptores de segurança e um reinício; um segundo separador vigia processador, memória e disco. Só para administradores.",
+        "Um reinício ou uma mudança de porta desliga por momentos todas as aplicações. Faça-o quando nenhum robô estiver a trabalhar."
+      ]
+    },
+    "settings": {
+      "basic": [
+        "As definições em quatro grupos: as suas preferências, pessoas e avisos, a sua célula (controladores, robôs, câmaras) e o sistema.",
+        "Veja que controlador está selecionado antes de alterar algo que pertence a uma máquina."
+      ]
+    },
     "overview": {
       "basic": [
         "O ecrã inicial mostra os próximos passos e o que precisa de atenção, e depois um cartão para cada robô com os seus módulos.",

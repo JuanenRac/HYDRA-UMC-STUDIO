@@ -18,6 +18,7 @@ const readOf = (language: string): ReadParagraphs => { const data = catalogue(la
 
 const english = catalogue('en').helpScreens;
 const MODULES = ['pickandplace', 'cnc', 'laser', 'xytable', 'atctools', 'rack', 'vacuumtable', 'heatedbed'];
+const REST = ['robots', 'hydraFlasher', 'hydraTester', 'kinematicBrainStage', 'flasher', 'tester', 'ecosystemServices', 'ecosystemMap', 'ecosystemHealth', 'ecosystemPlanning', 'ecosystemTelemetry', 'aiFamilyStatus', 'adminClients', 'adminLogs', 'adminSafety', 'adminServer', 'settings'];
 
 describe('the text of the chapters that have their own', () => {
   it('belongs to chapters of screens that exist and to the four levels', () => {
@@ -56,7 +57,7 @@ describe('the text of the chapters that have their own', () => {
       const read = readOf(language);
       expect(levelsOf(read, chapterById('robot')!), language).toEqual(['basic', 'medium', 'advanced']);
       expect(levelsOf(read, chapterById('cameras')!), language).toEqual(['basic', 'medium']);
-      for (const id of ['overview', 'cameraMedia', ...MODULES]) expect(levelsOf(read, chapterById(id)!), `${language} ${id}`).toEqual(['basic']);
+      for (const id of ['overview', 'cameraMedia', ...MODULES, ...REST]) expect(levelsOf(read, chapterById(id)!), `${language} ${id}`).toEqual(['basic']);
     }
   });
 
@@ -67,10 +68,11 @@ describe('the text of the chapters that have their own', () => {
     for (const id of MODULES) expect(english[id]!.basic!.at(-1), id).toContain('Not Assigned');
   });
 
-  it('leaves the screens that have none of their own on the text of their Help tab', () => {
+  it('gives every screen of the menu a text of its own, so that none still shows the one of the Help tab it shared', () => {
     const read = readOf('en');
-    const without = CHAPTERS.filter((chapter) => chapter.kind === 'screen' && !(chapter.id in english));
-    expect(without.length).toBeGreaterThan(10);
-    for (const chapter of without) expect(paragraphsAt(read, chapter, 'basic'), chapter.id).toEqual(read(`help.tabs.${(chapter as { tab: string }).tab}.paragraphs`));
+    for (const chapter of CHAPTERS.filter((item) => item.kind === 'screen')) {
+      expect(Object.keys(english), chapter.id).toContain(chapter.id);
+      expect(paragraphsAt(read, chapter, 'basic'), chapter.id).not.toEqual(read(`help.tabs.${(chapter as { tab: string }).tab}.paragraphs`));
+    }
   });
 });
