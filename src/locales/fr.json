@@ -2996,6 +2996,108 @@
     "stop": "Le bouton ARRÊT, toujours visible"
   },
   "helpScreens": {
+    "robots": {
+      "basic": [
+        "La liste des modèles de robot connus de ce logiciel, avec des filtres par fabricant et nombre d’articulations et un aperçu 3D du modèle choisi.",
+        "Elle sert à consulter : choisir un modèle ici ne déplace rien."
+      ]
+    },
+    "hydraFlasher": {
+      "basic": [
+        "Mettez à jour ici le micrologiciel des cartes HYDRA, le cerveau cinématique et les cartes de commande des robots. Un journal montre chaque étape.",
+        "Vérifiez d’abord le transport dans la configuration : en simulation rien n’est envoyé aux cartes, en mode matériel le micrologiciel réel est écrasé."
+      ]
+    },
+    "hydraTester": {
+      "basic": [
+        "Effectuez des contrôles sur les cartes HYDRA : demander la version du micrologiciel, lancer des autotests sûrs et observer le bus.",
+        "L’écran indique quels contrôles reçoivent la réponse de la carte réelle et lesquels sont simulés ; lisez cette note avant de vous fier à un résultat."
+      ]
+    },
+    "kinematicBrainStage": {
+      "basic": [
+        "Le panneau de la platine pilotée par la carte de commande elle-même : portique XY et hauteur, lit chauffant, barillet d’outils, fins de course, ventilateurs, pompes et vannes.",
+        "Ce panneau n’est pas encore relié à la carte réelle : vos actions ne modifient que les valeurs affichées ici. L’allumage du chauffage demande tout de même confirmation."
+      ]
+    },
+    "flasher": {
+      "basic": [
+        "Mettez à jour le micrologiciel de la tête d’outil URTC et de sa carte d’extension, atteintes par la carte de commande de leur robot.",
+        "En simulation rien n’est envoyé aux cartes. Choisissez le robot et lisez la cible avant de confirmer."
+      ]
+    },
+    "tester": {
+      "basic": [
+        "Diagnostiquez la tête d’outil URTC d’un robot : voyants et écran, mémoire, télémétrie de l’outil monté, autotest sûr et moniteur du bus.",
+        "Les contrôles sûrs n’actionnent jamais un outil à une puissance notable. L’écran indique quels résultats sont simulés."
+      ]
+    },
+    "ecosystemServices": {
+      "basic": [
+        "Les projets que le serveur trouve à côté de lui, avec une vérification en direct de ceux qui déclarent un port, et les chiffres de la machine qui héberge le serveur.",
+        "Un administrateur peut disposer des boutons démarrer, arrêter et redémarrer sur un service qui les déclare ; l’arrêter l’interrompt aussitôt sur la machine du serveur."
+      ]
+    },
+    "ecosystemMap": {
+      "basic": [
+        "Une vignette par projet, groupées par famille et colorées selon l’état : actif, en erreur, arrêté ou inconnu, avec les totaux et une recherche.",
+        "Elle est en lecture seule et s’actualise seule. Elle montre aussi sur quoi chaque projet a été essayé, d’après le registre livré avec ce programme."
+      ]
+    },
+    "ecosystemHealth": {
+      "basic": [
+        "Une carte par service : son état et la raison, la version annoncée face à la version attendue et l’ancienneté de sa dernière réponse.",
+        "Elle reste vide tant qu’un administrateur n’a pas activé le rapport de santé dans les réglages du serveur. Elle ne fait que lire."
+      ]
+    },
+    "ecosystemPlanning": {
+      "basic": [
+        "Vues et essais à blanc pour planifier : essayer un plan sans l’exécuter, estimer la fin des travaux en file, estimer la durée de vie restante d’une pièce et lire un plan de mise à jour.",
+        "Rien sur cet écran ne déplace un robot, ne met un travail en file ni n’installe une version. Un service désactivé est signalé comme tel."
+      ]
+    },
+    "ecosystemTelemetry": {
+      "basic": [
+        "Interrogez l’historique des mesures conservé par le service de données, en liste de points ou en résumé sur une période.",
+        "Pour un résumé, indiquez le type, le champ, le début et la fin. Les données passent par le serveur et sont seulement lues."
+      ]
+    },
+    "aiFamilyStatus": {
+      "basic": [
+        "L’état des services d’intelligence artificielle, en deux familles : vision et cognition. Un second onglet montre leur tableau de bord.",
+        "Un service de la liste peut n’être que prévu ou désactivé ; son état le précise."
+      ]
+    },
+    "adminClients": {
+      "basic": [
+        "Qui est connecté au serveur en ce moment et les dernières connexions et déconnexions qu’il a vues. Réservé aux administrateurs.",
+        "En lecture seule, sans mot de passe ni jeton. Un serveur ancien peut ne pas proposer l’historique."
+      ]
+    },
+    "adminLogs": {
+      "basic": [
+        "Les dernières lignes du journal du serveur, avec un bouton de pause ; un second onglet montre le registre d’audit des changements importants. Réservé aux administrateurs.",
+        "Chaque ligne du registre d’audit est chaînée à la précédente : l’écran peut vérifier si une ligne a été modifiée ou supprimée."
+      ]
+    },
+    "adminSafety": {
+      "basic": [
+        "Les limites imposées à toutes les applications : taille du pas de jog, plage des déplacements absolus, température maximale du lit, armement du jog et qui peut réserver un robot. Réservé aux administrateurs.",
+        "Les limites sont dans le serveur, qui revérifie chaque valeur. Les valeurs par défaut sont les plus prudentes."
+      ]
+    },
+    "adminServer": {
+      "basic": [
+        "Réglages du serveur lui-même, comme le port d’écoute, ses interrupteurs de sécurité et un redémarrage ; un second onglet surveille processeur, mémoire et disque. Réservé aux administrateurs.",
+        "Un redémarrage ou un changement de port coupe un instant toutes les applications connectées. Faites-le quand aucun robot ne travaille."
+      ]
+    },
+    "settings": {
+      "basic": [
+        "Les réglages en quatre groupes : vos préférences, les personnes et les avis, votre cellule (contrôleurs, robots, caméras) et le système.",
+        "Vérifiez quel contrôleur est sélectionné avant de modifier ce qui appartient à une machine."
+      ]
+    },
     "overview": {
       "basic": [
         "L'écran d'accueil montre les prochaines étapes et ce qui demande de l'attention, puis une carte pour chaque robot avec ses modules.",

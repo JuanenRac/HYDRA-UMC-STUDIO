@@ -2996,6 +2996,108 @@
     "stop": "Il pulsante STOP, sempre in vista"
   },
   "helpScreens": {
+    "robots": {
+      "basic": [
+        "L’elenco dei modelli di robot noti a questo programma, con filtri per costruttore e numero di giunti e un’anteprima 3D di quello scelto.",
+        "Serve per consultare: scegliere un modello qui non muove nulla."
+      ]
+    },
+    "hydraFlasher": {
+      "basic": [
+        "Da qui si aggiorna il firmware delle schede HYDRA, il cervello cinematico e le schede di controllo dei robot. Un registro mostra ogni passo.",
+        "Controllate prima il trasporto nella configurazione: in simulazione non si invia nulla alle schede, con l’hardware il firmware reale viene sovrascritto."
+      ]
+    },
+    "hydraTester": {
+      "basic": [
+        "Esegue controlli sulle schede HYDRA: richiedere la versione del firmware, avviare autotest sicuri e osservare il bus.",
+        "La schermata dice quali controlli ricevono risposta dalla scheda reale e quali sono simulati; leggete la nota prima di fidarvi di un risultato."
+      ]
+    },
+    "kinematicBrainStage": {
+      "basic": [
+        "Il pannello degli assi che la scheda di controllo muove direttamente: portale XY e altezza, piano riscaldato, revolver utensili, finecorsa, ventole, pompe e valvole.",
+        "Il pannello non è ancora collegato alla scheda reale: i comandi cambiano solo i valori mostrati qui. L’accensione del riscaldatore chiede comunque conferma."
+      ]
+    },
+    "flasher": {
+      "basic": [
+        "Aggiorna il firmware della testa utensile URTC e della sua scheda di espansione, raggiunte attraverso la scheda di controllo del loro robot.",
+        "In simulazione non si invia nulla alle schede. Scegliete il robot e leggete la destinazione prima di confermare."
+      ]
+    },
+    "tester": {
+      "basic": [
+        "Diagnostica la testa utensile URTC di un robot: luci e display, memoria, telemetria dell’utensile montato, un autotest sicuro e il monitor del bus.",
+        "I controlli sicuri non azionano mai un utensile con potenza significativa. La schermata dice quali risultati sono simulati."
+      ]
+    },
+    "ecosystemServices": {
+      "basic": [
+        "I progetti che il server trova accanto a sé, con un controllo in tempo reale di quelli che dichiarano una porta, e i dati del computer su cui gira il server.",
+        "Un amministratore può avere i pulsanti di avvio, arresto e riavvio su un servizio che li dichiara; l’arresto lo ferma subito sul computer del server."
+      ]
+    },
+    "ecosystemMap": {
+      "basic": [
+        "Un riquadro per ogni progetto, raggruppati per famiglia e colorati secondo lo stato: attivo, in errore, fermo o sconosciuto, con i totali e una ricerca.",
+        "È di sola lettura e si aggiorna da sola. Mostra anche su che cosa è stato provato ogni progetto, secondo il registro fornito con questo programma."
+      ]
+    },
+    "ecosystemHealth": {
+      "basic": [
+        "Una scheda per ogni servizio: stato e motivo, versione dichiarata rispetto a quella attesa e quanto tempo fa ha risposto l’ultima volta.",
+        "Resta vuota finché un amministratore non attiva il rapporto di salute nelle impostazioni del server. Legge soltanto."
+      ]
+    },
+    "ecosystemPlanning": {
+      "basic": [
+        "Viste e prove a vuoto per pianificare: provare un piano senza eseguirlo, stimare quando finirebbero i lavori in coda, stimare la vita residua di un pezzo e leggere un piano di aggiornamento.",
+        "Nulla in questa schermata muove un robot, accoda un lavoro o installa una versione. Un servizio spento è indicato come spento."
+      ]
+    },
+    "ecosystemTelemetry": {
+      "basic": [
+        "Interroga lo storico delle misure conservato dal servizio dati, come elenco di punti o come riepilogo di un periodo.",
+        "Per un riepilogo indicate tipo, campo, inizio e fine. I dati si chiedono tramite il server e vengono solo letti."
+      ]
+    },
+    "aiFamilyStatus": {
+      "basic": [
+        "Lo stato dei servizi di intelligenza artificiale, in due famiglie: visione e cognizione. Una seconda scheda mostra il loro cruscotto.",
+        "Un servizio in elenco può essere solo previsto o spento; lo stato dice quale."
+      ]
+    },
+    "adminClients": {
+      "basic": [
+        "Chi è collegato adesso al server e gli ultimi accessi e uscite che ha registrato. Solo per amministratori.",
+        "È di sola lettura e non contiene password né token. Un server vecchio può non offrire lo storico."
+      ]
+    },
+    "adminLogs": {
+      "basic": [
+        "Le ultime righe del registro del server, con un pulsante di pausa; una seconda scheda mostra il registro di controllo delle modifiche importanti. Solo per amministratori.",
+        "Ogni riga del registro di controllo è concatenata alla precedente, perciò la schermata può verificare se una riga è stata modificata o rimossa."
+      ]
+    },
+    "adminSafety": {
+      "basic": [
+        "I limiti a cui tutte le applicazioni devono attenersi: ampiezza del passo di jog, campo dei movimenti assoluti, temperatura massima del piano, armamento del jog e chi può prenotare un robot. Solo per amministratori.",
+        "I limiti risiedono nel server, che ricontrolla ogni valore. I valori predefiniti sono quelli prudenti."
+      ]
+    },
+    "adminServer": {
+      "basic": [
+        "Impostazioni del server stesso, come la porta di ascolto, i suoi interruttori di sicurezza e il riavvio; una seconda scheda controlla processore, memoria e disco. Solo per amministratori.",
+        "Un riavvio o un cambio di porta interrompe per un momento tutte le applicazioni collegate. Fatelo quando nessun robot lavora."
+      ]
+    },
+    "settings": {
+      "basic": [
+        "Le impostazioni in quattro gruppi: le vostre preferenze, persone e avvisi, la vostra cella (controller, robot, telecamere) e il sistema.",
+        "Controllate quale controller è selezionato prima di cambiare qualcosa che appartiene a una macchina."
+      ]
+    },
     "overview": {
       "basic": [
         "La schermata iniziale mostra i prossimi passi e ciò che richiede attenzione, poi una scheda per ogni robot con i suoi moduli.",
