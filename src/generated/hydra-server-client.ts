@@ -855,6 +855,11 @@ export class HydraServerClient {
     return this.transport({ method: "GET", path: "/api/anomaly/verdicts", query: queryOf(args?.query), headers: {}, body: undefined, access: "user" }) as Promise<void>;
   }
 
+  /** POST /api/assistant/tool-turn (access: user) */
+  postAssistantToolTurn(args: { body: { text: string; locale?: string } }): Promise<{ answer: unknown; calls: ({ tool: unknown; status: "executed" | "needs_confirmation" | "refused"; reason: string; arguments?: Record<string, unknown>; result?: unknown })[]; rounds: number; stopped: "answer" | "needs_confirmation" | "round_limit" }> {
+    return this.transport({ method: "POST", path: "/api/assistant/tool-turn", query: {}, headers: {}, body: args?.body, access: "user" }) as Promise<{ answer: unknown; calls: ({ tool: unknown; status: "executed" | "needs_confirmation" | "refused"; reason: string; arguments?: Record<string, unknown>; result?: unknown })[]; rounds: number; stopped: "answer" | "needs_confirmation" | "round_limit" }>;
+  }
+
   /** GET /api/audit (access: admin) */
   getAudit(args?: { query?: { afterSeq?: string; format?: string; limit?: string; robotId?: string; type?: string; verify?: string } }): Promise<AuditReport> {
     return this.transport({ method: "GET", path: "/api/audit", query: queryOf(args?.query), headers: {}, body: undefined, access: "admin" }) as Promise<AuditReport>;
@@ -1501,6 +1506,7 @@ export const HYDRA_CLIENT_OPERATIONS: readonly string[] = [
   "postAdminUpdatesManifestCheck",
   "getAdminWatchReleaseNotice",
   "getAnomalyVerdicts",
+  "postAssistantToolTurn",
   "getAudit",
   "getBridges",
   "postBridgesByNameCmdByVerb",

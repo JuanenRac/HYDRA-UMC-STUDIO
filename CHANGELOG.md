@@ -2,6 +2,7 @@
 
 ## [Unreleased]
 
+- The server client and the recorded server answers now include the declared tool turn of a language model (a route that is off by default on the server); until the next SDK release the continuous integration fetches that SDK commit.
 - **The motion request of version 2.0 has a section in Safety limits, off by default:** the administrator turns it on (with a confirmation, because it lowers a protection), chooses the highest preset allowed (`slow` until raised), the default preset, the types the machine takes (joint, jog, home and stop ramp) and the ceiling of the speed of the tool of each preset (at most 250 mm/s, a faster preset never lower than a slower one). Only what changed is sent to `PUT /api/admin/safety-limits`; the server clips every request and refuses a value it does not understand. Eight languages. Studio does not send version 2.0 requests yet.
 - **Every chapter of the Help book for a screen of the menu has text of its own:** the start screen, the robot (basic, medium and advanced levels), the cameras (basic and medium), the recordings, the work and equipment modules, the robot catalogue, the firmware and test screens of the HYDRA and URTC boards, the kinematic stage, the ecosystem screens, the administration screens and the configuration, each with its own paragraphs instead of sharing the text of its Help tab (the module chapters say that a module shows Not Assigned until it is enabled for a robot). In the eight languages. Most chapters have only the basic level. Nothing here changes the machine.
 
