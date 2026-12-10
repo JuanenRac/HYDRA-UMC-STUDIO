@@ -82,7 +82,8 @@ export function FleetUpdatePanel({ pollMs, silenceMs, reloadMs }: FleetUpdatePan
     return () => window.clearTimeout(timer);
   }, [serverUpdated, reloadMs]);
 
-  const report = status?.report ?? null;
+  // the look at an uploaded package is shown by its own panel, and never starts a download from here
+  const report = status?.report && !(status.report.source === 'bundle' && status.report.mode === 'plan') ? status.report : null;
   const running = runActive(report);
   const canApply = prefs.selfUpdateApply && status?.applyEnabled === true && !running;
   const todo = updatable(report);

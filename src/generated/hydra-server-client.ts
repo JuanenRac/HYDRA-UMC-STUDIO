@@ -232,6 +232,9 @@ export interface FleetUpdateReport {
   /** Root helper only: the identifier of this look, empty when the helper gave none that is valid. */
   planId?: string;
   totpRequired?: boolean;
+  /** Present when the report is about an uploaded bundle and not about the releases of GitHub. */
+  source?: "bundle";
+  bundle?: { name: string; downgrade: boolean; rolledBack: unknown; detail: string };
 }
 
 export interface FleetUpdateRow {
@@ -256,6 +259,10 @@ export interface FleetUpdateRow {
   log: { at: string; text: string }[];
   /** Root helper only: the version kept to go back to. */
   previous?: string;
+  /** Uploaded bundle only: this program goes to an older version. */
+  downgrade?: boolean;
+  /** Uploaded bundle only: the lines of the CHANGELOG of the program. */
+  changes?: string[];
 }
 
 export interface FleetUpdateStatus {
@@ -567,6 +574,12 @@ export interface TotpStatus {
   recoveryLeft: number;
 }
 
+export interface UpdateBundleStatus {
+  maxBytes: number;
+  busy: boolean;
+  report: unknown;
+}
+
 export interface UpdateItem {
   name: string;
   family: unknown;
@@ -833,6 +846,21 @@ export class HydraServerClient {
   /** GET /api/admin/service-identity (access: admin) */
   getAdminServiceIdentity(): Promise<ServiceIdentityStatus> {
     return this.transport({ method: "GET", path: "/api/admin/service-identity", query: {}, headers: {}, body: undefined, access: "admin" }) as Promise<ServiceIdentityStatus>;
+  }
+
+  /** GET /api/admin/update-bundle (access: admin) */
+  getAdminUpdateBundle(): Promise<UpdateBundleStatus> {
+    return this.transport({ method: "GET", path: "/api/admin/update-bundle", query: {}, headers: {}, body: undefined, access: "admin" }) as Promise<UpdateBundleStatus>;
+  }
+
+  /** POST /api/admin/update-bundle/install (access: admin) */
+  postAdminUpdateBundleInstall(args: { body: { confirm: true; planId: string; code?: string; password?: string } }): Promise<UpdateBundleStatus> {
+    return this.transport({ method: "POST", path: "/api/admin/update-bundle/install", query: {}, headers: {}, body: args?.body, access: "admin" }) as Promise<UpdateBundleStatus>;
+  }
+
+  /** POST /api/admin/update-bundle/upload (access: admin) */
+  postAdminUpdateBundleUpload(args: { body: Uint8Array }): Promise<UpdateBundleStatus> {
+    return this.transport({ method: "POST", path: "/api/admin/update-bundle/upload", query: {}, headers: {}, body: args?.body, access: "admin", contentType: "application/octet-stream" }) as Promise<UpdateBundleStatus>;
   }
 
   /** GET /api/admin/updates (access: admin) */
@@ -1502,6 +1530,9 @@ export const HYDRA_CLIENT_OPERATIONS: readonly string[] = [
   "getAdminServerConfig",
   "putAdminServerConfig",
   "getAdminServiceIdentity",
+  "getAdminUpdateBundle",
+  "postAdminUpdateBundleInstall",
+  "postAdminUpdateBundleUpload",
   "getAdminUpdates",
   "postAdminUpdatesManifestCheck",
   "getAdminWatchReleaseNotice",

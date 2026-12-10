@@ -22,10 +22,12 @@ export const FLEET_STEPS = ['disk', 'fetching', 'backup', 'building', 'installin
 export const FLEET_ERRORS = ['low_disk', 'fetch_failed', 'tag_mismatch', 'tag_unsigned', 'checkout_failed', 'backup_failed', 'build_failed', 'installer_failed', 'version_mismatch', 'not_healthy', 'journal_errors', 'sdk_not_importable', 'interrupted', 'unexpected',
   // the root helper of the device (signed packages)
   'signature_invalid', 'bad_package', 'wrong_python', 'missing_system_package', 'needs_first_setup', 'first_install_off', 'not_installed', 'not_newer', 'deploy_failed', 'restart_failed',
-  'units_failed', 'account_failed', 'migration_failed', 'write_failed', 'download_failed', 'layout_unknown', 'no_earlier_release', 'rollback_failed'] as const;
+  'units_failed', 'account_failed', 'migration_failed', 'write_failed', 'download_failed', 'layout_unknown', 'no_earlier_release', 'rollback_failed',
+  // an uploaded package: this program was installed and then put back with the rest
+  'rolled_back_with_bundle', 'hooks_off'] as const;
 /** Why the root helper did nothing with a request (the look on screen stays, with a new identifier). */
 export const FLEET_REFUSALS = ['confirmation_needed', 'plan_old', 'plan_changed', 'totp_not_set_up', 'totp_locked', 'totp_required', 'totp_invalid'] as const;
-export const FLEET_REASONS = ['special_stack', 'no_release', 'version_unreadable', 'installed_newer', 'unit_inactive', 'repo_dirty', 'goes_with_server', 'not_asked', 'no_checkout', 'migrated_needs_packages', 'migrated_no_package', 'own_package', 'needs_newer_rustc', 'no_signed_package', 'first_install',
+export const FLEET_REASONS = ['special_stack', 'no_release', 'version_unreadable', 'installed_newer', 'unit_inactive', 'repo_dirty', 'goes_with_server', 'not_asked', 'no_checkout', 'migrated_needs_packages', 'migrated_no_package', 'own_package', 'needs_newer_rustc', 'no_signed_package', 'first_install', 'first_install_off', 'downgrade',
   // a warning on a program that is to be updated: its release tag is expected not to verify (the run still decides)
   'no_trusted_keys', 'tag_not_annotated', 'tag_not_signed'] as const;
 /** What the server needs free to build and install, in MB (the device checks the same numbers). */
@@ -36,8 +38,13 @@ export interface FleetRow {
   detail: string; error: string; elapsedS: number; freeMb: number | null; needMb: number | null; unitRestored: boolean | null; log: Array<{ at: string; text: string }>;
   /** Root helper only: the version kept to go back to. */
   previous: string | null;
+  /** Uploaded package only: this program goes to an older version, and the lines of its changelog. */
+  downgrade?: boolean;
+  changes?: string[];
 }
-export interface FleetReport { id: string; mode: 'plan' | 'run'; state: FleetState; updatedAt: string; error: string; stoppedAt: string; requireSignedTags: boolean; rootFreeMb: number | null; workspaceFreeMb: number | null; services: FleetRow[]; helper: 'root' | null; planId: string; totpRequired: boolean }
+export interface FleetReport { id: string; mode: 'plan' | 'run'; state: FleetState; updatedAt: string; error: string; stoppedAt: string; requireSignedTags: boolean; rootFreeMb: number | null; workspaceFreeMb: number | null; services: FleetRow[]; helper: 'root' | null; planId: string; totpRequired: boolean;
+  /** Present when the report is about an uploaded package (src/lib/updateBundle.ts). */
+  source?: 'bundle'; bundle?: { name: string; downgrade: boolean; rolledBack: boolean | null; detail: string } }
 export interface FleetStatus { applyEnabled: boolean; busy: boolean; report: FleetReport | null }
 
 const oneOf = <T extends string>(list: readonly T[], value: unknown, fallback: T): T => (typeof value === 'string' && (list as readonly string[]).includes(value) ? (value as T) : fallback);
@@ -54,8 +61,11 @@ export function parseFleetReport(data: unknown): FleetReport | null {
     unitRestored: typeof row.unitRestored === 'boolean' ? row.unitRestored : null,
     log: Array.isArray(row.log) ? row.log.map((l) => asObject(l)).map((l) => ({ at: String(l.at ?? ''), text: String(l.text ?? '') })).slice(-30) : [],
     previous: asText(row.previous),
+    ...(body.source === 'bundle' ? { downgrade: row.downgrade === true, changes: Array.isArray(row.changes) ? row.changes.map((c) => String(c).slice(0, 300)).slice(0, 40) : [] } : {}),
   }));
+  const bundle = asObject(body.bundle);
   return {
+    ...(body.source === 'bundle' ? { source: 'bundle' as const, bundle: { name: String(bundle.name ?? '').slice(0, 61), downgrade: bundle.downgrade === true, rolledBack: typeof bundle.rolledBack === 'boolean' ? bundle.rolledBack : null, detail: String(bundle.detail ?? '').slice(0, 200) } } : {}),
     id: String(body.id ?? ''), mode: body.mode === 'run' ? 'run' : 'plan', state: oneOf(FLEET_STATES, body.state, 'planned'), updatedAt: String(body.updatedAt ?? ''), error: String(body.error ?? ''),
     stoppedAt: String(body.stoppedAt ?? ''), requireSignedTags: body.requireSignedTags === true, rootFreeMb: whole(disk.rootFreeMb), workspaceFreeMb: whole(disk.workspaceFreeMb), services,
     helper: body.helper === 'root' ? 'root' : null, planId: String(body.planId ?? ''), totpRequired: body.helper === 'root' && body.totpRequired !== false,

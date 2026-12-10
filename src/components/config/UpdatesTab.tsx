@@ -5,7 +5,8 @@
 // =============================================================================
 // What is installed: the version of this STUDIO, the one of the server and the version each program next to the server reports.
 // Below the list, the section "HYDRA-UMC updates" (SelfUpdatePanel) looks for the newest signed release of the server, Studio and the agent of the
-// operating system through the server and, only when the person allows it, installs one or puts the earlier one back.
+// operating system through the server and, only when the person allows it, installs one or puts the earlier one back. BundleUpdatePanel does the same
+// from a signed file uploaded here, for a device that updates without GitHub.
 import { useCallback, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { RefreshCw, DownloadCloud } from 'lucide-react';
@@ -13,6 +14,7 @@ import studioPackage from '../../../package.json';
 import { failureKey, panelCall, type PanelFailure } from '../../lib/panelApi';
 import { SelfUpdatePanel } from './SelfUpdatePanel';
 import { FleetUpdatePanel } from './FleetUpdatePanel';
+import { BundleUpdatePanel } from './BundleUpdatePanel';
 import { UpdateSwitchesCard } from './UpdateSwitchesCard';
 import { parseInstalled, parseServerInfo, uptimeText, versionedCount, type InstalledProject, type ServerInfo } from '../../lib/updatesView';
 
@@ -85,6 +87,8 @@ export function UpdatesTab() {
       <SelfUpdatePanel key={`self-${generation}`} />
 
       <FleetUpdatePanel key={`fleet-${generation}`} />
+
+      <BundleUpdatePanel key={`bundle-${generation}`} />
 
       <p data-testid="updates-no-source" className="text-[10px] text-slate-500 leading-relaxed border border-slate-800 rounded-xl p-4">{t('updates.no_source')}</p>
     </div>

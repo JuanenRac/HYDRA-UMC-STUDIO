@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- **Update the device from a file, without GitHub, in Configuration > Updates:** an administrator chooses a package signed by the project, the device checks it and the panel shows each program with the version installed, the version in the file and what changes. Nothing is installed until Install is pressed and confirmed; an older version says so and asks for the password again. If a service does not come up healthy, the device goes back by itself and the panel says so. Needs the upload switched on in the server. In the eight languages. Tested against a simulated server.
+
 - The help of the switch that makes a global stop hold the robots says that the server now ships it on (eight languages).
 - The server client and the recorded server answers now include the declared tool turn of a language model (a route that is off by default on the server); until the next SDK release the continuous integration fetches that SDK commit.
 - **The motion request of version 2.0 has a section in Safety limits, off by default:** the administrator turns it on (with a confirmation, because it lowers a protection), chooses the highest preset allowed (`slow` until raised), the default preset, the types the machine takes (joint, jog, home and stop ramp) and the ceiling of the speed of the tool of each preset (at most 250 mm/s, a faster preset never lower than a slower one). Only what changed is sent to `PUT /api/admin/safety-limits`; the server clips every request and refuses a value it does not understand. Eight languages. Studio does not send version 2.0 requests yet.
