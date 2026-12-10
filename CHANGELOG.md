@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- **The SDK is pinned to its release 0.8.0.0:** every reference to HYDRA-UMC-SDK in this repository (dependency and workflows) names that tag.
+
 - **Update the device from a file, without GitHub, in Configuration > Updates:** an administrator chooses a package signed by the project, the device checks it and the panel shows each program with the version installed, the version in the file and what changes. Nothing is installed until Install is pressed and confirmed; an older version says so and asks for the password again. If a service does not come up healthy, the device goes back by itself and the panel says so. Needs the upload switched on in the server. In the eight languages. Tested against a simulated server.
 
 - The help of the switch that makes a global stop hold the robots says that the server now ships it on (eight languages).
