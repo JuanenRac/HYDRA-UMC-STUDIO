@@ -1331,7 +1331,7 @@
     "admin_security_stop_label": "Anunciar uma paragem global na ponte MQTT (SAFE_STOP retido)",
     "admin_security_stop_help": "Desativado por predefinição. Requer a ponte MQTT ativa. O estado mantém-se até um administrador o libertar.",
     "admin_security_latch_label": "Enquanto a paragem global estiver ativa, recusar qualquer comando que mova um robô",
-    "admin_security_latch_help": "Parar e desativar continuam a funcionar. Só um administrador pode libertar a paragem. Desativado por predefinição: a paragem global não retém então os comandos do servidor.",
+    "admin_security_latch_help": "Parar e desativar continuam a funcionar. Só um administrador pode libertar a paragem. Ativado por predefinição. Desativado, a paragem global não retém os comandos do servidor.",
     "admin_security_stop_save": "Guardar anúncio de paragem",
     "admin_security_stopsign_title": "Assinar a libertação da paragem global",
     "admin_security_stopsign_help": "Só as pontes com a mesma chave terminam a sua paragem, e apenas com uma libertação assinada. Entregue a chave às pontes antes de ativar. A chave é só de escrita: não volta a ser mostrada.",

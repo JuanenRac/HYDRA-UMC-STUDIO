@@ -1331,7 +1331,7 @@
     "admin_security_stop_label": "MQTT ブリッジでグローバル停止を通知する(保持された SAFE_STOP)",
     "admin_security_stop_help": "既定ではオフ。MQTT ブリッジがオンである必要があります。管理者が解除するまで状態は保持されます。",
     "admin_security_latch_label": "グローバル停止中は、ロボットを動かすすべてのコマンドを拒否する",
-    "admin_security_latch_help": "停止と無効化は引き続き使えます。停止を解除できるのは管理者だけです。既定ではオフで、その場合グローバル停止はサーバーのコマンドを止めません。",
+    "admin_security_latch_help": "停止と無効化は引き続き使えます。停止を解除できるのは管理者だけです。既定ではオンです。オフにすると、グローバル停止はサーバーのコマンドを止めません。",
     "admin_security_stop_save": "停止通知を保存",
     "admin_security_stopsign_title": "全体停止の解除に署名する",
     "admin_security_stopsign_help": "同じ鍵を持つブリッジだけが、署名付きの解除でのみ停止を終えます。有効にする前にブリッジへ鍵を渡してください。鍵は書き込み専用で、二度と表示されません。",

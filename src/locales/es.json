@@ -1331,7 +1331,7 @@
     "admin_security_stop_label": "Anunciar una parada global en el puente MQTT (SAFE_STOP retenido)",
     "admin_security_stop_help": "Desactivado por defecto. Requiere el puente MQTT activo. El estado permanece hasta que un administrador lo libere.",
     "admin_security_latch_label": "Mientras la parada global esté activa, rechazar toda orden que mueva un robot",
-    "admin_security_latch_help": "Parar y deshabilitar siguen funcionando. Solo un administrador puede liberar la parada. Desactivado por defecto: la parada global no retiene entonces las órdenes del servidor.",
+    "admin_security_latch_help": "Parar y deshabilitar siguen funcionando. Solo un administrador puede liberar la parada. Activado por defecto. Desactivado, la parada global no retiene las órdenes del servidor.",
     "admin_security_stop_save": "Guardar anuncio de parada",
     "admin_security_stopsign_title": "Firmar la liberación del paro global",
     "admin_security_stopsign_help": "Solo los puentes con la misma clave terminan su paro, y solo con una liberación firmada. Entrega la clave a los puentes antes de activarlo. La clave es de solo escritura: no se vuelve a mostrar.",

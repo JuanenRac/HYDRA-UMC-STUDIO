@@ -1331,7 +1331,7 @@
     "admin_security_stop_label": "Annoncer un arrêt global sur le pont MQTT (SAFE_STOP retenu)",
     "admin_security_stop_help": "Désactivé par défaut. Nécessite le pont MQTT actif. L'état reste jusqu'à ce qu'un administrateur le libère.",
     "admin_security_latch_label": "Tant que l'arrêt global est actif, refuser toute commande qui déplace un robot",
-    "admin_security_latch_help": "Arrêter et désactiver restent possibles. Seul un administrateur peut libérer l'arrêt. Désactivé par défaut : l'arrêt global ne retient alors pas les commandes du serveur.",
+    "admin_security_latch_help": "Arrêter et désactiver restent possibles. Seul un administrateur peut libérer l'arrêt. Activé par défaut. Désactivé, l'arrêt global ne retient pas les commandes du serveur.",
     "admin_security_stop_save": "Enregistrer l'annonce d'arrêt",
     "admin_security_stopsign_title": "Signer la levée de l'arrêt global",
     "admin_security_stopsign_help": "Seuls les ponts qui ont la même clé mettent fin à leur arrêt, et seulement sur une levée signée. Donnez la clé aux ponts avant d'activer ceci. La clé est en écriture seule : elle n'est plus jamais affichée.",

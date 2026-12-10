@@ -1331,7 +1331,7 @@
     "admin_security_stop_label": "在 MQTT 桥上通告全局停止(保留的 SAFE_STOP)",
     "admin_security_stop_help": "默认关闭。需要开启 MQTT 桥。该状态会一直保留,直到管理员解除。",
     "admin_security_latch_label": "全局停止期间,拒绝一切会让机器人动作的命令",
-    "admin_security_latch_help": "停止和禁用仍可使用。只有管理员可以解除停止。默认关闭:此时全局停止不会拦截服务器的命令。",
+    "admin_security_latch_help": "停止和禁用仍可使用。只有管理员可以解除停止。默认开启。关闭后,全局停止不会拦截服务器的命令。",
     "admin_security_stop_save": "保存停止通告",
     "admin_security_stopsign_title": "对全局停止的解除进行签名",
     "admin_security_stopsign_help": "只有持有同一密钥的桥接器才会结束停止，且仅在收到已签名的解除时。启用前请先把密钥交给桥接器。密钥只写不读：不会再次显示。",

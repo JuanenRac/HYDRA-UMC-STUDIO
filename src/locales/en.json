@@ -1331,7 +1331,7 @@
     "admin_security_stop_label": "Announce a global stop on the MQTT bridge (retained SAFE_STOP)",
     "admin_security_stop_help": "Off by default. Needs the MQTT bridge on. The state stays until an administrator releases it.",
     "admin_security_latch_label": "While the global stop is on, refuse every command that moves a robot",
-    "admin_security_latch_help": "Stop and disable still work. Only an administrator can release the stop. Off by default: the global stop then does not hold back the commands of the server.",
+    "admin_security_latch_help": "Stop and disable still work. Only an administrator can release the stop. On by default. When off, the global stop does not hold back the commands of the server.",
     "admin_security_stop_save": "Save stop announcement",
     "admin_security_stopsign_title": "Sign the release of the global stop",
     "admin_security_stopsign_help": "Only bridges that hold the same key end their stop, and only on a signed release. Give the bridges the key before turning this on. The key is written only: it is never shown again.",
