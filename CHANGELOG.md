@@ -1,5 +1,9 @@
 # Changelog
 
+## [Unreleased]
+
+- **Configuration, Updates has a section for the Android apps:** it shows the version of the phone app and of the watch app the server holds and uploads a newer signed APK (or takes an uploaded one away), with the same proof of a recent sign-in as any other update. Each phone then offers the update to the person using it. It needs a server with `appUpdates.enabled` in its configuration; without it the section says so.
+
 ## [0.8.2.8] - The panel to update the device from a signed file
 
 - **The SDK is pinned to its release 0.8.0.0:** every reference to HYDRA-UMC-SDK in this repository (dependency and workflows) names that tag.

@@ -3229,5 +3229,37 @@
         "It shows Not Assigned until you enable it for a robot in the Model and Tools settings of that robot."
       ]
     }
+  },
+  "apps": {
+    "title": "Android apps",
+    "intro": "The phone app and the watch app this server hands out, without GitHub. A phone says when there is a newer version and installs it only when the person asks; the watch gets its app through the phone.",
+    "off": "This server does not hand out apps: an administrator has to switch on appUpdates (and the maintenance routes) in the server configuration.",
+    "col_app": "App",
+    "col_version": "Version held",
+    "col_source": "Comes from",
+    "name_phone": "Phone",
+    "name_watch": "Watch",
+    "none": "None",
+    "source_upload": "Uploaded here",
+    "source_bundle": "Update file",
+    "choose": "APK file (up to {{max}} MB)",
+    "upload": "Upload the app",
+    "uploading": "Uploading...",
+    "uploaded": "The app is ready for the phones.",
+    "remove": "Take away",
+    "removed": "Taken away.",
+    "refused_app_bad_file": "The file is not a signed Android app.",
+    "refused_app_other_package": "The APK is not an app of HYDRA-UMC.",
+    "refused_app_signer_not_allowed": "The APK is signed with a certificate this server does not accept.",
+    "refused_app_signer_changed": "The APK is not signed with the same certificate as the app the server already holds.",
+    "refused_app_not_newer": "The server already holds that version or a newer one.",
+    "refused_app_too_large": "The APK is larger than the server accepts.",
+    "refused_app_low_disk": "There is not enough free disk on the device.",
+    "refused_app_missing": "The file did not arrive whole. Try again.",
+    "refused_app_failed": "The server could not keep the file.",
+    "refused_busy": "Another upload is going on.",
+    "refused_forbidden": "Only an administrator can do this.",
+    "refused_network": "The server could not be reached.",
+    "refused_refused": "The server refused the file."
   }
 }

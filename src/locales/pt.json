@@ -3229,5 +3229,37 @@
         "Mostra Não atribuído até o ativar para um robô nas definições de Modelo e ferramentas desse robô."
       ]
     }
+  },
+  "apps": {
+    "title": "Aplicações Android",
+    "intro": "A aplicação do telemóvel e a do relógio que este servidor distribui, sem o GitHub. O telemóvel avisa quando há uma versão mais recente e só a instala quando a pessoa o pede; o relógio recebe a sua através do telemóvel.",
+    "off": "Este servidor não distribui aplicações: um administrador tem de ativar appUpdates (e as rotas de manutenção) na configuração do servidor.",
+    "col_app": "Aplicação",
+    "col_version": "Versão guardada",
+    "col_source": "Origem",
+    "name_phone": "Telemóvel",
+    "name_watch": "Relógio",
+    "none": "Nenhuma",
+    "source_upload": "Carregada aqui",
+    "source_bundle": "Ficheiro de atualização",
+    "choose": "Ficheiro APK (até {{max}} MB)",
+    "upload": "Carregar a aplicação",
+    "uploading": "A carregar...",
+    "uploaded": "A aplicação está pronta para os telemóveis.",
+    "remove": "Retirar",
+    "removed": "Retirada.",
+    "refused_app_bad_file": "O ficheiro não é uma aplicação Android assinada.",
+    "refused_app_other_package": "O APK não é uma aplicação do HYDRA-UMC.",
+    "refused_app_signer_not_allowed": "O APK está assinado com um certificado que este servidor não aceita.",
+    "refused_app_signer_changed": "O APK não está assinado com o mesmo certificado da aplicação que o servidor já tem.",
+    "refused_app_not_newer": "O servidor já tem essa versão ou uma mais recente.",
+    "refused_app_too_large": "O APK é maior do que o servidor aceita.",
+    "refused_app_low_disk": "Não há espaço livre suficiente no equipamento.",
+    "refused_app_missing": "O ficheiro não chegou completo. Tente novamente.",
+    "refused_app_failed": "O servidor não conseguiu guardar o ficheiro.",
+    "refused_busy": "Há outro carregamento em curso.",
+    "refused_forbidden": "Só um administrador pode fazer isto.",
+    "refused_network": "Não foi possível contactar o servidor.",
+    "refused_refused": "O servidor recusou o ficheiro."
   }
 }

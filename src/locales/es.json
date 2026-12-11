@@ -3229,5 +3229,37 @@
         "Muestra No asignado hasta que lo habilitas para un robot en los ajustes de Modelo y Herramientas de ese robot."
       ]
     }
+  },
+  "apps": {
+    "title": "Aplicaciones Android",
+    "intro": "La aplicación del móvil y la del reloj que este servidor entrega, sin GitHub. El móvil avisa cuando hay una versión más nueva y la instala solo cuando la persona lo pide; el reloj recibe la suya a través del móvil.",
+    "off": "Este servidor no entrega aplicaciones: un administrador tiene que activar appUpdates (y las rutas de mantenimiento) en la configuración del servidor.",
+    "col_app": "Aplicación",
+    "col_version": "Versión guardada",
+    "col_source": "Procede de",
+    "name_phone": "Móvil",
+    "name_watch": "Reloj",
+    "none": "Ninguna",
+    "source_upload": "Subida aquí",
+    "source_bundle": "Fichero de actualización",
+    "choose": "Fichero APK (hasta {{max}} MB)",
+    "upload": "Subir la aplicación",
+    "uploading": "Subiendo...",
+    "uploaded": "La aplicación está lista para los móviles.",
+    "remove": "Quitar",
+    "removed": "Quitada.",
+    "refused_app_bad_file": "El fichero no es una aplicación Android firmada.",
+    "refused_app_other_package": "La APK no es una aplicación de HYDRA-UMC.",
+    "refused_app_signer_not_allowed": "La APK está firmada con un certificado que este servidor no admite.",
+    "refused_app_signer_changed": "La APK no está firmada con el mismo certificado que la aplicación que el servidor ya tiene.",
+    "refused_app_not_newer": "El servidor ya tiene esa versión o una más nueva.",
+    "refused_app_too_large": "La APK es mayor de lo que admite el servidor.",
+    "refused_app_low_disk": "No hay espacio libre suficiente en el equipo.",
+    "refused_app_missing": "El fichero no llegó entero. Inténtalo otra vez.",
+    "refused_app_failed": "El servidor no pudo guardar el fichero.",
+    "refused_busy": "Hay otra subida en marcha.",
+    "refused_forbidden": "Solo un administrador puede hacer esto.",
+    "refused_network": "No se pudo contactar con el servidor.",
+    "refused_refused": "El servidor rechazó el fichero."
   }
 }

@@ -3229,5 +3229,37 @@
         "Mostra Non assegnato finché non lo abiliti per un robot nelle impostazioni Modello e utensili di quel robot."
       ]
     }
+  },
+  "apps": {
+    "title": "App Android",
+    "intro": "L'app del telefono e quella dell'orologio che questo server distribuisce, senza GitHub. Il telefono avvisa quando c'è una versione più recente e la installa solo se la persona lo chiede; l'orologio riceve la sua tramite il telefono.",
+    "off": "Questo server non distribuisce app: un amministratore deve attivare appUpdates (e le rotte di manutenzione) nella configurazione del server.",
+    "col_app": "App",
+    "col_version": "Versione presente",
+    "col_source": "Provenienza",
+    "name_phone": "Telefono",
+    "name_watch": "Orologio",
+    "none": "Nessuna",
+    "source_upload": "Caricata qui",
+    "source_bundle": "File di aggiornamento",
+    "choose": "File APK (fino a {{max}} MB)",
+    "upload": "Carica l'app",
+    "uploading": "Caricamento in corso...",
+    "uploaded": "L'app è pronta per i telefoni.",
+    "remove": "Rimuovi",
+    "removed": "Rimossa.",
+    "refused_app_bad_file": "Il file non è un'app Android firmata.",
+    "refused_app_other_package": "L'APK non è un'app di HYDRA-UMC.",
+    "refused_app_signer_not_allowed": "L'APK è firmata con un certificato che questo server non accetta.",
+    "refused_app_signer_changed": "L'APK non è firmata con lo stesso certificato dell'app che il server ha già.",
+    "refused_app_not_newer": "Il server ha già quella versione o una più recente.",
+    "refused_app_too_large": "L'APK è più grande di quanto il server accetti.",
+    "refused_app_low_disk": "Non c'è abbastanza spazio libero sul dispositivo.",
+    "refused_app_missing": "Il file non è arrivato intero. Riprova.",
+    "refused_app_failed": "Il server non è riuscito a salvare il file.",
+    "refused_busy": "È in corso un altro caricamento.",
+    "refused_forbidden": "Solo un amministratore può farlo.",
+    "refused_network": "Impossibile raggiungere il server.",
+    "refused_refused": "Il server ha rifiutato il file."
   }
 }

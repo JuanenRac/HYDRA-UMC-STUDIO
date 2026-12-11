@@ -2,6 +2,31 @@
 
 /* eslint-disable */
 
+export interface AppUpdateAdminStatus {
+  maxBytes: number;
+  signerPinned: boolean;
+  apps: AppUpdatePackage[];
+}
+
+export interface AppUpdateList {
+  apps: AppUpdatePackage[];
+}
+
+export interface AppUpdatePackage {
+  app: "phone" | "watch";
+  packageName: string;
+  versionName: string;
+  versionCode: number;
+  size: number;
+  /** SHA-256 of the whole file, 64 lowercase hexadecimal digits. */
+  sha256: string;
+  /** SHA-256 of each signing certificate named in the signature block of the APK. */
+  signerSha256: string[];
+  /** Uploaded in Studio, or brought by an update bundle. */
+  source: "upload" | "bundle";
+  addedAt: string;
+}
+
 export interface AuditEntry {
   seq: number;
   ts: string;
@@ -239,7 +264,7 @@ export interface FleetUpdateReport {
 
 export interface FleetUpdateRow {
   name: string;
-  kind: "repo" | "svc" | "frontend";
+  kind: "repo" | "svc" | "frontend" | "app";
   repo: string;
   installed: unknown;
   latest: unknown;
@@ -718,6 +743,21 @@ export class HydraServerClient {
     return this.transport({ method: "GET", path: fillPath("/api/adapters/{adapterId}", args?.path), query: {}, headers: {}, body: undefined, access: "user" }) as Promise<void>;
   }
 
+  /** GET /api/admin/app-updates (access: admin) */
+  getAdminAppUpdates(): Promise<AppUpdateAdminStatus> {
+    return this.transport({ method: "GET", path: "/api/admin/app-updates", query: {}, headers: {}, body: undefined, access: "admin" }) as Promise<AppUpdateAdminStatus>;
+  }
+
+  /** POST /api/admin/app-updates/upload (access: admin) */
+  postAdminAppUpdatesUpload(args: { body: Uint8Array }): Promise<AppUpdateAdminStatus> {
+    return this.transport({ method: "POST", path: "/api/admin/app-updates/upload", query: {}, headers: {}, body: args?.body, access: "admin", contentType: "application/octet-stream" }) as Promise<AppUpdateAdminStatus>;
+  }
+
+  /** DELETE /api/admin/app-updates/{app} (access: admin) */
+  deleteAdminAppUpdatesByApp(args: { path: { app: "phone" | "watch" } }): Promise<AppUpdateAdminStatus> {
+    return this.transport({ method: "DELETE", path: fillPath("/api/admin/app-updates/{app}", args?.path), query: {}, headers: {}, body: undefined, access: "admin" }) as Promise<AppUpdateAdminStatus>;
+  }
+
   /** GET /api/admin/clients (access: admin) */
   getAdminClients(): Promise<Clients> {
     return this.transport({ method: "GET", path: "/api/admin/clients", query: {}, headers: {}, body: undefined, access: "admin" }) as Promise<Clients>;
@@ -881,6 +921,16 @@ export class HydraServerClient {
   /** GET /api/anomaly/verdicts (access: user) */
   getAnomalyVerdicts(args?: { query?: { verdict?: string; verify?: string } }): Promise<void> {
     return this.transport({ method: "GET", path: "/api/anomaly/verdicts", query: queryOf(args?.query), headers: {}, body: undefined, access: "user" }) as Promise<void>;
+  }
+
+  /** GET /api/app-updates (access: user) */
+  getAppUpdates(): Promise<AppUpdateList> {
+    return this.transport({ method: "GET", path: "/api/app-updates", query: {}, headers: {}, body: undefined, access: "user" }) as Promise<AppUpdateList>;
+  }
+
+  /** GET /api/app-updates/{app}/apk (access: user) */
+  getAppUpdatesByAppApk(args: { path: { app: "phone" | "watch" } }): Promise<Uint8Array> {
+    return this.transport({ method: "GET", path: fillPath("/api/app-updates/{app}/apk", args?.path), query: {}, headers: {}, body: undefined, access: "user", responseType: "binary" }) as Promise<Uint8Array>;
   }
 
   /** POST /api/assistant/tool-turn (access: user) */
@@ -1504,6 +1554,9 @@ export const HYDRA_CLIENT_OPERATIONS: readonly string[] = [
   "getWellKnownJwksJson",
   "getAdapters",
   "getAdaptersByAdapterId",
+  "getAdminAppUpdates",
+  "postAdminAppUpdatesUpload",
+  "deleteAdminAppUpdatesByApp",
   "getAdminClients",
   "getAdminDeviceTokens",
   "postAdminDeviceTokens",
@@ -1537,6 +1590,8 @@ export const HYDRA_CLIENT_OPERATIONS: readonly string[] = [
   "postAdminUpdatesManifestCheck",
   "getAdminWatchReleaseNotice",
   "getAnomalyVerdicts",
+  "getAppUpdates",
+  "getAppUpdatesByAppApk",
   "postAssistantToolTurn",
   "getAudit",
   "getBridges",

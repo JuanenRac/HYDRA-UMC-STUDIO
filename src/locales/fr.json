@@ -3229,5 +3229,37 @@
         "Il affiche Non assigné tant que vous ne l'activez pas pour un robot dans les réglages Modèle et outils de ce robot."
       ]
     }
+  },
+  "apps": {
+    "title": "Applications Android",
+    "intro": "L'application du téléphone et celle de la montre que ce serveur distribue, sans GitHub. Le téléphone signale une version plus récente et ne l'installe que si la personne le demande ; la montre reçoit la sienne par le téléphone.",
+    "off": "Ce serveur ne distribue pas d'applications : un administrateur doit activer appUpdates (et les routes de maintenance) dans la configuration du serveur.",
+    "col_app": "Application",
+    "col_version": "Version conservée",
+    "col_source": "Provenance",
+    "name_phone": "Téléphone",
+    "name_watch": "Montre",
+    "none": "Aucune",
+    "source_upload": "Envoyée ici",
+    "source_bundle": "Fichier de mise à jour",
+    "choose": "Fichier APK (jusqu'à {{max}} Mo)",
+    "upload": "Envoyer l'application",
+    "uploading": "Envoi en cours...",
+    "uploaded": "L'application est prête pour les téléphones.",
+    "remove": "Retirer",
+    "removed": "Retirée.",
+    "refused_app_bad_file": "Le fichier n'est pas une application Android signée.",
+    "refused_app_other_package": "L'APK n'est pas une application HYDRA-UMC.",
+    "refused_app_signer_not_allowed": "L'APK est signée avec un certificat que ce serveur n'accepte pas.",
+    "refused_app_signer_changed": "L'APK n'est pas signée avec le même certificat que l'application que le serveur détient déjà.",
+    "refused_app_not_newer": "Le serveur détient déjà cette version ou une plus récente.",
+    "refused_app_too_large": "L'APK dépasse la taille que le serveur accepte.",
+    "refused_app_low_disk": "Il n'y a pas assez d'espace libre sur l'appareil.",
+    "refused_app_missing": "Le fichier n'est pas arrivé en entier. Réessayez.",
+    "refused_app_failed": "Le serveur n'a pas pu conserver le fichier.",
+    "refused_busy": "Un autre envoi est en cours.",
+    "refused_forbidden": "Seul un administrateur peut le faire.",
+    "refused_network": "Le serveur est injoignable.",
+    "refused_refused": "Le serveur a refusé le fichier."
   }
 }

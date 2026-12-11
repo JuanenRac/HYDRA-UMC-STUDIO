@@ -3229,5 +3229,37 @@
         "在该机器人的“型号与工具”设置中为其启用之前，它会显示“未分配”。"
       ]
     }
+  },
+  "apps": {
+    "title": "Android 应用",
+    "intro": "本服务器不经 GitHub 分发的手机应用和手表应用。手机在有新版本时提示,只有在使用者确认后才安装;手表应用经由手机传给手表。",
+    "off": "本服务器未分发应用:需要管理员在服务器配置中启用 appUpdates(以及维护路由)。",
+    "col_app": "应用",
+    "col_version": "已保存版本",
+    "col_source": "来源",
+    "name_phone": "手机",
+    "name_watch": "手表",
+    "none": "无",
+    "source_upload": "在此上传",
+    "source_bundle": "更新文件",
+    "choose": "APK 文件(最大 {{max}} MB)",
+    "upload": "上传应用",
+    "uploading": "正在上传...",
+    "uploaded": "应用已可供手机更新。",
+    "remove": "移除",
+    "removed": "已移除。",
+    "refused_app_bad_file": "该文件不是已签名的 Android 应用。",
+    "refused_app_other_package": "该 APK 不是 HYDRA-UMC 的应用。",
+    "refused_app_signer_not_allowed": "该 APK 的签名证书不被本服务器接受。",
+    "refused_app_signer_changed": "该 APK 的签名证书与服务器已保存的应用不同。",
+    "refused_app_not_newer": "服务器已有该版本或更新的版本。",
+    "refused_app_too_large": "APK 超过服务器允许的大小。",
+    "refused_app_low_disk": "设备可用磁盘空间不足。",
+    "refused_app_missing": "文件未完整送达,请重试。",
+    "refused_app_failed": "服务器无法保存该文件。",
+    "refused_busy": "另一个上传正在进行。",
+    "refused_forbidden": "只有管理员可以执行此操作。",
+    "refused_network": "无法连接服务器。",
+    "refused_refused": "服务器拒绝了该文件。"
   }
 }

@@ -3229,5 +3229,37 @@
         "Es zeigt Nicht zugewiesen, bis du es in den Einstellungen Modell und Werkzeuge dieses Roboters für einen Roboter aktivierst."
       ]
     }
+  },
+  "apps": {
+    "title": "Android-Apps",
+    "intro": "Die Telefon-App und die Uhren-App, die dieser Server ohne GitHub ausliefert. Das Telefon meldet eine neuere Version und installiert sie nur, wenn die Person es verlangt; die Uhr erhält ihre App über das Telefon.",
+    "off": "Dieser Server liefert keine Apps aus: Ein Administrator muss appUpdates (und die Wartungsrouten) in der Serverkonfiguration einschalten.",
+    "col_app": "App",
+    "col_version": "Vorhandene Version",
+    "col_source": "Herkunft",
+    "name_phone": "Telefon",
+    "name_watch": "Uhr",
+    "none": "Keine",
+    "source_upload": "Hier hochgeladen",
+    "source_bundle": "Aktualisierungsdatei",
+    "choose": "APK-Datei (bis {{max}} MB)",
+    "upload": "App hochladen",
+    "uploading": "Wird hochgeladen...",
+    "uploaded": "Die App steht für die Telefone bereit.",
+    "remove": "Entfernen",
+    "removed": "Entfernt.",
+    "refused_app_bad_file": "Die Datei ist keine signierte Android-App.",
+    "refused_app_other_package": "Die APK ist keine App von HYDRA-UMC.",
+    "refused_app_signer_not_allowed": "Die APK ist mit einem Zertifikat signiert, das dieser Server nicht annimmt.",
+    "refused_app_signer_changed": "Die APK ist nicht mit demselben Zertifikat signiert wie die App, die der Server schon hat.",
+    "refused_app_not_newer": "Der Server hat bereits diese oder eine neuere Version.",
+    "refused_app_too_large": "Die APK ist größer, als der Server annimmt.",
+    "refused_app_low_disk": "Auf dem Gerät ist nicht genug Speicherplatz frei.",
+    "refused_app_missing": "Die Datei ist nicht vollständig angekommen. Bitte erneut versuchen.",
+    "refused_app_failed": "Der Server konnte die Datei nicht speichern.",
+    "refused_busy": "Es läuft bereits ein anderes Hochladen.",
+    "refused_forbidden": "Das kann nur ein Administrator.",
+    "refused_network": "Der Server war nicht erreichbar.",
+    "refused_refused": "Der Server hat die Datei abgelehnt."
   }
 }
