@@ -83,8 +83,10 @@ describe('the levels', () => {
 
   it('do not offer a level a chapter has no text for', () => {
     const screenChapter = CHAPTERS.find((chapter) => chapter.kind === 'screen')!;
-    expect(levelsOf(readOf('en'), screenChapter)).toEqual(['basic']);
-    expect(paragraphsAt(readOf('en'), screenChapter, 'advanced')).toBeUndefined();
+    // a chapter with the basic text only: the other levels are not offered and asking for one gives nothing
+    const onlyBasic: ReadParagraphs = (key) => (key.endsWith('.basic') ? ['Only the basic text of this chapter.'] : undefined);
+    expect(levelsOf(onlyBasic, screenChapter)).toEqual(['basic']);
+    expect(paragraphsAt(onlyBasic, screenChapter, 'advanced')).toBeUndefined();
     expect(levelsOf(() => undefined, screenChapter)).toEqual([]);
   });
 

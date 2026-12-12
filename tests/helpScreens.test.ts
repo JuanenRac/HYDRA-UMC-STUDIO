@@ -52,12 +52,59 @@ describe('the text of the chapters that have their own', () => {
     }
   });
 
-  it('gives the robot three levels, the cameras two and the others the basic one', () => {
+  it('gives every screen of the menu the four levels, in the order of the book', () => {
     for (const language of LANGUAGES) {
       const read = readOf(language);
-      expect(levelsOf(read, chapterById('robot')!), language).toEqual(['basic', 'medium', 'advanced']);
-      expect(levelsOf(read, chapterById('cameras')!), language).toEqual(['basic', 'medium']);
-      for (const id of ['overview', 'cameraMedia', ...MODULES, ...REST]) expect(levelsOf(read, chapterById(id)!), `${language} ${id}`).toEqual(['basic']);
+      for (const chapter of CHAPTERS.filter((item) => item.kind === 'screen')) expect(levelsOf(read, chapter), `${language} ${chapter.id}`).toEqual(['basic', 'medium', 'advanced', 'technical']);
+    }
+  });
+
+  it('keeps the earlier text of the robot and the cameras and adds the new levels after it', () => {
+    for (const language of LANGUAGES) {
+      const other = catalogue(language).helpScreens;
+      expect(other.robot!.medium!.length, language).toBe(3);
+      expect(other.robot!.advanced!.length, language).toBe(1);
+      expect(other.cameras!.medium!.length, language).toBe(1);
+      for (const id of ['overview', 'cameraMedia', ...MODULES, ...REST]) for (const level of ['medium', 'advanced', 'technical']) expect(other[id]![level]!.length, `${language} ${id} ${level}`).toBeGreaterThan(0);
+    }
+  });
+
+  it('says in the medium level what is on the screen, and in the technical level only routes the contract has', () => {
+    const routes = new Set([...readFileSync('src/generated/hydra-server-client.ts', 'utf8').matchAll(/\/\*\* (GET|POST|PUT|DELETE|PATCH) (\/\S+) \(access: \w+\)/g)].map((match) => `${match[1]} ${match[2]}`));
+    expect(routes.size).toBeGreaterThan(100);
+    const mentioned: string[] = [];
+    for (const language of LANGUAGES) {
+      for (const [id, levels] of Object.entries(catalogue(language).helpScreens)) {
+        for (const paragraph of levels.technical ?? []) {
+          for (const match of paragraph.matchAll(/\b(GET|POST|PUT|DELETE|PATCH)(?: and (GET|POST|PUT|DELETE|PATCH))? (\/api\/[A-Za-z0-9_<>/-]+)/g)) {
+            for (const method of [match[1], match[2]].filter((item): item is string => !!item)) {
+              const path = match[3]!.replace(/<(\w+)>/g, '{$1}');
+              expect(routes.has(`${method} ${path}`), `${language} ${id}: ${method} ${path} is not in the contract`).toBe(true);
+              if (language === 'en') mentioned.push(`${method} ${path}`);
+            }
+          }
+        }
+      }
+    }
+    // the technical text names many routes of the contract, and the same ones in every language
+    expect(new Set(mentioned).size).toBeGreaterThan(25);
+    for (const language of LANGUAGES.filter((item) => item !== 'en')) {
+      for (const [id, levels] of Object.entries(catalogue('en').helpScreens)) {
+        const names = (texts: string[]) => [...texts.join(' ').replace(/<[^>]*>/g, '<x>').matchAll(/\/api\/[A-Za-z0-9_<>/-]+/g)].map((match) => match[0]).sort();
+        expect(names(catalogue(language).helpScreens[id]!.technical ?? []), `${language} ${id}`).toEqual(names(levels.technical ?? []));
+      }
+    }
+  });
+
+  it('puts no folder, address, key or private name in the text of the levels', () => {
+    for (const language of LANGUAGES) {
+      for (const [id, levels] of Object.entries(catalogue(language).helpScreens)) {
+        for (const [level, paragraphs] of Object.entries(levels)) {
+          for (const text of paragraphs) {
+            expect(text, `${language} ${id} ${level}`).not.toMatch(/\b\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}\b|[A-Za-z]:\\|\/home\/|\/Users\/|password=|token=|secret/i);
+          }
+        }
+      }
     }
   });
 

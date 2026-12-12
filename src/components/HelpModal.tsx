@@ -7,7 +7,7 @@
 import { useTourPrefs } from '../tour/tourPrefs';
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { HelpCircle, Rocket, Bot, Route, LayoutGrid, Video, Cpu, ShieldCheck, Boxes, ListChecks, Search, BookOpen } from 'lucide-react';
+import { HelpCircle, Rocket, Bot, Route, LayoutGrid, Video, Cpu, ShieldCheck, Boxes, ListChecks, Search, BookOpen, FileSearch } from 'lucide-react';
 import { clsx, type ClassValue } from 'clsx';
 import { twMerge } from 'tailwind-merge';
 import { TOPICS, type Level } from '../assistant/knowledge';
@@ -16,6 +16,7 @@ import { setPrefs, usePrefs } from '../assistant/prefs';
 import { speechAvailable } from '../assistant/speech';
 import { getStudioPrefs, setStudioPrefs } from '../lib/studioPrefs';
 import { HelpBook } from './HelpBook';
+import { HelpDocsSearch } from './HelpDocsSearch';
 import type { BookLevel } from '../lib/helpBook';
 
 function cn(...inputs: ClassValue[]) {
@@ -25,6 +26,7 @@ function cn(...inputs: ClassValue[]) {
 const TABS = [
   { key: 'book', icon: BookOpen },
   { key: 'guides', icon: ListChecks },
+  { key: 'docs', icon: FileSearch },
   { key: 'start', icon: Rocket },
   { key: 'robots', icon: Bot },
   { key: 'trajectories', icon: Route },
@@ -56,6 +58,8 @@ export function HelpModal({ onClose, initialTab, initialTopic, initialChapter, o
   const setLevel = (item: Level | 'all') => setBookLevel(item);
   const changeBookLevel = (item: BookLevel | 'all') => { setBookLevel(item); setStudioPrefs({ helpLevel: item }); };
   const [search, setSearch] = useState('');
+  // the question the book could not answer, taken to the search of the documentation
+  const [docsQuestion, setDocsQuestion] = useState('');
   const [openGuide, setOpenGuide] = useState<string | null>(initialTopic ?? null);
   const index = Math.max(0, LOCALES.indexOf(localeOf(i18n.language)));
 
@@ -65,8 +69,8 @@ export function HelpModal({ onClose, initialTab, initialTopic, initialChapter, o
       && (!wanted || normalize(`${topic.q[index]} ${topic.a[index]} ${topic.kw[index]}`).includes(wanted)));
   }, [level, search, index]);
 
-  const heading = tab === 'book' ? t('helpBook.heading') : tab === 'guides' ? t('help.guides.heading') : t(`help.tabs.${tab}.heading`);
-  const paragraphs = tab === 'guides' || tab === 'book' ? [] : t(`help.tabs.${tab}.paragraphs`, { returnObjects: true }) as string[];
+  const heading = tab === 'book' ? t('helpBook.heading') : tab === 'guides' ? t('help.guides.heading') : tab === 'docs' ? t('helpDocs.heading') : t(`help.tabs.${tab}.heading`);
+  const paragraphs = tab === 'guides' || tab === 'book' || tab === 'docs' ? [] : t(`help.tabs.${tab}.paragraphs`, { returnObjects: true }) as string[];
 
   return (
     <div data-stop-clear className="absolute inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-6">
@@ -100,7 +104,7 @@ export function HelpModal({ onClose, initialTab, initialTopic, initialChapter, o
                 )}
               >
                 <Icon size={16} className="shrink-0" />
-                <span>{key === 'book' ? t('helpBook.label') : key === 'guides' ? t('help.guides.label') : t(`help.tabs.${key}.label`)}</span>
+                <span>{key === 'book' ? t('helpBook.label') : key === 'guides' ? t('help.guides.label') : key === 'docs' ? t('helpDocs.label') : t(`help.tabs.${key}.label`)}</span>
               </button>
             ))}
           </div>
@@ -108,7 +112,9 @@ export function HelpModal({ onClose, initialTab, initialTopic, initialChapter, o
           <div className="flex-1 p-6 overflow-y-auto custom-scrollbar bg-slate-900">
             <h3 className="text-base font-bold text-slate-100 mb-4">{heading}</h3>
             {tab === 'book' ? (
-              <HelpBook initialChapter={initialChapter} level={bookLevel} onLevel={changeBookLevel} onGo={onGo} onClose={onClose} onGuides={() => setTab('guides')} />
+              <HelpBook initialChapter={initialChapter} level={bookLevel} onLevel={changeBookLevel} onGo={onGo} onClose={onClose} onGuides={() => setTab('guides')} onDocs={(question) => { setDocsQuestion(question); setTab('docs'); }} />
+            ) : tab === 'docs' ? (
+              <HelpDocsSearch key={docsQuestion} initialQuestion={docsQuestion} />
             ) : tab === 'guides' ? (
               <div className="space-y-4">
                 <p className="text-sm text-slate-400 leading-relaxed">{t('help.guides.intro')}</p>

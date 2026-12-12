@@ -219,6 +219,38 @@ export interface DeviceTokenView {
   state: "active" | "expired" | "revoked";
 }
 
+export interface DocsAnswer {
+  question: string;
+  answerable: boolean;
+  /** Why the question is not answerable, empty when it is. */
+  reason?: string;
+  results: DocsPassage[];
+  corpus?: DocsCorpus;
+}
+
+export interface DocsCorpus {
+  /** The release the documentation bundle was built for; null for an index built from documents on the machine. */
+  release?: unknown;
+  /** Whether the bundle carried a valid signature. */
+  signed: boolean;
+  builtAtMs?: number;
+}
+
+export interface DocsPassage {
+  /** Which document, which section of it and which bytes of it (`source#index@sha256`), so that anyone holding the file can check it. */
+  citation: string;
+  /** The name of the document, with no folder. */
+  source: string;
+  heading: string;
+  /** The text of the section, cut to at most 4000 characters. */
+  text: string;
+  /** The sentence of the section that best answers the question; only when the server asked for it. */
+  answer?: string;
+  score: number;
+  /** The share of the distinct words of the question that the section holds, 0 to 1. */
+  coverage: number;
+}
+
 export interface EcosystemHealth {
   schema_version: string;
   generated_at_utc: string;
@@ -1068,6 +1100,11 @@ export class HydraServerClient {
     return this.transport({ method: "POST", path: "/api/device/login", query: {}, headers: {}, body: args?.body, access: "public" }) as Promise<LoginResult>;
   }
 
+  /** GET /api/docs/search (access: user) */
+  getDocsSearch(args: { query: { q: string; top_k?: string } }): Promise<DocsAnswer> {
+    return this.transport({ method: "GET", path: "/api/docs/search", query: queryOf(args?.query), headers: {}, body: undefined, access: "user" }) as Promise<DocsAnswer>;
+  }
+
   /** GET /api/droid-estop/settings (access: user) */
   getDroidEstopSettings(): Promise<{ enabled: boolean; running?: boolean }> {
     return this.transport({ method: "GET", path: "/api/droid-estop/settings", query: {}, headers: {}, body: undefined, access: "user" }) as Promise<{ enabled: boolean; running?: boolean }>;
@@ -1618,6 +1655,7 @@ export const HYDRA_CLIENT_OPERATIONS: readonly string[] = [
   "postConnectorHubGateSettings",
   "getDevServerStatus",
   "postDeviceLogin",
+  "getDocsSearch",
   "getDroidEstopSettings",
   "postDroidEstopSettings",
   "getEcosystemHealth",

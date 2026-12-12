@@ -25,9 +25,11 @@ type Props = {
   onClose: () => void;
   /** Opens the tab of the step-by-step guides. */
   onGuides: () => void;
+  /** Opens the search of the documentation with the words the person typed in the search box of the book. */
+  onDocs?: (question: string) => void;
 };
 
-export function HelpBook({ initialChapter, level, onLevel, onGo, onClose, onGuides }: Props) {
+export function HelpBook({ initialChapter, level, onLevel, onGo, onClose, onGuides, onDocs }: Props) {
   const { t, i18n } = useTranslation();
   const prefs = usePrefs();
   const [chapterId, setChapterId] = useState(chapterById(initialChapter ?? '')?.id ?? CHAPTERS[0].id);
@@ -75,6 +77,9 @@ export function HelpBook({ initialChapter, level, onLevel, onGo, onClose, onGuid
             className="w-full bg-slate-950 border border-slate-800 rounded-lg pl-8 pr-2 py-2 text-xs text-slate-200 outline-none focus:border-sky-400" />
         </div>
         {found.length === 0 && <p data-testid="help-book-none" className="text-xs text-slate-500 italic">{t('helpBook.none')}</p>}
+        {found.length === 0 && onDocs && search.trim() !== '' && (
+          <button type="button" data-testid="help-book-ask-docs" onClick={() => onDocs(search.trim())} className="w-full text-left px-2 py-2 text-xs font-bold text-sky-300 underline">{t('helpDocs.from_book')}</button>
+        )}
         {generalFound.length > 0 && (
           <div>
             <p className="text-[10px] font-black uppercase tracking-widest text-slate-500 pb-1">{t('helpBook.group_general')}</p>

@@ -3049,108 +3049,270 @@
       "basic": [
         "L’elenco dei modelli di robot noti a questo programma, con filtri per costruttore e numero di giunti e un’anteprima 3D di quello scelto.",
         "Serve per consultare: scegliere un modello qui non muove nulla."
+      ],
+      "medium": [
+        "Filtra l'elenco per produttore e per numero di giunti. Ogni modello ha un interruttore con Attivato o Disattivato e l'anteprima 3D di quello selezionato è disegnata con lo stesso braccio usato dai robot dal vivo."
+      ],
+      "advanced": [
+        "Un modello disattivato non viene più proposto quando scegli il modello di un robot nelle impostazioni. L'anteprima è solo un disegno: non viene mai registrata come robot e nulla di essa viene inviato al server."
+      ],
+      "technical": [
+        "I modelli attivati fanno parte delle impostazioni del server (enabledRobotModels), salvate con PUT /api/settings insieme all'ultima revisione letta (If-Match). L'anteprima viene disegnata nel tuo browser con i dati dei modelli di questo programma."
       ]
     },
     "hydraFlasher": {
       "basic": [
         "Da qui si aggiorna il firmware delle schede HYDRA, il cervello cinematico e le schede di controllo dei robot. Un registro mostra ogni passo.",
         "Controllate prima il trasporto nella configurazione: in simulazione non si invia nulla alle schede, con l’hardware il firmware reale viene sovrascritto."
+      ],
+      "medium": [
+        "Scegli la destinazione, il Cervello cinematico o una scheda controller del robot (con il suo slot robot, da A1 ad A8). Interroga la versione, scegli l'immagine da un file o scaricala dalle release e fai il flash. Un registro mostra ogni passo e l'avanzamento."
+      ],
+      "advanced": [
+        "Un robot che sta eseguendo una traiettoria va fermato prima di fare il flash del suo controller. Quando la versione installata è sconosciuta, l'immagine non viene confrontata con essa e il registro lo dice. Il flash chiede conferma; in simulazione non viene inviato alcun firmware e la versione salvata della scheda resta com'era. Su hardware reale, la cancellazione della F-RAM dopo il flash è offerta solo per il Cervello cinematico e solo se la sua ultima interrogazione di versione ha detto che bridge e server possono farlo."
+      ],
+      "technical": [
+        "Con il trasporto CAN-OTA impostato su hardware (Configurazione), la versione si legge con GET /api/hardware/canota/version e il flash è POST /api/hardware/canota/flash, che il server inoltra alla scheda tramite il suo servizio SPI locale; l'avanzamento torna tramite la connessione in tempo reale del server. La cancellazione e l'autotest della F-RAM sono POST /api/hardware/fram/erase e POST /api/hardware/fram/selftest, per gli amministratori e disattivati per impostazione predefinita nel server. In simulazione nulla esce dal browser."
       ]
     },
     "hydraTester": {
       "basic": [
         "Esegue controlli sulle schede HYDRA: richiedere la versione del firmware, avviare autotest sicuri e osservare il bus.",
         "La schermata dice quali controlli ricevono risposta dalla scheda reale e quali sono simulati; leggete la nota prima di fidarvi di un risultato."
+      ],
+      "medium": [
+        "Scegli la destinazione e lo slot del robot, poi Interroga versione. I controlli globali impostano il LED di stato, il LED ad anello, la modalità OLED (standard, notte o spenta) e il tipo di scheda di espansione; il blocco F-RAM si può interrogare o cancellare; la telemetria dell'utensile mostra ciò che riporta l'utensile montato; Esegui autotest fa i controlli sicuri; e il monitor di bus grezzo elenca i frame (ora, ID, dati) finché è avviato."
+      ],
+      "advanced": [
+        "Solo Interroga versione è reale. L'autotest, la F-RAM, i LED e il monitor di bus restano simulati perché sulla scheda non c'è ancora un firmware applicativo reale con cui parlare, e la nota sulla schermata lo dice. L'autotest controlla solo la comunicazione e i viaggi di andata e ritorno a setpoint zero: non aziona mai un utensile a potenza significativa."
+      ],
+      "technical": [
+        "Interroga versione è GET /api/hardware/canota/version. Gli altri controlli di questa schermata sono simulati nel browser: non inviano nulla al server e non leggono nulla da una scheda."
       ]
     },
     "kinematicBrainStage": {
       "basic": [
         "Il pannello degli assi che la scheda di controllo muove direttamente: portale XY e altezza, piano riscaldato, revolver utensili, finecorsa, ventole, pompe e valvole.",
         "Il pannello non è ancora collegato alla scheda reale: i comandi cambiano solo i valori mostrati qui. L’accensione del riscaldatore chiede comunque conferma."
+      ],
+      "medium": [
+        "Il pannello rispecchia lo stadio della scheda controller: il portale XY (X, Y1, Y2, Z) con passo e pulsanti di jog, il piano riscaldato con il suo SSR, due termistori e una temperatura obiettivo, il revolver utensili (slot precedente e successivo, numero di slot, azzerato o no), il nastro trasportatore, i finecorsa (due per asse), tre ventole, otto più due pompe e otto più due valvole."
+      ],
+      "advanced": [
+        "Il nastro è cablato e assegnato ai suoi pin sulla scheda ma non è ancora una funzione realizzata, quindi indica che nessun nastro è installato finché non lo segni come installato. Accendere il riscaldatore chiede ancora conferma, perché il relè commuta la rete a 230 V."
+      ],
+      "technical": [
+        "Questo pannello non chiama il server: ciò che premi cambia solo i valori mostrati qui e nulla viene letto dalla vera scheda STM32H745 né inviato ad essa finché non esiste il collegamento tra i due."
       ]
     },
     "flasher": {
       "basic": [
         "Aggiorna il firmware della testa utensile URTC e della sua scheda di espansione, raggiunte attraverso la scheda di controllo del loro robot.",
         "In simulazione non si invia nulla alle schede. Scegliete il robot e leggete la destinazione prima di confermare."
+      ],
+      "medium": [
+        "Scegli il robot e la destinazione: la testa utensile URTC, raggiunta tramite la scheda controller del robot, o la sua scheda di espansione avanzata, che esiste solo se il robot ne ha una. Interroga la versione, scegli l'immagine e fai il flash. Un registro mostra ogni passo."
+      ],
+      "advanced": [
+        "Queste due destinazioni non sono ancora raggiungibili su hardware reale: il percorso richiede un tunnel di inoltro che il firmware della scheda non implementa, quindi la schermata lo dice e il flash è una simulazione. In simulazione non viene inviato alcun firmware e la versione salvata della scheda resta com'era."
+      ],
+      "technical": [
+        "Le route che esistono sono quelle delle schede raggiungibili: GET /api/hardware/canota/version e POST /api/hardware/canota/flash. La testa utensile e la sua scheda di espansione non hanno ancora una vera route: per loro ogni passo è simulato nel browser e nulla viene inviato al server."
       ]
     },
     "tester": {
       "basic": [
         "Diagnostica la testa utensile URTC di un robot: luci e display, memoria, telemetria dell’utensile montato, un autotest sicuro e il monitor del bus.",
         "I controlli sicuri non azionano mai un utensile con potenza significativa. La schermata dice quali risultati sono simulati."
+      ],
+      "medium": [
+        "Scegli la destinazione e lo slot del robot, poi Interroga versione. I controlli globali impostano il LED di stato, il LED ad anello, la modalità OLED (standard, notte o spenta) e il tipo di scheda di espansione; il blocco F-RAM si può interrogare o cancellare; la telemetria dell'utensile mostra ciò che riporta l'utensile montato; Esegui autotest fa i controlli sicuri; e il monitor di bus grezzo elenca i frame (ora, ID, dati) finché è avviato."
+      ],
+      "advanced": [
+        "Solo Interroga versione è reale. L'autotest, la F-RAM, i LED e il monitor di bus restano simulati perché sulla scheda non c'è ancora un firmware applicativo reale con cui parlare, e la nota sulla schermata lo dice. L'autotest controlla solo la comunicazione e i viaggi di andata e ritorno a setpoint zero: non aziona mai un utensile a potenza significativa."
+      ],
+      "technical": [
+        "Interroga versione è GET /api/hardware/canota/version. Gli altri controlli di questa schermata sono simulati nel browser: non inviano nulla al server e non leggono nulla da una scheda."
       ]
     },
     "ecosystemServices": {
       "basic": [
         "I progetti che il server trova accanto a sé, con un controllo in tempo reale di quelli che dichiarano una porta, e i dati del computer su cui gira il server.",
         "Un amministratore può avere i pulsanti di avvio, arresto e riavvio su un servizio che li dichiara; l’arresto lo ferma subito sul computer del server."
+      ],
+      "medium": [
+        "Una scheda per ogni progetto che il server trova accanto a sé, raggruppate per famiglia, con una ricerca e i totali: progetti, attivi, famiglie, in esecuzione, fermi, in errore e N/D. Attivo o Spento è la risposta di un controllo TCP o HTTP dei progetti che dichiarano una porta; In esecuzione, Fermo o Errore è lo stato del servizio."
+      ],
+      "advanced": [
+        "Avvia, Ferma e Riavvia compaiono solo per un amministratore e solo su un servizio che dichiara un'unità systemd. L'host ha prima bisogno della regola polkit descritta nel README del server, e fermare o riavviare chiede conferma. Un progetto che non è un servizio mostra N/D."
+      ],
+      "technical": [
+        "L'elenco si legge con GET /api/ecosystem/status, che scansiona i manifest dei progetti accanto al server e sonda quelli che dichiarano una porta; Aggiorna chiede di nuovo. Le azioni avvia, ferma e riavvia passano per una route del server che solo gli amministratori possono chiamare."
       ]
     },
     "ecosystemMap": {
       "basic": [
         "Un riquadro per ogni progetto, raggruppati per famiglia e colorati secondo lo stato: attivo, in errore, fermo o sconosciuto, con i totali e una ricerca.",
         "È di sola lettura e si aggiorna da sola. Mostra anche su che cosa è stato provato ogni progetto, secondo il registro fornito con questo programma."
+      ],
+      "medium": [
+        "Una tessera per progetto, raggruppate per famiglia e colorate secondo lo stato (attivo, in errore, inattivo o sconosciuto), con totali e una ricerca. Mostra evidenze aggiunge, per ogni progetto, su cosa è stato provato."
+      ],
+      "advanced": [
+        "Una tessera viene segnata quando la versione trovata non è quella dichiarata dal suo manifest, e le evidenze mostrano quante lacune ha un progetto. Le evidenze vengono dal registro di maturità fornito con questo Studio: dice ciò che è stato fatto, mai di più."
+      ],
+      "technical": [
+        "La mappa legge GET /api/ecosystem/status e GET /api/ecosystem/health e si aggiorna da sola ogni 20 secondi. Le evidenze si leggono da un file fornito con lo Studio, non dal server."
       ]
     },
     "ecosystemHealth": {
       "basic": [
         "Una scheda per ogni servizio: stato e motivo, versione dichiarata rispetto a quella attesa e quanto tempo fa ha risposto l’ultima volta.",
         "Resta vuota finché un amministratore non attiva il rapporto di salute nelle impostazioni del server. Legge soltanto."
+      ],
+      "medium": [
+        "Una scheda per servizio: il suo stato e il perché, la versione che riporta rispetto a quella attesa, la latenza della sua risposta e quando ha risposto l'ultima volta, più i giorni rimasti del certificato TLS del server. I filtri restringono l'elenco."
+      ],
+      "advanced": [
+        "Resta vuota finché un amministratore non attiva il rapporto di salute nelle impostazioni del server. Una scheda segnata con un'altra versione riporta una versione diversa dal suo manifest, e un servizio che non ha risposto dall'avvio del server lo dice invece di mostrare un orario vecchio."
+      ],
+      "technical": [
+        "La schermata legge GET /api/ecosystem/health ogni 15 secondi. La route risponde come se non esistesse finché un amministratore non la attiva, e richiede un operatore o un amministratore: un altro account viene rifiutato."
       ]
     },
     "ecosystemPlanning": {
       "basic": [
         "Viste e prove a vuoto per pianificare: provare un piano senza eseguirlo, stimare quando finirebbero i lavori in coda, stimare la vita residua di un pezzo e leggere un piano di aggiornamento.",
         "Nulla in questa schermata muove un robot, accoda un lavoro o installa una versione. Un servizio spento è indicato come spento."
+      ],
+      "medium": [
+        "Quattro strumenti di sola lettura: simulare un piano incollato come JSON su un orologio simulato e controllarlo come traiettoria; leggere le stime del dispatcher dei lavori per i lavori non terminati; stimare i giorni prima che una tendenza di punteggi raggiunga un limite (una coppia «secondi, punteggio» per riga, fino a 1000 punti, e un limite numerico); e leggere un piano di aggiornamento."
+      ],
+      "advanced": [
+        "Un piano risulta Accettato, Rifiutato (con le regole violate) o ha parti Non verificate, per esempio l'orientamento dell'utensile. Un piano che non è un oggetto JSON con un elenco di passi non vuoto viene rifiutato prima dell'invio. La stima della vita è la tendenza dei punteggi, non una garanzia, e un servizio spento è mostrato come spento."
+      ],
+      "technical": [
+        "Le simulazioni passano per il relay IA del server (/api/ai/<servizio>/...), che raggiunge solo le richieste esatte consentite: la simulazione e il controllo di traiettoria del pianificatore semantico, le stime del dispatcher dei lavori, la vita residua del rilevatore di anomalie e le finestre del data lake. Nulla viene eseguito o messo in coda."
       ]
     },
     "ecosystemTelemetry": {
       "basic": [
         "Interroga lo storico delle misure conservato dal servizio dati, come elenco di punti o come riepilogo di un periodo.",
         "Per un riepilogo indicate tipo, campo, inizio e fine. I dati si chiedono tramite il server e vengono solo letti."
+      ],
+      "medium": [
+        "Scegli Punti grezzi o Aggregato, poi la sorgente, il tipo, il campo e l'intervallo di tempo (preset rapidi, oppure un inizio e una fine personalizzati in millisecondi unix); un aggregato richiede anche la dimensione del bucket. Il risultato appare come grafico o tabella, con minimo, massimo, media e numero di punti."
+      ],
+      "advanced": [
+        "Un aggregato richiede il tipo, il campo, l'inizio e la fine, e la schermata rifiuta di interrogare senza di essi. Dice quando HYDRA-UMC-DATALAKE non è configurato sul server, e Nessun dato significa solo che la query non ha ancora trovato punti."
+      ],
+      "technical": [
+        "I punti grezzi sono GET /api/telemetry/query e un riepilogo è GET /api/telemetry/aggregate. Il server inoltra entrambi al data lake e si limita a leggere."
       ]
     },
     "aiFamilyStatus": {
       "basic": [
         "Lo stato dei servizi di intelligenza artificiale, in due famiglie: visione e cognizione. Una seconda scheda mostra il loro cruscotto.",
         "Un servizio in elenco può essere solo previsto o spento; lo stato dice quale."
+      ],
+      "medium": [
+        "Due famiglie di nodi IA, IA di visione e IA cognitiva, ciascuna con quanti dei suoi progetti sono attivi, ricavati dalla stessa scansione di Servizi. La seconda scheda apre il dashboard IA dentro questa app con lo stesso accesso."
+      ],
+      "advanced": [
+        "Nessuno di questi nodi ha ancora un'API HTTP propria, quindi il pannello mostra solo dati del manifest e di attività. Avvisa quando una famiglia ha nodi attivi ma il suo dispositivo Hailo è su Nessuno in Configurazione, IA/Hailo."
+      ],
+      "technical": [
+        "Le famiglie vengono dallo stesso GET /api/ecosystem/status di Servizi. Il dashboard della seconda scheda è servito dal server e si apre nella pagina; quando è servito da un indirizzo diverso da questa app non può usare il tuo accesso, e la schermata offre un pulsante per aprirlo."
       ]
     },
     "adminClients": {
       "basic": [
         "Chi è collegato adesso al server e gli ultimi accessi e uscite che ha registrato. Solo per amministratori.",
         "È di sola lettura e non contiene password né token. Un server vecchio può non offrire lo storico."
+      ],
+      "medium": [
+        "Un elenco di ogni connessione attiva al server in questo momento (finestre di Studio, app mobili, SUITE), con quante sono connesse e quante sono amministratori. Ogni riga dice se la connessione è aperta o in chiusura, il suo indirizzo e la versione del suo schema. Non è l'elenco dei robot."
+      ],
+      "advanced": [
+        "L'elenco si rilegge da solo ogni 5 secondi. Una connessione il cui client non ha detto chi è mostra Sconosciuto, e lo stesso vale per un indirizzo che non si è potuto leggere. Solo gli amministratori possono vedere questa schermata."
+      ],
+      "technical": [
+        "L'elenco è GET /api/admin/clients, solo per gli amministratori, letto ogni 5 secondi. Non contiene password né token."
       ]
     },
     "adminLogs": {
       "basic": [
         "Le ultime righe del registro del server, con un pulsante di pausa; una seconda scheda mostra il registro di controllo delle modifiche importanti. Solo per amministratori.",
         "Ogni riga del registro di controllo è concatenata alla precedente, perciò la schermata può verificare se una riga è stata modificata o rimossa."
+      ],
+      "medium": [
+        "Il Registro del server mostra le ultime 300 righe del file di registro del server e si rilegge ogni 3 secondi; puoi metterlo in pausa e riprenderlo, svuotare la vista, cercare nel testo e filtrare per tag. La seconda scheda elenca i cambiamenti che contano, con filtri per tipo, robot, account, finestra e indirizzo."
+      ],
+      "advanced": [
+        "Verifica la catena controlla i collegamenti SHA-256: il server controlla l'intera catena e questa finestra controlla le righe che ha letto, e una riga modificata o rimossa in seguito appare come spezzata. Il registro si può disattivare nei limiti di sicurezza o bloccare dall'ambiente del server, e allora non viene scritto nulla di nuovo. Esporta lo salva come file .jsonl."
+      ],
+      "technical": [
+        "Il registro è GET /api/admin/logs con un numero di righe e il registro di audit è GET /api/audit con i suoi filtri; entrambi sono solo per gli amministratori. Verificare chiede al server di controllare la catena, e l'esportazione è lo stesso registro come righe JSON."
       ]
     },
     "adminSafety": {
       "basic": [
         "I limiti a cui tutte le applicazioni devono attenersi: ampiezza del passo di jog, campo dei movimenti assoluti, temperatura massima del piano, armamento del jog e chi può prenotare un robot. Solo per amministratori.",
         "I limiti risiedono nel server, che ricontrolla ogni valore. I valori predefiniti sono quelli prudenti."
+      ],
+      "medium": [
+        "Armamento del jog e prenotazioni: se il jog deve essere armato prima di muovere un robot, quanto dura un armamento e se una prenotazione deve nominare il suo controller. Poi ogni quanto il flusso del jog viene scritto nel registro di audit, e i limiti per modello: jog relativo, jog assoluto e temperatura del piano, con una riga Predefinito."
+      ],
+      "advanced": [
+        "Un valore lasciato vuoto nella riga di un modello usa la riga Predefinito, e il server controlla ogni numero rispetto ai propri massimi, quindi un valore superiore viene rifiutato. Abbassare una protezione chiede conferma, e la schermata mostra i valori prudenti predefiniti finché non ha letto i limiti dal server."
+      ],
+      "technical": [
+        "I limiti si leggono con GET /api/safety-limits e si salvano con PUT /api/admin/safety-limits, che è solo per gli amministratori. Ogni modifica dei limiti viene scritta nel registro di audit."
       ]
     },
     "adminServer": {
       "basic": [
         "Impostazioni del server stesso, come la porta di ascolto, i suoi interruttori di sicurezza e il riavvio; una seconda scheda controlla processore, memoria e disco. Solo per amministratori.",
         "Un riavvio o un cambio di porta interrompe per un momento tutte le applicazioni collegate. Fatelo quando nessun robot lavora."
+      ],
+      "medium": [
+        "La prima scheda contiene le impostazioni del server stesso: la porta su cui ascolta, i suoi interruttori di sicurezza e il riavvio. La seconda scheda, Supervisore, mostra il tempo di attività, il carico e la temperatura del processore, la memoria, il disco e la rete del computer, e si rilegge ogni 2 secondi."
+      ],
+      "advanced": [
+        "Un interruttore di sicurezza che abbassa una protezione mostra un avviso quando lo attivi. Cambiare il modo in cui si firmano i token ha conseguenze: con EdDSA le chiavi pubbliche sono pubblicate in /.well-known/jwks.json, e rifiutare HS256 obbliga ogni sessione aperta prima della modifica ad accedere di nuovo."
+      ],
+      "technical": [
+        "Le impostazioni sono GET e PUT /api/admin/server-config, il riavvio è POST /api/admin/restart e la rotazione delle chiavi di firma è POST /api/admin/jwt-keys/rotate. Il supervisore legge GET /api/system/supervisor. Tutto questo è solo per gli amministratori."
       ]
     },
     "settings": {
       "basic": [
         "Le impostazioni in quattro gruppi: le vostre preferenze, persone e avvisi, la vostra cella (controller, robot, telecamere) e il sistema.",
         "Controllate quale controller è selezionato prima di cambiare qualcosa che appartiene a una macchina."
+      ],
+      "medium": [
+        "Mio: interfaccia, preferenze e gamepad. Persone e avvisi: utenti, sicurezza, notifiche e accesso remoto con la sua configurazione. La mia cella: identità, controller, robot, telecamere, modelli, percorsi, IA/Hailo e integrazioni. Sistema: aggiornamenti, CAN-OTA, installazione e cronologia."
+      ],
+      "advanced": [
+        "Tutto ciò che configuri viene salvato sul server e condiviso da tutti i browser, quindi guarda il controller selezionato in alto a destra prima di cambiare qualcosa che appartiene a una macchina. Se qualcun altro ha salvato prima, viene mostrata la versione del server e ti viene chiesto di applicare di nuovo la modifica."
+      ],
+      "technical": [
+        "Le impostazioni della cella si leggono con GET /api/settings e si salvano con PUT /api/settings, inviando in If-Match l'ultima revisione letta; salvare richiede un account amministratore, e le modifiche fatte in altre finestre arrivano tramite la connessione in tempo reale del server. Gli account si elencano con GET /api/users."
       ]
     },
     "overview": {
       "basic": [
         "La schermata iniziale mostra i prossimi passi e ciò che richiede attenzione, poi una scheda per ogni robot con i suoi moduli.",
         "Tutto ciò che configuri viene salvato sul server, quindi sopravvive ai riavvii ed è condiviso da ogni browser che apre la dashboard."
+      ],
+      "medium": [
+        "Ogni scheda del robot mostra il nodo e se è in funzione, il ruolo e i robot con cui è combinato, produttore e modello, gli utensili URTC, le versioni di firmware e bootloader del controller e dell'utensile (N/D finché non vengono lette) e una matrice dei suoi moduli: visione, portale XY, cambio utensile, pick and place, CNC, laser, piano riscaldato, tavolo a vuoto e rack."
+      ],
+      "advanced": [
+        "Solo il robot che ha avviato una combinazione la memorizza; l'altra scheda mostra Combinato con cercando il primo tramite il suo numero, quindi rinominare un robot non lascia mai un nome vecchio. Una telecamera compare nella scheda del robot a cui è assegnata, non in quella che ha per caso lo stesso numero."
+      ],
+      "technical": [
+        "Le schede vengono lette dalle impostazioni che il server conserva (GET /api/settings) e ogni modifica fatta in un'altra finestra arriva tramite la connessione in tempo reale del server, così tutti i browser mostrano lo stesso."
       ]
     },
     "robot": {
@@ -3165,6 +3327,9 @@
       ],
       "advanced": [
         "Parol6, Faze4, AR3 e AR4 sono modellati con la loro mesh reale e la catena di giunti del costruttore, e rispettano i limiti di giunto definiti dal robot. Il modello Generico è un braccio semplificato a due segmenti senza limiti fissi."
+      ],
+      "technical": [
+        "Ogni comando va al server come POST /api/robot/<id>/command. La prenotazione del robot è POST /api/robot/<id>/claim e il suo rilascio POST /api/robot/<id>/release, e lo STOP globale è POST /api/stop-all. Decide il server: controlla i limiti di sicurezza e scrive il registro di audit, la schermata si limita a chiedere."
       ]
     },
     "cameras": {
@@ -3174,59 +3339,146 @@
       ],
       "medium": [
         "Un gamepad USB o Bluetooth può essere associato per muovere i robot e avviare azioni: imposta pulsanti e assi in Configurazione > Gamepad."
+      ],
+      "advanced": [
+        "Una telecamera senza immagine mostra NESSUN SEGNALE con un pulsante per riprovare subito, e un flusso ancora in apertura mostra CONNESSIONE. Pan, tilt e zoom hanno un interruttore proprio e, quando una registrazione o un comando PTZ fallisce, la schermata lo dice invece di far finta che sia andata bene."
+      ],
+      "technical": [
+        "Lo stato delle telecamere si legge con GET /api/cameras/status e le foto e le registrazioni salvate sul server si elencano con GET /api/camera/media. Poiché un elemento immagine non può inviare la sessione, il video si apre con un ticket che dura cinque minuti (POST /api/camera/ticket) e viene rinnovato prima della scadenza."
       ]
     },
     "cameraMedia": {
       "basic": [
         "Qui trovi le istantanee e le registrazioni fatte dalle telecamere."
+      ],
+      "medium": [
+        "L'elenco a sinistra raggruppa per telecamera le foto e le registrazioni salvate e si può limitare a una telecamera o a tutte; selezionane una per vederla a destra. Aggiorna rilegge l'elenco e Scarica salva il file sul tuo computer."
+      ],
+      "advanced": [
+        "Elimina chiede conferma e rimuove il file dal server definitivamente: non si può annullare. Nulla di una cattura viene conservato nel browser, quindi ciò che vedi è sempre ciò che ha il server."
+      ],
+      "technical": [
+        "L'elenco è GET /api/camera/media e un file si elimina con DELETE /api/camera/media/<cameraId>/<kind>/<filename>. Foto e registrazioni si aprono con lo stesso ticket di breve durata del video in diretta (POST /api/camera/ticket), perché un elemento immagine o video non può inviare la sessione."
       ]
     },
     "pickandplace": {
       "basic": [
         "Il pannello pick and place ha il proprio movimento di posizione, la velocità e l'utensile o il lavoro attivo.",
         "Mostra Non assegnato finché non lo abiliti per un robot nelle impostazioni Modello e utensili di quel robot."
+      ],
+      "medium": [
+        "Scegli la macchina, imposta larghezza (X) e lunghezza (Y) del modulo in millimetri in Impostazioni Modulo e guardalo nella vista 3D dal vivo. L'anteprima della posa accetta X, Y e Z (entrambi gli ugelli) e la rotazione dell'ugello 1 e dell'ugello 2."
+      ],
+      "advanced": [
+        "L'anteprima della posa si scrive a mano: nessun dato dal vivo della macchina la riempie ancora. JuanenPnP ha una sua copia del modello 3D e LumenPnP resta l'originale; si usano le dimensioni del CAD, quindi le vecchie impostazioni di dimensione non deformano il modello."
+      ],
+      "technical": [
+        "Il modulo e le sue dimensioni fanno parte del robot nelle impostazioni del server. Vengono salvati con PUT /api/settings insieme all'ultima revisione letta (If-Match): se qualcun altro ha salvato prima, viene mostrata la versione del server e ti viene chiesto di ripetere la modifica."
       ]
     },
     "cnc": {
       "basic": [
         "Il pannello CNC ha il proprio movimento di posizione, la velocità e l'utensile o il lavoro attivo.",
         "Mostra Non assegnato finché non lo abiliti per un robot nelle impostazioni Modello e utensili di quel robot."
+      ],
+      "medium": [
+        "Scegli la macchina, imposta larghezza (X) e lunghezza (Y) del modulo in millimetri in Impostazioni Modulo e guardalo nella vista 3D dal vivo."
+      ],
+      "advanced": [
+        "Rimuovi modulo toglie il modulo dal robot; un robot senza modulo mostra Non assegnato e Attiva lo aggiunge di nuovo."
+      ],
+      "technical": [
+        "Il modulo e le sue dimensioni fanno parte del robot nelle impostazioni del server. Vengono salvati con PUT /api/settings insieme all'ultima revisione letta (If-Match): se qualcun altro ha salvato prima, viene mostrata la versione del server e ti viene chiesto di ripetere la modifica."
       ]
     },
     "laser": {
       "basic": [
         "Il pannello del laser ha il proprio movimento di posizione, la velocità e l'utensile o il lavoro attivo.",
         "Mostra Non assegnato finché non lo abiliti per un robot nelle impostazioni Modello e utensili di quel robot."
+      ],
+      "medium": [
+        "Scegli la macchina, imposta larghezza (X) e lunghezza (Y) del modulo in millimetri in Impostazioni Modulo e guardalo nella vista 3D dal vivo."
+      ],
+      "advanced": [
+        "Rimuovi modulo toglie il modulo dal robot; un robot senza modulo mostra Non assegnato e Attiva lo aggiunge di nuovo."
+      ],
+      "technical": [
+        "Il modulo e le sue dimensioni fanno parte del robot nelle impostazioni del server. Vengono salvati con PUT /api/settings insieme all'ultima revisione letta (If-Match): se qualcun altro ha salvato prima, viene mostrata la versione del server e ti viene chiesto di ripetere la modifica."
       ]
     },
     "xytable": {
       "basic": [
         "Imposta le dimensioni di una piattaforma XY motorizzata e muovila da sola, oppure collegala sotto un robot per lavori di pick and place.",
         "Mostra Non assegnato finché non lo abiliti per un robot nelle impostazioni Modello e utensili di quel robot."
+      ],
+      "medium": [
+        "Imposta larghezza (X) e lunghezza (Y) del tavolo in millimetri, scegli un passo e muovi l'asse X e l'asse Y. Salva configurazione mantiene le dimensioni e la vista 3D dal vivo mostra il tavolo."
+      ],
+      "advanced": [
+        "Rimuovi modulo toglie il modulo dal robot; un robot senza modulo mostra Non assegnato e Attiva lo aggiunge di nuovo."
+      ],
+      "technical": [
+        "Il modulo e le sue dimensioni fanno parte del robot nelle impostazioni del server. Vengono salvati con PUT /api/settings insieme all'ultima revisione letta (If-Match): se qualcun altro ha salvato prima, viene mostrata la versione del server e ti viene chiesto di ripetere la modifica."
       ]
     },
     "atctools": {
       "basic": [
         "Definisci gli slot del cambio utensile e i loro offset, così che un robot possa prendere e cambiare automaticamente gli utensili fisici.",
         "Mostra Non assegnato finché non lo abiliti per un robot nelle impostazioni Modello e utensili di quel robot."
+      ],
+      "medium": [
+        "Scegli la disposizione del cambio utensile: verticale, orizzontale o revolver (con la sua capacità). In Assegnazione utensili ogni alloggiamento riceve il suo utensile, la posizione base di prelievo si può modificare o nascondere e Salva configurazione conserva il risultato."
+      ],
+      "advanced": [
+        "Rimuovi modulo toglie il modulo dal robot; un robot senza modulo mostra Non assegnato e Attiva lo aggiunge di nuovo."
+      ],
+      "technical": [
+        "Il modulo e le sue dimensioni fanno parte del robot nelle impostazioni del server. Vengono salvati con PUT /api/settings insieme all'ultima revisione letta (If-Match): se qualcun altro ha salvato prima, viene mostrata la versione del server e ti viene chiesto di ripetere la modifica."
       ]
     },
     "rack": {
       "basic": [
         "Organizza i rack e i contenitori di stoccaggio usati dalle routine di pick and place.",
         "Mostra Non assegnato finché non lo abiliti per un robot nelle impostazioni Modello e utensili di quel robot."
+      ],
+      "medium": [
+        "Un rack è di ingresso o di uscita (il Rack 1 è l'ingresso predefinito e il Rack 2 l'uscita predefinita). Imposta larghezza e profondità, colore, capacità in piastre, gli alloggiamenti utilizzabili e la posizione base di prelievo."
+      ],
+      "advanced": [
+        "Un rack accetta larghezza e profondità da 40 a 1000 mm a passi di 1 mm e da 1 a 24 piastre con passo fisso di 10 mm. Le dimensioni sono impostazioni visive, non la calibrazione del robot. Un robot senza il modulo mostra Non assegnato."
+      ],
+      "technical": [
+        "Il modulo e le sue dimensioni fanno parte del robot nelle impostazioni del server. Vengono salvati con PUT /api/settings insieme all'ultima revisione letta (If-Match): se qualcun altro ha salvato prima, viene mostrata la versione del server e ti viene chiesto di ripetere la modifica."
       ]
     },
     "vacuumtable": {
       "basic": [
         "Controlla lo stato della pompa e delle valvole e osserva la pressione, per i lavori trattenuti dal vuoto.",
         "Mostra Non assegnato finché non lo abiliti per un robot nelle impostazioni Modello e utensili di quel robot."
+      ],
+      "medium": [
+        "Scegli il modello di tavolo e la sua larghezza e lunghezza, poi usa i Comandi del vuoto: pompa ON o OFF e valvola APERTA o CHIUSA, con la vista 3D dal vivo accanto."
+      ],
+      "advanced": [
+        "Larghezza e lunghezza cambiano a passi di 5 mm da 10 a 5000 mm. L'impronta viene scalata e lo spessore resta, e scegliere un preset ripristina le sue dimensioni. I fori e i canali scalati sono una disposizione visiva, non un file di produzione rifatto per quella misura."
+      ],
+      "technical": [
+        "Il modulo e le sue dimensioni fanno parte del robot nelle impostazioni del server. Vengono salvati con PUT /api/settings insieme all'ultima revisione letta (If-Match): se qualcun altro ha salvato prima, viene mostrata la versione del server e ti viene chiesto di ripetere la modifica."
       ]
     },
     "heatedbed": {
       "basic": [
         "Imposta una temperatura obiettivo e osserva la temperatura reale del piano, per lavori in stile stampa 3D.",
         "Mostra Non assegnato finché non lo abiliti per un robot nelle impostazioni Modello e utensili di quel robot."
+      ],
+      "medium": [
+        "Scegli il modello di piano, imposta una temperatura obiettivo e leggi i due termistori. L'SSR, il relè a stato solido, è ciò che accende e spegne il riscaldamento."
+      ],
+      "advanced": [
+        "Accendere l'SSR chiede prima conferma, perché il relè commuta la rete a 230 V verso il piano. Ci sono quattro preset (100×100, 200×100, 200×200 e 255×255 mm, tutti spessi 5 mm) e larghezza e lunghezza cambiano a passi di 5 mm da 25 a 5000 mm. Il modello è solo visivo, non un progetto elettrico né di produzione."
+      ],
+      "technical": [
+        "Il modulo e le sue dimensioni fanno parte del robot nelle impostazioni del server. Vengono salvati con PUT /api/settings insieme all'ultima revisione letta (If-Match): se qualcun altro ha salvato prima, viene mostrata la versione del server e ti viene chiesto di ripetere la modifica."
       ]
     }
   },
@@ -3261,5 +3513,26 @@
     "refused_forbidden": "Solo un amministratore può farlo.",
     "refused_network": "Impossibile raggiungere il server.",
     "refused_refused": "Il server ha rifiutato il file."
+  },
+  "helpDocs": {
+    "label": "Cerca nella documentazione",
+    "heading": "Cerca nella documentazione di questa installazione",
+    "intro": "Fai la domanda con parole tue. Il server cerca le sezioni della documentazione che corrispondono e mostra ognuna con il documento da cui proviene. Non viene generato nulla: ciò che leggi è un pezzo del documento, e nulla qui muove una macchina.",
+    "placeholder": "Ad esempio: come cablo il bus CAN?",
+    "ask": "Cerca",
+    "asking": "Ricerca in corso...",
+    "nothing": "La documentazione non contiene nulla che risponda a questa domanda.",
+    "reason": "Motivo: {{reason}}",
+    "sections": "Sezioni trovate: {{count}}",
+    "from": "Da {{source}}:",
+    "corpus_signed": "Documentazione firmata, versione {{release}}",
+    "corpus_unsigned": "Documentazione senza firma",
+    "from_book": "Cerca questo nella documentazione",
+    "error_off": "Questo server non cerca nella documentazione: il servizio di documentazione non è configurato o non risponde.",
+    "error_bad": "Scrivi una domanda di al massimo {{max}} caratteri.",
+    "error_long": "Una domanda ha al massimo {{max}} caratteri.",
+    "error_forbidden": "La tua sessione non può usare la ricerca nella documentazione.",
+    "error_refused": "Il servizio di documentazione ha rifiutato la domanda o ha risposto qualcosa di illeggibile.",
+    "error_wait": "Impossibile raggiungere il server. Riprova."
   }
 }

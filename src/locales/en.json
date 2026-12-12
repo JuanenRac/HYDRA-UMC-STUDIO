@@ -3049,108 +3049,270 @@
       "basic": [
         "A list of the robot models this software knows, with filters by manufacturer and number of joints and a 3D preview of the one selected.",
         "It is for looking: choosing a model here moves nothing."
+      ],
+      "medium": [
+        "Filter the list by manufacturer and by number of joints. Each model has a switch that reads Enabled or Disabled, and the 3D preview of the selected one is drawn with the same arm that the live robots use."
+      ],
+      "advanced": [
+        "A model that is switched to Disabled is no longer offered when you choose the model of a robot in the settings. The preview is only a drawing: it is never registered as a robot and nothing about it is sent to the server."
+      ],
+      "technical": [
+        "Which models are enabled is part of the settings of the server (enabledRobotModels), saved with PUT /api/settings together with the revision read last (If-Match). The preview is drawn in your browser from the model data of this program."
       ]
     },
     "hydraFlasher": {
       "basic": [
         "Update the firmware of the HYDRA boards, the Kinematic Brain and the Robot Controller Boards, from here. A log shows each step.",
         "Check the transport in Configuration first: in simulation nothing is sent to any board, in hardware the real firmware is overwritten."
+      ],
+      "medium": [
+        "Choose the target, the Kinematic Brain or a Robot Controller Board (with its robot slot, A1 to A8). Query the version, choose the image from a file or download it from the releases, and flash. A log shows every step and the progress."
+      ],
+      "advanced": [
+        "A robot that is running a trajectory has to be stopped before its controller is flashed. When the installed version is unknown the image is not compared with it, and the log says so. The flash asks for a confirmation, and in simulation no firmware is sent and the saved version of the board stays as it was. On real hardware, erasing the F-RAM after the flash is offered only for the Kinematic Brain and only when its last version query said that the bridge and the server can do it."
+      ],
+      "technical": [
+        "With the CAN-OTA transport set to hardware (Configuration), the version is read with GET /api/hardware/canota/version and the flash is POST /api/hardware/canota/flash, which the server relays to the board through its local SPI service; the progress comes back over the live connection of the server. The erase and the self-test of the F-RAM are POST /api/hardware/fram/erase and POST /api/hardware/fram/selftest, for administrators and off by default in the server. In simulation nothing leaves the browser."
       ]
     },
     "hydraTester": {
       "basic": [
         "Run checks on the HYDRA boards: ask for the firmware version, run safe self-tests and watch the bus.",
         "The screen says which checks are answered by the real board and which are simulated; read that note before trusting a result."
+      ],
+      "medium": [
+        "Choose the target and the robot slot, then Query Version. Global Controls set the status LED, the ring LED, the OLED mode (standard, night or off) and the type of expansion board; the F-RAM block can be queried or erased; Tool Telemetry shows what the fitted tool reports; Run Self-Test does the safe checks; and the Raw Bus Monitor lists frames (time, ID, data) while it is started."
+      ],
+      "advanced": [
+        "Only Query Version is real. The self-test, the F-RAM, the LEDs and the bus monitor stay simulated because there is no real application firmware on the board to talk to yet, and the note on the screen says so. The self-test checks only communication and round trips at a zero set-point: it never drives a tool at meaningful power."
+      ],
+      "technical": [
+        "Query Version is GET /api/hardware/canota/version. The other checks of this screen are simulated in the browser: they send nothing to the server and read nothing from a board."
       ]
     },
     "kinematicBrainStage": {
       "basic": [
         "The panel of the stage that the controller board drives itself: XY gantry and height, heated bed, tool revolver, endstops, fans, pumps and valves.",
         "This panel is not linked to the real board yet: what you press changes only the values shown here. Switching the heater on still asks first."
+      ],
+      "medium": [
+        "The panel mirrors the stage of the controller board: the XY gantry (X, Y1, Y2, Z) with a step and jog buttons, the heated bed with its SSR, two thermistors and a target temperature, the tool revolver (previous and next slot, number of slots, homed or not), the conveyor belt, the endstops (two per axis), three fans, eight plus two pumps and eight plus two valves."
+      ],
+      "advanced": [
+        "The conveyor is wired and pinned out on the board but is not a built feature yet, so it reads that no conveyor is installed until you mark it as installed. Switching the heater on still asks first, because the relay switches 230 V mains power."
+      ],
+      "technical": [
+        "This panel does not call the server: what you press changes only the values shown here, and nothing is read from or sent to the real STM32H745 board until the link between them exists."
       ]
     },
     "flasher": {
       "basic": [
         "Update the firmware of the URTC tool head and its expansion board, which are reached through the controller board of their robot.",
         "In simulation nothing is sent to any board. Choose the robot and read the target before you confirm."
+      ],
+      "medium": [
+        "Choose the robot and the target: the URTC Tool Head, reached through the controller board of the robot, or its Advanced Expansion Board, which exists only when the robot has one. Query the version, choose the image and flash. A log shows every step."
+      ],
+      "advanced": [
+        "These two targets cannot be reached over real hardware yet: the path needs a relay tunnel that the firmware of the board does not implement, so the screen says so and the flash is a simulation. In simulation no firmware is sent and the saved version of the board stays as it was."
+      ],
+      "technical": [
+        "The routes that exist are those of the boards that can be reached: GET /api/hardware/canota/version and POST /api/hardware/canota/flash. The tool head and its expansion board have no real route yet, so for them every step is simulated in the browser and nothing is sent to the server."
       ]
     },
     "tester": {
       "basic": [
         "Run diagnostics on the URTC tool head of a robot: lights and display, memory, telemetry of the fitted tool, a safe self-test and the bus monitor.",
         "The safe checks never drive a tool at meaningful power. The screen says which results are simulated."
+      ],
+      "medium": [
+        "Choose the target and the robot slot, then Query Version. Global Controls set the status LED, the ring LED, the OLED mode (standard, night or off) and the type of expansion board; the F-RAM block can be queried or erased; Tool Telemetry shows what the fitted tool reports; Run Self-Test does the safe checks; and the Raw Bus Monitor lists frames (time, ID, data) while it is started."
+      ],
+      "advanced": [
+        "Only Query Version is real. The self-test, the F-RAM, the LEDs and the bus monitor stay simulated because there is no real application firmware on the board to talk to yet, and the note on the screen says so. The self-test checks only communication and round trips at a zero set-point: it never drives a tool at meaningful power."
+      ],
+      "technical": [
+        "Query Version is GET /api/hardware/canota/version. The other checks of this screen are simulated in the browser: they send nothing to the server and read nothing from a board."
       ]
     },
     "ecosystemServices": {
       "basic": [
         "The projects the server finds next to it, with a live check of those that declare a port, and figures of the computer the server runs on.",
         "An administrator may get start, stop and restart buttons on a service that declares them; stopping one stops it on the server computer at once."
+      ],
+      "medium": [
+        "One card for each project found next to the server, grouped by family, with a search box and the totals: projects, live, families, running, stopped, error and N/A. Live or Down is the answer of a TCP or HTTP check of the projects that declare a port; Running, Stopped or Error is the state of the service."
+      ],
+      "advanced": [
+        "Start, Stop and Restart appear only for an administrator and only on a service that declares a systemd unit. The host needs the polkit rule described in the README of the server first, and stopping or restarting asks for confirmation. A project that is not a service shows N/A."
+      ],
+      "technical": [
+        "The list is read from GET /api/ecosystem/status, which scans the manifests of the projects next to the server and probes the ones that declare a port; Refresh asks again. The start, stop and restart actions go through a route of the server that only administrators may call."
       ]
     },
     "ecosystemMap": {
       "basic": [
         "One tile for each project, grouped by family and coloured by its state: up, in error, down or unknown, with totals and a search box.",
         "It is read only and refreshes by itself. It also shows what each project has been tried on, according to the record shipped with this program."
+      ],
+      "medium": [
+        "One tile for each project, grouped by family and coloured by its state (up, in error, down or unknown), with totals and a search box. Show evidence adds, for each project, what it has been tried on."
+      ],
+      "advanced": [
+        "A tile is marked when the version found is not the one its manifest declares, and the evidence shows how many gaps a project has. The evidence comes from the maturity ledger shipped with this Studio: it says what was done, never more."
+      ],
+      "technical": [
+        "The map reads GET /api/ecosystem/status and GET /api/ecosystem/health and refreshes by itself every 20 seconds. The evidence is read from a file shipped with the Studio, not from the server."
       ]
     },
     "ecosystemHealth": {
       "basic": [
         "One card for each service: its state and why, the version it reports against the one expected, and how long ago it last answered.",
         "It stays empty until an administrator turns the health report on in the server settings. It only reads."
+      ],
+      "medium": [
+        "One card for each service: its state and why, the version it reports against the one expected, the latency of its answer and when it last answered, plus the days left of the TLS certificate of the server. Filters narrow the list."
+      ],
+      "advanced": [
+        "It stays empty until an administrator turns the health report on in the server settings. A card marked with another version reports a version other than its manifest, and a service that has not answered since the server started says so instead of showing an old time."
+      ],
+      "technical": [
+        "The screen reads GET /api/ecosystem/health every 15 seconds. The route answers as if it did not exist until an administrator turns it on, and it needs an operator or an administrator: another account is refused."
       ]
     },
     "ecosystemPlanning": {
       "basic": [
         "Views and dry runs for planning: try a plan without executing it, estimate when queued jobs would end, estimate the remaining life of a part and read an update plan.",
         "Nothing on this screen moves a robot, queues a job or installs a version. A service that is switched off is shown as off."
+      ],
+      "medium": [
+        "Four read-only tools: simulate a plan pasted as JSON on a simulated clock and check it as a trajectory; read the estimates of the job dispatcher for the jobs that have not ended; estimate the days until a trend of scores reaches a limit (one 'seconds, score' pair per line, up to 1000 points, and a numeric limit); and read an update plan."
+      ],
+      "advanced": [
+        "A plan is Accepted, Rejected (with the broken rules listed) or has parts Not checked, for example the orientation of the tool. A plan that is not a JSON object with a non-empty list of steps is refused before it is sent. The estimate of life is the trend of the scores, not a guarantee, and a service that is switched off is shown as off."
+      ],
+      "technical": [
+        "The dry runs go through the AI relay of the server (/api/ai/<service>/...), which only reaches the exact requests it allows: the simulation and the trajectory check of the semantic planner, the estimates of the job dispatcher, the remaining life of the anomaly detector and the windows of the data lake. Nothing is executed or queued."
       ]
     },
     "ecosystemTelemetry": {
       "basic": [
         "Query the history of measurements kept by the data service, as a list of points or as a summary over a period of time.",
         "For a summary give the kind, the field, the start and the end. The data is asked through the server and is only read."
+      ],
+      "medium": [
+        "Choose Raw points or Aggregate, then the source, the kind, the field and the time range (quick presets, or a custom start and end in unix milliseconds); an aggregate also takes a bucket size. The result shows as a chart or a table, with the minimum, maximum, average and number of points."
+      ],
+      "advanced": [
+        "An aggregate needs the kind, the field, the start and the end, and the screen refuses to ask without them. It says when HYDRA-UMC-DATALAKE is not configured on the server, and No data means only that the query matched no points yet."
+      ],
+      "technical": [
+        "Raw points are GET /api/telemetry/query and a summary is GET /api/telemetry/aggregate. The server relays both to the data lake and only reads."
       ]
     },
     "aiFamilyStatus": {
       "basic": [
         "The state of the artificial intelligence services, in two families: vision and cognition. A second tab shows their dashboard.",
         "A service listed here may be planned or switched off; its state says which."
+      ],
+      "medium": [
+        "Two families of AI nodes, Vision AI and Cognitive AI, each with how many of its projects are live, taken from the same scan as Services. The second tab opens the AI dashboard inside this app with the same login."
+      ],
+      "advanced": [
+        "None of these nodes has an HTTP API of its own yet, so the panel shows manifest and liveness data only. It warns when a family has live nodes but its Hailo device is set to None in Configuration, AI/Hailo."
+      ],
+      "technical": [
+        "The families come from the same GET /api/ecosystem/status as Services. The dashboard of the second tab is served by the server and opens in the page; when it is served from another address than this app it cannot use your login, and the screen offers a button to open it."
       ]
     },
     "adminClients": {
       "basic": [
         "Who is connected to the server now and the latest sign-ins and sign-outs it has seen. Only for administrators.",
         "It is read only and holds no password or token. An older server may not offer the history."
+      ],
+      "medium": [
+        "A list of every live connection to the server now (Studio windows, mobile apps, SUITE), with how many are connected and how many are administrators. Each row says whether the connection is open or closing, its address and the version of its schema. It is not the list of robots."
+      ],
+      "advanced": [
+        "The list reads again by itself every 5 seconds. A connection whose client did not say who it is shows Unknown, and the same goes for an address that could not be read. Only administrators may see this screen."
+      ],
+      "technical": [
+        "The list is GET /api/admin/clients, for administrators only, read every 5 seconds. It holds no password and no token."
       ]
     },
     "adminLogs": {
       "basic": [
         "The latest lines of the log of the server, with a pause button; a second tab shows the audit record of the changes that matter. Only for administrators.",
         "Each line of the audit record is chained to the one before it, so the screen can check whether a line was changed or removed."
+      ],
+      "medium": [
+        "Server Log shows the last 300 lines of the log file of the server and reads again every 3 seconds; you can pause and resume it, clear the view, search the text and filter by tag. The second tab lists the changes that matter, with filters by type, robot, account, window and address."
+      ],
+      "advanced": [
+        "Verify the chain checks the SHA-256 links: the server checks the whole chain and this window checks the lines it has read, and a line changed or removed later shows as broken. The record can be switched off in the safety limits or locked off by the environment of the server, and then nothing new is written. Export saves it as a .jsonl file."
+      ],
+      "technical": [
+        "The log is GET /api/admin/logs with a number of lines, and the audit record is GET /api/audit with its filters; both are for administrators only. Verifying asks the server to check the chain, and the export is the same record as lines of JSON."
       ]
     },
     "adminSafety": {
       "basic": [
         "The limits that every app is held to: size of a jog step, range of absolute moves, hottest bed temperature, arming of the jog and who may reserve a robot. Only for administrators.",
         "The limits live in the server, which checks every value again. The defaults are the prudent ones."
+      ],
+      "medium": [
+        "Arming of the jog and reservations: whether the jog has to be armed before it moves a robot, how long an arming lasts and whether a reservation has to name its controller. Then how often the jog stream is written to the audit record, and the limits by model: relative jog, absolute jog and bed temperature, with a Default row."
+      ],
+      "advanced": [
+        "A value left empty in the row of a model uses the Default row, and the server checks every number against its own ceilings, so a value above them is refused. Lowering a protection asks for confirmation, and the screen shows the prudent defaults until it has read the limits from the server."
+      ],
+      "technical": [
+        "The limits are read with GET /api/safety-limits and saved with PUT /api/admin/safety-limits, which is for administrators only. Every change of the limits is written to the audit record."
       ]
     },
     "adminServer": {
       "basic": [
         "Settings of the server itself, such as the port it listens on, its security switches and a restart; a second tab watches processor, memory and disk. Only for administrators.",
         "A restart or a change of port cuts every connected app for a moment. Do it when no robot is working."
+      ],
+      "medium": [
+        "The first tab holds the settings of the server itself: the port it listens on, its security switches and the restart. The second tab, Supervisor, shows the uptime, the load and temperature of the processor, the memory, the disk and the network of the computer, and reads again every 2 seconds."
+      ],
+      "advanced": [
+        "A security switch that lowers a protection shows a warning when you turn it on. Changing how tokens are signed has consequences: with EdDSA the public keys are published at /.well-known/jwks.json, and refusing HS256 makes every session opened before the change sign in again."
+      ],
+      "technical": [
+        "The settings are GET and PUT /api/admin/server-config, the restart is POST /api/admin/restart and the rotation of the signing keys is POST /api/admin/jwt-keys/rotate. The supervisor reads GET /api/system/supervisor. All of them are for administrators."
       ]
     },
     "settings": {
       "basic": [
         "The settings in four groups: your own preferences, people and notices, your cell (controllers, robots, cameras) and the system.",
         "Look at which controller is selected before you change anything that belongs to a machine."
+      ],
+      "medium": [
+        "Mine: interface, preferences and gamepad. People and notices: users, security, notifications and remote access with its set-up. My cell: identity, controllers, robots, cameras, models, paths, AI/Hailo and integrations. System: updates, CAN-OTA, installation and history."
+      ],
+      "advanced": [
+        "Everything you configure is saved on the server and shared by every browser, so look at the controller selected at the top right before you change anything that belongs to a machine. If someone else saved first, the server's version is shown instead and you are told to apply your change again."
+      ],
+      "technical": [
+        "The settings of the cell are read with GET /api/settings and saved with PUT /api/settings, sending the revision read last in If-Match; saving needs an administrator account, and the changes made in other windows arrive over the live connection of the server. Accounts are listed with GET /api/users."
       ]
     },
     "overview": {
       "basic": [
         "The start screen shows the next steps and what needs attention, then one card for each robot with its modules.",
         "Everything you configure is saved on the server, so it survives restarts and is shared by every browser that opens the dashboard."
+      ],
+      "medium": [
+        "Each robot card shows its node and whether it is running, its role and the robots it is combined with, its manufacturer and model, the URTC tooling, the versions of the controller and tool firmware and bootloader (N/A until they have been read) and a matrix of its modules: vision, XY gantry, tool changer, pick and place, CNC, laser, heated bed, vacuum table and rack."
+      ],
+      "advanced": [
+        "Only the robot that started a combination stores it; the other card shows Combined With by looking the first one up by its number, so renaming a robot never leaves an old name behind. A camera appears on the card of the robot it is assigned to, not on the one that happens to have the same number."
+      ],
+      "technical": [
+        "The cards are read from the settings the server holds (GET /api/settings), and every change made in another window arrives over the live connection of the server, so all the browsers show the same."
       ]
     },
     "robot": {
@@ -3165,6 +3327,9 @@
       ],
       "advanced": [
         "Parol6, Faze4, AR3 and AR4 are modelled with their real mesh and the joint chain of their maker, and respect the joint limits the robot defines. The Generic model is a simplified two-link arm with no fixed limits."
+      ],
+      "technical": [
+        "Every command goes to the server as POST /api/robot/<id>/command. The reservation of the robot is POST /api/robot/<id>/claim and its release POST /api/robot/<id>/release, and the global STOP is POST /api/stop-all. The server decides: it checks the safety limits and writes the audit record, and the screen only asks."
       ]
     },
     "cameras": {
@@ -3174,59 +3339,146 @@
       ],
       "medium": [
         "A USB or Bluetooth gamepad can be mapped to move robots and trigger actions: set its buttons and axes in Configuration > Gamepad."
+      ],
+      "advanced": [
+        "A camera that gives no picture shows NO SIGNAL with a button to retry now, and a stream that is still opening shows CONNECTING. Pan, tilt and zoom have their own switch, and when a recording or a PTZ command fails the screen says so instead of looking as if it worked."
+      ],
+      "technical": [
+        "The state of the cameras is read with GET /api/cameras/status, and the photos and recordings saved on the server are listed with GET /api/camera/media. Because a picture element cannot send the session, the video is opened with a ticket that lasts five minutes (POST /api/camera/ticket) and is renewed before it ends."
       ]
     },
     "cameraMedia": {
       "basic": [
         "Here you find the snapshots and the recordings taken by the cameras."
+      ],
+      "medium": [
+        "The list on the left groups the saved photos and recordings by camera and can be narrowed to one camera or all of them; select one to view it on the right. Refresh reads the list again and Download saves the file on your computer."
+      ],
+      "advanced": [
+        "Delete asks for confirmation and removes the file from the server for good: it cannot be undone. Nothing about a capture is kept in the browser, so what you see is always what the server holds."
+      ],
+      "technical": [
+        "The list is GET /api/camera/media and a file is deleted with DELETE /api/camera/media/<cameraId>/<kind>/<filename>. Photos and recordings are opened with the same short-lived ticket as the live video (POST /api/camera/ticket), because a picture or video element cannot send the session."
       ]
     },
     "pickandplace": {
       "basic": [
         "The pick and place panel has its own position jog, speed and active tool or job.",
         "It shows Not Assigned until you enable it for a robot in the Model and Tools settings of that robot."
+      ],
+      "medium": [
+        "Choose the machine, set the width (X) and length (Y) of the module in millimetres under Module Settings and watch it in the 3D live view. The pose preview takes X, Y and Z (both nozzles) and the rotation of nozzle 1 and nozzle 2."
+      ],
+      "advanced": [
+        "The pose preview is typed by hand: no live feed from the machine fills it yet. JuanenPnP has its own copy of the 3D model and LumenPnP stays the original; the dimensions of the CAD are used, so the old size settings do not stretch the model."
+      ],
+      "technical": [
+        "The module and its size are part of the robot in the settings of the server. They are saved with PUT /api/settings together with the revision read last (If-Match): if someone else saved first, the server's version is shown instead and you are told to apply the change again."
       ]
     },
     "cnc": {
       "basic": [
         "The CNC panel has its own position jog, speed and active tool or job.",
         "It shows Not Assigned until you enable it for a robot in the Model and Tools settings of that robot."
+      ],
+      "medium": [
+        "Choose the machine, set the width (X) and length (Y) of the module in millimetres under Module Settings and watch it in the 3D live view."
+      ],
+      "advanced": [
+        "Remove Module takes the module off the robot; a robot without it shows Not Assigned, and Enable adds it again."
+      ],
+      "technical": [
+        "The module and its size are part of the robot in the settings of the server. They are saved with PUT /api/settings together with the revision read last (If-Match): if someone else saved first, the server's version is shown instead and you are told to apply the change again."
       ]
     },
     "laser": {
       "basic": [
         "The laser panel has its own position jog, speed and active tool or job.",
         "It shows Not Assigned until you enable it for a robot in the Model and Tools settings of that robot."
+      ],
+      "medium": [
+        "Choose the machine, set the width (X) and length (Y) of the module in millimetres under Module Settings and watch it in the 3D live view."
+      ],
+      "advanced": [
+        "Remove Module takes the module off the robot; a robot without it shows Not Assigned, and Enable adds it again."
+      ],
+      "technical": [
+        "The module and its size are part of the robot in the settings of the server. They are saved with PUT /api/settings together with the revision read last (If-Match): if someone else saved first, the server's version is shown instead and you are told to apply the change again."
       ]
     },
     "xytable": {
       "basic": [
         "Set the size of a motorized XY platform and jog it on its own, or attach it under a robot for pick and place work.",
         "It shows Not Assigned until you enable it for a robot in the Model and Tools settings of that robot."
+      ],
+      "medium": [
+        "Set the width (X) and length (Y) of the table in millimetres, choose a step and jog the X axis and the Y axis. Save Config keeps the size, and the 3D live view shows the table."
+      ],
+      "advanced": [
+        "Remove Module takes the module off the robot; a robot without it shows Not Assigned, and Enable adds it again."
+      ],
+      "technical": [
+        "The module and its size are part of the robot in the settings of the server. They are saved with PUT /api/settings together with the revision read last (If-Match): if someone else saved first, the server's version is shown instead and you are told to apply the change again."
       ]
     },
     "atctools": {
       "basic": [
         "Define the slots of the tool changer and their offsets, so that a robot can pick up and swap between physical tools automatically.",
         "It shows Not Assigned until you enable it for a robot in the Model and Tools settings of that robot."
+      ],
+      "medium": [
+        "Choose the layout of the tool changer: vertical, horizontal or revolver (with its capacity). Under Tool Assignments each slot gets its tool, the base pickup position can be edited or hidden, and Save Config keeps the result."
+      ],
+      "advanced": [
+        "Remove Module takes the module off the robot; a robot without it shows Not Assigned, and Enable adds it again."
+      ],
+      "technical": [
+        "The module and its size are part of the robot in the settings of the server. They are saved with PUT /api/settings together with the revision read last (If-Match): if someone else saved first, the server's version is shown instead and you are told to apply the change again."
       ]
     },
     "rack": {
       "basic": [
         "Organise the storage racks and bins that the pick and place routines use.",
         "It shows Not Assigned until you enable it for a robot in the Model and Tools settings of that robot."
+      ],
+      "medium": [
+        "A rack is an Input Rack or an Output Rack (Rack 1 is the default input and Rack 2 the default output). Set its width and depth, its colour, its capacity in plates and which slots are usable, and the base pickup position."
+      ],
+      "advanced": [
+        "A rack takes width and depth from 40 to 1000 mm in 1 mm steps and 1 to 24 plates at a fixed pitch of 10 mm. The dimensions are visual settings, not the calibration of the robot. A robot without the module shows Not Assigned."
+      ],
+      "technical": [
+        "The module and its size are part of the robot in the settings of the server. They are saved with PUT /api/settings together with the revision read last (If-Match): if someone else saved first, the server's version is shown instead and you are told to apply the change again."
       ]
     },
     "vacuumtable": {
       "basic": [
         "Control the state of the pump and of the valves and watch the pressure, for work held down by vacuum.",
         "It shows Not Assigned until you enable it for a robot in the Model and Tools settings of that robot."
+      ],
+      "medium": [
+        "Choose the table model and its width and length, then use Vacuum Controls: the pump ON or OFF and the valve OPEN or CLOSED, with the 3D live view beside them."
+      ],
+      "advanced": [
+        "Width and length change in steps of 5 mm from 10 to 5000 mm. The footprint is scaled while the thickness stays, and choosing a preset brings back its own dimensions. The scaled holes and channels are a visual layout, not a manufacturing file made again for that size."
+      ],
+      "technical": [
+        "The module and its size are part of the robot in the settings of the server. They are saved with PUT /api/settings together with the revision read last (If-Match): if someone else saved first, the server's version is shown instead and you are told to apply the change again."
       ]
     },
     "heatedbed": {
       "basic": [
         "Set a target temperature and watch the real temperature of the bed, for work in the style of 3D printing.",
         "It shows Not Assigned until you enable it for a robot in the Model and Tools settings of that robot."
+      ],
+      "medium": [
+        "Choose the bed model, set a target temperature and read the two thermistors. The SSR, the solid-state relay, is what switches the heating on and off."
+      ],
+      "advanced": [
+        "Switching the SSR on asks first, because the relay switches 230 V mains power to the bed. There are four presets (100×100, 200×100, 200×200 and 255×255 mm, all 5 mm thick), and width and length change in steps of 5 mm from 25 to 5000 mm. The model is a visual one, not an electrical or manufacturing design."
+      ],
+      "technical": [
+        "The module and its size are part of the robot in the settings of the server. They are saved with PUT /api/settings together with the revision read last (If-Match): if someone else saved first, the server's version is shown instead and you are told to apply the change again."
       ]
     }
   },
@@ -3261,5 +3513,26 @@
     "refused_forbidden": "Only an administrator can do this.",
     "refused_network": "The server could not be reached.",
     "refused_refused": "The server refused the file."
+  },
+  "helpDocs": {
+    "label": "Search the documentation",
+    "heading": "Search the documentation of this installation",
+    "intro": "Ask in your own words. The server looks for the sections of the documentation that match and shows each one with the document it comes from. Nothing is generated: what you read is a piece of the document, and nothing here moves a machine.",
+    "placeholder": "For example: how do I wire the CAN bus?",
+    "ask": "Search",
+    "asking": "Searching...",
+    "nothing": "The documentation has nothing that answers this question.",
+    "reason": "Reason: {{reason}}",
+    "sections": "Sections found: {{count}}",
+    "from": "From {{source}}:",
+    "corpus_signed": "Signed documentation, release {{release}}",
+    "corpus_unsigned": "Documentation without a signature",
+    "from_book": "Search the documentation for this",
+    "error_off": "This server does not search the documentation: the documentation service is not set up or does not answer.",
+    "error_bad": "Write a question of up to {{max}} characters.",
+    "error_long": "A question has at most {{max}} characters.",
+    "error_forbidden": "Your session may not use the search of the documentation.",
+    "error_refused": "The documentation service refused the question or answered something that cannot be read.",
+    "error_wait": "The server could not be reached. Try again."
   }
 }
