@@ -2,13 +2,15 @@
 
 ## [Unreleased]
 
+## [0.8.2.8] - The panel to update the device from a signed file
+
+- **The shared tool lock no longer names the removed workflow:** `tools/shared_tools.lock.json` drops `dashboard-dispatch.yml`, which is not part of the repository any more.
+
 - **No workflow runs on a timer any more:** the scheduled triggers (and the notice sent to the central dashboard, where there was one) are removed, so GitHub Actions only works on the software of this repository when it changes or when a person starts it.
 
 - **The Help can search the documentation of the installation:** a new tab, Search the documentation, sends the question to the server (`GET /api/docs/search`, which asks the documentation service) and shows the sections that match, each with the sentence that answers it, the document it comes from and its citation, and how the documentation is signed. It only reads: nothing is generated and no machine is moved. It says so when the server has no documentation service (or is an older one), when the session may not use it, when the service answers something that cannot be read and when the connection fails; a question must have 1 to 500 characters. When the search of the book finds nothing it offers to ask the documentation with the same words. The generated client and the recorded answers carry the route. The text is in the eight languages.
 - **Every screen of the Help book has the four levels:** the 29 screen chapters, which had a basic text of their own (and the robot and the cameras part of the others), now also have a medium, an advanced and a technical text in the eight languages, 84 new paragraphs for each language. The medium text says what is on the screen and how its parts work, the advanced text the limits, the combinations and what the screen does when something fails, and the technical text the routes of the server the screen uses, the access they need and how often it reads. A test checks that every route named in the technical text is in the generated client of the server contract, that every language names the same routes, that no chapter lacks a level in any language and that no text holds an address, a folder or a secret.
 - **Configuration, Updates has a section for the Android apps:** it shows the version of the phone app and of the watch app the server holds and uploads a newer signed APK (or takes an uploaded one away), with the same proof of a recent sign-in as any other update. Each phone then offers the update to the person using it. It needs a server with `appUpdates.enabled` in its configuration; without it the section says so.
-
-## [0.8.2.8] - The panel to update the device from a signed file
 
 - **The SDK is pinned to its release 0.8.0.0:** every reference to HYDRA-UMC-SDK in this repository (dependency and workflows) names that tag.
 
