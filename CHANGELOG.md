@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- **The controls of Safety limits have a tooltip:** the switches (arming, controller in a reservation, motion request of version 2.0), the numbers (arming time, audit interval, the default and per-model limits, the speed ceiling of each preset), the presets, the motion types and the three buttons (add a model, save, load the defaults) now say in a few words what they do when the pointer rests on them, in the eight languages. A test keeps every tooltip the screen asks for in every language, translated, short and free of addresses and keys, and no tooltip of the catalogue without a control. The other screens keep the hints they had.
+
 ## [0.8.2.8] - The panel to update the device from a signed file
 
 - **The shared tool lock no longer names the removed workflow:** `tools/shared_tools.lock.json` drops `dashboard-dispatch.yml`, which is not part of the repository any more.
