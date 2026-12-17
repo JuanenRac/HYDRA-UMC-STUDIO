@@ -132,20 +132,20 @@ export function AdminSafety() {
 
       <section className="rounded-xl border border-slate-800 bg-slate-900/60 p-4 flex flex-col gap-3">
         <h3 className="text-xs font-black uppercase tracking-widest text-slate-400">{t('safety.section_jog_arm')}</h3>
-        <label className="flex items-start gap-2 text-xs">
+        <label className="flex items-start gap-2 text-xs" title={t('safety.tip_arm_required')}>
           <input type="checkbox" data-testid="arm-required" checked={form.armRequired} onChange={(e) => edit({ armRequired: e.target.checked })} />
           <span><span className="font-bold">{t('safety.arm_required')}</span><br /><span className="text-slate-500">{t('safety.arm_required_hint')}</span></span>
         </label>
-        <label className="flex items-center gap-2 text-xs">
+        <label className="flex items-center gap-2 text-xs" title={t('safety.tip_arm_ttl')}>
           <span className="w-56">{t('safety.arm_ttl')}</span>
           <input className={input + ' max-w-[8rem]'} inputMode="numeric" value={form.armTtlSeconds} onChange={(e) => edit({ armTtlSeconds: e.target.value })} aria-label={t('safety.arm_ttl')} />
           <span className="text-slate-500">{t('safety.range_seconds', { min: hard.armTtlMs.min / 1000, max: hard.armTtlMs.max / 1000 })}</span>
         </label>
-        <label className="flex items-start gap-2 text-xs">
+        <label className="flex items-start gap-2 text-xs" title={t('safety.tip_require_controller')}>
           <input type="checkbox" data-testid="require-controller" checked={form.requireControllerId} onChange={(e) => edit({ requireControllerId: e.target.checked })} />
           <span><span className="font-bold">{t('safety.require_controller')}</span><br /><span className="text-slate-500">{t('safety.require_controller_hint')}</span></span>
         </label>
-        <label className="flex items-center gap-2 text-xs">
+        <label className="flex items-center gap-2 text-xs" title={t('safety.tip_audit_motion')}>
           <span className="w-56">{t('safety.audit_motion_interval')}</span>
           <input className={input + ' max-w-[8rem]'} inputMode="numeric" data-testid="audit-motion-interval" value={form.auditMotionSeconds} onChange={(e) => edit({ auditMotionSeconds: e.target.value })} aria-label={t('safety.audit_motion_interval')} />
           <span className="text-slate-500">{t('safety.range_seconds', { min: hard.auditMotionIntervalSeconds.min, max: hard.auditMotionIntervalSeconds.max })}</span>
@@ -170,17 +170,17 @@ export function AdminSafety() {
             <tbody>
               <tr className="border-t border-slate-800">
                 <td className="py-1 pr-2 font-bold">{t('safety.row_default')}</td>
-                <td className="py-1 pr-2"><input className={input} data-testid="default-amount" value={form.defaultMaxAmount} onChange={(e) => edit({ defaultMaxAmount: e.target.value })} aria-label={t('safety.col_jog_relative')} /></td>
-                <td className="py-1 pr-2"><input className={input} value={form.defaultMaxAbsolute} onChange={(e) => edit({ defaultMaxAbsolute: e.target.value })} aria-label={t('safety.col_jog_absolute')} /></td>
-                <td className="py-1 pr-2"><input className={input} value={form.defaultBedMaxC} onChange={(e) => edit({ defaultBedMaxC: e.target.value })} aria-label={t('safety.col_bed')} /></td>
+                <td className="py-1 pr-2"><input className={input} data-testid="default-amount" value={form.defaultMaxAmount} onChange={(e) => edit({ defaultMaxAmount: e.target.value })} aria-label={t('safety.col_jog_relative')} title={t('safety.tip_default_jog_relative')} /></td>
+                <td className="py-1 pr-2"><input className={input} value={form.defaultMaxAbsolute} onChange={(e) => edit({ defaultMaxAbsolute: e.target.value })} aria-label={t('safety.col_jog_absolute')} title={t('safety.tip_default_jog_absolute')} /></td>
+                <td className="py-1 pr-2"><input className={input} value={form.defaultBedMaxC} onChange={(e) => edit({ defaultBedMaxC: e.target.value })} aria-label={t('safety.col_bed')} title={t('safety.tip_default_bed')} /></td>
                 <td />
               </tr>
               {form.rows.map((row, index) => (
                 <tr key={row.model} className="border-t border-slate-800">
                   <td className="py-1 pr-2 font-mono">{row.model}</td>
-                  <td className="py-1 pr-2"><input className={input} value={row.maxAmount} placeholder={t('safety.inherit')} onChange={(e) => editRow(index, { maxAmount: e.target.value })} aria-label={`${row.model} ${t('safety.col_jog_relative')}`} /></td>
-                  <td className="py-1 pr-2"><input className={input} value={row.maxAbsolute} placeholder={t('safety.inherit')} onChange={(e) => editRow(index, { maxAbsolute: e.target.value })} aria-label={`${row.model} ${t('safety.col_jog_absolute')}`} /></td>
-                  <td className="py-1 pr-2"><input className={input} value={row.bedMaxC} placeholder={t('safety.inherit')} onChange={(e) => editRow(index, { bedMaxC: e.target.value })} aria-label={`${row.model} ${t('safety.col_bed')}`} /></td>
+                  <td className="py-1 pr-2"><input className={input} value={row.maxAmount} placeholder={t('safety.inherit')} onChange={(e) => editRow(index, { maxAmount: e.target.value })} aria-label={`${row.model} ${t('safety.col_jog_relative')}`} title={t('safety.tip_model_row')} /></td>
+                  <td className="py-1 pr-2"><input className={input} value={row.maxAbsolute} placeholder={t('safety.inherit')} onChange={(e) => editRow(index, { maxAbsolute: e.target.value })} aria-label={`${row.model} ${t('safety.col_jog_absolute')}`} title={t('safety.tip_model_row')} /></td>
+                  <td className="py-1 pr-2"><input className={input} value={row.bedMaxC} placeholder={t('safety.inherit')} onChange={(e) => editRow(index, { bedMaxC: e.target.value })} aria-label={`${row.model} ${t('safety.col_bed')}`} title={t('safety.tip_model_row')} /></td>
                   <td className="py-1">
                     <button type="button" onClick={() => edit({ rows: form.rows.filter((_, i) => i !== index) })} title={t('safety.remove_model')} aria-label={t('safety.remove_model')} className="p-1 rounded hover:bg-slate-800 text-slate-500 hover:text-rose-400"><Trash2 size={14} /></button>
                   </td>
@@ -200,25 +200,25 @@ export function AdminSafety() {
             onKeyDown={(e) => { if (e.key === 'Enter') addModel(); }}
           />
           <datalist id="safety-known-models">{knownModels.map((m) => <option key={m} value={m} />)}</datalist>
-          <button type="button" onClick={addModel} className="flex items-center gap-1 px-2 py-1.5 rounded-md text-[10px] font-black uppercase tracking-wider border border-slate-600 text-slate-300 hover:bg-slate-800"><Plus size={12} />{t('safety.add_model')}</button>
+          <button type="button" onClick={addModel} title={t('safety.tip_add_model')} className="flex items-center gap-1 px-2 py-1.5 rounded-md text-[10px] font-black uppercase tracking-wider border border-slate-600 text-slate-300 hover:bg-slate-800"><Plus size={12} />{t('safety.add_model')}</button>
         </div>
       </section>
 
       <section className="rounded-xl border border-slate-800 bg-slate-900/60 p-4 flex flex-col gap-3" data-testid="motion-v2">
         <h3 className="text-xs font-black uppercase tracking-widest text-slate-400">{t('safety.motion_title')}</h3>
         <p className="text-[11px] text-slate-500">{t('safety.motion_hint', { ceiling: MOTION_TCP_HARD_MM_S })}</p>
-        <label className="flex items-start gap-2 text-xs">
+        <label className="flex items-start gap-2 text-xs" title={t('safety.tip_motion_enabled')}>
           <input type="checkbox" data-testid="motion-enabled" checked={motionForm.enabled} onChange={(e) => editMotion({ enabled: e.target.checked })} />
           <span><span className="font-bold">{t('safety.motion_enabled')}</span><br /><span className="text-slate-500">{t('safety.motion_enabled_hint')}</span></span>
         </label>
         <div className="flex items-center gap-4 flex-wrap text-xs">
-          <label className="flex items-center gap-2">
+          <label className="flex items-center gap-2" title={t('safety.tip_motion_max_preset')}>
             <span>{t('safety.motion_max_preset')}</span>
             <select className={input + ' max-w-[9rem]'} data-testid="motion-max-preset" value={motionForm.maxPreset} onChange={(e) => editMotion({ maxPreset: e.target.value as MotionPresetName })}>
               {MOTION_PRESETS.map((name) => <option key={name} value={name}>{t(`safety.motion_preset_${name}`)}</option>)}
             </select>
           </label>
-          <label className="flex items-center gap-2">
+          <label className="flex items-center gap-2" title={t('safety.tip_motion_default_preset')}>
             <span>{t('safety.motion_default_preset')}</span>
             <select className={input + ' max-w-[9rem]'} data-testid="motion-default-preset" value={motionForm.defaultPreset} onChange={(e) => editMotion({ defaultPreset: e.target.value as MotionPresetName })}>
               {MOTION_PRESETS.map((name) => <option key={name} value={name}>{t(`safety.motion_preset_${name}`)}</option>)}
@@ -228,7 +228,7 @@ export function AdminSafety() {
         <div className="flex items-center gap-4 flex-wrap text-xs">
           <span className="font-bold">{t('safety.motion_types')}</span>
           {MOTION_TYPES.map((type) => (
-            <label key={type} className="flex items-center gap-1">
+            <label key={type} className="flex items-center gap-1" title={t('safety.tip_motion_type')}>
               <input
                 type="checkbox"
                 data-testid={`motion-type-${type}`}
@@ -242,7 +242,7 @@ export function AdminSafety() {
         <p className="text-[11px] text-slate-500 -mt-2">{t('safety.motion_types_hint')}</p>
         <div className="flex items-center gap-4 flex-wrap text-xs">
           {MOTION_PRESETS.map((name) => (
-            <label key={name} className="flex items-center gap-2">
+            <label key={name} className="flex items-center gap-2" title={t('safety.tip_motion_tcp')}>
               <span>{t('safety.motion_tcp', { preset: t(`safety.motion_preset_${name}`) })}</span>
               <input className={input + ' max-w-[6rem]'} inputMode="decimal" data-testid={`motion-tcp-${name}`} value={motionForm.tcpSpeedMmS[name]} onChange={(e) => editMotion({ tcpSpeedMmS: { ...motionForm.tcpSpeedMmS, [name]: e.target.value } })} aria-label={t('safety.motion_tcp', { preset: t(`safety.motion_preset_${name}`) })} />
             </label>
@@ -256,8 +256,8 @@ export function AdminSafety() {
       </section>
 
       <div className="flex items-center gap-3 flex-wrap">
-        <button type="button" disabled={busy || !dirty || !loaded} onClick={() => { void save(); }} data-testid="safety-save" className="flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-bold uppercase tracking-widest text-slate-950 bg-sky-500 hover:bg-sky-400 disabled:opacity-40"><Save size={14} />{t('safety.save')}</button>
-        <button type="button" disabled={busy} onClick={restoreDefaults} className="flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-bold uppercase tracking-widest text-slate-300 bg-slate-800 hover:bg-slate-700 disabled:opacity-40"><Undo2 size={14} />{t('safety.restore_defaults')}</button>
+        <button type="button" disabled={busy || !dirty || !loaded} onClick={() => { void save(); }} data-testid="safety-save" title={t('safety.tip_save')} className="flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-bold uppercase tracking-widest text-slate-950 bg-sky-500 hover:bg-sky-400 disabled:opacity-40"><Save size={14} />{t('safety.save')}</button>
+        <button type="button" disabled={busy} onClick={restoreDefaults} title={t('safety.tip_restore')} className="flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-bold uppercase tracking-widest text-slate-300 bg-slate-800 hover:bg-slate-700 disabled:opacity-40"><Undo2 size={14} />{t('safety.restore_defaults')}</button>
         {notice && <span role="status" className="text-xs font-bold text-emerald-400">{notice}</span>}
         {error && <span role="alert" className="text-xs font-bold text-rose-400">{error}</span>}
       </div>
