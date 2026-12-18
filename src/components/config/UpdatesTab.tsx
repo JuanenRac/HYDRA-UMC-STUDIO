@@ -5,7 +5,8 @@
 // =============================================================================
 // What is installed: the version of this STUDIO, the one of the server and the version each program next to the server reports.
 // Below the list, the section "HYDRA-UMC updates" (SelfUpdatePanel) looks for the newest signed release of the server, Studio and the agent of the
-// operating system through the server and, only when the person allows it, installs one or puts the earlier one back. BundleUpdatePanel does the same
+// operating system through the server and, only when the person allows it, installs one or puts the earlier one back. MaintenancePanel shows the release in use and the earlier one of each program installed on the device and, on the
+// same condition, installs a package of the packages folder of the server, goes back or cleans up old releases. BundleUpdatePanel does the same
 // from a signed file uploaded here, for a device that updates without GitHub. AppUpdatesPanel keeps the Android apps the server hands to the phones and watches.
 import { useCallback, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -14,6 +15,7 @@ import studioPackage from '../../../package.json';
 import { failureKey, panelCall, type PanelFailure } from '../../lib/panelApi';
 import { SelfUpdatePanel } from './SelfUpdatePanel';
 import { FleetUpdatePanel } from './FleetUpdatePanel';
+import { MaintenancePanel } from './MaintenancePanel';
 import { BundleUpdatePanel } from './BundleUpdatePanel';
 import { AppUpdatesPanel } from './AppUpdatesPanel';
 import { UpdateSwitchesCard } from './UpdateSwitchesCard';
@@ -88,6 +90,8 @@ export function UpdatesTab() {
       <SelfUpdatePanel key={`self-${generation}`} />
 
       <FleetUpdatePanel key={`fleet-${generation}`} />
+
+      <MaintenancePanel key={`maint-${generation}`} />
 
       <BundleUpdatePanel key={`bundle-${generation}`} />
 
