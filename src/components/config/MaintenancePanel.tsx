@@ -14,6 +14,7 @@ import { Wrench, RefreshCw, Download, Undo2, Trash2 } from 'lucide-react';
 import { failureKey as panelFailureKey, panelCall, type PanelFailure } from '../../lib/panelApi';
 import { useStudioPrefs } from '../../lib/studioPrefs';
 import { UpdateProofFields, useUpdateProof } from './UpdateProof';
+import { ManifestFlashSwitch } from './ManifestFlashSwitch';
 import {
   KEEP_DEFAULT, KEEP_MAX, KEEP_MIN, clampKeep, eventKey, lastEvent, parseMaintenanceStatus, runMaintenance, validPackage,
   type MaintenanceComponent, type MaintenanceRequest, type MaintenanceResult,
@@ -173,6 +174,8 @@ export function MaintenancePanel() {
       {running && <p role="status" data-testid="maint-running" className="text-xs text-slate-400">{t('maint.running')}</p>}
       {message && <p role="alert" data-testid="maint-message" className="text-xs text-amber-400">{message}</p>}
       {done && <p role="status" data-testid="maint-done" className="text-xs text-emerald-400">{t(`maint.done_${done.action}`, { subject: done.subject })}</p>}
+
+      <ManifestFlashSwitch />
     </section>
   );
 }
