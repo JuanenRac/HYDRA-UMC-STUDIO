@@ -99,7 +99,7 @@ export function AdminClients() {
           <h3 className="text-sm font-black text-sky-400 uppercase tracking-widest border-b border-slate-800 pb-2 flex items-center gap-2"><Radio size={16} className="text-emerald-400" /> {t('ecosystem.clients_title')}</h3>
           <p className="text-[10px] text-slate-600 leading-relaxed pt-2 max-w-2xl">{t('ecosystem.clients_desc')}</p>
         </div>
-        <button onClick={load} className="flex items-center gap-2 px-4 py-2 bg-slate-900 hover:bg-slate-800 border border-slate-800 rounded-lg text-[10px] font-black uppercase tracking-widest text-slate-400 hover:text-sky-400 transition-colors shrink-0">
+        <button onClick={load} title={t('ecosystem.clients_tip_refresh')} className="flex items-center gap-2 px-4 py-2 bg-slate-900 hover:bg-slate-800 border border-slate-800 rounded-lg text-[10px] font-black uppercase tracking-widest text-slate-400 hover:text-sky-400 transition-colors shrink-0">
           <RefreshCw size={12} className={loading ? 'animate-spin' : ''} /> {t('ecosystem.refresh')}
         </button>
       </div>
@@ -108,11 +108,11 @@ export function AdminClients() {
 
       {clients !== null && clients.length > 0 && (
         <div className="flex gap-3 flex-wrap">
-          <div className="bg-slate-950 border border-slate-800 rounded-xl px-4 py-3 flex-1 min-w-[100px]">
+          <div title={t('ecosystem.clients_tip_connected')} className="bg-slate-950 border border-slate-800 rounded-xl px-4 py-3 flex-1 min-w-[100px]">
             <div className="text-[9px] font-black text-slate-500 uppercase tracking-widest">{t('ecosystem.clients_stat_connected')}</div>
             <div className="text-2xl font-black text-slate-100 mt-0.5">{sorted.length}</div>
           </div>
-          <div className="bg-slate-950 border border-slate-800 rounded-xl px-4 py-3 flex-1 min-w-[100px]">
+          <div title={t('ecosystem.clients_tip_admins')} className="bg-slate-950 border border-slate-800 rounded-xl px-4 py-3 flex-1 min-w-[100px]">
             <div className="text-[9px] font-black text-slate-500 uppercase tracking-widest">{t('ecosystem.clients_stat_admins')}</div>
             <div className="text-2xl font-black text-emerald-400 mt-0.5">{adminCount}</div>
           </div>
@@ -137,9 +137,9 @@ export function AdminClients() {
                 </div>
               </div>
               <div className="flex items-center gap-4 text-[10px] text-slate-500">
-                <span className={c.role === 'admin' ? 'font-black uppercase text-emerald-400' : 'font-black uppercase text-sky-400'}>{c.role || '?'}</span>
-                <span>{t('ecosystem.clients_schema', { version: c.remoteApiVersion ?? '?' })}</span>
-                <span className="font-mono">{relativeDuration(c.connectedAt, now)}</span>
+                <span title={t('ecosystem.clients_tip_role')} className={c.role === 'admin' ? 'font-black uppercase text-emerald-400' : 'font-black uppercase text-sky-400'}>{c.role || '?'}</span>
+                <span title={t('ecosystem.clients_tip_schema')}>{t('ecosystem.clients_schema', { version: c.remoteApiVersion ?? '?' })}</span>
+                <span title={t('ecosystem.clients_tip_since')} className="font-mono">{relativeDuration(c.connectedAt, now)}</span>
                 <span className={`w-2 h-2 rounded-full shrink-0 shadow-[0_0_5px_currentColor] ${c.connected ? 'bg-emerald-500' : 'bg-rose-500'}`} title={c.connected ? t('ecosystem.clients_open') : t('ecosystem.clients_closing')} />
               </div>
             </div>
