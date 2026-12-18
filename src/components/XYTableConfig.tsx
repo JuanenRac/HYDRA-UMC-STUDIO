@@ -137,11 +137,11 @@ export function XYTableConfig() {
         </h2>
         <div className="flex items-center gap-2">
           {selectedRobot.hasXYTable && (
-            <button onClick={handleReset} className="px-3 py-2 bg-slate-800 hover:bg-slate-700 rounded text-slate-200 text-sm flex items-center gap-2 transition-colors">
+            <button title={t('modules.tip_xy_reset')} onClick={handleReset} className="px-3 py-2 bg-slate-800 hover:bg-slate-700 rounded text-slate-200 text-sm flex items-center gap-2 transition-colors">
               <RotateCcw size={16} /> {t('modules.reset', 'Reset')}
             </button>
           )}
-          <select 
+          <select title={t('modules.tip_robot')} 
           className="bg-slate-900 border border-slate-700 rounded px-3 py-2 min-h-[40px] text-sm font-medium text-slate-200 focus:outline-none focus:border-amber-500"
           value={selectedRobotId}
           onChange={(e) => setSelectedRobotId(Number(e.target.value))}
@@ -160,7 +160,7 @@ export function XYTableConfig() {
           <p className="text-slate-400 text-sm max-w-md mb-6">
             {t('modules.no_module_desc', 'This robot does not currently have this module configured. Add one to enable its features.')}
           </p>
-          <button 
+          <button title={t('modules.tip_xy_add')} 
             onClick={handleAddTable}
             className="flex items-center gap-2 bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/50 text-amber-400 px-4 py-2 rounded-lg font-medium transition-colors"
           >
@@ -173,7 +173,7 @@ export function XYTableConfig() {
             <div className="bg-slate-900 border border-slate-800 rounded-lg p-4">
               <div className="flex items-center justify-between mb-2">
                 <h3 className="text-sm font-medium text-slate-200">{t('modules.module_settings', 'Table Settings')}</h3>
-                <button 
+                <button title={t('modules.tip_xy_remove')} 
                   onClick={() => updateRobot(selectedRobot.id, { hasXYTable: false })}
                   className="text-[10px] text-rose-400 hover:text-rose-300 uppercase tracking-wider font-semibold"
                 >
@@ -187,7 +187,7 @@ export function XYTableConfig() {
                     <label className="block text-[11px] font-medium text-slate-400 mb-1 flex items-center gap-1">
                       <Maximize2 size={12} /> {t('modules.width_x', 'Width (X mm)')}
                     </label>
-                    <input 
+                    <input title={t('modules.tip_xy_width')} 
                       type="number"
                       min="100" max="5000" step="10"
                       className="w-full bg-slate-950 border border-slate-700 rounded px-3 py-2 min-h-[40px] text-xs text-slate-200 focus:outline-none focus:border-amber-500"
@@ -199,7 +199,7 @@ export function XYTableConfig() {
                     <label className="block text-[11px] font-medium text-slate-400 mb-1 flex items-center gap-1">
                       <Maximize2 size={12} className="rotate-90" /> {t('modules.length_y', 'Length (Y mm)')}
                     </label>
-                    <input 
+                    <input title={t('modules.tip_xy_length')} 
                       type="number"
                       min="100" max="5000" step="10"
                       className="w-full bg-slate-950 border border-slate-700 rounded px-3 py-2 min-h-[40px] text-xs text-slate-200 focus:outline-none focus:border-amber-500"
@@ -216,7 +216,7 @@ export function XYTableConfig() {
                 <h3 className="text-sm font-medium text-slate-200">{t('modules.jog', 'Manual Jog Control')}</h3>
                 <div className="flex items-center gap-2">
                   <span className="text-[10px] text-slate-400 font-medium uppercase tracking-wider">{t('modules.step', 'Step:')}</span>
-                  <select 
+                  <select title={t('modules.tip_xy_step')} 
                     className="bg-slate-950 border border-slate-800 rounded px-2 py-1 min-h-[36px] text-xs text-amber-400 font-mono focus:outline-none focus:border-amber-500"
                     value={jogStep}
                     onChange={(e) => setJogStep(Number(e.target.value))}
@@ -237,10 +237,10 @@ export function XYTableConfig() {
                   <div className="text-[10px] font-bold text-slate-500 uppercase">{t('modules.x_axis')}</div>
                   <div className="text-lg font-mono text-amber-400">{xyTable?.pos.x.toFixed(2) || '0.00'}</div>
                   <div className="flex gap-2 mt-1 w-full justify-center">
-                    <button onClick={() => handleJog('x', -1)} className="p-2 min-h-[44px] min-w-[44px] flex items-center justify-center bg-slate-800 hover:bg-slate-700 hover:glow-border-sky border border-slate-700 transition-all rounded text-slate-300">
+                    <button title={t('modules.tip_xy_x_minus')} onClick={() => handleJog('x', -1)} className="p-2 min-h-[44px] min-w-[44px] flex items-center justify-center bg-slate-800 hover:bg-slate-700 hover:glow-border-sky border border-slate-700 transition-all rounded text-slate-300">
                       <ArrowLeft size={20} />
                     </button>
-                    <button onClick={() => handleJog('x', 1)} className="p-2 min-h-[44px] min-w-[44px] flex items-center justify-center bg-slate-800 hover:bg-slate-700 hover:glow-border-sky border border-slate-700 transition-all rounded text-slate-300">
+                    <button title={t('modules.tip_xy_x_plus')} onClick={() => handleJog('x', 1)} className="p-2 min-h-[44px] min-w-[44px] flex items-center justify-center bg-slate-800 hover:bg-slate-700 hover:glow-border-sky border border-slate-700 transition-all rounded text-slate-300">
                       <ArrowRight size={20} />
                     </button>
                   </div>
@@ -250,10 +250,10 @@ export function XYTableConfig() {
                   <div className="text-[10px] font-bold text-slate-500 uppercase">{t('modules.y_axis')}</div>
                   <div className="text-lg font-mono text-amber-400">{xyTable?.pos.y.toFixed(2) || '0.00'}</div>
                   <div className="flex gap-2 mt-1 w-full justify-center">
-                    <button onClick={() => handleJog('y', -1)} className="p-2 min-h-[44px] min-w-[44px] flex items-center justify-center bg-slate-800 hover:bg-slate-700 hover:glow-border-sky border border-slate-700 transition-all rounded text-slate-300">
+                    <button title={t('modules.tip_xy_y_minus')} onClick={() => handleJog('y', -1)} className="p-2 min-h-[44px] min-w-[44px] flex items-center justify-center bg-slate-800 hover:bg-slate-700 hover:glow-border-sky border border-slate-700 transition-all rounded text-slate-300">
                       <ArrowDown size={20} />
                     </button>
-                    <button onClick={() => handleJog('y', 1)} className="p-2 min-h-[44px] min-w-[44px] flex items-center justify-center bg-slate-800 hover:bg-slate-700 hover:glow-border-sky border border-slate-700 transition-all rounded text-slate-300">
+                    <button title={t('modules.tip_xy_y_plus')} onClick={() => handleJog('y', 1)} className="p-2 min-h-[44px] min-w-[44px] flex items-center justify-center bg-slate-800 hover:bg-slate-700 hover:glow-border-sky border border-slate-700 transition-all rounded text-slate-300">
                       <ArrowUp size={20} />
                     </button>
                   </div>
@@ -261,7 +261,7 @@ export function XYTableConfig() {
               </div>
               
               <div className="mt-4 flex justify-end">
-                <button onClick={saveConfig} className="flex items-center justify-center gap-2 min-h-[44px] bg-slate-800 hover:bg-slate-700 hover:glow-border-sky border border-slate-700 transition-all text-slate-200 px-4 py-2 rounded transition-colors text-xs font-medium">
+                <button title={t('modules.tip_xy_save')} onClick={saveConfig} className="flex items-center justify-center gap-2 min-h-[44px] bg-slate-800 hover:bg-slate-700 hover:glow-border-sky border border-slate-700 transition-all text-slate-200 px-4 py-2 rounded transition-colors text-xs font-medium">
                   <Save size={16} /> {t('modules.save_config', 'Save Config')}
                 </button>
               </div>

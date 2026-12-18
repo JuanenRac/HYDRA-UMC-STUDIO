@@ -345,7 +345,7 @@ export function Flasher({ tiers = ALL_TIERS }: { tiers?: CanOtaTier[] } = {}) {
           <h3 className="text-xs font-bold text-slate-400 uppercase tracking-wider">{t('flasher.target', 'Target')}</h3>
           <div className="flex flex-col gap-1.5">
             <label className="text-[10px] text-slate-500 uppercase font-bold">{t('flasher.board', 'Board')}</label>
-            <select value={tier} onChange={e => setTier(e.target.value as CanOtaTier)} aria-label={t('flasher.board', 'Board')} className="bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-sm text-slate-200 outline-none focus:border-sky-500">
+            <select title={t('flasher.tip_board')} value={tier} onChange={e => setTier(e.target.value as CanOtaTier)} aria-label={t('flasher.board', 'Board')} className="bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-sm text-slate-200 outline-none focus:border-sky-500">
               {tiers.includes('kinematicBrain') && <option value="kinematicBrain">{t('flasher.target_kinematic_brain')} ({chipNameFor('kinematicBrain')})</option>}
               {tiers.includes('controllerBoard') && <option value="controllerBoard">{t('flasher.target_controller_board')} ({chipNameFor('controllerBoard')})</option>}
               {tiers.includes('urtcHead') && <option value="urtcHead" disabled={!robot?.urtcConnected}>{t('flasher.target_urtc_head')} ({chipNameFor('urtcHead')})</option>}
@@ -355,7 +355,7 @@ export function Flasher({ tiers = ALL_TIERS }: { tiers?: CanOtaTier[] } = {}) {
           {needsRobotSlot && (
             <div className="flex flex-col gap-1.5">
               <label className="text-[10px] text-slate-500 uppercase font-bold">{t('flasher.robot_slot', 'Robot Slot')}</label>
-              <select value={robotId} onChange={e => setRobotId(Number(e.target.value))} aria-label={t('flasher.robot_slot', 'Robot Slot')} className="bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-sm text-slate-200 outline-none focus:border-sky-500">
+              <select title={t('flasher.tip_slot')} value={robotId} onChange={e => setRobotId(Number(e.target.value))} aria-label={t('flasher.robot_slot', 'Robot Slot')} className="bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-sm text-slate-200 outline-none focus:border-sky-500">
                 {robots.map((r, i) => (
                   <option key={r.id} value={r.id}>{slotLabel(i)} - {r.name}{r.urtcConnected ? '' : ` (${t('flasher.urtc_unreachable')})`}</option>
                 ))}
@@ -375,7 +375,7 @@ export function Flasher({ tiers = ALL_TIERS }: { tiers?: CanOtaTier[] } = {}) {
                 <span className="text-slate-500">{t('flasher.no_version_known')}</span>
               )}
             </div>
-            <button onClick={handleQueryVersion} disabled={querying || !target} className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold bg-slate-800 hover:bg-slate-700 disabled:opacity-40 text-slate-300 rounded-lg transition-colors">
+            <button title={t('flasher.tip_query')} onClick={handleQueryVersion} disabled={querying || !target} className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold bg-slate-800 hover:bg-slate-700 disabled:opacity-40 text-slate-300 rounded-lg transition-colors">
               <RefreshCw size={12} className={querying ? 'animate-spin' : ''} /> {t('flasher.query_version', 'Query Version')}
             </button>
           </div>
@@ -386,11 +386,11 @@ export function Flasher({ tiers = ALL_TIERS }: { tiers?: CanOtaTier[] } = {}) {
           <h3 className="text-xs font-bold text-slate-400 uppercase tracking-wider">{t('flasher.firmware_file', 'Firmware File')}</h3>
           <input ref={fileInputRef} type="file" accept=".bin" onChange={handleFileChange} className="hidden" />
           <div className="flex items-center gap-3 flex-wrap">
-            <button onClick={() => fileInputRef.current?.click()} className="flex items-center gap-2 px-4 py-2 bg-slate-800 hover:bg-slate-700 text-slate-200 rounded-lg text-sm font-semibold transition-colors">
+            <button title={t('flasher.tip_browse')} onClick={() => fileInputRef.current?.click()} className="flex items-center gap-2 px-4 py-2 bg-slate-800 hover:bg-slate-700 text-slate-200 rounded-lg text-sm font-semibold transition-colors">
               <Upload size={14} /> {t('flasher.browse', 'Browse .bin')}
             </button>
             {githubRepo && (
-              <button onClick={handleFetchGithub} disabled={ghLoading} className="flex items-center gap-2 px-4 py-2 bg-slate-800 hover:bg-slate-700 disabled:opacity-40 text-slate-200 rounded-lg text-sm font-semibold transition-colors">
+              <button title={t('flasher.tip_github')} onClick={handleFetchGithub} disabled={ghLoading} className="flex items-center gap-2 px-4 py-2 bg-slate-800 hover:bg-slate-700 disabled:opacity-40 text-slate-200 rounded-lg text-sm font-semibold transition-colors">
                 <CloudDownload size={14} className={ghLoading ? 'animate-pulse' : ''} /> {t('flasher.download_github', 'Download from GitHub')} ({githubRepo})
               </button>
             )}
@@ -405,7 +405,7 @@ export function Flasher({ tiers = ALL_TIERS }: { tiers?: CanOtaTier[] } = {}) {
             <div className="bg-slate-900 border border-slate-800 rounded-lg divide-y divide-slate-800 max-h-40 overflow-y-auto custom-scrollbar">
               {ghAssets.length === 0 && <div className="px-3 py-2 text-xs text-slate-500">{t('flasher.no_releases', 'Nothing published on GitHub yet for this target - firmware_manifest.json not found in that repo.')}</div>}
               {ghAssets.map((a, i) => (
-                <button key={i} onClick={() => handleUseGithubAsset(a)} className="w-full flex items-center justify-between px-3 py-2 text-xs hover:bg-slate-800 transition-colors text-left">
+                <button title={t('flasher.tip_asset')} key={i} onClick={() => handleUseGithubAsset(a)} className="w-full flex items-center justify-between px-3 py-2 text-xs hover:bg-slate-800 transition-colors text-left">
                   <span className="font-mono text-slate-300">
                     {a.displayName || a.name} <span className="text-slate-600">v{a.releaseTag}{a.chip ? ` - ${a.chip}` : ''}</span>
                   </span>
@@ -416,15 +416,15 @@ export function Flasher({ tiers = ALL_TIERS }: { tiers?: CanOtaTier[] } = {}) {
           )}
           <div className="flex items-center gap-6 pt-1">
             <label className="flex items-center gap-2 text-xs text-slate-400 cursor-pointer">
-              <input type="checkbox" checked={allowDowngrade} onChange={e => setAllowDowngrade(e.target.checked)} className="accent-sky-500" />
+              <input title={t('flasher.tip_downgrade')} type="checkbox" checked={allowDowngrade} onChange={e => setAllowDowngrade(e.target.checked)} className="accent-sky-500" />
               {t('flasher.allow_downgrade', 'Allow downgrade (bypass anti-rollback)')}
             </label>
             <label className="flex items-center gap-2 text-xs text-slate-400 cursor-pointer">
-              <input type="checkbox" checked={eraseFram} disabled={isHardwareTransport && (framSupported !== true || tier !== 'kinematicBrain')} onChange={e => setEraseFram(e.target.checked)} className="accent-sky-500" />
+              <input title={t('flasher.tip_erase')} type="checkbox" checked={eraseFram} disabled={isHardwareTransport && (framSupported !== true || tier !== 'kinematicBrain')} onChange={e => setEraseFram(e.target.checked)} className="accent-sky-500" />
               {t('flasher.erase_fram', 'Erase F-RAM after flash')}
             </label>
             <label className="flex items-center gap-2 text-xs text-slate-400 cursor-pointer">
-              <input type="checkbox" checked={showBootloaders} onChange={e => { setShowBootloaders(e.target.checked); setGhAssets(null); }} className="accent-sky-500" />
+              <input title={t('flasher.tip_bootloaders')} type="checkbox" checked={showBootloaders} onChange={e => { setShowBootloaders(e.target.checked); setGhAssets(null); }} className="accent-sky-500" />
               {t('flasher.show_bootloaders')}
             </label>
           </div>
@@ -439,7 +439,7 @@ export function Flasher({ tiers = ALL_TIERS }: { tiers?: CanOtaTier[] } = {}) {
 
         {/* Flash action + progress */}
         <div className="bg-slate-950 border border-slate-800 rounded-xl p-4 space-y-3">
-          <button
+          <button title={t('flasher.tip_flash')}
             onClick={handleFlash}
             disabled={!file || flashing || hardwareTargetUnreachable}
             className="w-full flex items-center justify-center gap-2 px-4 py-3 bg-sky-500 hover:bg-sky-400 disabled:opacity-30 disabled:cursor-not-allowed text-slate-950 font-bold rounded-lg transition-colors shadow-[0_0_15px_rgba(0,229,255,0.4)]"
