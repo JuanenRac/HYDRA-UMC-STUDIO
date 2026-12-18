@@ -15,6 +15,7 @@ import { failureKey as panelFailureKey, panelCall, type PanelFailure } from '../
 import { useStudioPrefs } from '../../lib/studioPrefs';
 import { UpdateProofFields, useUpdateProof } from './UpdateProof';
 import { ManifestFlashSwitch } from './ManifestFlashSwitch';
+import { OperatorPinCard } from './OperatorPinCard';
 import {
   KEEP_DEFAULT, KEEP_MAX, KEEP_MIN, clampKeep, eventKey, lastEvent, parseMaintenanceStatus, runMaintenance, validPackage,
   type MaintenanceComponent, type MaintenanceRequest, type MaintenanceResult,
@@ -176,6 +177,7 @@ export function MaintenancePanel() {
       {done && <p role="status" data-testid="maint-done" className="text-xs text-emerald-400">{t(`maint.done_${done.action}`, { subject: done.subject })}</p>}
 
       <ManifestFlashSwitch />
+      <OperatorPinCard />
     </section>
   );
 }
