@@ -38,7 +38,7 @@ function isControl(tag: string, attributes: Map<string, string>): boolean {
 
 function hasTooltip(element: Element): boolean {
   if (attributesOf(element).has('title')) return true;
-  for (let parent = element.getParent(); parent; parent = parent.getParent()) {
+  for (let parent: Node | undefined = element.getParent(); parent; parent = parent.getParent()) {
     if (Node.isJsxElement(parent)) {
       const opening = parent.getOpeningElement();
       if (opening.getTagNameNode().getText() === 'label' && attributesOf(opening).has('title')) return true;
