@@ -3,6 +3,9 @@
 ## [Unreleased]
 
 - **Configuration, Updates has the switch of the flash with a signed update manifest:** under the versions and maintenance section it shows whether the server accepts a firmware flash that carries the signed update manifest of its image (`updateManifest.flashEnabled` of `GET /api/admin/server-config`, off by default), where the value comes from (the saved configuration, the default or the environment of the server) and whether the server has a list of trusted keys. When the environment of the server fixes it the switch is locked. Turning it on asks a confirmation that says what it allows, asks for the password (and the code) again when the server wants a recent sign-in and sends `confirm: true`; turning it off asks for nothing. Only an administrator sees it, and an older server shows nothing. The texts are in the eight languages and a test checks that the eight catalogs carry the same keys (and the European Portuguese).
+
+- **The shared web kit is pinned to its release 0.0.7:** `package.json` and the lock file name the 0.0.7 package of the kit, because the 0.0.6 release is no longer published and the install of the dependencies failed on it. The kit changes nothing that this app has to adapt.
+
 - **The Connected apps screen has a tooltip on its controls, in the eight languages:** the refresh button, the two counters (connected and administrators) and, on each connection, the role, the data format version and the time it has been open say what they mean. A test keeps the catalogue and the screen in step (every tooltip has a control, exists in the eight languages, is translated and short).
 
 ## [0.8.2.9] - The panel for the versions and maintenance of the installed programs
