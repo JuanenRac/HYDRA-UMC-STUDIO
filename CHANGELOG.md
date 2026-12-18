@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- **The shared web kit is pinned to its release 0.0.7:** `package.json` and the lock file name the 0.0.7 package of the kit, because the 0.0.6 release is no longer published and the install of the dependencies failed on it. The kit changes nothing that this app has to adapt.
+
 ## [0.8.2.9] - The panel for the versions and maintenance of the installed programs
 
 - **Configuration, Updates has a section for the versions and the maintenance of the installed programs:** it reads `GET /api/admin/maintenance/status` and shows, for each program installed on the device, the release in use, the earlier release it keeps and the last event (installed, went back, install failed). With the same switch as the other update sections (off by default) it can install a package that is already in the packages folder of the server (optionally an older one, with its own tick), go back to the earlier release and clean up old releases, keeping from 2 to 50. Every action asks for a confirmation that names what it does, sends `confirm: true`, asks for the password and the one-time code again when the server wants a recent sign-in, and says in words why a run did not happen (routes off on the server, another run going on, installer failed or timed out, package not found, connection lost). The texts are in the eight languages and a test checks that the eight catalogs carry the same keys and placeholders (and the European Portuguese).
