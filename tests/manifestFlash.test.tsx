@@ -103,6 +103,11 @@ describe('the calls to the server', () => {
       serve({ put: [reply] });
       expect(await saveManifestFlash(true), reason).toEqual({ ok: false, reason });
     }
+    for (const [code, reason] of [['REAUTH_REQUIRED', 'reauth'], ['SECOND_FACTOR_REQUIRED', 'second_factor'], ['SECOND_FACTOR_NOT_SET_UP', 'second_factor_missing']]) {
+      vi.unstubAllGlobals();
+      serve({ put: [{ status: 403, body: { code } }] });
+      expect(await saveManifestFlash(true), code).toEqual({ ok: false, reason });
+    }
   });
 });
 
@@ -156,12 +161,14 @@ describe('ManifestFlashSwitch', () => {
     const yes = screen.getByTestId('mflash-confirm-yes') as HTMLButtonElement;
     expect(yes.disabled).toBe(true);
     fireEvent.change(screen.getByTestId('mflash-proof-password'), { target: { value: 'secret-pass' } });
+    expect(yes.disabled).toBe(true);
+    fireEvent.change(screen.getByTestId('mflash-proof-code'), { target: { value: '123456' } });
     expect(yes.disabled).toBe(false);
     fireEvent.click(yes);
     await settle();
     const order = seen.filter((call) => call.method !== 'GET').map((call) => `${call.method} ${call.url.replace(/^.*\/api/, '/api')}`);
     expect(order).toEqual(['POST /api/login', 'PUT /api/admin/server-config']);
-    expect(JSON.parse(seen.find((call) => call.url.includes('/api/login'))?.body ?? '{}')).toEqual({ username: 'root', password: 'secret-pass' });
+    expect(JSON.parse(seen.find((call) => call.url.includes('/api/login'))?.body ?? '{}')).toEqual({ username: 'root', password: 'secret-pass', totp: '123456' });
     expect(puts(seen)).toEqual([{ updateManifest: { flashEnabled: true, confirm: true } }]);
     expect(screen.queryByTestId('mflash-confirm')).toBeNull();
     expect(screen.getByTestId('mflash-saved').textContent).toContain('is on');
@@ -174,6 +181,7 @@ describe('ManifestFlashSwitch', () => {
     await settle();
     fireEvent.click(screen.getByTestId('mflash-toggle'));
     fireEvent.change(screen.getByTestId('mflash-proof-password'), { target: { value: 'wrong' } });
+    fireEvent.change(screen.getByTestId('mflash-proof-code'), { target: { value: '123456' } });
     fireEvent.click(screen.getByTestId('mflash-confirm-yes'));
     await settle();
     expect(screen.getByTestId('mflash-message').textContent).toMatch(/not right/i);

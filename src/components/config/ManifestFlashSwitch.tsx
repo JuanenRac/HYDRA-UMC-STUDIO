@@ -4,13 +4,16 @@
 // GPL-3.0-or-later - see LICENSE
 // =============================================================================
 // The switch of the server that lets a firmware flash be vouched for by a signed update manifest (`updateManifest.flashEnabled`, off by default). It shows the state
-// and where it comes from; when the environment of the server fixes it, it is locked. Turning it on asks a confirmation that says what it allows and, when the server
-// wants a recent sign-in, the password (and the code) again; turning it off asks nothing. An administrator only: for anyone else, or on an older server, nothing shows.
+// and where it comes from; when the environment of the server fixes it, it is locked. Turning it on asks a confirmation that says what it allows and the password and a one-time
+// code again (the server always asks for both); turning it off asks nothing. An administrator only: for anyone else, or on an older server, nothing shows.
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { FileSignature } from 'lucide-react';
 import { UpdateProofFields, useUpdateProof } from './UpdateProof';
+import { proofReady, reauthenticate, type ProofNeeds } from '../../lib/updateGuard';
 import { manifestFlashNeedsConfirmation, readManifestFlash, saveManifestFlash, type ManifestFlashState } from '../../lib/manifestFlash';
+
+const STRICT: ProofNeeds = { password: true, code: true };
 
 export function ManifestFlashSwitch() {
   const { t } = useTranslation();
@@ -40,7 +43,12 @@ export function ManifestFlashSwitch() {
     const result = await saveManifestFlash(wanted);
     if (!alive.current) return;
     setBusy(false);
-    if (!result.ok) { setMessage(t(`mflash.error_${result.reason}`)); await load(); return; }
+    if (!result.ok) {
+      const guard = result.reason === 'reauth' || result.reason === 'second_factor' || result.reason === 'second_factor_missing';
+      setMessage(t(guard ? `guard.start_${result.reason}` : `mflash.error_${result.reason}`));
+      await load();
+      return;
+    }
     setSaved(wanted ? 'on' : 'off');
     await load();
   };
@@ -52,7 +60,7 @@ export function ManifestFlashSwitch() {
 
   const confirm = async () => {
     setMessage(null);
-    const proven = await proof.prove();
+    const proven = await reauthenticate(proof.proof, STRICT);
     if (!alive.current) return;
     if (!proven.ok) { setMessage(t(`guard.reauth_${proven.reason}`)); return; }
     setAsking(false);
@@ -76,9 +84,9 @@ export function ManifestFlashSwitch() {
       {asking && (
         <div role="alertdialog" aria-label={t('mflash.confirm_title')} data-testid="mflash-confirm" className="border border-amber-500/40 rounded-xl p-4 space-y-3 bg-slate-950">
           <p className="text-xs text-slate-200">{t('mflash.confirm_on')}</p>
-          <UpdateProofFields needs={proof.needs} proof={proof.proof} onChange={proof.setProof} prefix="mflash" />
+          <UpdateProofFields needs={STRICT} proof={proof.proof} onChange={proof.setProof} prefix="mflash" />
           <div className="flex gap-3">
-            <button type="button" data-testid="mflash-confirm-yes" disabled={!proof.ready || busy} onClick={() => void confirm()} className="px-3 py-1 rounded bg-sky-600 text-white text-xs disabled:opacity-40">{t('mflash.confirm_yes')}</button>
+            <button type="button" data-testid="mflash-confirm-yes" disabled={!proofReady(STRICT, proof.proof) || busy} onClick={() => void confirm()} className="px-3 py-1 rounded bg-sky-600 text-white text-xs disabled:opacity-40">{t('mflash.confirm_yes')}</button>
             <button type="button" data-testid="mflash-confirm-no" onClick={() => { setAsking(false); proof.clear(); }} className="px-3 py-1 rounded border border-slate-700 text-slate-300 text-xs">{t('mflash.confirm_no')}</button>
           </div>
         </div>
