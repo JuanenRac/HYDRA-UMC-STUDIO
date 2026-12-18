@@ -78,7 +78,7 @@ export function ServiceIdentityPanel() {
       {status && (
         <>
           <label className="flex items-center gap-2 text-xs font-bold text-slate-200">
-            <input type="checkbox" data-testid="service-identity-enabled" checked={wanted} disabled={saving || status.locked} onChange={e => { setWanted(e.target.checked); setMessage(''); setWarning(''); }} />
+            <input title={t('tips.sid_switch')} type="checkbox" data-testid="service-identity-enabled" checked={wanted} disabled={saving || status.locked} onChange={e => { setWanted(e.target.checked); setMessage(''); setWarning(''); }} />
             {t('serviceIdentity.label')}
           </label>
           <span className={`text-[10px] font-bold ${status.state === 'presenting' ? 'text-emerald-400' : status.state === 'idle_no_key' ? 'text-amber-400' : 'text-slate-400'}`} data-testid="service-identity-state">{stateText}</span>
@@ -86,7 +86,7 @@ export function ServiceIdentityPanel() {
           {!wanted && status.enabled && <div className="text-[10px] text-amber-400" role="alert">{t('serviceIdentity.off_warning')}</div>}
           {message && <div className="text-[10px] text-emerald-400" role="status">{message}</div>}
           {warning && <div className="text-[10px] text-amber-400" role="alert" data-testid="service-identity-off-warning">{warning}</div>}
-          <button
+          <button title={t('tips.sw_save')}
             onClick={save}
             data-testid="service-identity-save"
             disabled={saving || status.locked || wanted === status.enabled}

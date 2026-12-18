@@ -143,22 +143,22 @@ export function EcosystemTelemetry() {
       </div>
 
       <div className="flex gap-2">
-        <button onClick={() => setMode('query')} className={`px-4 py-2 rounded-lg text-[10px] font-black uppercase tracking-widest transition-colors ${mode === 'query' ? 'bg-sky-500 text-slate-950' : 'bg-slate-900 text-slate-400 border border-slate-800'}`}>{t('ecosystem.telemetry_mode_query')}</button>
-        <button onClick={() => setMode('aggregate')} className={`px-4 py-2 rounded-lg text-[10px] font-black uppercase tracking-widest transition-colors ${mode === 'aggregate' ? 'bg-sky-500 text-slate-950' : 'bg-slate-900 text-slate-400 border border-slate-800'}`}>{t('ecosystem.telemetry_mode_aggregate')}</button>
+        <button title={t('tips.te_mode_query')} onClick={() => setMode('query')} className={`px-4 py-2 rounded-lg text-[10px] font-black uppercase tracking-widest transition-colors ${mode === 'query' ? 'bg-sky-500 text-slate-950' : 'bg-slate-900 text-slate-400 border border-slate-800'}`}>{t('ecosystem.telemetry_mode_query')}</button>
+        <button title={t('tips.te_mode_agg')} onClick={() => setMode('aggregate')} className={`px-4 py-2 rounded-lg text-[10px] font-black uppercase tracking-widest transition-colors ${mode === 'aggregate' ? 'bg-sky-500 text-slate-950' : 'bg-slate-900 text-slate-400 border border-slate-800'}`}>{t('ecosystem.telemetry_mode_aggregate')}</button>
       </div>
 
       <div className="bg-slate-950 p-5 rounded-2xl border border-slate-800 space-y-4 shadow-xl">
         <div className="grid grid-cols-3 gap-3">
-          <input value={sourceId} onChange={e => setSourceId(e.target.value)} placeholder={t('ecosystem.telemetry_source_id')} className={inputCls} />
-          <input value={kind} onChange={e => setKind(e.target.value)} placeholder={t('ecosystem.telemetry_kind')} className={inputCls} />
-          <input value={field} onChange={e => setField(e.target.value)} placeholder={t('ecosystem.telemetry_field')} className={inputCls} />
+          <input title={t('tips.te_source')} value={sourceId} onChange={e => setSourceId(e.target.value)} placeholder={t('ecosystem.telemetry_source_id')} className={inputCls} />
+          <input title={t('tips.te_kind')} value={kind} onChange={e => setKind(e.target.value)} placeholder={t('ecosystem.telemetry_kind')} className={inputCls} />
+          <input title={t('tips.te_field')} value={field} onChange={e => setField(e.target.value)} placeholder={t('ecosystem.telemetry_field')} className={inputCls} />
         </div>
 
         <div className="space-y-2">
           <label className="text-[9px] font-black text-slate-500 uppercase tracking-widest flex items-center gap-1.5"><Clock size={11} /> {t('ecosystem.telemetry_range')}</label>
           <div className="flex flex-wrap gap-2">
             {RANGE_PRESETS.map(p => (
-              <button
+              <button title={t('tips.te_preset')}
                 key={p.key}
                 onClick={() => applyPreset(p.key, p.ms)}
                 className={`px-3 py-1.5 rounded-lg text-[10px] font-black uppercase tracking-widest transition-colors ${preset === p.key ? 'bg-sky-500/20 border border-sky-500/50 text-sky-400' : 'bg-slate-900 border border-slate-800 text-slate-500 hover:text-slate-300'}`}
@@ -166,13 +166,13 @@ export function EcosystemTelemetry() {
                 {p.key}
               </button>
             ))}
-            <input
+            <input title={t('tips.te_start')}
               value={start}
               onChange={e => { setStart(e.target.value); setPreset(null); }}
               placeholder={t('ecosystem.telemetry_start_ms')}
               className={`${inputCls} flex-1 min-w-[140px]`}
             />
-            <input
+            <input title={t('tips.te_end')}
               value={end}
               onChange={e => { setEnd(e.target.value); setPreset(null); }}
               placeholder={t('ecosystem.telemetry_end_ms')}
@@ -183,13 +183,13 @@ export function EcosystemTelemetry() {
 
         {mode === 'aggregate' && (
           <div className="grid grid-cols-2 gap-3">
-            <input value={bucketMs} onChange={e => setBucketMs(e.target.value)} placeholder={t('ecosystem.telemetry_bucket_ms')} className={inputCls} />
-            <select value={agg} onChange={e => setAgg(e.target.value as typeof AGGREGATES[number])} className={inputCls}>
+            <input title={t('tips.te_bucket')} value={bucketMs} onChange={e => setBucketMs(e.target.value)} placeholder={t('ecosystem.telemetry_bucket_ms')} className={inputCls} />
+            <select title={t('tips.te_agg')} value={agg} onChange={e => setAgg(e.target.value as typeof AGGREGATES[number])} className={inputCls}>
               {AGGREGATES.map(a => <option key={a} value={a}>{a}</option>)}
             </select>
           </div>
         )}
-        <button onClick={run} disabled={loading} className="w-full py-2.5 bg-sky-500/20 hover:bg-sky-500/30 disabled:opacity-40 text-sky-400 border border-sky-500/30 rounded-lg text-xs font-black uppercase tracking-widest transition-colors flex items-center justify-center gap-2">
+        <button title={t('tips.te_run')} onClick={run} disabled={loading} className="w-full py-2.5 bg-sky-500/20 hover:bg-sky-500/30 disabled:opacity-40 text-sky-400 border border-sky-500/30 rounded-lg text-xs font-black uppercase tracking-widest transition-colors flex items-center justify-center gap-2">
           <Play size={14} /> {t('ecosystem.telemetry_run')}
         </button>
       </div>
@@ -211,8 +211,8 @@ export function EcosystemTelemetry() {
           </div>
 
           <div className="flex justify-end gap-2">
-            <button onClick={() => setView('chart')} className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[10px] font-black uppercase tracking-widest transition-colors ${view === 'chart' ? 'bg-sky-500/20 border border-sky-500/50 text-sky-400' : 'bg-slate-900 border border-slate-800 text-slate-500'}`}><LineChartIcon size={12} /> {t('ecosystem.telemetry_view_chart')}</button>
-            <button onClick={() => setView('table')} className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[10px] font-black uppercase tracking-widest transition-colors ${view === 'table' ? 'bg-sky-500/20 border border-sky-500/50 text-sky-400' : 'bg-slate-900 border border-slate-800 text-slate-500'}`}><TableProperties size={12} /> {t('ecosystem.telemetry_view_table')}</button>
+            <button title={t('tips.te_chart')} onClick={() => setView('chart')} className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[10px] font-black uppercase tracking-widest transition-colors ${view === 'chart' ? 'bg-sky-500/20 border border-sky-500/50 text-sky-400' : 'bg-slate-900 border border-slate-800 text-slate-500'}`}><LineChartIcon size={12} /> {t('ecosystem.telemetry_view_chart')}</button>
+            <button title={t('tips.te_table')} onClick={() => setView('table')} className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[10px] font-black uppercase tracking-widest transition-colors ${view === 'table' ? 'bg-sky-500/20 border border-sky-500/50 text-sky-400' : 'bg-slate-900 border border-slate-800 text-slate-500'}`}><TableProperties size={12} /> {t('ecosystem.telemetry_view_table')}</button>
           </div>
 
           {view === 'chart' ? (

@@ -47,7 +47,7 @@ export function NextStepsPanel({ state, onGo, onGuide, now = Date.now }: Props) 
             <div key={item.id} data-testid={`next-steps-attention-${item.id}`} className="flex items-center gap-3 px-4 py-2">
               <AlertTriangle size={14} className="text-amber-400 shrink-0" aria-hidden="true" />
               <span className="flex-1">{t(`nextSteps.att_${item.id}`, { count: item.count ?? 0, version: item.version ?? '' })}</span>
-              <button type="button" onClick={() => onGo(item.screen)} className="min-h-11 px-3 font-bold text-sky-300 underline">{t('nextSteps.open')}</button>
+              <button title={t('tips.ns_open')} type="button" onClick={() => onGo(item.screen)} className="min-h-11 px-3 font-bold text-sky-300 underline">{t('nextSteps.open')}</button>
             </div>
           ))}
         </div>
@@ -62,10 +62,10 @@ export function NextStepsPanel({ state, onGo, onGuide, now = Date.now }: Props) 
               <div className="text-[10px] text-slate-500 leading-relaxed">{step.state === 'unknown' ? t('nextSteps.unknown_note') : t(`nextSteps.step_${step.id}_hint`)}</div>
               {step.state !== 'done' && (
                 <div className="flex flex-wrap gap-2 pt-1">
-                  <button type="button" data-testid={`next-step-go-${step.id}`} onClick={() => onGo(step.screen)} className="min-h-11 px-3 rounded-lg bg-sky-500/20 text-sky-200 font-bold">{t('nextSteps.do_it')}</button>
-                  {onGuide && GUIDE_OF_STEP[step.id] && <button type="button" data-testid={`next-step-guide-${step.id}`} onClick={() => onGuide(GUIDE_OF_STEP[step.id] as GuideId)} className="min-h-11 px-3 rounded-lg bg-sky-500/10 text-sky-300 font-bold">{t('nextSteps.guide_me')}</button>}
-                  <button type="button" data-testid={`next-step-later-${step.id}`} onClick={() => state.hideStep(step.id, 'later')} className="min-h-11 px-3 rounded-lg text-slate-400 hover:text-slate-200">{t('nextSteps.later')}</button>
-                  <button type="button" data-testid={`next-step-na-${step.id}`} onClick={() => state.hideStep(step.id, 'na')} className="min-h-11 px-3 rounded-lg text-slate-400 hover:text-slate-200">{t('nextSteps.not_applicable')}</button>
+                  <button title={t('tips.ns_open')} type="button" data-testid={`next-step-go-${step.id}`} onClick={() => onGo(step.screen)} className="min-h-11 px-3 rounded-lg bg-sky-500/20 text-sky-200 font-bold">{t('nextSteps.do_it')}</button>
+                  {onGuide && GUIDE_OF_STEP[step.id] && <button title={t('tips.ns_guide')} type="button" data-testid={`next-step-guide-${step.id}`} onClick={() => onGuide(GUIDE_OF_STEP[step.id] as GuideId)} className="min-h-11 px-3 rounded-lg bg-sky-500/10 text-sky-300 font-bold">{t('nextSteps.guide_me')}</button>}
+                  <button title={t('tips.ns_later')} type="button" data-testid={`next-step-later-${step.id}`} onClick={() => state.hideStep(step.id, 'later')} className="min-h-11 px-3 rounded-lg text-slate-400 hover:text-slate-200">{t('nextSteps.later')}</button>
+                  <button title={t('tips.ns_na')} type="button" data-testid={`next-step-na-${step.id}`} onClick={() => state.hideStep(step.id, 'na')} className="min-h-11 px-3 rounded-lg text-slate-400 hover:text-slate-200">{t('nextSteps.not_applicable')}</button>
                 </div>
               )}
             </div>
@@ -79,7 +79,7 @@ export function NextStepsPanel({ state, onGo, onGuide, now = Date.now }: Props) 
           {hiddenSteps.map((step) => (
             <div key={step.id} className="flex items-center gap-3">
               <span className="flex-1 text-slate-500">{t(`nextSteps.step_${step.id}`)}</span>
-              <button type="button" data-testid={`next-step-show-${step.id}`} onClick={() => state.showStep(step.id as NextStepId)} className="min-h-11 px-3 text-sky-300 underline">{t('nextSteps.show_again')}</button>
+              <button title={t('tips.ns_again')} type="button" data-testid={`next-step-show-${step.id}`} onClick={() => state.showStep(step.id as NextStepId)} className="min-h-11 px-3 text-sky-300 underline">{t('nextSteps.show_again')}</button>
             </div>
           ))}
         </div>

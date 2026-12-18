@@ -81,11 +81,11 @@ export function HeatedBedConfig() {
         </h2>
         <div className="flex items-center gap-2">
           {isEnabled && (
-            <button onClick={handleReset} className="px-3 py-2 bg-slate-800 hover:bg-slate-700 rounded text-slate-200 text-sm flex items-center gap-2 transition-colors">
+            <button title={t('tips.hb_reset')} onClick={handleReset} className="px-3 py-2 bg-slate-800 hover:bg-slate-700 rounded text-slate-200 text-sm flex items-center gap-2 transition-colors">
               <RotateCcw size={16} /> {t('modules.reset', 'Reset')}
             </button>
           )}
-          <select 
+          <select title={t('tips.mod_robot')} 
           className="bg-slate-900 border border-slate-700 rounded px-3 py-2 min-h-[40px] text-sm font-medium text-slate-200 focus:outline-none focus:border-sky-500"
           value={selectedRobotId}
           onChange={(e) => setSelectedRobotId(Number(e.target.value))}
@@ -104,7 +104,7 @@ export function HeatedBedConfig() {
           <p className="text-slate-400 text-sm max-w-md mb-6">
             {t('modules.no_module_desc', 'This robot does not currently have this module configured. Add one to enable its features.')}
           </p>
-          <button 
+          <button title={t('tips.hb_enable')} 
             onClick={handleToggle}
             className="flex items-center gap-2 bg-sky-500/10 hover:bg-sky-500/20 border border-sky-500/50 text-sky-400 px-4 py-2 rounded-lg font-medium transition-colors"
           >
@@ -117,7 +117,7 @@ export function HeatedBedConfig() {
             <div className="bg-slate-900 border border-slate-800 rounded-lg p-4">
               <div className="flex items-center justify-between mb-4">
                 <h3 className="text-sm font-medium text-slate-200">{t('modules.module_settings', 'Module Settings')}</h3>
-                <button 
+                <button title={t('tips.mod_remove')} 
                   onClick={handleToggle}
                   className="text-[10px] text-rose-400 hover:text-rose-300 uppercase tracking-wider font-semibold"
                 >
@@ -128,7 +128,7 @@ export function HeatedBedConfig() {
               <div className="space-y-4">
                 <label className="block text-sm text-slate-300">
                   {t('modules.heated_model')}
-                  <select className="mt-2 w-full bg-slate-950 border border-slate-700 rounded px-3 py-2"
+                  <select title={t('tips.hb_model')} className="mt-2 w-full bg-slate-950 border border-slate-700 rounded px-3 py-2"
                     value={model.id} onChange={e => updateRobot(selectedRobot.id, { heatedBed: selectHeatedBed(moduleData, e.target.value) })}>
                     {HEATED_BED_MODELS.map(item => <option key={item.id} value={item.id}>{item.label}</option>)}
                   </select>
@@ -139,7 +139,7 @@ export function HeatedBedConfig() {
                     <label className="block text-[11px] font-medium text-slate-400 mb-1 flex items-center gap-1">
                       <Maximize2 size={12} /> {t('modules.width_x', 'Width (X mm)')}
                     </label>
-                    <input 
+                    <input title={t('tips.hb_width')} 
                       type="number"
                       min="25" max="5000" step="5"
                       className="w-full bg-slate-950 border border-slate-700 rounded px-3 py-2 min-h-[40px] text-xs text-slate-200 focus:outline-none focus:border-sky-500"
@@ -151,7 +151,7 @@ export function HeatedBedConfig() {
                     <label className="block text-[11px] font-medium text-slate-400 mb-1 flex items-center gap-1">
                       <Maximize2 size={12} className="rotate-90" /> {t('modules.length_y', 'Length (Y mm)')}
                     </label>
-                    <input 
+                    <input title={t('tips.hb_length')} 
                       type="number"
                       min="25" max="5000" step="5"
                       className="w-full bg-slate-950 border border-slate-700 rounded px-3 py-2 min-h-[40px] text-xs text-slate-200 focus:outline-none focus:border-sky-500"
@@ -166,7 +166,7 @@ export function HeatedBedConfig() {
             <div className="bg-slate-900 border border-slate-800 rounded-lg p-4 space-y-4">
               <div className="flex items-center justify-between mb-2">
                 <h3 className="text-sm font-medium text-slate-200">{t('modules.heating_controls', 'Heating Controls')}</h3>
-                <button 
+                <button title={t('tips.kb_bed_ssr')} 
                   onClick={() => (moduleData.ssrActive ? handleCustomChange('ssrActive', false) : setPendingSsr(true))}
                   className={`flex items-center justify-center gap-2 px-3 py-1 text-xs border transition-all font-medium rounded ${moduleData.ssrActive ? 'bg-rose-500/20 border-rose-500 text-rose-400' : 'bg-slate-950 border-slate-700 text-slate-400'}`}
                 >
@@ -179,7 +179,7 @@ export function HeatedBedConfig() {
                   <label className="block text-[11px] font-medium text-slate-400 mb-1 flex items-center gap-1">
                     {t('modules.target_temp', 'Target Temp (°C)')}
                   </label>
-                  <input 
+                  <input title={t('tips.kb_bed_target')} 
                     type="number"
                     min="0" max={bedMaxFor(safety.limits, selectedRobot.model)} step="1"
                     className="w-full bg-slate-950 border border-slate-700 rounded px-3 py-2 min-h-[40px] text-xs text-slate-200 focus:outline-none focus:border-rose-500"

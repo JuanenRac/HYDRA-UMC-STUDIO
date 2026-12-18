@@ -105,12 +105,12 @@ export function TourHost({ view, setView }: { view: string; setView: (view: stri
           {tour.steps.map((_item, index) => <i key={index} className={`h-1.5 flex-1 rounded-full ${index === active.index ? 'bg-sky-400' : index < active.index ? 'bg-sky-700' : 'bg-slate-700'}`} />)}
         </div>
         <div className="flex justify-between gap-2">
-          <button onClick={() => stepTour(-1)} disabled={active.index === 0} className="px-3 py-1.5 text-xs font-bold rounded-lg border border-slate-700 text-slate-300 hover:bg-slate-800 disabled:opacity-40" data-testid="tour-back">{t('tour.back')}</button>
-          <button ref={next} onClick={() => stepTour(1)} className="px-3 py-1.5 text-xs font-bold rounded-lg bg-sky-500 text-slate-950 hover:bg-sky-400" data-testid="tour-next">{last ? t('tour.finish') : t('tour.next')}</button>
+          <button title={t('tips.tr_back')} onClick={() => stepTour(-1)} disabled={active.index === 0} className="px-3 py-1.5 text-xs font-bold rounded-lg border border-slate-700 text-slate-300 hover:bg-slate-800 disabled:opacity-40" data-testid="tour-back">{t('tour.back')}</button>
+          <button title={t('tips.tr_next')} ref={next} onClick={() => stepTour(1)} className="px-3 py-1.5 text-xs font-bold rounded-lg bg-sky-500 text-slate-950 hover:bg-sky-400" data-testid="tour-next">{last ? t('tour.finish') : t('tour.next')}</button>
         </div>
         <div className="flex items-center justify-between text-[11px] text-slate-400">
-          <button onClick={() => stopTour()} className="underline hover:text-slate-200" data-testid="tour-skip">{t('tour.skip')}</button>
-          <label className="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" data-testid="tour-never" checked={false} onChange={() => { setTourPrefs({ tours: false }); stopTour(); }} /> {t('tour.never')}</label>
+          <button title={t('tips.tr_skip')} onClick={() => stopTour()} className="underline hover:text-slate-200" data-testid="tour-skip">{t('tour.skip')}</button>
+          <label className="flex items-center gap-1.5 cursor-pointer"><input title={t('tips.tr_never')} type="checkbox" data-testid="tour-never" checked={false} onChange={() => { setTourPrefs({ tours: false }); stopTour(); }} /> {t('tour.never')}</label>
         </div>
         <small className="block text-[10px] text-slate-500">{t('tour.keys')}</small>
       </section>

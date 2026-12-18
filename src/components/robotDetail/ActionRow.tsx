@@ -148,7 +148,7 @@ export function ActionRow({ t, robot, isStartAll, isAndroidApp, fileInputRef, lo
       </button>
 
       {/* LOAD Button only (EXPORT removed) */}
-      <input 
+      <input title={t('tips.ar_kin')} 
         type="file" 
         accept=".json" 
         className="hidden" 

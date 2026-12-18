@@ -114,7 +114,7 @@ export function PickAndPlace() {
           <Cpu className="text-sky-400" size={20} /> {t('modules.pick_and_place_title', 'Pick & Place')}
         </h2>
         <div className="flex items-center gap-2">
-          <select 
+          <select title={t('tips.pnp_type')} 
             className="bg-slate-900 border border-slate-700 rounded px-3 py-2 min-h-[40px] text-sm font-medium text-slate-200 focus:outline-none focus:border-sky-500"
             value={machineType}
             onChange={(e) => setMachineType(e.target.value as 'juanenPnP' | 'lumenPnP')}
@@ -124,12 +124,12 @@ export function PickAndPlace() {
           </select>
 
           {isEnabled && (
-            <button onClick={handleReset} className="px-3 py-2 bg-slate-800 hover:bg-slate-700 rounded text-slate-200 text-sm flex items-center gap-2 transition-colors">
+            <button title={t('tips.pnp_reset')} onClick={handleReset} className="px-3 py-2 bg-slate-800 hover:bg-slate-700 rounded text-slate-200 text-sm flex items-center gap-2 transition-colors">
               <RotateCcw size={16} /> {t('modules.reset', 'Reset')}
             </button>
           )}
           
-          <select 
+          <select title={t('tips.mod_robot')} 
             className="bg-slate-900 border border-slate-700 rounded px-3 py-2 min-h-[40px] text-sm font-medium text-slate-200 focus:outline-none focus:border-sky-500"
             value={selectedRobotId}
             onChange={(e) => setSelectedRobotId(Number(e.target.value))}
@@ -148,7 +148,7 @@ export function PickAndPlace() {
           <p className="text-slate-400 text-sm max-w-md mb-6">
             {t('modules.no_module_desc', 'This robot does not currently have this module configured. Add one to enable its features.')}
           </p>
-          <button 
+          <button title={t('tips.pnp_enable')} 
             onClick={handleToggle}
             className="flex items-center gap-2 bg-sky-500/10 hover:bg-sky-500/20 border border-sky-500/50 text-sky-400 px-4 py-2 rounded-lg font-medium transition-colors"
           >
@@ -164,7 +164,7 @@ export function PickAndPlace() {
             <div className="bg-slate-900 border border-slate-800 rounded-lg p-4">
               <div className="flex items-center justify-between mb-4">
                 <h3 className="text-sm font-medium text-slate-200">{t('modules.module_settings', 'Module Settings')}</h3>
-                <button 
+                <button title={t('tips.mod_remove')} 
                   onClick={handleToggle}
                   className="text-[10px] text-rose-400 hover:text-rose-300 uppercase tracking-wider font-semibold"
                 >
@@ -194,7 +194,7 @@ export function PickAndPlace() {
                         <span>{label}</span>
                         <span className="text-slate-300 font-mono">{Math.round((moduleData as any)?.[key] ?? 0)}</span>
                       </label>
-                      <input
+                      <input title={t('tips.pnp_axis')}
                         type="range"
                         min={min} max={max} step={1}
                         className="w-full accent-sky-500"
@@ -211,7 +211,7 @@ export function PickAndPlace() {
                       <label className="block text-[11px] font-medium text-slate-400 mb-1 flex items-center gap-1">
                         <Maximize2 size={12} /> {t('modules.width_x', 'Width (X mm)')}
                       </label>
-                      <input
+                      <input title={t('tips.pnp_width')}
                         type="number"
                         min="10" max="5000" step="10"
                         className="w-full bg-slate-950 border border-slate-700 rounded px-3 py-2 min-h-[40px] text-xs text-slate-200 focus:outline-none focus:border-sky-500"
@@ -223,7 +223,7 @@ export function PickAndPlace() {
                       <label className="block text-[11px] font-medium text-slate-400 mb-1 flex items-center gap-1">
                         <Maximize2 size={12} className="rotate-90" /> {t('modules.length_y', 'Length (Y mm)')}
                       </label>
-                      <input
+                      <input title={t('tips.pnp_length')}
                         type="number"
                         min="10" max="5000" step="10"
                         className="w-full bg-slate-950 border border-slate-700 rounded px-3 py-2 min-h-[40px] text-xs text-slate-200 focus:outline-none focus:border-sky-500"
@@ -237,7 +237,7 @@ export function PickAndPlace() {
             </div>
           </div>
 
-          <div
+          <div title={t('tips.pnp_split')}
             className="hidden md:flex w-2 cursor-col-resize hover:bg-slate-700/50 rounded shrink-0 items-center justify-center transition-colors touch-none"
             onPointerDown={(e) => {
               e.preventDefault();

@@ -82,11 +82,11 @@ export function HelpModal({ onClose, initialTab, initialTopic, initialChapter, o
           <div className="flex items-center gap-2">
             {onStartTour && tourPrefs.tours && (
               <>
-                <button onClick={() => startTourNow('welcome')} className="px-3 py-1.5 text-xs font-bold rounded-lg border border-sky-500/60 text-sky-300 hover:bg-slate-800" data-testid="help-start-tour">{t('tour.start')}</button>
-                {screenTour && <button onClick={() => startTourNow(screenTour)} className="px-3 py-1.5 text-xs font-bold rounded-lg border border-slate-700 text-slate-300 hover:bg-slate-800" data-testid="help-start-screen-tour">{t('tour.start_screen')}</button>}
+                <button title={t('tips.hm_tour')} onClick={() => startTourNow('welcome')} className="px-3 py-1.5 text-xs font-bold rounded-lg border border-sky-500/60 text-sky-300 hover:bg-slate-800" data-testid="help-start-tour">{t('tour.start')}</button>
+                {screenTour && <button title={t('tips.hm_tour_screen')} onClick={() => startTourNow(screenTour)} className="px-3 py-1.5 text-xs font-bold rounded-lg border border-slate-700 text-slate-300 hover:bg-slate-800" data-testid="help-start-screen-tour">{t('tour.start_screen')}</button>}
               </>
             )}
-            <button onClick={onClose} className="text-slate-400 hover:text-slate-200 p-1" aria-label={t('dashboard.close', 'Close')}>
+            <button title={t('tips.hm_close')} onClick={onClose} className="text-slate-400 hover:text-slate-200 p-1" aria-label={t('dashboard.close', 'Close')}>
               &times;
             </button>
           </div>
@@ -95,7 +95,7 @@ export function HelpModal({ onClose, initialTab, initialTopic, initialChapter, o
         <div className="flex flex-1 overflow-hidden">
           <div className="w-56 bg-slate-950 border-r border-slate-800 flex flex-col overflow-y-auto custom-scrollbar shrink-0">
             {TABS.map(({ key, icon: Icon }) => (
-              <button
+              <button title={t('tips.hm_tab')}
                 key={key}
                 onClick={() => setTab(key)}
                 className={cn(
@@ -122,11 +122,11 @@ export function HelpModal({ onClose, initialTab, initialTopic, initialChapter, o
                 <div className="flex flex-wrap items-center gap-2">
                   <div className="relative flex-1 min-w-48">
                     <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500" />
-                    <input value={search} onChange={e => setSearch(e.target.value)} placeholder={t('help.guides.search')} aria-label={t('help.guides.search')}
+                    <input title={t('tips.hm_search')} value={search} onChange={e => setSearch(e.target.value)} placeholder={t('help.guides.search')} aria-label={t('help.guides.search')}
                       className="w-full bg-slate-950 border border-slate-800 rounded-lg pl-8 pr-3 py-2 text-sm text-slate-200 outline-none focus:border-sky-400" />
                   </div>
                   {LEVELS.map(item => (
-                    <button key={item} onClick={() => setLevel(item)} aria-pressed={level === item}
+                    <button title={t('tips.hm_level')} key={item} onClick={() => setLevel(item)} aria-pressed={level === item}
                       className={cn('px-3 py-1.5 rounded-full text-xs font-bold border transition-colors', level === item ? 'bg-sky-500 text-slate-950 border-sky-400' : 'bg-slate-950 text-slate-400 border-slate-800 hover:border-slate-600')}>
                       {t(`help.guides.level_${item}`)}
                     </button>
@@ -138,7 +138,7 @@ export function HelpModal({ onClose, initialTab, initialTopic, initialChapter, o
                   const isOpen = openGuide === topic.id;
                   return (
                     <div key={topic.id} className="bg-slate-950 border border-slate-800 rounded-xl">
-                      <button onClick={() => setOpenGuide(isOpen ? null : topic.id)} aria-expanded={isOpen} className="w-full flex items-center justify-between gap-3 px-4 py-3 text-left">
+                      <button title={t('tips.hm_guide')} onClick={() => setOpenGuide(isOpen ? null : topic.id)} aria-expanded={isOpen} className="w-full flex items-center justify-between gap-3 px-4 py-3 text-left">
                         <span className="text-sm font-semibold text-slate-200">{topic.q[index]}</span>
                         <span className="text-[10px] uppercase tracking-wider font-bold text-sky-400 shrink-0">{t(`help.guides.level_${topic.level}`)}</span>
                       </button>
@@ -150,7 +150,7 @@ export function HelpModal({ onClose, initialTab, initialTopic, initialChapter, o
                             ))}
                           </ol>
                           {onGo && (
-                            <button onClick={() => { onGo(topic.view); onClose(); }} className="px-4 py-1.5 text-xs bg-sky-500 text-slate-950 font-bold rounded border border-sky-400 uppercase">
+                            <button title={t('tips.hm_go')} onClick={() => { onGo(topic.view); onClose(); }} className="px-4 py-1.5 text-xs bg-sky-500 text-slate-950 font-bold rounded border border-sky-400 uppercase">
                               {t('help.guides.go')}
                             </button>
                           )}
@@ -163,25 +163,25 @@ export function HelpModal({ onClose, initialTab, initialTopic, initialChapter, o
                 <div className="bg-slate-950 border border-slate-800 rounded-xl p-4 space-y-3">
                   <h4 className="text-xs font-bold text-slate-400 uppercase tracking-wider">{t('help.guides.assistant_heading')}</h4>
                   <label className="flex items-center gap-2 text-sm text-slate-300">
-                    <input type="checkbox" checked={prefs.assistant} onChange={e => setPrefs({ assistant: e.target.checked })} /> {t('help.guides.assistant_show')}
+                    <input title={t('tips.hm_assistant')} type="checkbox" checked={prefs.assistant} onChange={e => setPrefs({ assistant: e.target.checked })} /> {t('help.guides.assistant_show')}
                   </label>
                   <label className="flex items-center gap-2 text-sm text-slate-300">
-                    <input type="checkbox" checked={prefs.assistantAutoOpen} onChange={e => setPrefs({ assistantAutoOpen: e.target.checked })} /> {t('help.guides.assistant_auto')}
+                    <input title={t('tips.hm_autoopen')} type="checkbox" checked={prefs.assistantAutoOpen} onChange={e => setPrefs({ assistantAutoOpen: e.target.checked })} /> {t('help.guides.assistant_auto')}
                   </label>
                   {speechAvailable() && (
                     <label className="flex items-center gap-2 text-sm text-slate-300">
-                      <input type="checkbox" checked={prefs.assistantSpeak} onChange={e => setPrefs({ assistantSpeak: e.target.checked })} /> {t('help.guides.assistant_speak')}
+                      <input title={t('tips.hm_speak')} type="checkbox" checked={prefs.assistantSpeak} onChange={e => setPrefs({ assistantSpeak: e.target.checked })} /> {t('help.guides.assistant_speak')}
                     </label>
                   )}
                   <label className="flex items-center gap-2 text-sm text-slate-300">
                     {t('help.guides.assistant_size')}
-                    <select value={prefs.assistantSize} onChange={e => setPrefs({ assistantSize: e.target.value as 'small' | 'normal' | 'large' })} className="bg-slate-900 border border-slate-800 rounded-lg px-2 py-1 text-sm text-slate-200 outline-none focus:border-sky-400">
+                    <select title={t('tips.hm_size')} value={prefs.assistantSize} onChange={e => setPrefs({ assistantSize: e.target.value as 'small' | 'normal' | 'large' })} className="bg-slate-900 border border-slate-800 rounded-lg px-2 py-1 text-sm text-slate-200 outline-none focus:border-sky-400">
                       <option value="small">{t('help.guides.size_small')}</option>
                       <option value="normal">{t('help.guides.size_normal')}</option>
                       <option value="large">{t('help.guides.size_large')}</option>
                     </select>
                   </label>
-                  <button onClick={() => setPrefs({ assistantX: null, assistantY: null, assistantPinned: false })} className="px-3 py-1 text-xs bg-slate-900 border border-slate-700 rounded text-slate-300 hover:border-sky-500">
+                  <button title={t('tips.hm_reset')} onClick={() => setPrefs({ assistantX: null, assistantY: null, assistantPinned: false })} className="px-3 py-1 text-xs bg-slate-900 border border-slate-700 rounded text-slate-300 hover:border-sky-500">
                     {t('help.guides.assistant_reset')}
                   </button>
                 </div>
@@ -197,7 +197,7 @@ export function HelpModal({ onClose, initialTab, initialTopic, initialChapter, o
         </div>
 
         <div className="p-4 border-t border-slate-800 flex justify-end bg-slate-950 shrink-0">
-          <button onClick={onClose} className="px-6 py-2 text-sm bg-sky-500 text-slate-950 font-bold rounded transition-colors shadow-[0_0_15px_rgba(0,229,255,0.6)] border border-sky-400 hover:shadow-[0_0_20px_rgba(0,229,255,0.8)] uppercase">
+          <button title={t('tips.hm_close')} onClick={onClose} className="px-6 py-2 text-sm bg-sky-500 text-slate-950 font-bold rounded transition-colors shadow-[0_0_15px_rgba(0,229,255,0.6)] border border-sky-400 hover:shadow-[0_0_20px_rgba(0,229,255,0.8)] uppercase">
             {t('dashboard.close', 'Close')}
           </button>
         </div>

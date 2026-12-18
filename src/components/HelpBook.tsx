@@ -73,12 +73,12 @@ export function HelpBook({ initialChapter, level, onLevel, onGo, onClose, onGuid
       <nav aria-label={t('helpBook.label')} className="w-52 shrink-0 space-y-3 overflow-y-auto custom-scrollbar pr-1">
         <div className="relative">
           <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500" />
-          <input data-testid="help-book-search" value={search} onChange={(e) => setSearch(e.target.value)} placeholder={t('helpBook.search')} aria-label={t('helpBook.search')}
+          <input title={t('tips.bk_search')} data-testid="help-book-search" value={search} onChange={(e) => setSearch(e.target.value)} placeholder={t('helpBook.search')} aria-label={t('helpBook.search')}
             className="w-full bg-slate-950 border border-slate-800 rounded-lg pl-8 pr-2 py-2 text-xs text-slate-200 outline-none focus:border-sky-400" />
         </div>
         {found.length === 0 && <p data-testid="help-book-none" className="text-xs text-slate-500 italic">{t('helpBook.none')}</p>}
         {found.length === 0 && onDocs && search.trim() !== '' && (
-          <button type="button" data-testid="help-book-ask-docs" onClick={() => onDocs(search.trim())} className="w-full text-left px-2 py-2 text-xs font-bold text-sky-300 underline">{t('helpDocs.from_book')}</button>
+          <button title={t('tips.bk_docs')} type="button" data-testid="help-book-ask-docs" onClick={() => onDocs(search.trim())} className="w-full text-left px-2 py-2 text-xs font-bold text-sky-300 underline">{t('helpDocs.from_book')}</button>
         )}
         {generalFound.length > 0 && (
           <div>
@@ -95,24 +95,24 @@ export function HelpBook({ initialChapter, level, onLevel, onGo, onClose, onGuid
             </div>
           );
         })}
-        <button type="button" data-testid="help-book-guides" onClick={onGuides} className="w-full text-left px-2 py-2 text-xs font-bold text-sky-300 underline">{t('helpBook.guides_link')}</button>
+        <button title={t('tips.bk_guides')} type="button" data-testid="help-book-guides" onClick={onGuides} className="w-full text-left px-2 py-2 text-xs font-bold text-sky-300 underline">{t('helpBook.guides_link')}</button>
       </nav>
 
       <article className="flex-1 min-w-0 space-y-4" data-testid="help-book-chapter" data-chapter={chapter.id}>
         <header className="flex flex-wrap items-center gap-2">
           <h4 className="flex-1 text-base font-bold text-slate-100">{titleOf(chapter)}</h4>
           {canRead && allText && (
-            <button type="button" data-testid="help-book-read" onClick={toggleReading} className="min-h-9 px-3 rounded-lg border border-slate-700 text-xs font-bold text-slate-200 inline-flex items-center gap-1">
+            <button title={t('tips.bk_read')} type="button" data-testid="help-book-read" onClick={toggleReading} className="min-h-9 px-3 rounded-lg border border-slate-700 text-xs font-bold text-slate-200 inline-flex items-center gap-1">
               {reading ? <VolumeX size={14} /> : <Volume2 size={14} />} {reading ? t('helpBook.stop_read') : t('helpBook.read')}
             </button>
           )}
           {chapter.kind === 'screen' && onGo && (
-            <button type="button" data-testid="help-book-go" onClick={() => { onGo(chapter.view); onClose(); }} className="min-h-9 px-3 rounded-lg bg-sky-500 text-slate-950 text-xs font-bold border border-sky-400 uppercase">{t('helpBook.go')}</button>
+            <button title={t('tips.as_goto')} type="button" data-testid="help-book-go" onClick={() => { onGo(chapter.view); onClose(); }} className="min-h-9 px-3 rounded-lg bg-sky-500 text-slate-950 text-xs font-bold border border-sky-400 uppercase">{t('helpBook.go')}</button>
           )}
         </header>
         <div className="flex flex-wrap gap-2" role="group" aria-label={t('prefs.help_level')}>
           {(['all', ...BOOK_LEVELS] as const).map((item) => (
-            <button key={item} type="button" data-testid={`help-book-level-${item}`} aria-pressed={level === item} onClick={() => onLevel(item)}
+            <button title={t('tips.hm_level')} key={item} type="button" data-testid={`help-book-level-${item}`} aria-pressed={level === item} onClick={() => onLevel(item)}
               className={`px-3 py-1.5 rounded-full text-xs font-bold border ${level === item ? 'bg-sky-500 text-slate-950 border-sky-400' : 'bg-slate-950 text-slate-400 border-slate-800 hover:border-slate-600'}`}>
               {item === 'medium' ? t('helpBook.level_medium') : t(item === 'all' ? 'help.guides.level_all' : `help.guides.level_${item}`)}
             </button>
@@ -155,8 +155,9 @@ function ChapterPicture({ src, marks, onMissing }: { src: string; marks: Mark[];
 }
 
 function ChapterButton({ id, title, active, onPick }: { id: string; title: string; active: boolean; onPick: (id: string) => void }) {
+  const { t } = useTranslation();
   return (
-    <button type="button" data-testid={`help-chapter-${id}`} aria-current={active ? 'page' : undefined} onClick={() => onPick(id)}
+    <button title={t('tips.bk_chapter')} type="button" data-testid={`help-chapter-${id}`} aria-current={active ? 'page' : undefined} onClick={() => onPick(id)}
       className={`w-full text-left px-2 py-1.5 rounded text-xs ${active ? 'bg-slate-800 text-sky-400 font-bold' : 'text-slate-300 hover:bg-slate-900'}`}>{title}</button>
   );
 }

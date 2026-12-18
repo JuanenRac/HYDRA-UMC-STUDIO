@@ -227,17 +227,17 @@ export function RobotAccessBar({ robot }: { robot: RobotState }) {
         <span data-testid="claim-badge" className={'text-xs px-2 py-1 rounded-md uppercase font-bold tracking-wider ' + badge.tone}>{badge.text}</span>
 
         {standing === 'free' && (
-          <button type="button" disabled={busy} onClick={() => run('claim', () => claimRobot(robot.id))} className={buttonClass + ' border-sky-600 text-sky-300 hover:bg-sky-950'}>
+          <button title={t('tips.ra_reserve')} type="button" disabled={busy} onClick={() => run('claim', () => claimRobot(robot.id))} className={buttonClass + ' border-sky-600 text-sky-300 hover:bg-sky-950'}>
             <Lock size={12} />{t('access.reserve')}
           </button>
         )}
         {standing === 'mine' && (
-          <button type="button" disabled={busy} onClick={() => run('release', () => releaseRobot(robot.id))} className={buttonClass + ' border-slate-600 text-slate-300 hover:bg-slate-800'}>
+          <button title={t('tips.ra_release')} type="button" disabled={busy} onClick={() => run('release', () => releaseRobot(robot.id))} className={buttonClass + ' border-slate-600 text-slate-300 hover:bg-slate-800'}>
             <Unlock size={12} />{t('access.release')}
           </button>
         )}
         {standing !== 'free' && standing !== 'mine' && isAdmin && (
-          <button type="button" disabled={busy} onClick={() => setConfirmForce(true)} className={buttonClass + ' border-rose-600 text-rose-300 hover:bg-rose-950'}>
+          <button title={t('tips.ra_takeover')} type="button" disabled={busy} onClick={() => setConfirmForce(true)} className={buttonClass + ' border-rose-600 text-rose-300 hover:bg-rose-950'}>
             <Hand size={12} />{t('access.take_over')}
           </button>
         )}
@@ -270,7 +270,7 @@ export function RobotAccessBar({ robot }: { robot: RobotState }) {
           </button>
         )}
 
-        <button type="button" onClick={() => setShowList((v) => !v)} aria-expanded={showList} className="text-[10px] font-bold uppercase tracking-wider text-slate-500 hover:text-slate-300 underline">
+        <button title={t('tips.ra_list')} type="button" onClick={() => setShowList((v) => !v)} aria-expanded={showList} className="text-[10px] font-bold uppercase tracking-wider text-slate-500 hover:text-slate-300 underline">
           {t('access.list_toggle', { count: claims.length })}
         </button>
       </div>
@@ -279,7 +279,7 @@ export function RobotAccessBar({ robot }: { robot: RobotState }) {
         <div className="rounded-md border border-slate-800 bg-slate-950/60 p-2">
           <ClaimsList claims={claims} robotNames={robotNames} myUsername={myUsername} />
           <label className="mt-2 flex items-center gap-2 text-[11px] text-slate-400">
-            <input type="checkbox" checked={modes.defaultMode === 'sim'} onChange={(e) => setDefaultRobotMode(e.target.checked ? 'sim' : 'live')} />
+            <input title={t('tips.ra_sim')} type="checkbox" checked={modes.defaultMode === 'sim'} onChange={(e) => setDefaultRobotMode(e.target.checked ? 'sim' : 'live')} />
             {t('access.default_sim')}
           </label>
           <label className="mt-2 flex items-center gap-2 text-[11px] text-slate-400" title={t('access.conditional_hint')}>

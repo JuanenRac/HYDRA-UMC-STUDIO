@@ -112,7 +112,7 @@ export function MaintenancePanel() {
         <div className="bg-slate-950 rounded-xl border border-slate-800 overflow-hidden">
           <div className="flex items-center justify-between px-4 py-3 border-b border-slate-800">
             <span className="text-[10px] font-black uppercase tracking-widest text-slate-400">{t('maint.programs')}</span>
-            <button type="button" data-testid="maint-refresh" onClick={() => void load()} disabled={busy || running} className="flex items-center gap-1 text-[10px] text-sky-400 disabled:opacity-40"><RefreshCw size={12} className={busy ? 'animate-spin' : ''} /> {t('maint.refresh')}</button>
+            <button title={t('tips.mt_refresh')} type="button" data-testid="maint-refresh" onClick={() => void load()} disabled={busy || running} className="flex items-center gap-1 text-[10px] text-sky-400 disabled:opacity-40"><RefreshCw size={12} className={busy ? 'animate-spin' : ''} /> {t('maint.refresh')}</button>
           </div>
           {programs.length === 0 && <p data-testid="maint-empty" className="p-4 text-xs text-slate-500">{t('maint.none_found')}</p>}
           {programs.length > 0 && (
@@ -128,8 +128,8 @@ export function MaintenancePanel() {
                       <td className="px-4 py-2 font-mono text-slate-500" data-testid={`maint-previous-${program.name}`}>{versionText(program.previous)}</td>
                       <td className="px-4 py-2 text-slate-500" data-testid={`maint-last-${program.name}`}>{last ? t(`maint.event_${eventKey(last.event)}`, { version: last.version ?? '?', at: last.at ?? '?' }) : '-'}{last?.reason ? <span className="block text-[9px] font-mono text-slate-600">{last.reason}</span> : null}</td>
                       <td className="px-4 py-2 text-right space-x-2 whitespace-nowrap">
-                        <button type="button" data-testid={`maint-rollback-${program.name}`} disabled={!canApply || program.previous === null} onClick={() => setPending({ action: 'rollback', component: program.name })} className="inline-flex items-center gap-1 text-[10px] text-slate-400 disabled:opacity-30"><Undo2 size={12} /> {t('maint.rollback')}</button>
-                        <button type="button" data-testid={`maint-prune-${program.name}`} disabled={!canApply} onClick={() => setPending({ action: 'prune', component: program.name, keep: keepNumber })} className="inline-flex items-center gap-1 text-[10px] text-slate-400 disabled:opacity-30"><Trash2 size={12} /> {t('maint.prune')}</button>
+                        <button title={t('tips.mt_rollback')} type="button" data-testid={`maint-rollback-${program.name}`} disabled={!canApply || program.previous === null} onClick={() => setPending({ action: 'rollback', component: program.name })} className="inline-flex items-center gap-1 text-[10px] text-slate-400 disabled:opacity-30"><Undo2 size={12} /> {t('maint.rollback')}</button>
+                        <button title={t('tips.mt_prune')} type="button" data-testid={`maint-prune-${program.name}`} disabled={!canApply} onClick={() => setPending({ action: 'prune', component: program.name, keep: keepNumber })} className="inline-flex items-center gap-1 text-[10px] text-slate-400 disabled:opacity-30"><Trash2 size={12} /> {t('maint.prune')}</button>
                       </td>
                     </tr>
                   );
@@ -144,18 +144,18 @@ export function MaintenancePanel() {
       {programs && (
         <div className="bg-slate-950 rounded-xl border border-slate-800 p-4 space-y-3">
           <label className="block text-[10px] text-slate-400">{t('maint.keep_label')}
-            <input type="number" min={KEEP_MIN} max={KEEP_MAX} step={1} value={keep} data-testid="maint-keep" onChange={(event) => setKeep(event.target.value)} className="mt-1 block w-24 rounded border border-slate-700 bg-slate-900 px-2 py-1 text-xs text-slate-200" />
+            <input title={t('tips.mt_keep')} type="number" min={KEEP_MIN} max={KEEP_MAX} step={1} value={keep} data-testid="maint-keep" onChange={(event) => setKeep(event.target.value)} className="mt-1 block w-24 rounded border border-slate-700 bg-slate-900 px-2 py-1 text-xs text-slate-200" />
             <span className="block text-[9px] text-slate-600 pt-1">{t('maint.keep_hint', { min: KEEP_MIN, max: KEEP_MAX })}</span>
           </label>
           <div className="border-t border-slate-800 pt-3 space-y-2">
             <div className="text-[10px] font-black uppercase tracking-widest text-slate-400">{t('maint.install_title')}</div>
             <p className="text-[10px] text-slate-600 leading-relaxed">{t('maint.install_hint')}</p>
             <label className="block text-[10px] text-slate-400">{t('maint.package_label')}
-              <input type="text" value={packageName} maxLength={128} autoComplete="off" spellCheck={false} placeholder={t('maint.package_placeholder')} data-testid="maint-package" onChange={(event) => setPackageName(event.target.value)} className="mt-1 block w-72 rounded border border-slate-700 bg-slate-900 px-2 py-1 text-xs font-mono text-slate-200" />
+              <input title={t('tips.mt_package')} type="text" value={packageName} maxLength={128} autoComplete="off" spellCheck={false} placeholder={t('maint.package_placeholder')} data-testid="maint-package" onChange={(event) => setPackageName(event.target.value)} className="mt-1 block w-72 rounded border border-slate-700 bg-slate-900 px-2 py-1 text-xs font-mono text-slate-200" />
             </label>
-            <label className="flex items-center gap-2 text-[10px] text-slate-400"><input type="checkbox" data-testid="maint-downgrade" checked={allowDowngrade} onChange={(event) => setAllowDowngrade(event.target.checked)} /> {t('maint.allow_downgrade')}</label>
+            <label className="flex items-center gap-2 text-[10px] text-slate-400"><input title={t('tips.mt_downgrade')} type="checkbox" data-testid="maint-downgrade" checked={allowDowngrade} onChange={(event) => setAllowDowngrade(event.target.checked)} /> {t('maint.allow_downgrade')}</label>
             {packageName.trim() !== '' && !installable && <p data-testid="maint-package-invalid" className="text-[10px] text-amber-400">{t('maint.package_invalid')}</p>}
-            <button type="button" data-testid="maint-install" disabled={!canApply || !installable} onClick={() => setPending({ action: 'install', package: packageName.trim(), allowDowngrade })} className="inline-flex items-center gap-1 text-[10px] text-sky-400 disabled:opacity-30"><Download size={12} /> {t('maint.install')}</button>
+            <button title={t('tips.mt_install')} type="button" data-testid="maint-install" disabled={!canApply || !installable} onClick={() => setPending({ action: 'install', package: packageName.trim(), allowDowngrade })} className="inline-flex items-center gap-1 text-[10px] text-sky-400 disabled:opacity-30"><Download size={12} /> {t('maint.install')}</button>
           </div>
         </div>
       )}
@@ -166,8 +166,8 @@ export function MaintenancePanel() {
           <p className="text-[10px] text-slate-500">{t('maint.confirm_note')}</p>
           <UpdateProofFields needs={proof.needs} proof={proof.proof} onChange={proof.setProof} prefix="maint" />
           <div className="flex gap-3">
-            <button type="button" data-testid="maint-confirm-yes" disabled={!proof.ready || running} onClick={() => void confirm()} className="px-3 py-1 rounded bg-sky-600 text-white text-xs disabled:opacity-40">{t('maint.confirm_yes')}</button>
-            <button type="button" data-testid="maint-confirm-no" onClick={() => setPending(null)} className="px-3 py-1 rounded border border-slate-700 text-slate-300 text-xs">{t('maint.confirm_no')}</button>
+            <button title={t('tips.mt_yes')} type="button" data-testid="maint-confirm-yes" disabled={!proof.ready || running} onClick={() => void confirm()} className="px-3 py-1 rounded bg-sky-600 text-white text-xs disabled:opacity-40">{t('maint.confirm_yes')}</button>
+            <button title={t('tips.mt_no')} type="button" data-testid="maint-confirm-no" onClick={() => setPending(null)} className="px-3 py-1 rounded border border-slate-700 text-slate-300 text-xs">{t('maint.confirm_no')}</button>
           </div>
         </div>
       )}

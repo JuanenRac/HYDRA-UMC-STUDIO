@@ -168,7 +168,7 @@ export function StopAllReportBanner({ compact = false }: { compact?: boolean }) 
             ))}
           </ul>
           {attention && (
-            <button
+            <button title={t('tips.ci_estop')}
               type="button"
               onClick={() => { void emergencyStop(); }}
               className="mt-2 px-3 py-1 rounded bg-rose-600 hover:bg-rose-500 text-white font-black uppercase tracking-widest"

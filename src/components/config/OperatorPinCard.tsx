@@ -105,7 +105,7 @@ export function OperatorPinCard() {
         <p className="text-[10px] text-slate-600 leading-relaxed pt-2">{t('opin.intro')}</p>
       </div>
       <label className="flex items-start gap-3 text-xs text-slate-300">
-        <input type="checkbox" data-testid="opin-toggle" checked={state.enabled} disabled={state.locked || busy} onChange={(event) => changeSwitch(event.target.checked)} className="mt-0.5" />
+        <input title={t('tips.op_switch')} type="checkbox" data-testid="opin-toggle" checked={state.enabled} disabled={state.locked || busy} onChange={(event) => changeSwitch(event.target.checked)} className="mt-0.5" />
         <span><strong className="block">{t('opin.toggle_title')}</strong><span className="text-slate-500 text-[10px]">{t('opin.toggle_hint')}</span></span>
       </label>
       <p data-testid="opin-status" className="text-[10px] text-slate-500">{t(state.enabled ? 'opin.status_on' : 'opin.status_off')} {t(`opin.source_${state.source}`)}</p>
@@ -121,7 +121,7 @@ export function OperatorPinCard() {
               {order.last ? t('opin.last', { result: t(`opin.result_${order.last.result}`), counter: order.last.counter, at: order.last.at }) : t('opin.last_none')}
             </p>
           )}
-          <button type="button" data-testid="opin-reset" disabled={!canOrder || busy} onClick={() => { setMessage(null); setSaved(null); setAsking('reset'); }}
+          <button title={t('tips.op_reset')} type="button" data-testid="opin-reset" disabled={!canOrder || busy} onClick={() => { setMessage(null); setSaved(null); setAsking('reset'); }}
             className="px-3 py-1 rounded bg-rose-700 text-white text-xs disabled:opacity-40">{t('opin.reset_button')}</button>
         </div>
       )}
@@ -131,8 +131,8 @@ export function OperatorPinCard() {
           <p className="text-xs text-slate-200">{t('opin.confirm_on')}</p>
           <UpdateProofFields needs={proof.needs} proof={proof.proof} onChange={proof.setProof} prefix="opin" />
           <div className="flex gap-3">
-            <button type="button" data-testid="opin-confirm-yes" disabled={!proof.ready || busy} onClick={() => void confirmSwitch()} className="px-3 py-1 rounded bg-sky-600 text-white text-xs disabled:opacity-40">{t('opin.confirm_yes')}</button>
-            <button type="button" data-testid="opin-confirm-no" onClick={close} className="px-3 py-1 rounded border border-slate-700 text-slate-300 text-xs">{t('opin.confirm_no')}</button>
+            <button title={t('tips.op_yes')} type="button" data-testid="opin-confirm-yes" disabled={!proof.ready || busy} onClick={() => void confirmSwitch()} className="px-3 py-1 rounded bg-sky-600 text-white text-xs disabled:opacity-40">{t('opin.confirm_yes')}</button>
+            <button title={t('tips.mt_no')} type="button" data-testid="opin-confirm-no" onClick={close} className="px-3 py-1 rounded border border-slate-700 text-slate-300 text-xs">{t('opin.confirm_no')}</button>
           </div>
         </div>
       )}
@@ -141,8 +141,8 @@ export function OperatorPinCard() {
           <p className="text-xs text-slate-200">{t('opin.reset_confirm')}</p>
           <UpdateProofFields needs={STRICT} proof={proof.proof} onChange={proof.setProof} prefix="opin-reset" />
           <div className="flex gap-3">
-            <button type="button" data-testid="opin-reset-yes" disabled={!resetReady || busy} onClick={() => void confirmReset()} className="px-3 py-1 rounded bg-rose-700 text-white text-xs disabled:opacity-40">{t('opin.reset_yes')}</button>
-            <button type="button" data-testid="opin-reset-no" onClick={close} className="px-3 py-1 rounded border border-slate-700 text-slate-300 text-xs">{t('opin.reset_no')}</button>
+            <button title={t('tips.op_reset_yes')} type="button" data-testid="opin-reset-yes" disabled={!resetReady || busy} onClick={() => void confirmReset()} className="px-3 py-1 rounded bg-rose-700 text-white text-xs disabled:opacity-40">{t('opin.reset_yes')}</button>
+            <button title={t('tips.mt_no')} type="button" data-testid="opin-reset-no" onClick={close} className="px-3 py-1 rounded border border-slate-700 text-slate-300 text-xs">{t('opin.reset_no')}</button>
           </div>
         </div>
       )}

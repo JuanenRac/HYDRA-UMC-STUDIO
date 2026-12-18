@@ -117,12 +117,12 @@ export function SelfUpdatePanel() {
       </div>
 
       <label className="flex items-start gap-3 text-xs text-slate-300">
-        <input type="checkbox" data-testid="selfupdate-switch" checked={prefs.selfUpdateApply} onChange={(e) => setStudioPrefs({ selfUpdateApply: e.target.checked })} className="mt-0.5" />
+        <input title={t('tips.su_apply_pref')} type="checkbox" data-testid="selfupdate-switch" checked={prefs.selfUpdateApply} onChange={(e) => setStudioPrefs({ selfUpdateApply: e.target.checked })} className="mt-0.5" />
         <span><strong className="block">{t('selfupdate.switch_title')}</strong><span className="text-slate-500 text-[10px]">{t('selfupdate.switch_hint')}</span></span>
       </label>
 
       <label className="flex items-start gap-3 text-xs text-slate-300">
-        <input type="checkbox" data-testid="selfupdate-notice-switch" checked={prefs.updateNotice} onChange={(e) => setStudioPrefs({ updateNotice: e.target.checked, updateNoticeDismissed: '' })} className="mt-0.5" />
+        <input title={t('tips.su_notice_pref')} type="checkbox" data-testid="selfupdate-notice-switch" checked={prefs.updateNotice} onChange={(e) => setStudioPrefs({ updateNotice: e.target.checked, updateNoticeDismissed: '' })} className="mt-0.5" />
         <span><strong className="block">{t('selfupdate.notice_switch_title')}</strong><span className="text-slate-500 text-[10px]">{t('selfupdate.notice_switch_hint')}</span></span>
       </label>
 
@@ -132,7 +132,7 @@ export function SelfUpdatePanel() {
         <div className="bg-slate-950 rounded-xl border border-slate-800 overflow-hidden">
           <div className="flex items-center justify-between px-4 py-3 border-b border-slate-800">
             <span className="text-[10px] font-black uppercase tracking-widest text-slate-400">{t('selfupdate.programs')}</span>
-            <button type="button" data-testid="selfupdate-check" onClick={() => void load(true)} disabled={busy || running} className="flex items-center gap-1 text-[10px] text-sky-400 disabled:opacity-40"><RefreshCw size={12} className={busy ? 'animate-spin' : ''} /> {t('selfupdate.check')}</button>
+            <button title={t('tips.su_check')} type="button" data-testid="selfupdate-check" onClick={() => void load(true)} disabled={busy || running} className="flex items-center gap-1 text-[10px] text-sky-400 disabled:opacity-40"><RefreshCw size={12} className={busy ? 'animate-spin' : ''} /> {t('selfupdate.check')}</button>
           </div>
           <table className="w-full text-xs">
             <thead><tr className="text-left text-[9px] uppercase tracking-widest text-slate-600"><th className="px-4 py-2">{t('selfupdate.col_program')}</th><th className="px-4 py-2">{t('selfupdate.col_installed')}</th><th className="px-4 py-2">{t('selfupdate.col_previous')}</th><th className="px-4 py-2">{t('selfupdate.col_latest')}</th><th className="px-4 py-2">{t('selfupdate.col_state')}</th><th className="px-4 py-2" /></tr></thead>
@@ -145,8 +145,8 @@ export function SelfUpdatePanel() {
                   <td className="px-4 py-2 font-mono">{item.latest ?? '-'}</td>
                   <td className="px-4 py-2" data-testid={`selfupdate-state-${item.id}`}>{t(`selfupdate.state_${item.state}`)}{item.state === 'behind' && !item.signedPackage && <span className="block text-[9px] text-amber-400">{t('selfupdate.no_package')}</span>}</td>
                   <td className="px-4 py-2 text-right space-x-2 whitespace-nowrap">
-                    <button type="button" data-testid={`selfupdate-apply-${item.id}`} disabled={!canApply || item.state !== 'behind' || !item.signedPackage} onClick={() => setPending({ action: 'apply', item })} className="inline-flex items-center gap-1 text-[10px] text-sky-400 disabled:opacity-30"><Download size={12} /> {t('selfupdate.update')}</button>
-                    <button type="button" data-testid={`selfupdate-rollback-${item.id}`} disabled={!canApply || item.previous === null} onClick={() => setPending({ action: 'rollback', item })} className="inline-flex items-center gap-1 text-[10px] text-slate-400 disabled:opacity-30"><Undo2 size={12} /> {t('selfupdate.rollback')}</button>
+                    <button title={t('tips.su_update')} type="button" data-testid={`selfupdate-apply-${item.id}`} disabled={!canApply || item.state !== 'behind' || !item.signedPackage} onClick={() => setPending({ action: 'apply', item })} className="inline-flex items-center gap-1 text-[10px] text-sky-400 disabled:opacity-30"><Download size={12} /> {t('selfupdate.update')}</button>
+                    <button title={t('tips.mt_rollback')} type="button" data-testid={`selfupdate-rollback-${item.id}`} disabled={!canApply || item.previous === null} onClick={() => setPending({ action: 'rollback', item })} className="inline-flex items-center gap-1 text-[10px] text-slate-400 disabled:opacity-30"><Undo2 size={12} /> {t('selfupdate.rollback')}</button>
                   </td>
                 </tr>
               ))}
@@ -165,8 +165,8 @@ export function SelfUpdatePanel() {
           <p className="text-[10px] text-slate-500">{t('selfupdate.confirm_note')}</p>
           <UpdateProofFields needs={proof.needs} proof={proof.proof} onChange={proof.setProof} prefix="selfupdate" />
           <div className="flex gap-3">
-            <button type="button" data-testid="selfupdate-confirm-yes" disabled={!proof.ready} onClick={() => void confirm()} className="px-3 py-1 rounded bg-sky-600 text-white text-xs disabled:opacity-40">{t('selfupdate.confirm_yes')}</button>
-            <button type="button" data-testid="selfupdate-confirm-no" onClick={() => setPending(null)} className="px-3 py-1 rounded border border-slate-700 text-slate-300 text-xs">{t('selfupdate.confirm_no')}</button>
+            <button title={t('tips.su_yes')} type="button" data-testid="selfupdate-confirm-yes" disabled={!proof.ready} onClick={() => void confirm()} className="px-3 py-1 rounded bg-sky-600 text-white text-xs disabled:opacity-40">{t('selfupdate.confirm_yes')}</button>
+            <button title={t('tips.mt_no')} type="button" data-testid="selfupdate-confirm-no" onClick={() => setPending(null)} className="px-3 py-1 rounded border border-slate-700 text-slate-300 text-xs">{t('selfupdate.confirm_no')}</button>
           </div>
         </div>
       )}
@@ -183,11 +183,11 @@ export function SelfUpdatePanel() {
               return <li key={step} data-testid={`selfupdate-step-${step}`} data-mark={mark} className={`px-2 py-1 rounded text-[10px] border ${mark === 'now' ? 'border-sky-500 text-sky-300' : mark === 'done' ? 'border-emerald-700 text-emerald-400' : mark === 'failed' ? 'border-red-600 text-red-400' : 'border-slate-800 text-slate-600'}`}>{t(`selfupdate.step_${step}`)}</li>;
             })}
           </ol>
-          {job.state === 'done' && <p className="text-xs text-emerald-400" data-testid="selfupdate-done">{t(job.action === 'apply' ? 'selfupdate.done_apply' : 'selfupdate.done_rollback', { version: job.targetVersion ?? '?' })}{job.component === 'studio' && job.action === 'apply' && <> {t('selfupdate.reloading')} <button type="button" data-testid="selfupdate-reload" onClick={() => window.location.reload()} className="underline">{t('selfupdate.reload_now')}</button></>}</p>}
+          {job.state === 'done' && <p className="text-xs text-emerald-400" data-testid="selfupdate-done">{t(job.action === 'apply' ? 'selfupdate.done_apply' : 'selfupdate.done_rollback', { version: job.targetVersion ?? '?' })}{job.component === 'studio' && job.action === 'apply' && <> {t('selfupdate.reloading')} <button title={t('tips.su_reload')} type="button" data-testid="selfupdate-reload" onClick={() => window.location.reload()} className="underline">{t('selfupdate.reload_now')}</button></>}</p>}
           {job.state === 'failed' && <p role="alert" className="text-xs text-red-400" data-testid="selfupdate-failed">{t(failureKey(job.error))}{job.detail ? <span className="block font-mono text-[10px] text-slate-500">{job.detail}</span> : null}</p>}
           {silent !== null && jobRunning(job) && !gaveUp && <p className="text-xs text-amber-400" role="status" data-testid="selfupdate-waiting">{t('selfupdate.waiting', { seconds: silent })}</p>}
           {gaveUp && (
-            <p className="text-xs text-amber-400" role="alert" data-testid="selfupdate-gaveup">{t('selfupdate.gave_up')} <button type="button" data-testid="selfupdate-again" className="underline" onClick={() => { following.current = null; void follow(job.id); }}>{t('selfupdate.look_again')}</button></p>
+            <p className="text-xs text-amber-400" role="alert" data-testid="selfupdate-gaveup">{t('selfupdate.gave_up')} <button title={t('tips.su_look')} type="button" data-testid="selfupdate-again" className="underline" onClick={() => { following.current = null; void follow(job.id); }}>{t('selfupdate.look_again')}</button></p>
           )}
           {job.log.length > 0 && <pre className="text-[10px] text-slate-500 max-h-32 overflow-auto whitespace-pre-wrap" aria-live="polite">{job.log.map((line) => `${line.at.slice(11, 19)} ${line.step}: ${line.text}`).join('\n')}</pre>}
         </div>

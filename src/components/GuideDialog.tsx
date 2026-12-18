@@ -29,12 +29,12 @@ export function GuideDialog({ id, onGo, onClose }: Props) {
         <h3 className="pr-10 text-sm font-black text-sky-400 uppercase tracking-widest">{t(`guides.${id}.title`)}</h3>
         <p data-testid="guide-position" className="text-[10px] font-black uppercase tracking-widest text-slate-400">{t('guides.position', { current: index + 1, total: guide.steps.length })}</p>
         <p data-testid="guide-text" className="text-sm leading-relaxed text-slate-200">{t(`guides.${id}.step_${index + 1}`)}</p>
-        <button type="button" data-testid="guide-open-screen" onClick={() => onGo(guide.steps[index].screen)} className="min-h-11 px-3 rounded-lg bg-sky-500/20 text-sky-200 font-bold">{t('guides.open_screen')}</button>
+        <button title={t('tips.as_goto')} type="button" data-testid="guide-open-screen" onClick={() => onGo(guide.steps[index].screen)} className="min-h-11 px-3 rounded-lg bg-sky-500/20 text-sky-200 font-bold">{t('guides.open_screen')}</button>
         <div className="flex items-center justify-between gap-3 pt-2">
-          <button type="button" data-testid="guide-back" disabled={index === 0} onClick={() => move(previousIndex(guide, index))} className="min-h-11 px-3 rounded-lg text-slate-300 hover:text-white disabled:opacity-40">{t('guides.back')}</button>
+          <button title={t('tips.as_prev')} type="button" data-testid="guide-back" disabled={index === 0} onClick={() => move(previousIndex(guide, index))} className="min-h-11 px-3 rounded-lg text-slate-300 hover:text-white disabled:opacity-40">{t('guides.back')}</button>
           {last
-            ? <button type="button" data-testid="guide-done" onClick={finish} className="min-h-11 px-4 rounded-lg bg-emerald-500/20 text-emerald-200 font-bold">{t('guides.done')}</button>
-            : <button type="button" data-testid="guide-next" onClick={() => move(nextIndex(guide, index))} className="min-h-11 px-4 rounded-lg bg-sky-500/20 text-sky-200 font-bold">{t('guides.next')}</button>}
+            ? <button title={t('tips.as_done')} type="button" data-testid="guide-done" onClick={finish} className="min-h-11 px-4 rounded-lg bg-emerald-500/20 text-emerald-200 font-bold">{t('guides.done')}</button>
+            : <button title={t('tips.as_next')} type="button" data-testid="guide-next" onClick={() => move(nextIndex(guide, index))} className="min-h-11 px-4 rounded-lg bg-sky-500/20 text-sky-200 font-bold">{t('guides.next')}</button>}
         </div>
       </div>
     </div>

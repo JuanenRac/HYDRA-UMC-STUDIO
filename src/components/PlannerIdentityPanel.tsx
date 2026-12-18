@@ -67,7 +67,7 @@ export function PlannerIdentityPanel() {
       {settings && (
         <>
           <label className="flex items-center gap-2 text-xs font-bold text-slate-200">
-            <input type="checkbox" data-testid="planner-identity-require" checked={wanted} disabled={saving} onChange={e => { setWanted(e.target.checked); setMessage(''); }} />
+            <input title={t('tips.pli_switch')} type="checkbox" data-testid="planner-identity-require" checked={wanted} disabled={saving} onChange={e => { setWanted(e.target.checked); setMessage(''); }} />
             {t('plannerIdentity.label')}
           </label>
           <span className={`text-[10px] font-bold ${settings.requireIdentity ? 'text-emerald-400' : 'text-amber-400'}`} data-testid="planner-identity-state">
@@ -76,7 +76,7 @@ export function PlannerIdentityPanel() {
           <div className="text-[10px] text-slate-500">{settings.persisted ? t('plannerIdentity.kept_file') : t('plannerIdentity.kept_memory')}</div>
           {blocked && <div className="text-[10px] text-amber-400" role="alert">{t('plannerIdentity.needs_key')}</div>}
           {message && <div className="text-[10px] text-emerald-400" role="status">{message}</div>}
-          <button
+          <button title={t('tips.sw_save')}
             onClick={save}
             data-testid="planner-identity-save"
             disabled={saving || blocked || wanted === settings.requireIdentity}

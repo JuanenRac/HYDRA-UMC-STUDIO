@@ -49,19 +49,19 @@ export function ConfigPanel(props: ConfigPanelProps) {
   return (
     <div className="flex flex-col bg-slate-950 border border-slate-800 rounded-xl overflow-hidden min-h-0 shrink-0 max-h-[50%]">
       <div className="flex items-center border-b border-slate-800 bg-slate-900 overflow-x-auto custom-scrollbar shrink-0">
-        <button 
+        <button title={t('tips.rd_tab_traj')} 
           onClick={() => setRightTab('trajectories')} 
           className={cn("flex-1 py-3 px-4 text-xs font-bold uppercase tracking-wider whitespace-nowrap transition-colors", rightTab === 'trajectories' ? "text-sky-400 border-b-2 border-sky-400 bg-slate-800" : "text-slate-400 hover:text-slate-300")}
         >
           {t('robot_detail.trajectories_tab', 'Trajectories')}
         </button>
-        <button 
+        <button title={t('tips.rd_tab_config')} 
           onClick={() => setRightTab('config')} 
           className={cn("flex-1 py-3 px-4 text-xs font-bold uppercase tracking-wider whitespace-nowrap transition-colors", rightTab === 'config' ? "text-sky-400 border-b-2 border-sky-400 bg-slate-800" : "text-slate-400 hover:text-slate-300")}
         >
           {t('robot_detail.config', 'Config')}
         </button>
-        <button 
+        <button title={t('tips.rd_tab_io')} 
           onClick={() => setRightTab('io')} 
           className={cn("flex-1 py-3 px-4 text-xs font-bold uppercase tracking-wider whitespace-nowrap transition-colors", rightTab === 'io' ? "text-sky-400 border-b-2 border-sky-400 bg-slate-800" : "text-slate-400 hover:text-slate-300")}
         >
@@ -74,7 +74,7 @@ export function ConfigPanel(props: ConfigPanelProps) {
           <div className="space-y-4">
             <div className="flex items-center gap-2" title={t('robot_detail.reach_tolerance_hint')}>
               <label className="text-[10px] font-semibold text-slate-400 uppercase tracking-wider" htmlFor="reach-tolerance">{t('robot_detail.reach_tolerance_label')}</label>
-              <input
+              <input title={t('tips.rd_reach_tol')}
                 id="reach-tolerance" type="number" min={0} max={5000} step={1}
                 value={reachTolerance}
                 onChange={(e) => setReachTolerance(saveReachTolerance(browserStorage(), Number(e.target.value)))}
@@ -88,7 +88,7 @@ export function ConfigPanel(props: ConfigPanelProps) {
             <div>
               <label className="block text-xs font-semibold text-slate-400 mb-2 uppercase tracking-wider">{t('robot_detail.works_robot', 'Works Robot')}</label>
               <div className="flex items-center gap-2">
-                <select 
+                <select title={t('tips.rd_workfile')} 
                   className="flex-1 bg-slate-950 border border-slate-800 rounded p-2 text-sm text-slate-200 outline-none"
                   value={selectedWorkFile}
                   onChange={(e) => loadWorkFile(e.target.value)}
@@ -123,7 +123,7 @@ export function ConfigPanel(props: ConfigPanelProps) {
                 >
                   <Download size={20} />
                 </button>
-                <input
+                <input title={t('tips.rd_upload')}
                   type="file"
                   accept=".json"
                   className="hidden"
@@ -134,7 +134,7 @@ export function ConfigPanel(props: ConfigPanelProps) {
             </div>
             <div>
               <label className="block text-xs font-semibold text-slate-400 mb-2 uppercase tracking-wider">{t('robot_detail.examples', 'Examples')}</label>
-              <select 
+              <select title={t('tips.rd_example')} 
                 className="w-full bg-slate-950 border border-slate-800 rounded p-2 text-sm text-slate-200 outline-none"
                 value={selectedExample}
                 onChange={(e) => loadExample(e.target.value)}
@@ -153,7 +153,7 @@ export function ConfigPanel(props: ConfigPanelProps) {
                   {combinedBotsInfo.map(bot => (
                     <div key={bot.id} className="bg-slate-900/50 p-2 rounded border border-slate-800/50">
                       <div className="text-xs text-slate-300 font-medium mb-1">{bot.name} ({bot.recordedPoints.length} pts)</div>
-                      <select 
+                      <select title={t('tips.rd_example_other')} 
                         className="w-full bg-slate-950 border border-slate-800 rounded p-1.5 text-xs text-slate-200 outline-none"
                         onChange={(e) => loadExampleForRobot(bot.id, e.target.value)}
                         defaultValue=""
@@ -185,7 +185,7 @@ export function ConfigPanel(props: ConfigPanelProps) {
                   <span className="text-slate-500 normal-case font-normal"> &middot; {ROBOT_MANUFACTURERS[robot.model]}</span>
                 )}
               </label>
-              <select
+              <select title={t('tips.rd_model')}
                 value={robot.model}
                 onChange={e => setPendingModel(e.target.value)}
                 className="bg-slate-900 border border-slate-800 rounded p-2 text-sm text-slate-200 outline-none"
@@ -253,7 +253,7 @@ export function ConfigPanel(props: ConfigPanelProps) {
 
             <div className="flex flex-col gap-2">
               <label className="text-xs font-bold text-slate-400 uppercase tracking-wider">{t('common.role', 'Role')}</label>
-              <select 
+              <select title={t('tips.rd_role')} 
                 value={robot.role}
                 onChange={e => updateRobot(robot.id, { role: e.target.value as any })}
                 className="bg-slate-900 border border-slate-800 rounded p-2 text-sm text-slate-200 outline-none"
@@ -269,7 +269,7 @@ export function ConfigPanel(props: ConfigPanelProps) {
 
             <div className="flex flex-col gap-2">
               <label className="text-xs font-bold text-slate-400 uppercase tracking-wider">{t('robot_detail.urtc_tool', 'URTC Tool')}</label>
-              <select 
+              <select title={t('tips.rd_tool')} 
                 value={robot.tool}
                 onChange={e => setPendingTool(e.target.value)}
                 className="bg-slate-900 border border-slate-800 rounded p-2 text-sm text-slate-200 outline-none"
@@ -293,7 +293,7 @@ export function ConfigPanel(props: ConfigPanelProps) {
               <div className="flex flex-col gap-2">
                 {robots.filter(r => r.id !== robot.id && r.online).map(r => (
                   <label key={r.id} className="flex items-center gap-2 cursor-pointer">
-                    <input 
+                    <input title={t('tips.rd_combine')} 
                       type="checkbox" 
                       checked={(robot.combinedWith || []).includes(r.id)}
                       onChange={(e) => {
@@ -329,7 +329,7 @@ export function ConfigPanel(props: ConfigPanelProps) {
         {rightTab === 'io' && (
           <div className="space-y-6">
             <div className="grid grid-cols-2 gap-3">
-              <button 
+              <button title={t('tips.rd_valve1')} 
                 onClick={() => toggleValve(0)}
                 className={cn("flex flex-col items-center justify-center min-h-[64px] py-2 px-1 rounded-lg border transition-colors", 
                   robot.valves[0] ? "bg-sky-500/10 text-sky-400 glow-border-sky" : "bg-slate-950 border-slate-800 text-slate-400 hover:bg-slate-800 hover:glow-border-sky transition-all hover:glow-border-sky hover:text-sky-400 transition-all"
@@ -338,7 +338,7 @@ export function ConfigPanel(props: ConfigPanelProps) {
                 <Droplets size={20} className="mb-2" />
                 <span className="text-xs font-semibold uppercase tracking-wider">{t('robot_detail.valve_1', 'Valve 1')}</span>
               </button>
-              <button 
+              <button title={t('tips.rd_valve2')} 
                 onClick={() => toggleValve(1)}
                 className={cn("flex flex-col items-center justify-center min-h-[64px] py-2 px-1 rounded-lg border transition-colors", 
                   robot.valves[1] ? "bg-sky-500/10 text-sky-400 glow-border-sky" : "bg-slate-950 border-slate-800 text-slate-400 hover:bg-slate-800 hover:glow-border-sky transition-all hover:glow-border-sky hover:text-sky-400 transition-all"
@@ -350,7 +350,7 @@ export function ConfigPanel(props: ConfigPanelProps) {
             </div>
 
             <div className="grid grid-cols-2 gap-3">
-              <button 
+              <button title={t('tips.rd_vac1')} 
                 onClick={() => togglePump(0)}
                 className={cn("flex flex-col items-center justify-center min-h-[64px] py-2 px-1 rounded-lg border transition-colors", 
                   robot.pumps[0] ? "bg-amber-500/10 border-amber-500/50 text-amber-400" : "bg-slate-950 border-slate-800 text-slate-400 hover:bg-slate-800 hover:glow-border-sky transition-all hover:glow-border-sky hover:text-sky-400 transition-all"
@@ -359,7 +359,7 @@ export function ConfigPanel(props: ConfigPanelProps) {
                 <Power size={20} className="mb-2" />
                 <span className="text-xs font-semibold uppercase tracking-wider">Vac 1</span>
               </button>
-              <button 
+              <button title={t('tips.rd_vac2')} 
                 onClick={() => togglePump(1)}
                 className={cn("flex flex-col items-center justify-center min-h-[64px] py-2 px-1 rounded-lg border transition-colors", 
                   robot.pumps[1] ? "bg-amber-500/10 border-amber-500/50 text-amber-400" : "bg-slate-950 border-slate-800 text-slate-400 hover:bg-slate-800 hover:glow-border-sky transition-all hover:glow-border-sky hover:text-sky-400 transition-all"

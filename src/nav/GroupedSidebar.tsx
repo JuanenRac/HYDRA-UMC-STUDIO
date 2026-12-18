@@ -59,7 +59,7 @@ export function GroupedSidebar({ open, view, go }: Props) {
         const unfolded = !closed.includes(group) || (touring && group === 'operate');
         return (
           <section key={group} className="shrink-0">
-            <button type="button" data-nav-group={group} aria-expanded={unfolded} onClick={() => toggle(group)} className="w-full h-9 flex items-center gap-2 px-2 text-[10px] font-black uppercase tracking-[0.25em] text-slate-500 hover:text-slate-300">
+            <button title={t('tips.nv_group')} type="button" data-nav-group={group} aria-expanded={unfolded} onClick={() => toggle(group)} className="w-full h-9 flex items-center gap-2 px-2 text-[10px] font-black uppercase tracking-[0.25em] text-slate-500 hover:text-slate-300">
               {unfolded ? <ChevronDown size={14} /> : <ChevronRight size={14} />}
               <span className="truncate">{t(`nav.group_${group}`)}</span>
             </button>

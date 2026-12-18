@@ -72,7 +72,7 @@ export function CamerasTab({ tools }: { tools: CameraTools }) {
               <div className="grid grid-cols-2 gap-4">
                 <div className="space-y-1">
                   <label className="text-[9px] font-bold text-slate-500 uppercase tracking-[0.2em]">{t('config.assigned_robot')}</label>
-                  <select
+                  <select title={t('tips.cm_robot')}
                     value={c.assignedRobotId || ""}
                     onChange={e => updateCamera(c.id, { assignedRobotId: parseInt(e.target.value) || undefined })}
                     className={cn("w-full bg-slate-900 border rounded-lg p-2 text-xs text-slate-200 outline-none transition-all", hasConflict ? "border-rose-500" : "border-slate-800 focus:border-sky-500")}
@@ -84,7 +84,7 @@ export function CamerasTab({ tools }: { tools: CameraTools }) {
                 <div className="space-y-1">
                   <label className="text-[9px] font-bold text-slate-500 uppercase tracking-[0.2em]">{t('config.source_type')}</label>
                   <div className="flex gap-1.5">
-                    <button
+                    <button title={t('tips.cm_usb')}
                       type="button"
                       onClick={() => updateCamera(c.id, {
                         sourceType: 'usb',
@@ -103,7 +103,7 @@ export function CamerasTab({ tools }: { tools: CameraTools }) {
                     >
                       {t('config.source_usb')}
                     </button>
-                    <button
+                    <button title={t('tips.cm_ip')}
                       type="button"
                       onClick={() => updateCamera(c.id, {
                         sourceType: 'ip',
@@ -128,7 +128,7 @@ export function CamerasTab({ tools }: { tools: CameraTools }) {
                 <div className="space-y-1">
                   <div className="flex items-center justify-between">
                     <label className="text-[9px] font-bold text-slate-500 uppercase tracking-[0.2em]">{t('config.hardware_source')}</label>
-                    <button
+                    <button title={t('tips.cm_discover')}
                       type="button"
                       onClick={discoverUsbDevices}
                       disabled={usbDiscoverPhase === 'discovering'}
@@ -138,7 +138,7 @@ export function CamerasTab({ tools }: { tools: CameraTools }) {
                       {t('config.discover_usb_devices', 'Discover USB Devices')}
                     </button>
                   </div>
-                  <input
+                  <input title={t('tips.cm_device')}
                     value={c.hardwareSource || ""}
                     onChange={e => updateCamera(c.id, { hardwareSource: e.target.value })}
                     className={cn("w-full bg-slate-900 border rounded-lg p-2 text-xs font-mono outline-none transition-all", hasSourceConflict ? "border-rose-500 text-rose-400" : "border-slate-800 text-emerald-400 focus:border-emerald-500")}
@@ -153,7 +153,7 @@ export function CamerasTab({ tools }: { tools: CameraTools }) {
                     usbDevices.length > 0 ? (
                       <div className="flex flex-wrap gap-1.5 pt-1">
                         {usbDevices.map((d) => (
-                          <button
+                          <button title={t('tips.cm_pick')}
                             key={d.index}
                             type="button"
                             onClick={() => updateCamera(c.id, { hardwareSource: String(d.index) })}
@@ -187,7 +187,7 @@ export function CamerasTab({ tools }: { tools: CameraTools }) {
                   <div className="grid grid-cols-3 gap-3">
                     <div className="col-span-2 space-y-1">
                       <label className="text-[9px] font-bold text-slate-500 uppercase tracking-[0.2em]">{t('config.ip_host')}</label>
-                      <input
+                      <input title={t('tips.cm_host')}
                         value={c.ipHost || ""}
                         onChange={e => updateCamera(c.id, { ipHost: e.target.value })}
                         className={cn("w-full bg-slate-950 border rounded-lg p-2 text-xs font-mono outline-none transition-all", hasSourceConflict ? "border-rose-500 text-rose-400" : "border-slate-800 text-emerald-400 focus:border-emerald-500")}
@@ -196,7 +196,7 @@ export function CamerasTab({ tools }: { tools: CameraTools }) {
                     </div>
                     <div className="space-y-1">
                       <label className="text-[9px] font-bold text-slate-500 uppercase tracking-[0.2em]">{t('config.rtsp_port')}</label>
-                      <input
+                      <input title={t('tips.cm_rtsp')}
                         type="number"
                         value={c.rtspPort ?? RTSP_DEFAULT_PORT}
                         onChange={e => updateCamera(c.id, { rtspPort: parseInt(e.target.value) || RTSP_DEFAULT_PORT })}
@@ -207,7 +207,7 @@ export function CamerasTab({ tools }: { tools: CameraTools }) {
                   <div className="space-y-1">
                     <div className="flex items-center justify-between">
                       <label className="text-[9px] font-bold text-slate-500 uppercase tracking-[0.2em]">{t('config.rtsp_path')}</label>
-                      <button
+                      <button title={t('tips.cm_findpath')}
                         type="button"
                         onClick={() => discoverRtspPath(c.id, c.ipHost || "", c.rtspPort ?? RTSP_DEFAULT_PORT, c.ipUsername || "", c.ipPassword || "")}
                         disabled={!c.ipHost || rtspDiscoverStates[c.id]?.phase === 'discovering'}
@@ -254,7 +254,7 @@ export function CamerasTab({ tools }: { tools: CameraTools }) {
                                   : `${t('config.rtsp_path')} ${i + 1}`}
                             </label>
                           )}
-                          <input
+                          <input title={t('tips.cm_path')}
                             value={path}
                             onChange={e => updatePathAt(i, e.target.value)}
                             className="w-full bg-slate-950 border border-slate-800 rounded-lg p-2 text-xs font-mono text-emerald-400 outline-none focus:border-emerald-500 transition-all"
@@ -281,7 +281,7 @@ export function CamerasTab({ tools }: { tools: CameraTools }) {
                   <div className="grid grid-cols-2 gap-3">
                     <div className="space-y-1">
                       <label className="text-[9px] font-bold text-slate-500 uppercase tracking-[0.2em]">{t('config.ip_username')}</label>
-                      <input
+                      <input title={t('tips.cm_user')}
                         value={c.ipUsername || ""}
                         onChange={e => updateCamera(c.id, { ipUsername: e.target.value })}
                         className="w-full bg-slate-950 border border-slate-800 rounded-lg p-2 text-xs font-mono text-slate-200 outline-none focus:border-sky-500 transition-all"
@@ -311,7 +311,7 @@ export function CamerasTab({ tools }: { tools: CameraTools }) {
                   who wants to confirm "Apply" did something
                   right now, matching the status badge above. */}
               <div className="flex justify-end">
-                <button
+                <button title={t('tips.cm_apply')}
                   type="button"
                   onClick={() => flushSettingsSave()}
                   className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[10px] font-black uppercase tracking-wider bg-slate-900 border border-slate-800 text-slate-400 hover:text-sky-400 hover:border-sky-500/40 transition-colors"

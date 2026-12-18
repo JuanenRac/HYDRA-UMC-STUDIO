@@ -13,7 +13,7 @@ import { cn } from '../robotDetail/shared';
 export function TestConnectionButton({ state, onTest }: { state: TestState; onTest: () => void }) {
   const { t } = useTranslation();
   return (
-    <button
+    <button title={t('tips.tc_test')}
       onClick={onTest}
       disabled={state === 'testing'}
       className={cn(

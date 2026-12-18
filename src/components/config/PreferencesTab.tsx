@@ -42,7 +42,7 @@ export function PreferencesTab() {
         <p className="text-[10px] text-slate-500 leading-relaxed">{t('prefs.help_level_hint')}</p>
         {HELP_LEVELS.map((level) => (
           <label key={level} className="flex items-center gap-2 text-xs text-slate-300">
-            <input type="radio" name="help-level" data-testid={`prefs-level-${level}`} checked={prefs.helpLevel === level} onChange={() => setStudioPrefs({ helpLevel: level })} />
+            <input title={t('tips.pf_help_level')} type="radio" name="help-level" data-testid={`prefs-level-${level}`} checked={prefs.helpLevel === level} onChange={() => setStudioPrefs({ helpLevel: level })} />
             {level === 'medium' ? t('helpBook.level_medium') : t(`prefs.level_${level}`)}
           </label>
         ))}
@@ -52,35 +52,35 @@ export function PreferencesTab() {
         <legend className="px-2 text-[10px] font-black uppercase tracking-widest text-slate-400">{t('prefs.density')}</legend>
         {DENSITIES.map((density) => (
           <label key={density} className="flex items-center gap-2 text-xs text-slate-300">
-            <input type="radio" name="density" data-testid={`prefs-density-${density}`} checked={prefs.density === density} onChange={() => setStudioPrefs({ density })} />
+            <input title={t('tips.pf_density')} type="radio" name="density" data-testid={`prefs-density-${density}`} checked={prefs.density === density} onChange={() => setStudioPrefs({ density })} />
             {t(`prefs.density_${density}`)}
           </label>
         ))}
       </fieldset>
 
       <label className="flex items-start gap-3 bg-slate-950 rounded-xl border border-slate-800 p-4 text-xs text-slate-300">
-        <input type="checkbox" data-testid="prefs-reduce-motion" checked={prefs.reduceMotion} onChange={(e) => setStudioPrefs({ reduceMotion: e.target.checked })} className="mt-0.5" />
+        <input title={t('tips.pf_motion')} type="checkbox" data-testid="prefs-reduce-motion" checked={prefs.reduceMotion} onChange={(e) => setStudioPrefs({ reduceMotion: e.target.checked })} className="mt-0.5" />
         <span><strong className="block text-slate-200">{t('prefs.reduce_motion')}</strong><span className="text-[10px] text-slate-500">{t('prefs.reduce_motion_hint')}</span></span>
       </label>
 
       <label className="flex items-start gap-3 bg-slate-950 rounded-xl border border-slate-800 p-4 text-xs text-slate-300">
-        <input type="checkbox" data-testid="prefs-classic-menu" checked={prefs.classicMenu} onChange={(e) => setStudioPrefs({ classicMenu: e.target.checked })} className="mt-0.5" />
+        <input title={t('tips.pf_classic')} type="checkbox" data-testid="prefs-classic-menu" checked={prefs.classicMenu} onChange={(e) => setStudioPrefs({ classicMenu: e.target.checked })} className="mt-0.5" />
         <span><strong className="block text-slate-200">{t('prefs.classic_menu')}</strong><span className="text-[10px] text-slate-500">{t('prefs.classic_menu_hint')}</span></span>
       </label>
 
       <label className="flex items-start gap-3 bg-slate-950 rounded-xl border border-slate-800 p-4 text-xs text-slate-300">
-        <input type="checkbox" data-testid="prefs-tours" checked={tourPrefs.tours} onChange={(e) => setTourPrefs({ tours: e.target.checked })} className="mt-0.5" />
+        <input title={t('tips.pf_tours')} type="checkbox" data-testid="prefs-tours" checked={tourPrefs.tours} onChange={(e) => setTourPrefs({ tours: e.target.checked })} className="mt-0.5" />
         <span><strong className="block text-slate-200">{t('prefs.tours')}</strong><span className="text-[10px] text-slate-500">{t('prefs.tours_hint')}</span></span>
       </label>
 
       <label className="flex items-start gap-3 bg-slate-950 rounded-xl border border-slate-800 p-4 text-xs text-slate-300">
-        <input type="checkbox" data-testid="prefs-listen-only" checked={prefs.listenOnly} onChange={(e) => setStudioPrefs({ listenOnly: e.target.checked })} className="mt-0.5" />
+        <input title={t('tips.pf_listen')} type="checkbox" data-testid="prefs-listen-only" checked={prefs.listenOnly} onChange={(e) => setStudioPrefs({ listenOnly: e.target.checked })} className="mt-0.5" />
         <span><strong className="block text-slate-200">{t('prefs.listen_only')}</strong><span className="text-[10px] text-slate-500">{t('prefs.listen_only_hint')}</span></span>
       </label>
 
       {server !== null && (
         <label className="flex items-start gap-3 bg-slate-950 rounded-xl border border-slate-800 p-4 text-xs text-slate-300">
-          <input type="checkbox" data-testid="prefs-listen-only-server" checked={serverOn} disabled={prefs.listenOnly} onChange={(e) => toggleServer(e.target.checked)} className="mt-0.5" />
+          <input title={t('tips.pf_server')} type="checkbox" data-testid="prefs-listen-only-server" checked={serverOn} disabled={prefs.listenOnly} onChange={(e) => toggleServer(e.target.checked)} className="mt-0.5" />
           <span><strong className="block text-slate-200">{t('prefs.listen_only_server', { server })}</strong><span className="text-[10px] text-slate-500">{t('prefs.listen_only_server_hint')}</span></span>
         </label>
       )}
@@ -104,7 +104,7 @@ export function PreferencesTab() {
 
       <div className="flex items-center justify-between">
         <span role="status" className="text-[10px] text-emerald-400">{t('prefs.saved')}</span>
-        <button type="button" data-testid="prefs-reset" onClick={() => resetStudioPrefs()} className="px-3 py-1.5 text-[10px] font-bold uppercase tracking-widest rounded-lg border border-slate-700 text-slate-300 hover:bg-slate-800">{t('prefs.reset')}</button>
+        <button title={t('tips.pf_reset')} type="button" data-testid="prefs-reset" onClick={() => resetStudioPrefs()} className="px-3 py-1.5 text-[10px] font-bold uppercase tracking-widest rounded-lg border border-slate-700 text-slate-300 hover:bg-slate-800">{t('prefs.reset')}</button>
       </div>
     </div>
   );

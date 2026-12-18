@@ -111,59 +111,59 @@ export function AdminAudit() {
       <div className="flex items-end flex-wrap gap-3">
         <label className="flex flex-col gap-1 text-[10px] font-black uppercase tracking-wider text-slate-500">
           {t('common.type')}
-          <select className={field} value={type} onChange={(e) => setType(e.target.value)} data-testid="audit-type">
+          <select title={t('tips.au_type')} className={field} value={type} onChange={(e) => setType(e.target.value)} data-testid="audit-type">
             <option value="">{t('audit.all_types')}</option>
             {AUDIT_TYPES.map((name) => <option key={name} value={name}>{t(`audit.type_${auditTypeKey(name)}`, name)}</option>)}
           </select>
         </label>
         <label className="flex flex-col gap-1 text-[10px] font-black uppercase tracking-wider text-slate-500">
           {t('common.robot')}
-          <select className={field} value={robotId} onChange={(e) => setRobotId(e.target.value)} data-testid="audit-robot">
+          <select title={t('tips.au_robot')} className={field} value={robotId} onChange={(e) => setRobotId(e.target.value)} data-testid="audit-robot">
             <option value="">{t('audit.all_robots')}</option>
             {robots.map((r) => <option key={r.id} value={r.id}>{r.name}</option>)}
           </select>
         </label>
         <label className="flex flex-col gap-1 text-[10px] font-black uppercase tracking-wider text-slate-500">
           {t('audit.filter_limit')}
-          <select className={field} value={limit} onChange={(e) => setLimit(Number(e.target.value))}>
+          <select title={t('tips.au_limit')} className={field} value={limit} onChange={(e) => setLimit(Number(e.target.value))}>
             {LIMITS.map((n) => <option key={n} value={n}>{n}</option>)}
           </select>
         </label>
         <label className="flex flex-col gap-1 text-[10px] font-black uppercase tracking-wider text-slate-500">
           {t('common.account')}
-          <select className={field} value={account} onChange={(e) => setAccount(e.target.value)} data-testid="audit-account">
+          <select title={t('tips.au_account')} className={field} value={account} onChange={(e) => setAccount(e.target.value)} data-testid="audit-account">
             <option value="">{t('audit.all_accounts')}</option>
             {accounts.map((name) => <option key={name} value={name}>{name}</option>)}
           </select>
         </label>
         <label className="flex flex-col gap-1 text-[10px] font-black uppercase tracking-wider text-slate-500">
           {t('audit.col_controller')}
-          <select className={field} value={windowId} onChange={(e) => setWindowId(e.target.value)} data-testid="audit-window">
+          <select title={t('tips.au_window')} className={field} value={windowId} onChange={(e) => setWindowId(e.target.value)} data-testid="audit-window">
             <option value="">{t('audit.all_windows')}</option>
             {windows.map((name) => <option key={name} value={name}>{name}</option>)}
           </select>
         </label>
         <label className="flex flex-col gap-1 text-[10px] font-black uppercase tracking-wider text-slate-500">
           {t('audit.col_address')}
-          <select className={field} value={address} onChange={(e) => setAddress(e.target.value)} data-testid="audit-address">
+          <select title={t('tips.au_address')} className={field} value={address} onChange={(e) => setAddress(e.target.value)} data-testid="audit-address">
             <option value="">{t('audit.all_addresses')}</option>
             {addresses.map((name) => <option key={name} value={name}>{name}</option>)}
           </select>
         </label>
         <label className="flex flex-col gap-1 text-[10px] font-black uppercase tracking-wider text-slate-500">
           {t('common.search')}
-          <input className={field} value={search} onChange={(e) => setSearch(e.target.value)} data-testid="audit-search" />
+          <input title={t('tips.au_search')} className={field} value={search} onChange={(e) => setSearch(e.target.value)} data-testid="audit-search" />
         </label>
         {myUsername && (
-          <button type="button" onClick={() => setAccount(account === myUsername ? '' : myUsername)} data-testid="audit-mine" className="flex items-center gap-1 px-3 py-1.5 rounded-md text-[10px] font-black uppercase tracking-wider border border-slate-600 text-slate-300 hover:bg-slate-800">{t('audit.only_mine')}</button>
+          <button title={t('tips.au_mine')} type="button" onClick={() => setAccount(account === myUsername ? '' : myUsername)} data-testid="audit-mine" className="flex items-center gap-1 px-3 py-1.5 rounded-md text-[10px] font-black uppercase tracking-wider border border-slate-600 text-slate-300 hover:bg-slate-800">{t('audit.only_mine')}</button>
         )}
         <label className="flex items-center gap-1 text-[10px] font-black uppercase tracking-wider text-slate-400" title={t('audit.auto_refresh_hint', { seconds: auditView.autoRefreshSeconds })}>
           <input type="checkbox" checked={autoRefresh} onChange={(e) => setAutoRefresh(e.target.checked)} data-testid="audit-auto" />
           {t('audit.auto_refresh')}
         </label>
-        <button type="button" disabled={busy} onClick={() => { void load(false); }} className="flex items-center gap-1 px-3 py-1.5 rounded-md text-[10px] font-black uppercase tracking-wider border border-slate-600 text-slate-300 hover:bg-slate-800 disabled:opacity-40"><RefreshCw size={12} />{t('audit.refresh')}</button>
-        <button type="button" disabled={busy} onClick={() => { void load(true); }} data-testid="audit-verify" className="flex items-center gap-1 px-3 py-1.5 rounded-md text-[10px] font-black uppercase tracking-wider border border-emerald-600 text-emerald-300 hover:bg-emerald-950 disabled:opacity-40"><ShieldCheck size={12} />{t('audit.verify')}</button>
-        <button type="button" disabled={busy} onClick={() => { void exportFile(); }} className="flex items-center gap-1 px-3 py-1.5 rounded-md text-[10px] font-black uppercase tracking-wider border border-slate-600 text-slate-300 hover:bg-slate-800 disabled:opacity-40"><Download size={12} />{t('audit.export')}</button>
+        <button title={t('tips.au_refresh')} type="button" disabled={busy} onClick={() => { void load(false); }} className="flex items-center gap-1 px-3 py-1.5 rounded-md text-[10px] font-black uppercase tracking-wider border border-slate-600 text-slate-300 hover:bg-slate-800 disabled:opacity-40"><RefreshCw size={12} />{t('audit.refresh')}</button>
+        <button title={t('tips.au_verify')} type="button" disabled={busy} onClick={() => { void load(true); }} data-testid="audit-verify" className="flex items-center gap-1 px-3 py-1.5 rounded-md text-[10px] font-black uppercase tracking-wider border border-emerald-600 text-emerald-300 hover:bg-emerald-950 disabled:opacity-40"><ShieldCheck size={12} />{t('audit.verify')}</button>
+        <button title={t('tips.au_export')} type="button" disabled={busy} onClick={() => { void exportFile(); }} className="flex items-center gap-1 px-3 py-1.5 rounded-md text-[10px] font-black uppercase tracking-wider border border-slate-600 text-slate-300 hover:bg-slate-800 disabled:opacity-40"><Download size={12} />{t('audit.export')}</button>
       </div>
 
       {failure && <p role="alert" className="text-xs font-bold text-rose-400" data-testid="audit-failure">{t(`audit.failure_${failure}`)}</p>}

@@ -42,7 +42,7 @@ export function NotificationsTab() {
         <div className="bg-slate-950 rounded-xl border border-slate-800 p-4 space-y-3">
           <div className="flex items-center justify-between">
             <span data-testid="notifications-verdict" data-verdict={pushVerdict(state)} className="text-xs font-bold text-slate-200">{t(`notify.verdict_${pushVerdict(state)}`)}</span>
-            <button type="button" onClick={() => void load()} className="flex items-center gap-1 text-[10px] text-sky-400"><RefreshCw size={12} /> {t('updates.refresh')}</button>
+            <button title={t('tips.gen_refresh')} type="button" onClick={() => void load()} className="flex items-center gap-1 text-[10px] text-sky-400"><RefreshCw size={12} /> {t('updates.refresh')}</button>
           </div>
           {state.problem && <p data-testid="notifications-problem" className="text-[10px] text-amber-400">{t('notify.problem', { problem: state.problem })}</p>}
           <p data-testid="notifications-devices" className="text-xs text-slate-300">{t('notify.devices', { count: state.devices })}</p>

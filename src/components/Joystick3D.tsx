@@ -93,7 +93,7 @@ export function Joystick3D({ onJog, disabled, className }: Joystick3DProps) {
       type="button"
       disabled={disabled}
       aria-label={jogLabel(t, dx, dy, 0)}
-      {...hold(dx, dy, 0)}
+      title={t('tips.joy_xy')} {...hold(dx, dy, 0)}
       className={clsx(
         "flex items-center justify-center bg-slate-900/80 hover:bg-sky-500/20 active:bg-sky-500/40 border border-slate-700 hover:border-sky-500/50 text-sky-400 rounded-lg transition-colors touch-none select-none disabled:opacity-30 disabled:pointer-events-none",
         extraClass
@@ -123,7 +123,7 @@ export function Joystick3D({ onJog, disabled, className }: Joystick3DProps) {
           type="button"
           disabled={disabled}
           aria-label={jogLabel(t, 0, 0, 1)}
-          {...hold(0, 0, 1)}
+          title={t('tips.joy_up')} {...hold(0, 0, 1)}
           className="flex flex-col items-center justify-center bg-slate-900/80 hover:bg-emerald-500/20 active:bg-emerald-500/40 border border-slate-700 hover:border-emerald-500/50 text-emerald-400 rounded-lg transition-colors touch-none select-none disabled:opacity-30 disabled:pointer-events-none"
         >
           <ChevronUp size={16} /><span className="text-[8px] font-black">Z</span>
@@ -132,7 +132,7 @@ export function Joystick3D({ onJog, disabled, className }: Joystick3DProps) {
           type="button"
           disabled={disabled}
           aria-label={jogLabel(t, 0, 0, -1)}
-          {...hold(0, 0, -1)}
+          title={t('tips.joy_down')} {...hold(0, 0, -1)}
           className="flex flex-col items-center justify-center bg-slate-900/80 hover:bg-rose-500/20 active:bg-rose-500/40 border border-slate-700 hover:border-rose-500/50 text-rose-400 rounded-lg transition-colors touch-none select-none disabled:opacity-30 disabled:pointer-events-none"
         >
           <span className="text-[8px] font-black">Z</span><ChevronDown size={16} />

@@ -86,7 +86,7 @@ export function IngestSwitchesPanel({ onChanged }: { onChanged?: () => void } = 
             return (
               <div key={key} className="space-y-0.5">
                 <label className="flex items-center gap-2 text-xs font-bold text-slate-200">
-                  <input type="checkbox" data-testid={`ingest-${key}`} checked={wanted[key]} disabled={saving || locked} onChange={e => { setWanted(prev => ({ ...prev, [key]: e.target.checked })); setMessage(''); }} />
+                  <input title={t('tips.ing_switch')} type="checkbox" data-testid={`ingest-${key}`} checked={wanted[key]} disabled={saving || locked} onChange={e => { setWanted(prev => ({ ...prev, [key]: e.target.checked })); setMessage(''); }} />
                   {t(`ingestSwitches.${key}`)}
                 </label>
                 <div className="text-[10px] text-slate-500 pl-6">{t(`ingestSwitches.${key}_hint`)}</div>
@@ -96,7 +96,7 @@ export function IngestSwitchesPanel({ onChanged }: { onChanged?: () => void } = 
           })}
           <div className="space-y-0.5">
             <label className="block text-xs font-bold text-slate-200" htmlFor="ingest-keys-file">{t('ingestSwitches.keys_label')}</label>
-            <input
+            <input title={t('tips.ing_keys')}
               id="ingest-keys-file"
               data-testid="ingest-keys-file"
               type="text"
@@ -112,7 +112,7 @@ export function IngestSwitchesPanel({ onChanged }: { onChanged?: () => void } = 
           </div>
           {state.appliesOnRestart && <div className="text-[10px] text-amber-400" role="status" data-testid="ingest-restart">{t('ingestSwitches.restart')}</div>}
           {message && <div className="text-[10px] text-emerald-400" role="status">{message}</div>}
-          <button
+          <button title={t('tips.sw_save')}
             onClick={save}
             data-testid="ingest-save"
             disabled={saving || !hasChange || keysInvalid}

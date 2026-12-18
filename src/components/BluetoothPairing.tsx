@@ -118,7 +118,7 @@ export function BluetoothPairing() {
           <Bluetooth size={14} className="text-sky-400" />
           {t('bluetooth_pairing.title', 'Pair a Bluetooth device to this CM5')}
         </h4>
-        <button
+        <button title={t('tips.bt_scan')}
           onClick={scan}
           disabled={status === 'scanning'}
           className="px-3 py-1 rounded text-xs font-bold border bg-sky-500/20 text-sky-400 border-sky-500/50 disabled:opacity-50 flex items-center gap-1.5"
@@ -165,7 +165,7 @@ export function BluetoothPairing() {
                     {t('bluetooth_pairing.connected', 'CONNECTED')}
                   </span>
                 ) : (
-                  <button
+                  <button title={t('tips.bt_pair')}
                     onClick={() => pair(device.mac)}
                     disabled={actioningMac === device.mac}
                     className="px-2 py-1 rounded bg-sky-500/20 text-sky-400 border border-sky-500/50 font-bold disabled:opacity-50 flex items-center gap-1"

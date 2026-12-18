@@ -190,7 +190,7 @@ export function AdminSafety() {
           </table>
         </div>
         <div className="flex items-center gap-2">
-          <input
+          <input title={t('tips.sf_newmodel')}
             className={input + ' max-w-[16rem]'}
             list="safety-known-models"
             value={newModel}

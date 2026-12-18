@@ -74,7 +74,7 @@ export function LiveActivityPanel() {
       {state && (
         <>
           <label className="flex items-center gap-2 text-xs font-bold text-slate-200">
-            <input type="checkbox" data-testid="live-activity-enabled" checked={enabled} disabled={saving || state.enabled.source === 'env'} onChange={e => { setEnabled(e.target.checked); setMessage(''); }} />
+            <input title={t('tips.la_on')} type="checkbox" data-testid="live-activity-enabled" checked={enabled} disabled={saving || state.enabled.source === 'env'} onChange={e => { setEnabled(e.target.checked); setMessage(''); }} />
             {t('liveActivity.label')}
           </label>
           {!state.pushOn && <div className="text-[10px] text-amber-400" role="status" data-testid="live-activity-push-off">{t('liveActivity.push_off')}</div>}
@@ -82,7 +82,7 @@ export function LiveActivityPanel() {
             <legend className="text-[10px] font-bold text-slate-300">{t('liveActivity.level_title')}</legend>
             {allowedLevels(state).map(item => (
               <label key={item} className="flex items-start gap-2 text-xs text-slate-200">
-                <input type="radio" name="live-activity-level" data-testid={`live-activity-level-${item}`} checked={level === item} disabled={saving || state.level.source === 'env'} onChange={() => { setLevel(item); setMessage(''); }} />
+                <input title={t('tips.la_level')} type="radio" name="live-activity-level" data-testid={`live-activity-level-${item}`} checked={level === item} disabled={saving || state.level.source === 'env'} onChange={() => { setLevel(item); setMessage(''); }} />
                 <span><span className="font-bold">{t(`liveActivity.level_${item}`)}</span><br /><span className="text-[10px] text-slate-500">{t(`liveActivity.level_${item}_hint`)}</span></span>
               </label>
             ))}
@@ -90,7 +90,7 @@ export function LiveActivityPanel() {
           <div className="text-[10px] text-slate-500">{t('liveActivity.lock_screen_note')}</div>
           {(state.enabled.source === 'env' || state.level.source === 'env') && <div className="text-[10px] text-amber-400" role="status" data-testid="live-activity-locked">{t('liveActivity.locked')}</div>}
           {message && <div className="text-[10px] text-emerald-400" role="status">{message}</div>}
-          <button
+          <button title={t('tips.sw_save')}
             onClick={save}
             data-testid="live-activity-save"
             disabled={saving || !hasChange}

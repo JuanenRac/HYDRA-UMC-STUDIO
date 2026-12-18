@@ -67,7 +67,7 @@ export function DroidEstopPanel() {
       {settings && (
         <>
           <label className="flex items-center gap-2 text-xs font-bold text-slate-200">
-            <input type="checkbox" data-testid="droid-estop-enabled" checked={wanted} disabled={saving} onChange={e => { setWanted(e.target.checked); setMessage(''); }} />
+            <input title={t('tips.dr_switch')} type="checkbox" data-testid="droid-estop-enabled" checked={wanted} disabled={saving} onChange={e => { setWanted(e.target.checked); setMessage(''); }} />
             {t('droidEstop.label')}
           </label>
           <span className={`text-[10px] font-bold ${settings.enabled ? 'text-emerald-400' : 'text-slate-400'}`} data-testid="droid-estop-state">
@@ -79,7 +79,7 @@ export function DroidEstopPanel() {
             </div>
           )}
           {message && <div className="text-[10px] text-emerald-400" role="status">{message}</div>}
-          <button
+          <button title={t('tips.sw_save')}
             onClick={save}
             data-testid="droid-estop-save"
             disabled={saving || wanted === settings.enabled}

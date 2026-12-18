@@ -52,11 +52,11 @@ export function FramPanel({ authToken, supported, disabled = false, onResult }: 
         <p className="flex items-start gap-2 text-xs text-amber-400"><AlertTriangle size={14} className="mt-0.5 shrink-0" /> {t('flasher.fram_unsupported')}</p>
       )}
       <div className="flex flex-wrap gap-2">
-        <button type="button" disabled={!canAct} onClick={() => void run('selftest')} data-testid="fram-selftest"
+        <button title={t('tips.fr_selftest')} type="button" disabled={!canAct} onClick={() => void run('selftest')} data-testid="fram-selftest"
           className="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 text-slate-200 border border-slate-700 hover:bg-slate-700 disabled:opacity-40 disabled:cursor-not-allowed">
           {t('flasher.fram_selftest')}
         </button>
-        <button type="button" disabled={!canAct} onClick={() => { setTyped(''); setAsking(true); }} data-testid="fram-erase"
+        <button title={t('tips.fr_erase')} type="button" disabled={!canAct} onClick={() => { setTyped(''); setAsking(true); }} data-testid="fram-erase"
           className="px-3 py-1.5 rounded-lg text-xs font-semibold bg-red-900/40 text-red-300 border border-red-800 hover:bg-red-900/60 disabled:opacity-40 disabled:cursor-not-allowed">
           {t('flasher.fram_erase')}
         </button>
@@ -76,12 +76,12 @@ export function FramPanel({ authToken, supported, disabled = false, onResult }: 
           <div role="alertdialog" aria-modal="true" aria-labelledby={titleId} className="w-full max-w-md bg-slate-900 border border-red-800 rounded-xl p-5 space-y-3">
             <h4 id={titleId} className="flex items-center gap-2 text-sm font-bold text-red-300"><AlertTriangle size={16} /> {t('flasher.fram_erase_title')}</h4>
             <p className="text-xs text-slate-300">{t('flasher.fram_erase_body', { word: FRAM_ERASE_WORD })}</p>
-            <input ref={inputRef} type="text" value={typed} onChange={(e) => setTyped(e.target.value)} autoComplete="off" spellCheck={false}
+            <input title={t('tips.fr_word')} ref={inputRef} type="text" value={typed} onChange={(e) => setTyped(e.target.value)} autoComplete="off" spellCheck={false}
               placeholder={t('flasher.fram_erase_placeholder', { word: FRAM_ERASE_WORD })} data-testid="fram-erase-word"
               className="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-sm font-mono text-slate-200" />
             <div className="flex justify-end gap-2">
-              <button type="button" onClick={() => setAsking(false)} className="px-3 py-1.5 rounded-lg text-xs bg-slate-800 text-slate-300 border border-slate-700">{t('common.cancel', 'Cancel')}</button>
-              <button type="button" disabled={!framEraseWordMatches(typed)} data-testid="fram-erase-confirm"
+              <button title={t('tips.mt_no')} type="button" onClick={() => setAsking(false)} className="px-3 py-1.5 rounded-lg text-xs bg-slate-800 text-slate-300 border border-slate-700">{t('common.cancel', 'Cancel')}</button>
+              <button title={t('tips.fr_erase_ok')} type="button" disabled={!framEraseWordMatches(typed)} data-testid="fram-erase-confirm"
                 onClick={() => { const word = typed; setAsking(false); setTyped(''); void run('erase', word); }}
                 className="px-3 py-1.5 rounded-lg text-xs font-semibold bg-red-700 text-white disabled:opacity-40 disabled:cursor-not-allowed">
                 {t('flasher.fram_erase_confirm')}

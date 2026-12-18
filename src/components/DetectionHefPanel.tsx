@@ -68,13 +68,13 @@ export function DetectionHefPanel() {
       {state && (
         <>
           <label className="flex items-center gap-2 text-xs font-bold text-slate-200">
-            <input type="checkbox" data-testid="detection-hef-enabled" checked={wanted} disabled={saving || locked} onChange={e => { setWanted(e.target.checked); setMessage(''); }} />
+            <input title={t('tips.hef_switch')} type="checkbox" data-testid="detection-hef-enabled" checked={wanted} disabled={saving || locked} onChange={e => { setWanted(e.target.checked); setMessage(''); }} />
             {t('detectionHef.label')}
           </label>
           <div className="text-[10px] text-slate-500 pl-6">{t('detectionHef.hint')}</div>
           {locked && <div className="text-[10px] text-amber-400" role="status" data-testid="detection-hef-locked">{t('detectionHef.locked')}</div>}
           {message && <div className="text-[10px] text-emerald-400" role="status">{message}</div>}
-          <button
+          <button title={t('tips.sw_save')}
             onClick={save}
             data-testid="detection-hef-save"
             disabled={saving || locked || wanted === current}

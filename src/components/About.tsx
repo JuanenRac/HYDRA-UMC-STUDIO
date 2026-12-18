@@ -47,7 +47,7 @@ export function About({ onClose }: { onClose: () => void }) {
       <div className="bg-slate-900 border border-slate-700 rounded-xl shadow-2xl w-[500px] max-w-full max-h-full overflow-y-auto flex flex-col">
         <div className="p-4 border-b border-slate-800 flex justify-between items-center bg-slate-950 shrink-0">
           <h2 className="text-lg font-bold text-slate-100 flex items-center gap-2"><Info className="text-sky-400" size={20} /> {t('dashboard.about_title')}</h2>
-          <button onClick={onClose} className="text-slate-400 hover:text-slate-200 p-1" aria-label={t('dashboard.close', 'Close')}>&times;</button>
+          <button title={t('tips.ab_close')} onClick={onClose} className="text-slate-400 hover:text-slate-200 p-1" aria-label={t('dashboard.close', 'Close')}>&times;</button>
         </div>
         <div className="p-6 space-y-4 text-slate-300 text-sm flex flex-col items-center">
           <img src={HydraIcon} alt={t('dashboard.logo_alt')} className="w-24 h-24 object-contain mb-4" />
@@ -61,19 +61,19 @@ export function About({ onClose }: { onClose: () => void }) {
             <InfoRow label={t('dashboard.about_author')} value={AUTHOR_NAME} />
             <InfoRow
               label={t('dashboard.about_email')}
-              value={<a href={`mailto:${AUTHOR_EMAIL}`} className="text-sky-400 hover:text-sky-300 inline-flex items-center gap-1"><Mail size={12} />{AUTHOR_EMAIL}</a>}
+              value={<a title={t('tips.ab_mail')} href={`mailto:${AUTHOR_EMAIL}`} className="text-sky-400 hover:text-sky-300 inline-flex items-center gap-1"><Mail size={12} />{AUTHOR_EMAIL}</a>}
             />
             <InfoRow label={t('dashboard.about_license')} value={LICENSE_NAME} />
           </div>
 
           {authToken && (
-            <button onClick={() => { logout(); onClose(); }} className="flex items-center gap-2 text-xs text-slate-500 hover:text-rose-400 transition-colors pt-1">
+            <button title={t('tips.ab_signout')} onClick={() => { logout(); onClose(); }} className="flex items-center gap-2 text-xs text-slate-500 hover:text-rose-400 transition-colors pt-1">
               <LogOut size={12} /> {t('auth.sign_out')}
             </button>
           )}
         </div>
         <div className="p-4 border-t border-slate-800 flex justify-end bg-slate-950 shrink-0">
-          <button onClick={onClose} className="px-6 py-2 text-sm bg-sky-500 text-slate-950 font-bold rounded shadow-lg border border-sky-400 uppercase">{t('dashboard.close')}</button>
+          <button title={t('tips.ab_close')} onClick={onClose} className="px-6 py-2 text-sm bg-sky-500 text-slate-950 font-bold rounded shadow-lg border border-sky-400 uppercase">{t('dashboard.close')}</button>
         </div>
       </div>
     </div>

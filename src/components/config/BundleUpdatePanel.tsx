@@ -131,10 +131,10 @@ export function BundleUpdatePanel({ pollMs, silenceMs, reloadMs }: BundleUpdateP
       {status && !unavailable && (
         <div className="bg-slate-950 rounded-xl border border-slate-800 p-4 space-y-3">
           <label className="block text-[10px] text-slate-400">{t('bundle.choose', { max: megabytes(status.maxBytes) })}
-            <input type="file" accept=".tar" data-testid="bundle-file" disabled={uploading || running} onChange={(event) => { setFile(event.target.files?.[0] ?? null); setMessage(null); }} className="mt-1 block text-xs text-slate-300" />
+            <input title={t('tips.bu_file')} type="file" accept=".tar" data-testid="bundle-file" disabled={uploading || running} onChange={(event) => { setFile(event.target.files?.[0] ?? null); setMessage(null); }} className="mt-1 block text-xs text-slate-300" />
           </label>
           {tooLarge && <p role="alert" data-testid="bundle-too-large" className="text-[10px] text-amber-400">{t('bundle.refused_bundle_too_large')}</p>}
-          <button type="button" data-testid="bundle-upload" disabled={!file || tooLarge || uploading || running || status.busy} onClick={() => void send()} className="flex items-center gap-1 text-[10px] text-sky-400 disabled:opacity-40"><Upload size={12} /> {uploading ? t('bundle.uploading') : t('bundle.upload')}</button>
+          <button title={t('tips.bu_upload')} type="button" data-testid="bundle-upload" disabled={!file || tooLarge || uploading || running || status.busy} onClick={() => void send()} className="flex items-center gap-1 text-[10px] text-sky-400 disabled:opacity-40"><Upload size={12} /> {uploading ? t('bundle.uploading') : t('bundle.upload')}</button>
         </div>
       )}
 
@@ -154,7 +154,7 @@ export function BundleUpdatePanel({ pollMs, silenceMs, reloadMs }: BundleUpdateP
                     <td className="px-4 py-2 font-mono">{row.latest ?? '-'}{row.downgrade && <span className="block text-[9px] text-amber-400" data-testid={`bundle-older-${row.name}`}>{t('bundle.older')}</span>}{reasonKey(row.reason) && !row.downgrade && <span className="block text-[9px] text-slate-500">{t(reasonKey(row.reason) as string)}</span>}</td>
                     <td className="px-4 py-2">
                       {row.changes && row.changes.length > 0
-                        ? <details><summary className="cursor-pointer text-[10px] text-sky-400">{t('bundle.changes_count', { count: row.changes.length })}</summary><ul className="list-disc pl-4 text-[10px] text-slate-400 max-w-md">{row.changes.map((line, index) => <li key={index}>{line}</li>)}</ul></details>
+                        ? <details><summary title={t('tips.bu_changes')} className="cursor-pointer text-[10px] text-sky-400">{t('bundle.changes_count', { count: row.changes.length })}</summary><ul className="list-disc pl-4 text-[10px] text-slate-400 max-w-md">{row.changes.map((line, index) => <li key={index}>{line}</li>)}</ul></details>
                         : <span className="text-[10px] text-slate-600">{t('bundle.no_changes')}</span>}
                     </td>
                     <td className="px-4 py-2" data-testid={`bundle-progress-${row.name}`}>
@@ -169,7 +169,7 @@ export function BundleUpdatePanel({ pollMs, silenceMs, reloadMs }: BundleUpdateP
           {report.mode === 'plan' && todo.length === 0 && report.services.length > 0 && <p className="px-4 py-2 border-t border-slate-800 text-[10px] text-slate-500" data-testid="bundle-nothing">{t('bundle.refused_nothing_to_install')}</p>}
           {report.mode === 'plan' && todo.length > 0 && (
             <div className="px-4 py-3 border-t border-slate-800">
-              <button type="button" data-testid="bundle-install" disabled={!canInstall} onClick={() => { forget(); setMessage(null); setConfirming(true); }} className="flex items-center gap-1 px-3 py-1 rounded bg-sky-600 text-white text-xs disabled:opacity-40"><Download size={12} /> {t('bundle.install')}</button>
+              <button title={t('tips.bu_install')} type="button" data-testid="bundle-install" disabled={!canInstall} onClick={() => { forget(); setMessage(null); setConfirming(true); }} className="flex items-center gap-1 px-3 py-1 rounded bg-sky-600 text-white text-xs disabled:opacity-40"><Download size={12} /> {t('bundle.install')}</button>
               {!prefs.selfUpdateApply && <p className="pt-2 text-[10px] text-slate-600" data-testid="bundle-check-only">{t('fleet.mode_check_only')}</p>}
             </div>
           )}
@@ -190,13 +190,13 @@ export function BundleUpdatePanel({ pollMs, silenceMs, reloadMs }: BundleUpdateP
           )}
           {needsCode && (
             <label className="block text-[10px] text-slate-400">{t('fleet.code_label')}
-              <input type="text" inputMode="numeric" autoComplete="one-time-code" maxLength={6} value={code} data-testid="bundle-code" onChange={(event) => setCode(event.target.value.replace(/[^0-9]/g, ''))} className="mt-1 block w-32 rounded border border-slate-700 bg-slate-900 px-2 py-1 font-mono text-sm text-slate-200" />
+              <input title={t('tips.tp_code')} type="text" inputMode="numeric" autoComplete="one-time-code" maxLength={6} value={code} data-testid="bundle-code" onChange={(event) => setCode(event.target.value.replace(/[^0-9]/g, ''))} className="mt-1 block w-32 rounded border border-slate-700 bg-slate-900 px-2 py-1 font-mono text-sm text-slate-200" />
             </label>
           )}
           <UpdateProofFields needs={proof.needs} proof={proof.proof} onChange={proof.setProof} prefix="bundle" />
           <div className="flex gap-3">
-            <button type="button" data-testid="bundle-confirm-yes" disabled={(needsCode && code.length !== 6) || (downgrade && !password) || !proof.ready} onClick={() => void install()} className="px-3 py-1 rounded bg-sky-600 text-white text-xs disabled:opacity-40">{t('bundle.install')}</button>
-            <button type="button" data-testid="bundle-confirm-no" onClick={() => { setConfirming(false); forget(); }} className="px-3 py-1 rounded border border-slate-700 text-slate-300 text-xs">{t('fleet.confirm_no')}</button>
+            <button title={t('tips.bu_confirm')} type="button" data-testid="bundle-confirm-yes" disabled={(needsCode && code.length !== 6) || (downgrade && !password) || !proof.ready} onClick={() => void install()} className="px-3 py-1 rounded bg-sky-600 text-white text-xs disabled:opacity-40">{t('bundle.install')}</button>
+            <button title={t('tips.mt_no')} type="button" data-testid="bundle-confirm-no" onClick={() => { setConfirming(false); forget(); }} className="px-3 py-1 rounded border border-slate-700 text-slate-300 text-xs">{t('fleet.confirm_no')}</button>
           </div>
         </div>
       )}
@@ -211,7 +211,7 @@ export function BundleUpdatePanel({ pollMs, silenceMs, reloadMs }: BundleUpdateP
         </p>
       )}
       {silent !== null && running && !gaveUp && <p className="text-xs text-amber-400" role="status" data-testid="bundle-waiting">{t('fleet.waiting', { seconds: silent })}</p>}
-      {gaveUp && <p className="text-xs text-amber-400" role="alert" data-testid="bundle-gaveup">{t('fleet.gave_up')} <button type="button" className="underline" onClick={() => void load()}>{t('fleet.look_again')}</button></p>}
+      {gaveUp && <p className="text-xs text-amber-400" role="alert" data-testid="bundle-gaveup">{t('fleet.gave_up')} <button title={t('tips.su_look')} type="button" className="underline" onClick={() => void load()}>{t('fleet.look_again')}</button></p>}
       {report?.state === 'interrupted' && <p className="text-xs text-amber-400" role="alert">{t('fleet.run_interrupted')}</p>}
       {serverUpdated && <p className="text-xs text-emerald-400" data-testid="bundle-reloading">{t('fleet.reloading')}</p>}
     </section>

@@ -124,11 +124,11 @@ export function CameraMediaView() {
       </div>
 
       <div className="flex items-center gap-2 flex-wrap">
-        <button onClick={() => setSelectedCameraId('all')} className={cn('px-3 py-1.5 rounded-lg text-xs font-bold uppercase tracking-wider transition-colors', selectedCameraId === 'all' ? 'bg-emerald-500 text-slate-950' : 'bg-slate-800 text-slate-400 hover:text-slate-200')}>
+        <button title={t('tips.cmv_all')} onClick={() => setSelectedCameraId('all')} className={cn('px-3 py-1.5 rounded-lg text-xs font-bold uppercase tracking-wider transition-colors', selectedCameraId === 'all' ? 'bg-emerald-500 text-slate-950' : 'bg-slate-800 text-slate-400 hover:text-slate-200')}>
           {t('cameraMedia.all_cameras', 'All cameras')}
         </button>
         {cameraIds.map(id => (
-          <button key={id} onClick={() => setSelectedCameraId(id)} className={cn('px-3 py-1.5 rounded-lg text-xs font-bold uppercase tracking-wider transition-colors', selectedCameraId === id ? 'bg-emerald-500 text-slate-950' : 'bg-slate-800 text-slate-400 hover:text-slate-200')}>
+          <button title={t('tips.cmv_one')} key={id} onClick={() => setSelectedCameraId(id)} className={cn('px-3 py-1.5 rounded-lg text-xs font-bold uppercase tracking-wider transition-colors', selectedCameraId === id ? 'bg-emerald-500 text-slate-950' : 'bg-slate-800 text-slate-400 hover:text-slate-200')}>
             {t('cameras.cam', 'Cam')} {id}
           </button>
         ))}
@@ -144,7 +144,7 @@ export function CameraMediaView() {
             </div>
           )}
           {visible.map(item => (
-            <button
+            <button title={t('tips.cmv_item')}
               key={`${item.cameraId}-${item.kind}-${item.filename}`}
               onClick={() => setSelected(item)}
               className={cn(
@@ -181,14 +181,14 @@ export function CameraMediaView() {
           {selected && (
             <div className="absolute bottom-3 right-3 flex items-center gap-2">
               {deleteError && <span className="text-[10px] text-rose-400 max-w-[180px]">{deleteError}</span>}
-              <button
+              <button title={t('tips.cmv_delete')}
                 onClick={() => setConfirmDelete(true)}
                 disabled={deleting}
                 className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-slate-900/80 border border-slate-700 text-xs font-bold text-rose-400 hover:text-rose-300 hover:border-rose-500 transition-colors disabled:opacity-50"
               >
                 <Trash2 size={14} /> {t('common.delete', 'Delete')}
               </button>
-              <a
+              <a title={t('tips.cmv_download')}
                 href={downloadUrl(selected)}
                 download={selected.filename}
                 className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-slate-900/80 border border-slate-700 text-xs font-bold text-slate-300 hover:text-slate-100 hover:border-slate-500 transition-colors"

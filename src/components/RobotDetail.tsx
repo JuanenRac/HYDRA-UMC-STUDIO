@@ -254,7 +254,7 @@ export function RobotDetail({ robot, viewportOnly = false, onNavigateToRobot }: 
             <CameraLayer t={t} robot={robot} combinedBotsInfo={combinedBotsInfo} isVisionActive={isVisionActive} settings={settings} updateSettings={updateSettings} />
             
             {/* Horizontal Resize Handle for 3D View */}
-            <div 
+            <div title={t('tips.rb_resize3d')} 
               className="absolute bottom-0 left-0 right-0 h-4 cursor-ns-resize flex items-center justify-center z-20 hover:bg-white/5 transition-colors"
               onPointerDown={(e) => {
                 e.preventDefault();
@@ -301,7 +301,7 @@ export function RobotDetail({ robot, viewportOnly = false, onNavigateToRobot }: 
         </div>
 
         {!isFullscreen && !viewportOnly && (
-          <div 
+          <div title={t('tips.rb_resizeside')} 
             className="hidden lg:flex w-2 cursor-col-resize hover:bg-slate-700/50 rounded mx-[-12px] z-10 shrink-0 items-center justify-center transition-colors touch-none"
             onPointerDown={(e) => {
               e.preventDefault();

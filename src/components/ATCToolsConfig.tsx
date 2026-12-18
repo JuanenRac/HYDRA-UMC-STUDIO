@@ -181,7 +181,7 @@ export function ATCToolsConfig() {
         </div>
         
         <div className="flex items-center gap-2">
-          <input type="file" accept=".json" className="hidden" ref={fileInputRef} onChange={loadConfig} />
+          <input title={t('tips.atc_file')} type="file" accept=".json" className="hidden" ref={fileInputRef} onChange={loadConfig} />
           <button title={t('modules.tip_atc_load')} onClick={() => fileInputRef.current?.click()} className="flex items-center gap-2 px-3 py-1.5 bg-slate-800 hover:bg-slate-700 hover:glow-border-sky border border-slate-700 transition-all text-slate-200 text-xs font-semibold rounded-lg transition-colors border border-slate-700">
             <Upload size={14} /> {t('common.load', 'Load Config')}
           </button>

@@ -53,7 +53,7 @@ export function PointsPanel(props: PointsPanelProps) {
                   <span className={cn("font-mono font-bold", (robot.playbackState?.isPlaying && currentPlaybackStep(robot.playbackState?.activeStep) === i) ? "text-emerald-400" : "text-slate-400")}>{t('robot_detail.step_upper', 'STEP')} {i}</span>
                 </div>
                 <div className="flex items-center gap-1">
-                  <button onClick={() => {
+                  <button title={t('tips.pt_up')} onClick={() => {
                     if (i === 0) return;
                     const newPts = [...robot.recordedPoints];
                     const temp = newPts[i];
@@ -63,7 +63,7 @@ export function PointsPanel(props: PointsPanelProps) {
                   }} className="text-slate-500 hover:text-sky-400 p-1 disabled:opacity-20 transition-colors" disabled={i === 0}>
                     <ArrowUp size={14} />
                   </button>
-                  <button onClick={() => {
+                  <button title={t('tips.pt_down')} onClick={() => {
                     if (i === robot.recordedPoints.length - 1) return;
                     const newPts = [...robot.recordedPoints];
                     const temp = newPts[i];
@@ -73,13 +73,13 @@ export function PointsPanel(props: PointsPanelProps) {
                   }} className="text-slate-500 hover:text-sky-400 p-1 disabled:opacity-20 transition-colors" disabled={i === robot.recordedPoints.length - 1}>
                     <ArrowDown size={14} />
                   </button>
-                  <button onClick={() => {
+                  <button title={t('tips.pt_edit')} onClick={() => {
                     setEditingPointKey(ptKey);
                     setEditingPointData(pt);
                   }} className="text-slate-500 hover:text-amber-400 p-1 transition-colors">
                     <Edit2 size={14} />
                   </button>
-                  <button onClick={() => {
+                  <button title={t('tips.pt_delete')} onClick={() => {
                     const newPts = [...robot.recordedPoints];
                     newPts.splice(i, 1);
                     updateRobot(robot.id, { recordedPoints: newPts });
@@ -95,7 +95,7 @@ export function PointsPanel(props: PointsPanelProps) {
                     {['j1', 'j2', 'j3', 'j4', 'j5', 'j6'].map((jKey) => (
                       <div key={jKey} className="flex flex-col gap-1">
                         <label className="text-[9px] text-slate-500 uppercase">{jKey}</label>
-                        <input 
+                        <input title={t('tips.pt_joint')} 
                           type="number"
                           className="bg-slate-950 border border-slate-800 rounded px-1 py-1.5 text-[10px] font-mono text-slate-200 outline-none w-full focus:border-sky-500 transition-colors"
                           value={editingPointData[jKey as keyof typeof editingPointData] ?? 0}
@@ -109,7 +109,7 @@ export function PointsPanel(props: PointsPanelProps) {
                     <div className="grid grid-cols-6 gap-2">
                       <div className="flex flex-col gap-1 col-span-2">
                         <label className="text-[9px] text-slate-500 uppercase">TX</label>
-                        <input 
+                        <input title={t('tips.pt_tx')} 
                           type="number"
                           className="bg-slate-950 border border-slate-800 rounded px-1 py-1.5 text-[10px] font-mono text-slate-200 outline-none w-full focus:border-sky-500 transition-colors"
                           value={editingPointData.tx ?? 0}
@@ -118,7 +118,7 @@ export function PointsPanel(props: PointsPanelProps) {
                       </div>
                       <div className="flex flex-col gap-1 col-span-2">
                         <label className="text-[9px] text-slate-500 uppercase">TY</label>
-                        <input 
+                        <input title={t('tips.pt_ty')} 
                           type="number"
                           className="bg-slate-950 border border-slate-800 rounded px-1 py-1.5 text-[10px] font-mono text-slate-200 outline-none w-full focus:border-sky-500 transition-colors"
                           value={editingPointData.ty ?? 0}
@@ -128,10 +128,10 @@ export function PointsPanel(props: PointsPanelProps) {
                     </div>
                   )}
                   <div className="flex justify-end gap-2 mt-2 border-t border-slate-800/50 pt-2">
-                    <button onClick={() => setEditingPointKey(null)} className="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded text-xs transition-colors">
+                    <button title={t('tips.pt_cancel')} onClick={() => setEditingPointKey(null)} className="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded text-xs transition-colors">
                       Cancel
                     </button>
-                    <button onClick={() => {
+                    <button title={t('tips.pt_save')} onClick={() => {
                       const newPts = [...robot.recordedPoints];
                       // Locate the point by stable identity (ptKey), not by `i` - if the
                       // list was reordered/edited elsewhere while this form was open, `i`

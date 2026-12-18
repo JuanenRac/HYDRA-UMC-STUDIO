@@ -23,7 +23,7 @@ export function AiHailoTab() {
            <div className="grid grid-cols-2 gap-8">
               <div className="space-y-2">
                 <label className="text-[10px] font-black text-slate-500 uppercase tracking-widest">{t('config.ai_hailo_vision_device')}</label>
-                <select
+                <select title={t('tips.hai_vision')}
                   value={settings.aiHailo?.visionDevice || 'hailo8'}
                   onChange={e => updateSettings({ aiHailo: { ...settings.aiHailo, visionDevice: e.target.value as 'hailo8' | 'none' } })}
                   className="w-full bg-slate-900 border border-slate-800 rounded-xl p-4 text-sm text-slate-200 outline-none focus:border-sky-500 shadow-inner transition-all"
@@ -35,7 +35,7 @@ export function AiHailoTab() {
               </div>
               <div className="space-y-2">
                 <label className="text-[10px] font-black text-slate-500 uppercase tracking-widest">{t('config.ai_hailo_cognitive_device')}</label>
-                <select
+                <select title={t('tips.hai_cog')}
                   value={settings.aiHailo?.cognitiveDevice || 'none'}
                   onChange={e => updateSettings({ aiHailo: { ...settings.aiHailo, cognitiveDevice: e.target.value as 'hailo10' | 'none' } })}
                   className="w-full bg-slate-900 border border-slate-800 rounded-xl p-4 text-sm text-slate-200 outline-none focus:border-sky-500 shadow-inner transition-all"
@@ -48,7 +48,7 @@ export function AiHailoTab() {
            </div>
            <div className="space-y-2 border-t border-slate-900 pt-8">
              <label className="text-[10px] font-black text-slate-500 uppercase tracking-widest">{t('config.ai_hailo_registry_path')}</label>
-             <input
+             <input title={t('tips.hai_path')}
                value={settings.aiHailo?.modelRegistryPath || ''}
                onChange={e => updateSettings({ aiHailo: { ...settings.aiHailo, modelRegistryPath: e.target.value } })}
                className="w-full bg-slate-900 border border-slate-800 rounded-xl p-3 text-sm text-slate-100 font-mono outline-none focus:border-sky-400 transition-all shadow-inner"

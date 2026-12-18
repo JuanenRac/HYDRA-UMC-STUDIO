@@ -75,7 +75,7 @@ export function ManifestFlashSwitch() {
         <p className="text-[10px] text-slate-600 leading-relaxed pt-2">{t('mflash.intro')}</p>
       </div>
       <label className="flex items-start gap-3 text-xs text-slate-300">
-        <input type="checkbox" data-testid="mflash-toggle" checked={state.enabled} disabled={state.locked || busy} onChange={(event) => change(event.target.checked)} className="mt-0.5" />
+        <input title={t('tips.mf_switch')} type="checkbox" data-testid="mflash-toggle" checked={state.enabled} disabled={state.locked || busy} onChange={(event) => change(event.target.checked)} className="mt-0.5" />
         <span><strong className="block">{t('mflash.toggle_title')}</strong><span className="text-slate-500 text-[10px]">{t('mflash.toggle_hint')}</span></span>
       </label>
       <p data-testid="mflash-status" className="text-[10px] text-slate-500">{t(state.enabled ? 'mflash.status_on' : 'mflash.status_off')} {t(`mflash.source_${state.source}`)}</p>
@@ -86,8 +86,8 @@ export function ManifestFlashSwitch() {
           <p className="text-xs text-slate-200">{t('mflash.confirm_on')}</p>
           <UpdateProofFields needs={STRICT} proof={proof.proof} onChange={proof.setProof} prefix="mflash" />
           <div className="flex gap-3">
-            <button type="button" data-testid="mflash-confirm-yes" disabled={!proofReady(STRICT, proof.proof) || busy} onClick={() => void confirm()} className="px-3 py-1 rounded bg-sky-600 text-white text-xs disabled:opacity-40">{t('mflash.confirm_yes')}</button>
-            <button type="button" data-testid="mflash-confirm-no" onClick={() => { setAsking(false); proof.clear(); }} className="px-3 py-1 rounded border border-slate-700 text-slate-300 text-xs">{t('mflash.confirm_no')}</button>
+            <button title={t('tips.op_yes')} type="button" data-testid="mflash-confirm-yes" disabled={!proofReady(STRICT, proof.proof) || busy} onClick={() => void confirm()} className="px-3 py-1 rounded bg-sky-600 text-white text-xs disabled:opacity-40">{t('mflash.confirm_yes')}</button>
+            <button title={t('tips.mt_no')} type="button" data-testid="mflash-confirm-no" onClick={() => { setAsking(false); proof.clear(); }} className="px-3 py-1 rounded border border-slate-700 text-slate-300 text-xs">{t('mflash.confirm_no')}</button>
           </div>
         </div>
       )}
