@@ -19,7 +19,7 @@ import { cn } from './shared';
  * Renders the  camera p i p component.
  * Responsible for displaying the UI elements and handling user interactions related to this feature.
  */
-export const CameraPIP = ({ bot, initialX, initialY, label, t: _t }: { bot: RobotState, initialX: number, initialY: number, label: string, t: any }) => {
+export const CameraPIP = ({ bot, initialX, initialY, label, t }: { bot: RobotState, initialX: number, initialY: number, label: string, t: any }) => {
   const { authToken } = useSession();
   const { settings, updateSettings } = useSettingsStore();
   const { cameras } = useFleet();
