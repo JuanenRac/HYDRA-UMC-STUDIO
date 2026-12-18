@@ -5,8 +5,8 @@
 // =============================================================================
 // The client side of the motion request of version 2.0 (POST /api/robot/{id}/motion). OFF by default (the preference `motionV2`): a move goes out in this form only when
 // the person turned it on here AND the server announces it (GET /api/motion/capability, motion_v2). Anything else is the version 1 command of always. Only the moves the
-// request carries exactly are translated (the joint sliders, a plain jog and the reset of the arm); a jog that carries the joints solved by this screen and the moves of the
-// XY table keep using version 1, and STOP never goes through here. The server clips the request to the presets of the machine; nothing is clipped here.
+// request carries exactly are translated (the joint sliders, a plain jog, a jog of amount zero that only carries the joints, and the reset of the arm); a jog that moves an
+// axis and carries the joints solved by this screen, and the moves of the XY table, keep using version 1, and STOP never goes through here. The server clips the request to the presets of the machine; nothing is clipped here.
 import { useSyncExternalStore } from 'react';
 import { asObject } from './panelApi';
 import { currentServerOrigin } from './listenOnlyGuard';
@@ -65,12 +65,18 @@ const only = (object: Record<string, unknown>, allowed: readonly string[]): bool
 export function motionRequestFor(command: string, params: Record<string, unknown> | undefined, preset: StudioPrefs['motionPreset']): MotionRequestBody | null {
   const given = params ?? {};
   const request = (motion_type: MotionRequestBody['motion_type'], target: Record<string, unknown>): MotionRequestBody => ({ schema_version: '2.0', motion_type, target, preset });
-  if (command === 'joints') {
-    const joints = asObject(given.joints);
-    if (!only(given, ['joints']) || !only(joints, JOINTS) || !JOINTS.every((name) => finite(joints[name]))) return null;
+  const jointMove = (value: unknown): MotionRequestBody | null => {
+    const joints = asObject(value);
+    if (!only(joints, JOINTS) || !JOINTS.every((name) => finite(joints[name]))) return null;
     return request('joint', { joints: Object.fromEntries(JOINTS.map((name) => [name, joints[name]])) });
-  }
+  };
+  if (command === 'joints') return only(given, ['joints']) ? jointMove(given.joints) : null;
   if (command === 'jog') {
+    // A jog of amount zero with all the joints only moves the joints: the server does the same with a joint move.
+    if (given.joints !== undefined) {
+      const still = given.amount === 0 && given.absolute !== true && (given.target === undefined || given.target === 'robot');
+      return still && only(given, ['axis', 'amount', 'absolute', 'target', 'joints']) ? jointMove(given.joints) : null;
+    }
     const { axis, amount, absolute, target } = given;
     if (!only(given, ['axis', 'amount', 'absolute', 'target']) || (target !== undefined && target !== 'robot')) return null;
     if (typeof axis !== 'string' || !AXES.has(axis) || !finite(amount)) return null;

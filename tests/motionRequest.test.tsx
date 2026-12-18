@@ -37,6 +37,7 @@ describe('the version 2.0 request that says a command', () => {
     expect(motionRequestFor('joints', { joints }, 'medium')).toEqual({ schema_version: '2.0', motion_type: 'joint', target: { joints }, preset: 'medium' });
     expect(motionRequestFor('jog', { axis: 'x', amount: 5, target: 'robot' }, 'slow')).toEqual({ schema_version: '2.0', motion_type: 'jog', target: { axis: 'x', amount: 5 }, preset: 'slow' });
     expect(motionRequestFor('jog', { axis: 'a', amount: -1, absolute: true }, 'slow')?.target).toEqual({ axis: 'a', amount: -1, absolute: true });
+    expect(motionRequestFor('jog', { axis: 'x', amount: 0, target: 'robot', joints }, 'slow')?.target).toEqual({ joints });
     expect(motionRequestFor('reset', { target: 'robot', joints }, 'slow')).toEqual({ schema_version: '2.0', motion_type: 'home', target: {}, preset: 'slow' });
   });
 
