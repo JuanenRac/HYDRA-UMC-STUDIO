@@ -9,6 +9,7 @@
 // reported as configured or not (it is never shown or changed from here). An answer without the block is a SERVER that predates it.
 import { asObject } from './panelApi';
 import { ServerHttpError, serverClient, settle } from './serverClient';
+import { guardReasonOf } from './updateGuard';
 
 export type ManifestFlashSource = 'env' | 'config' | 'default';
 
@@ -39,7 +40,7 @@ export const manifestFlashBody = (wanted: boolean): { updateManifest: { flashEna
   ({ updateManifest: { flashEnabled: wanted, ...(wanted ? { confirm: true as const } : {}) } });
 
 export type ManifestFlashRead = { ok: true; state: ManifestFlashState } | { ok: false; reason: 'unsupported' | 'forbidden' | 'network' };
-export type ManifestFlashSave = { ok: true; warnings: string[] } | { ok: false; reason: 'forbidden' | 'locked' | 'refused' | 'network' };
+export type ManifestFlashSave = { ok: true; warnings: string[] } | { ok: false; reason: 'forbidden' | 'locked' | 'refused' | 'network' | NonNullable<ReturnType<typeof guardReasonOf>> };
 
 export async function readManifestFlash(): Promise<ManifestFlashRead> {
   try {
@@ -61,6 +62,8 @@ export async function saveManifestFlash(wanted: boolean): Promise<ManifestFlashS
     return { ok: true, warnings };
   } catch (error) {
     if (!(error instanceof ServerHttpError)) return { ok: false, reason: 'network' };
+    const guard = error.status === 403 ? guardReasonOf(error.body) : null;
+    if (guard) return { ok: false, reason: guard };
     if (error.status === 401 || error.status === 403) return { ok: false, reason: 'forbidden' };
     if (error.status === 409) return { ok: false, reason: 'locked' };
     return { ok: false, reason: 'refused' };
