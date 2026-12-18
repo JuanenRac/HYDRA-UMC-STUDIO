@@ -285,7 +285,7 @@ export function ATCToolsConfig() {
                       ))}
                     </select>
                     {(atcConfig.type === 'vertical_panel' || atcConfig.type === 'horizontal_panel') && (
-                      <button title={t('modules.tip_atc_slot_pose')} 
+                      <button title={t('modules.tip_atc_slot_pose')} aria-label={t('modules.tip_atc_slot_pose')} 
                         onClick={() => setEditingSlot(isEditing ? null : i)}
                         className={cnm("shrink-0 p-2 rounded hover:bg-slate-800 transition-colors", isEditing ? "text-sky-400 bg-sky-500/10" : "text-slate-500")}
                       >

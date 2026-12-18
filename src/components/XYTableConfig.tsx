@@ -237,10 +237,10 @@ export function XYTableConfig() {
                   <div className="text-[10px] font-bold text-slate-500 uppercase">{t('modules.x_axis')}</div>
                   <div className="text-lg font-mono text-amber-400">{xyTable?.pos.x.toFixed(2) || '0.00'}</div>
                   <div className="flex gap-2 mt-1 w-full justify-center">
-                    <button title={t('modules.tip_xy_x_minus')} onClick={() => handleJog('x', -1)} className="p-2 min-h-[44px] min-w-[44px] flex items-center justify-center bg-slate-800 hover:bg-slate-700 hover:glow-border-sky border border-slate-700 transition-all rounded text-slate-300">
+                    <button title={t('modules.tip_xy_x_minus')} aria-label={t('modules.tip_xy_x_minus')} onClick={() => handleJog('x', -1)} className="p-2 min-h-[44px] min-w-[44px] flex items-center justify-center bg-slate-800 hover:bg-slate-700 hover:glow-border-sky border border-slate-700 transition-all rounded text-slate-300">
                       <ArrowLeft size={20} />
                     </button>
-                    <button title={t('modules.tip_xy_x_plus')} onClick={() => handleJog('x', 1)} className="p-2 min-h-[44px] min-w-[44px] flex items-center justify-center bg-slate-800 hover:bg-slate-700 hover:glow-border-sky border border-slate-700 transition-all rounded text-slate-300">
+                    <button title={t('modules.tip_xy_x_plus')} aria-label={t('modules.tip_xy_x_plus')} onClick={() => handleJog('x', 1)} className="p-2 min-h-[44px] min-w-[44px] flex items-center justify-center bg-slate-800 hover:bg-slate-700 hover:glow-border-sky border border-slate-700 transition-all rounded text-slate-300">
                       <ArrowRight size={20} />
                     </button>
                   </div>
@@ -250,10 +250,10 @@ export function XYTableConfig() {
                   <div className="text-[10px] font-bold text-slate-500 uppercase">{t('modules.y_axis')}</div>
                   <div className="text-lg font-mono text-amber-400">{xyTable?.pos.y.toFixed(2) || '0.00'}</div>
                   <div className="flex gap-2 mt-1 w-full justify-center">
-                    <button title={t('modules.tip_xy_y_minus')} onClick={() => handleJog('y', -1)} className="p-2 min-h-[44px] min-w-[44px] flex items-center justify-center bg-slate-800 hover:bg-slate-700 hover:glow-border-sky border border-slate-700 transition-all rounded text-slate-300">
+                    <button title={t('modules.tip_xy_y_minus')} aria-label={t('modules.tip_xy_y_minus')} onClick={() => handleJog('y', -1)} className="p-2 min-h-[44px] min-w-[44px] flex items-center justify-center bg-slate-800 hover:bg-slate-700 hover:glow-border-sky border border-slate-700 transition-all rounded text-slate-300">
                       <ArrowDown size={20} />
                     </button>
-                    <button title={t('modules.tip_xy_y_plus')} onClick={() => handleJog('y', 1)} className="p-2 min-h-[44px] min-w-[44px] flex items-center justify-center bg-slate-800 hover:bg-slate-700 hover:glow-border-sky border border-slate-700 transition-all rounded text-slate-300">
+                    <button title={t('modules.tip_xy_y_plus')} aria-label={t('modules.tip_xy_y_plus')} onClick={() => handleJog('y', 1)} className="p-2 min-h-[44px] min-w-[44px] flex items-center justify-center bg-slate-800 hover:bg-slate-700 hover:glow-border-sky border border-slate-700 transition-all rounded text-slate-300">
                       <ArrowUp size={20} />
                     </button>
                   </div>
