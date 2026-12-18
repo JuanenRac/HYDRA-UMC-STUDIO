@@ -71,7 +71,7 @@ export function ATCToolsConfig() {
             <Settings className="text-sky-400" size={20} /> {t('modules.atc_title', 'ATC Tools Configuration')}
           </h2>
           <div className="flex items-center gap-2">
-        <select 
+        <select title={t('modules.tip_robot')} 
             className="bg-slate-900 border border-slate-700 rounded px-3 py-2 min-h-[40px] text-sm font-medium text-slate-200 focus:outline-none focus:border-sky-500"
             value={selectedRobotId}
             onChange={(e) => setSelectedRobotId(Number(e.target.value))}
@@ -88,7 +88,7 @@ export function ATCToolsConfig() {
           <p className="text-slate-400 text-sm max-w-md mb-6">
             {t('modules.no_module_desc', 'This robot does not currently have an Automatic Tool Changer (ATC) configured. Add one to enable automated tool swapping.')}
           </p>
-          <button 
+          <button title={t('modules.tip_atc_enable')} 
             onClick={enableATC}
             className="flex items-center gap-2 bg-sky-500/10 hover:bg-sky-500/20 border border-sky-500/50 text-sky-400 px-4 py-2 rounded-lg font-medium transition-colors"
           >
@@ -144,7 +144,7 @@ export function ATCToolsConfig() {
           {['j1', 'j2', 'j3', 'j4', 'j5', 'j6'].map(f => (
             <div key={f}>
               <label className="block text-[9px] font-bold text-slate-500 uppercase">{f.toUpperCase()} (°)</label>
-              <input type="number" value={(pos as any)[f] || 0} onChange={(e) => handlePosUpdate(slot, f, Number(e.target.value))} className="w-full bg-slate-950 border border-slate-800 rounded px-2 py-1 text-xs text-slate-300 font-mono focus:border-sky-500 outline-none" />
+              <input title={t('modules.tip_atc_joint')} type="number" value={(pos as any)[f] || 0} onChange={(e) => handlePosUpdate(slot, f, Number(e.target.value))} className="w-full bg-slate-950 border border-slate-800 rounded px-2 py-1 text-xs text-slate-300 font-mono focus:border-sky-500 outline-none" />
             </div>
           ))}
         </div>
@@ -153,7 +153,7 @@ export function ATCToolsConfig() {
             {['tx', 'ty'].map(f => (
               <div key={f}>
                 <label className="block text-[9px] font-bold text-amber-500/80 uppercase">Table {f.replace('t', '').toUpperCase()} (mm)</label>
-                <input type="number" value={(pos as any)[f] || 0} onChange={(e) => handlePosUpdate(slot, f, Number(e.target.value))} className="w-full bg-slate-950 border border-slate-800 rounded px-2 py-1 text-xs text-slate-300 font-mono focus:border-amber-500 outline-none" />
+                <input title={t('modules.tip_atc_table')} type="number" value={(pos as any)[f] || 0} onChange={(e) => handlePosUpdate(slot, f, Number(e.target.value))} className="w-full bg-slate-950 border border-slate-800 rounded px-2 py-1 text-xs text-slate-300 font-mono focus:border-amber-500 outline-none" />
               </div>
             ))}
           </div>
@@ -169,7 +169,7 @@ export function ATCToolsConfig() {
           <h2 className="text-lg font-semibold text-slate-100 flex items-center gap-2">
             <Settings className="text-sky-400" size={20} /> {t('modules.atc_title', 'ATC Tools Configuration')}
           </h2>
-          <select 
+          <select title={t('modules.tip_robot')} 
             className="bg-slate-900 border border-slate-700 rounded px-3 py-1.5 min-h-[36px] text-sm font-medium text-slate-200 focus:outline-none focus:border-sky-500"
             value={selectedRobotId}
             onChange={(e) => setSelectedRobotId(Number(e.target.value))}
@@ -182,12 +182,12 @@ export function ATCToolsConfig() {
         
         <div className="flex items-center gap-2">
           <input type="file" accept=".json" className="hidden" ref={fileInputRef} onChange={loadConfig} />
-          <button onClick={() => fileInputRef.current?.click()} className="flex items-center gap-2 px-3 py-1.5 bg-slate-800 hover:bg-slate-700 hover:glow-border-sky border border-slate-700 transition-all text-slate-200 text-xs font-semibold rounded-lg transition-colors border border-slate-700">
+          <button title={t('modules.tip_atc_load')} onClick={() => fileInputRef.current?.click()} className="flex items-center gap-2 px-3 py-1.5 bg-slate-800 hover:bg-slate-700 hover:glow-border-sky border border-slate-700 transition-all text-slate-200 text-xs font-semibold rounded-lg transition-colors border border-slate-700">
             <Upload size={14} /> {t('common.load', 'Load Config')}
           </button>
-          <button onClick={saveConfig} className="flex items-center gap-2 px-3 py-1.5 bg-sky-500/10 hover:bg-sky-500/20 text-sky-400 text-xs font-semibold rounded-lg transition-colors border border-sky-500/30">
+          <button title={t('modules.tip_atc_save')} onClick={saveConfig} className="flex items-center gap-2 px-3 py-1.5 bg-sky-500/10 hover:bg-sky-500/20 text-sky-400 text-xs font-semibold rounded-lg transition-colors border border-sky-500/30">
             <Save size={14} />{t('modules.save_config', 'Save Config')}</button>
-          <button onClick={disableATC} className="flex items-center gap-2 px-3 py-1.5 text-rose-400 text-xs font-semibold hover:text-rose-300 ml-2">
+          <button title={t('modules.tip_atc_remove')} onClick={disableATC} className="flex items-center gap-2 px-3 py-1.5 text-rose-400 text-xs font-semibold hover:text-rose-300 ml-2">
             {t('modules.remove_module', 'Remove ATC')}
           </button>
         </div>
@@ -197,21 +197,21 @@ export function ATCToolsConfig() {
         {/* Left Side: Config */}
         <div className="bg-slate-900 border border-slate-800 rounded-lg p-4 flex flex-col overflow-y-auto custom-scrollbar">
           <div className="flex flex-col sm:flex-row gap-2 mb-6 shrink-0">
-            <button
+            <button title={t('modules.tip_atc_vertical')}
               onClick={() => updateAtcConfig({ type: 'vertical_panel' })}
               className={cnm("flex-1 py-2 sm:py-3 px-2 sm:px-3 rounded-lg text-xs sm:text-sm font-semibold transition-colors flex items-center justify-center gap-1.5 sm:gap-2", 
                 atcConfig.type === 'vertical_panel' ? "bg-sky-500/20 text-sky-400 border border-sky-500/30 shadow-sm" : "text-slate-400 hover:text-slate-300 hover:bg-slate-950 border border-transparent")}
             >
               <Grid3X3 size={16} /> {t('modules.vertical', 'Vertical')}
             </button>
-            <button
+            <button title={t('modules.tip_atc_horizontal')}
               onClick={() => updateAtcConfig({ type: 'horizontal_panel' })}
               className={cnm("flex-1 py-2 sm:py-3 px-2 sm:px-3 rounded-lg text-xs sm:text-sm font-semibold transition-colors flex items-center justify-center gap-1.5 sm:gap-2", 
                 atcConfig.type === 'horizontal_panel' ? "bg-sky-500/20 text-sky-400 border border-sky-500/30 shadow-sm" : "text-slate-400 hover:text-slate-300 hover:bg-slate-950 border border-transparent")}
             >
               <Server size={16} /> {t('modules.horizontal', 'Horizontal')}
             </button>
-            <button
+            <button title={t('modules.tip_atc_revolver')}
               onClick={() => updateAtcConfig({ type: 'revolver' })}
               className={cnm("flex-1 py-2 sm:py-3 px-2 sm:px-3 rounded-lg text-xs sm:text-sm font-semibold transition-colors flex items-center justify-center gap-1.5 sm:gap-2", 
                 atcConfig.type === 'revolver' ? "bg-sky-500/20 text-sky-400 border border-sky-500/30 shadow-sm" : "text-slate-400 hover:text-slate-300 hover:bg-slate-950 border border-transparent")}
@@ -223,7 +223,7 @@ export function ATCToolsConfig() {
           {(atcConfig.type === 'vertical_panel' || atcConfig.type === 'horizontal_panel') ? (
             <div className="mb-6 shrink-0">
               <label className="block text-xs font-semibold text-slate-400 mb-2 uppercase tracking-wider">{t('modules.panel_grid_layout', 'Panel Grid Layout')}</label>
-              <select
+              <select title={t('modules.tip_atc_grid')}
                 className="w-full bg-slate-950 border border-slate-800 rounded-lg px-4 py-3 text-sm text-slate-200 focus:outline-none focus:border-sky-500"
                 value={atcConfig.panelGrid}
                 onChange={(e) => handleGridChange(e.target.value as ATCGrid)}
@@ -236,7 +236,7 @@ export function ATCToolsConfig() {
           ) : (
             <div className="mb-6 shrink-0">
               <label className="block text-xs font-semibold text-slate-400 mb-2 uppercase tracking-wider">{t('modules.revolver_capacity', 'Revolver Capacity')}</label>
-              <input
+              <input title={t('modules.tip_atc_capacity')}
                 type="number"
                 min={1}
                 max={16}
@@ -251,7 +251,7 @@ export function ATCToolsConfig() {
                     <MapPin size={16} className="text-slate-500" />
                     <span className="text-sm font-semibold text-slate-300">{t('modules.base_pickup_pos', 'Base Pickup Position')}</span>
                   </div>
-                  <button 
+                  <button title={t('modules.tip_atc_pose')} 
                     onClick={() => setEditingSlot(editingSlot === 'revolver' ? null : 'revolver')}
                     className="text-xs text-sky-400 hover:text-sky-300 flex items-center gap-1"
                   >
@@ -275,7 +275,7 @@ export function ATCToolsConfig() {
                     <div className="w-8 h-8 shrink-0 flex items-center justify-center bg-slate-900 rounded font-mono text-xs text-slate-400">
                       {i + 1}
                     </div>
-                    <select
+                    <select title={t('modules.tip_atc_tool')}
                       className="flex-1 min-w-0 bg-slate-900 border border-slate-800 rounded px-2 sm:px-3 py-2 text-xs sm:text-sm text-slate-200 focus:outline-none focus:border-sky-500"
                       value={currentTool}
                       onChange={(e) => handleToolUpdate(i, e.target.value as ToolType)}
@@ -285,7 +285,7 @@ export function ATCToolsConfig() {
                       ))}
                     </select>
                     {(atcConfig.type === 'vertical_panel' || atcConfig.type === 'horizontal_panel') && (
-                      <button 
+                      <button title={t('modules.tip_atc_slot_pose')} aria-label={t('modules.tip_atc_slot_pose')} 
                         onClick={() => setEditingSlot(isEditing ? null : i)}
                         className={cnm("shrink-0 p-2 rounded hover:bg-slate-800 transition-colors", isEditing ? "text-sky-400 bg-sky-500/10" : "text-slate-500")}
                       >
