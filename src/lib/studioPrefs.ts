@@ -22,6 +22,7 @@ export const versionText: Validator<string> = (value) => (typeof value === 'stri
 
 export const HELP_LEVELS = ['all', 'basic', 'medium', 'advanced', 'technical'] as const;
 export const DENSITIES = ['comfortable', 'compact'] as const;
+export const MOTION_PREF_PRESETS = ['slow', 'medium', 'fast'] as const;
 export type StudioPrefs = {
   helpLevel: (typeof HELP_LEVELS)[number];
   density: (typeof DENSITIES)[number];
@@ -38,10 +39,14 @@ export type StudioPrefs = {
   updateNoticeDismissed: string;
   /** The earlier side menu with submenus, and the configuration as a window. Kept for two versions of the grouped menu. */
   classicMenu: boolean;
+  /** Send the moves of the arm as the motion request of version 2.0 when the server announces it (off by default). */
+  motionV2: boolean;
+  /** The preset those requests name. The server clips it to the highest one the machine allows. */
+  motionPreset: (typeof MOTION_PREF_PRESETS)[number];
 };
 
 export const STUDIO_PREFS_KEY = 'hydra_studio_prefs';
-export const STUDIO_DEFAULTS: StudioPrefs = { helpLevel: 'all', density: 'comfortable', reduceMotion: false, listenOnly: false, listenOnlyServers: [], selfUpdateApply: false, updateNotice: true, updateNoticeDismissed: '', classicMenu: false };
+export const STUDIO_DEFAULTS: StudioPrefs = { helpLevel: 'all', density: 'comfortable', reduceMotion: false, listenOnly: false, listenOnlyServers: [], selfUpdateApply: false, updateNotice: true, updateNoticeDismissed: '', classicMenu: false, motionV2: false, motionPreset: 'slow' };
 
 let prefs: Prefs<StudioPrefs> | null = null;
 
@@ -50,7 +55,7 @@ function store(): Prefs<StudioPrefs> {
     storage: browserStorage('localStorage'),
     key: STUDIO_PREFS_KEY,
     defaults: STUDIO_DEFAULTS,
-    schema: { helpLevel: oneOf(...HELP_LEVELS), density: oneOf(...DENSITIES), reduceMotion: bool, listenOnly: bool, listenOnlyServers: originList, selfUpdateApply: bool, updateNotice: bool, updateNoticeDismissed: versionText, classicMenu: bool },
+    schema: { helpLevel: oneOf(...HELP_LEVELS), density: oneOf(...DENSITIES), reduceMotion: bool, listenOnly: bool, listenOnlyServers: originList, selfUpdateApply: bool, updateNotice: bool, updateNoticeDismissed: versionText, classicMenu: bool, motionV2: bool, motionPreset: oneOf(...MOTION_PREF_PRESETS) },
   });
   return prefs;
 }

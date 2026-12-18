@@ -6,10 +6,12 @@
 // The personal preferences of this browser: which level of the Help opens first, how dense the interface is, whether the animations
 // are reduced and whether this window only listens (Listen only: no robot command but STOP). Each change is saved at once in this browser and applied to the page at once; nothing here is sent to the server and no
 // preference changes what a robot does.
+import { useEffect } from 'react';
 import { setTourPrefs, useTourPrefs } from '../../tour/tourPrefs';
 import { useTranslation } from 'react-i18next';
 import { SlidersHorizontal } from 'lucide-react';
-import { DENSITIES, HELP_LEVELS, resetStudioPrefs, setStudioPrefs, useStudioPrefs } from '../../lib/studioPrefs';
+import { refreshMotionCapability, useMotionAnnounced } from '../../lib/motionRequest';
+import { DENSITIES, HELP_LEVELS, MOTION_PREF_PRESETS, resetStudioPrefs, setStudioPrefs, useStudioPrefs } from '../../lib/studioPrefs';
 import { currentServerOrigin } from '../../lib/listenOnlyGuard';
 
 export function PreferencesTab() {
@@ -17,6 +19,10 @@ export function PreferencesTab() {
   const prefs = useStudioPrefs();
   const tourPrefs = useTourPrefs();
   const server = currentServerOrigin();
+  const announced = useMotionAnnounced();
+  useEffect(() => {
+    if (prefs.motionV2) void refreshMotionCapability();
+  }, [prefs.motionV2]);
   const serverOn = server !== null && prefs.listenOnlyServers.includes(server);
   const toggleServer = (on: boolean) => {
     if (server === null) return;
@@ -78,6 +84,23 @@ export function PreferencesTab() {
           <span><strong className="block text-slate-200">{t('prefs.listen_only_server', { server })}</strong><span className="text-[10px] text-slate-500">{t('prefs.listen_only_server_hint')}</span></span>
         </label>
       )}
+
+      <fieldset className="bg-slate-950 rounded-xl border border-slate-800 p-4 space-y-2 text-xs text-slate-300" data-testid="prefs-motion">
+        <legend className="px-2 text-[10px] font-black uppercase tracking-widest text-slate-400">{t('prefs.motion_title')}</legend>
+        <label className="flex items-start gap-3" title={t('prefs.tip_motion_v2')}>
+          <input type="checkbox" data-testid="prefs-motion-v2" checked={prefs.motionV2} onChange={(e) => setStudioPrefs({ motionV2: e.target.checked })} className="mt-0.5" />
+          <span><strong className="block text-slate-200">{t('prefs.motion_v2')}</strong><span className="text-[10px] text-slate-500">{t('prefs.motion_v2_hint')}</span></span>
+        </label>
+        <label className="flex items-center gap-2" title={t('prefs.tip_motion_preset')}>
+          <span>{t('prefs.motion_preset')}</span>
+          <select data-testid="prefs-motion-preset" disabled={!prefs.motionV2} value={prefs.motionPreset} onChange={(e) => setStudioPrefs({ motionPreset: e.target.value as (typeof MOTION_PREF_PRESETS)[number] })} className="bg-slate-900 border border-slate-700 rounded-md px-2 py-1 disabled:opacity-40">
+            {MOTION_PREF_PRESETS.map((name) => <option key={name} value={name}>{t(`safety.motion_preset_${name}`)}</option>)}
+          </select>
+        </label>
+        {prefs.motionV2 && announced !== 'unknown' && (
+          <p role="status" data-testid="prefs-motion-server" className={`text-[10px] ${announced === 'yes' ? 'text-emerald-400' : 'text-amber-400'}`}>{t(announced === 'yes' ? 'prefs.motion_server_yes' : 'prefs.motion_server_no')}</p>
+        )}
+      </fieldset>
 
       <div className="flex items-center justify-between">
         <span role="status" className="text-[10px] text-emerald-400">{t('prefs.saved')}</span>

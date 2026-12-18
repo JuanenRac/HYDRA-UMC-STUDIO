@@ -10,6 +10,8 @@
 import { useEffect } from 'react';
 import { fetchSafetyLimits } from '../lib/accessApi';
 import { setSafetyState } from '../lib/accessStore';
+import { refreshMotionCapability } from '../lib/motionRequest';
+import { getStudioPrefs } from '../lib/studioPrefs';
 
 export const SAFETY_LIMITS_REFRESH_MS = 30_000;
 
@@ -20,6 +22,8 @@ export function useSafetyLimitsSync(authToken: string | null): void {
     const load = async () => {
       const read = await fetchSafetyLimits();
       if (!cancelled && read) setSafetyState(read.state);
+      // Only asked while the option of this browser is on: it is off by default.
+      if (!cancelled && getStudioPrefs().motionV2) await refreshMotionCapability();
     };
     void load();
     const timer = setInterval(() => { void load(); }, SAFETY_LIMITS_REFRESH_MS);

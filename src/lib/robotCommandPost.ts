@@ -10,6 +10,7 @@ import { serverClient, settle } from './serverClient';
 import { type CommandResult, interpretCommandResponse, networkFailure } from './commandResult';
 import { isNumberedCommand } from './commandSequence';
 import { getControllerId } from './controllerSession';
+import { activeMotionRequest, setMotionAnnounced } from './motionRequest';
 import { revisionOf, robotRevisions } from './revisions';
 import { tableAsJogs } from './tableMove';
 
@@ -40,11 +41,14 @@ export async function postRobotCommand(
     if (ticket.ifMatch) headers['If-Match'] = ticket.ifMatch;
     try {
       // the status and the body of a refusal come back with the answer, so a 412 or a 403 reads as it did
-      const { status, data: body } = await settle(() => serverClient.postRobotByIdCommand({
-        path: { id },
-        headers,
-        body: isNumberedCommand(command) ? { command, params, controllerId: getControllerId(), seq: deps.commandSequence.next() } : { command, params, controllerId: getControllerId() },
-      }));
+      const seq = isNumberedCommand(command) ? { seq: deps.commandSequence.next() } : {};
+      // The motion request of version 2.0 when it is on here and the server announces it (lib/motionRequest.ts); its body is closed, so the controller goes in a header.
+      const motion = activeMotionRequest(command, params);
+      const { status, data: body } = await settle(() => (motion
+        ? serverClient.postRobotByIdMotion({ path: { id }, headers: { ...headers, 'X-Controller-Id': getControllerId() }, body: { ...motion, ...seq } })
+        : serverClient.postRobotByIdCommand({ path: { id }, headers, body: { command, params, controllerId: getControllerId(), ...seq } })));
+      // Switched off on the server in the meantime: nothing moved, and the next command goes out in version 1.
+      if (motion && (body as { code?: unknown } | null)?.code === 'motion-v2-disabled') setMotionAnnounced('no');
       robotRevisions.finish(id, ticket.seq, revisionOf(body));
       return interpretCommandResponse(status, status < 300, body);
     } catch (error) {
