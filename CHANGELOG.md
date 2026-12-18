@@ -2,6 +2,7 @@
 
 ## [Unreleased]
 
+- **The SDK is pinned to its release 0.8.0.1:** every reference to HYDRA-UMC-SDK in this repository (dependency pins, workflow downloads and the lock file where there is one) names the tag v0.8.0.1.
 - **The shared project tool and validator are refreshed:** `doctor` counts a CHANGELOG note written right under the version heading, and the ecosystem release check reports a clear problem when `repositories` is not a list.
 - **The README is regenerated from its source:** the iOS app is listed as SwiftUI in the related repositories, in the eight languages.
 - **The controls of Safety limits have a tooltip:** the switches (arming, controller in a reservation, motion request of version 2.0), the numbers (arming time, audit interval, the default and per-model limits, the speed ceiling of each preset), the presets, the motion types and the three buttons (add a model, save, load the defaults) now say in a few words what they do when the pointer rests on them, in the eight languages. A test keeps every tooltip the screen asks for in every language, translated, short and free of addresses and keys, and no tooltip of the catalogue without a control. The other screens keep the hints they had.
