@@ -1,4 +1,6 @@
 [
+  "/api/admin/operator-pin",
+  "/api/admin/operator-pin/reset",
   "/api/ai/anomaly-detector/rul",
   "/api/ai/datalake/windows",
   "/api/ai/job-dispatcher/dispatch/eta",
