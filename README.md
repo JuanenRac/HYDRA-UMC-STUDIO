@@ -20,8 +20,8 @@ GPL-3.0-or-later - see LICENSE
   <img src="https://img.shields.io/badge/Tool-Vite-646CFF.svg" alt="Tool">
   <img src="https://img.shields.io/badge/3D-Three.js-black.svg" alt="3D">
   <img src="https://img.shields.io/badge/Language-TypeScript-3178C6.svg" alt="Language">
-  <img src="https://img.shields.io/badge/Tests-2007%20passing-2ea44f.svg" alt="Tests">
-  <img src="https://img.shields.io/badge/Version-0.8.2.9-0f6cbd.svg" alt="Version">
+  <img src="https://img.shields.io/badge/Tests-2139%20passing-2ea44f.svg" alt="Tests">
+  <img src="https://img.shields.io/badge/Version-0.8.3.0-0f6cbd.svg" alt="Version">
   <img src="https://img.shields.io/badge/Maturity-functional-0F6CBD.svg" alt="Maturity">
 </p>
 
@@ -35,9 +35,9 @@ GPL-3.0-or-later - see LICENSE
 
 | | |
 |---|---|
-| Version | `0.8.2.9` |
+| Version | `0.8.3.0` |
 | Maturity | Functional |
-| Tests | 2007 (`npm test`) |
+| Tests | 2139 (`npm test`) |
 | Stack | React 19 / Vite / Three.js / Tailwind CSS |
 | Target | The Raspberry Pi CM5 of a HYDRA-UMC cell |
 | On real hardware | Run on a bench setup: the honesty check of this README says which parts ran on real hardware |
@@ -53,7 +53,7 @@ Each line is one part of this repository and the light says how far it is today.
 | Area | State | What it means here |
 |---|---|---|
 | Software | 🟡 | Works for its main purpose; the honesty check of this README lists what is still missing |
-| Tests | 🟢 | 2007 automated tests, run on every change |
+| Tests | 🟢 | 2139 automated tests, run on every change |
 | Real hardware | 🟡 | Run on a bench setup: the honesty check of this README says which parts ran on real hardware |
 | Interface and protocols | 🟡 | The routes or messages it offers are documented and tested with a client; not every client has used them yet |
 | Integration | 🟡 | Its messages and routes are checked against the shared contracts of the SDK; it has not run together with the real equipment |
@@ -252,7 +252,7 @@ The same `GET`/`POST /api/settings` contract, plus a discovery endpoint (`GET /a
 
 - **Connection history in Connected Apps:** under the list of live connections, a simple view of who has signed in to the server: the clients it has seen (kind, user, version, local or from outside, the sessions open now, the sign-ins that worked or were refused) and the latest sign-ins, refused sign-ins, sign-outs and ended sessions, read from `GET /api/connections/clients` and `GET /api/connections/events`. It says so plainly when the server is too old to offer them. No password or token is in either list; an address appears only if the server was told to keep it.
 - **Ecosystem health:** under Ecosystem, a view with one card per service (state, reason, reported and expected version, time since it last answered), filters by state and by version drift, and notices when the TLS certificate of the server is about to expire or a service reports another version than its manifest. It reads `GET /api/ecosystem/health` of the server, which an administrator turns on in Server Admin; without it the view says so, and one service that does not answer never hides the others.
-- **Nine access switches in Server Admin** (administrators only): `health.open` (the health route without a sign-in), `safety.publishGlobalStop` (announce the global stop on the MQTT bridge), `connections.recordAddress` (keep the address of each client in the history), `camera.open` (camera pictures without a ticket), `websocket.allowQueryToken` (a token in the WebSocket address), `logging.redactSecrets` (blanking of secrets in the log), `voice.requireSignature` (a verified signature on a confirmed spoken request), `camera.credentialsViaEnv` (the password of an IP camera through the environment of its process, not its command line) and `install.newInstallTls` (TLS switched on by a new installation). All start on the conservative value, each shows where its value comes from (default, saved from a screen, or fixed by the environment of the server, which locks it), only what changed is sent, every change that lowers the protection asks first, and a server that does not offer an option does not show it. See `docs/REMOTE_API.md` of HYDRA-UMC-SERVER.
+- **Ten access switches in Server Admin** (administrators only): `health.open` (the health route without a sign-in), `safety.publishGlobalStop` (announce the global stop on the MQTT bridge), `connections.recordAddress` (keep the address of each client in the history), `camera.open` (camera pictures without a ticket), `websocket.allowQueryToken` (a token in the WebSocket address), `logging.redactSecrets` (blanking of secrets in the log), `voice.requireSignature` (a verified signature on a confirmed spoken request), `camera.credentialsViaEnv` (the password of an IP camera through the environment of its process, not its command line), `install.newInstallTls` (TLS switched on by a new installation) and `updateManifest.flashEnabled` (the flash with a signed update manifest, off by default). All start on the conservative value, each shows where its value comes from (default, saved from a screen, or fixed by the environment of the server, which locks it), only what changed is sent, every change that lowers the protection asks first, and a server that does not offer an option does not show it. See `docs/REMOTE_API.md` of HYDRA-UMC-SERVER.
 - **Job dispatcher options in Server Admin** (administrators only): the switch and the robot map of the delivery of the stop requests (`jobDispatcher.stopRelay.enabled` and `robotMap`) and the two options of the replanning (`allowUnconfirmed`, `stopAckTimeoutSeconds`), which the server writes into the configuration file of the dispatcher (it needs `HYDRA_UMC_JOB_DISPATCHER_CONFIG`; the dispatcher is asked to read the file again, and reads it on its next start if it cannot). Switching the delivery on, or letting a job move to another robot without a confirmed stop, asks for a confirmation first.
 - **Planning and operation** (Ecosystem): the dry run of a plan (`POST /plan/simulate` of the semantic planner; it never executes anything, and an answer that claims it did is not shown), the estimates of the job dispatcher (when each unfinished job should start and end, with its range), the remaining useful life of a series of scores, a reader of the output of `train plan --json` of the updater (read from a file and only shown: nothing is installed from here) and the state of the window statistics of the data lake. They go through the relay of the server (only those exact requests), and a function whose service has its switch off says so.
 - **Meshes from one package:** The 3D models are no longer in the repository tree (they weigh 221 MiB and are shared with HYDRA-UMC-SUITE). `meshes.pack.json` pins the SHA-256 of one package (45 MB, published in HYDRA-UMC-MESHES) and of every mesh, and `npm run dev`, `npm run build` and the tests fetch it on the first run: an internet connection is needed once, then the package is kept in `~/.cache/hydra-umc/meshes` (or in `HYDRA_UMC_MESH_CACHE`) and reused. Without network, copy the package there or give its path in `HYDRA_UMC_MESH_PACKAGE`. `npm run meshes -- status | check | ensure | prepare` checks or brings `public/models/`. The source is `auto` (the default), `local` (never downloads) or `download` (checks every mesh), chosen in `mesh_pack.config.json` or with `HYDRA_UMC_MESH_SOURCE`; a package that does not match installs nothing and only `https` addresses are accepted. See [`docs/MESH_PACKAGE.md`](docs/MESH_PACKAGE.md). To keep a single library for STUDIO, the desktop app and the STL editor, point `HYDRA_UMC_LIBRARY_DIR` at one folder with the same layout (category / model / files): all three read it and the package never installs over it; unset (the default), each keeps its own folder.
@@ -324,7 +324,7 @@ npm run typecheck && npm run lint  # types and lint
 
 ## 🧪 Testing
 
-2007 automated tests run with `npm test`. They need no hardware and nothing outside this machine.
+2139 automated tests run with `npm test`. They need no hardware and nothing outside this machine.
 
 The CI runs `HYDRA_UMC_CI=1 python tools/ci_validate.py`, which checks the manifest, the documents, the eight READMEs and the pictures.
 
@@ -350,7 +350,7 @@ Runs Vite's own dev server (plain `vite`, port `5173`) with live-reloading. `vit
 ### Automated Tests
 
 ```bash
-npm test          # vitest run - 2007 tests
+npm test          # vitest run - 2139 tests
 npm run typecheck # tsc -b --noEmit (src/) + tsc -p tsconfig.test.json --noEmit (tests/)
 ```
 
