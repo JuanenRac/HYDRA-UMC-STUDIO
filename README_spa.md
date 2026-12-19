@@ -20,8 +20,8 @@ GPL-3.0-or-later - see LICENSE
   <img src="https://img.shields.io/badge/Tool-Vite-646CFF.svg" alt="Tool">
   <img src="https://img.shields.io/badge/3D-Three.js-black.svg" alt="3D">
   <img src="https://img.shields.io/badge/Language-TypeScript-3178C6.svg" alt="Language">
-  <img src="https://img.shields.io/badge/Tests-2007%20passing-2ea44f.svg" alt="Tests">
-  <img src="https://img.shields.io/badge/Version-0.8.2.9-0f6cbd.svg" alt="Version">
+  <img src="https://img.shields.io/badge/Tests-2139%20passing-2ea44f.svg" alt="Tests">
+  <img src="https://img.shields.io/badge/Version-0.8.3.0-0f6cbd.svg" alt="Version">
   <img src="https://img.shields.io/badge/Maturity-functional-0F6CBD.svg" alt="Maturity">
 </p>
 
@@ -35,9 +35,9 @@ GPL-3.0-or-later - see LICENSE
 
 | | |
 |---|---|
-| Versión | `0.8.2.9` |
+| Versión | `0.8.3.0` |
 | Madurez | Funcional |
-| Tests | 2007 (`npm test`) |
+| Tests | 2139 (`npm test`) |
 | Tecnología | React 19 / Vite / Three.js / Tailwind CSS |
 | Destino | La Raspberry Pi CM5 de una celda HYDRA-UMC |
 | En hardware real | Ejecutado en un banco de pruebas: la comprobación de honestidad de este README dice qué partes funcionaron en hardware real |
@@ -53,7 +53,7 @@ Cada línea es una parte de este repositorio y la luz dice hasta dónde llega ho
 | Área | Estado | Qué significa aquí |
 |---|---|---|
 | Software | 🟡 | Funciona para su propósito principal; la comprobación de honestidad de este README lista lo que aún falta |
-| Pruebas | 🟢 | 2007 pruebas automáticas, ejecutadas en cada cambio |
+| Pruebas | 🟢 | 2139 pruebas automáticas, ejecutadas en cada cambio |
 | Hardware real | 🟡 | Ejecutado en un banco de pruebas: la comprobación de honestidad de este README dice qué partes funcionaron en hardware real |
 | Interfaz y protocolos | 🟡 | Las rutas o los mensajes que ofrece están documentados y probados con un cliente; aún no los han usado todos los clientes |
 | Integración | 🟡 | Sus mensajes y rutas se comprueban contra los contratos compartidos del SDK; no ha funcionado junto con el equipo real |
@@ -252,7 +252,7 @@ El mismo contrato `GET`/`POST /api/settings`, más un endpoint de descubrimiento
 
 - **Historial de conexiones en Connected Apps:** bajo la lista de conexiones en vivo, una vista sencilla de quién ha entrado en el servidor: los clientes que ha visto (tipo, usuario, versión, local o desde fuera, las sesiones abiertas ahora, las entradas que funcionaron o fueron rechazadas) y las últimas entradas, entradas rechazadas, salidas y sesiones terminadas, leídas de `GET /api/connections/clients` y `GET /api/connections/events`. Lo dice con claridad cuando el servidor es demasiado antiguo para ofrecerlas. Ninguna lista lleva contraseñas ni tokens; una dirección solo aparece si se indicó al servidor que la guardara.
 - **Salud del ecosistema:** en Ecosistema, una vista con una tarjeta por servicio (estado, motivo, versión informada y esperada, tiempo desde su última respuesta), filtros por estado y por deriva de versión, y avisos cuando el certificado TLS del servidor está a punto de caducar o un servicio informa una versión distinta de la de su manifiesto. Lee `GET /api/ecosystem/health` del servidor, que un administrador activa en Server Admin; sin ello la vista lo dice, y un servicio que no responde nunca oculta a los demás.
-- **Nueve interruptores de acceso en Server Admin** (solo administradores): `health.open` (la ruta de salud sin iniciar sesión), `safety.publishGlobalStop` (anunciar la parada global en el puente MQTT), `connections.recordAddress` (guardar la dirección de cada cliente en el historial), `camera.open` (imágenes de cámara sin ticket), `websocket.allowQueryToken` (un token en la dirección del WebSocket), `logging.redactSecrets` (ocultar secretos en el registro), `voice.requireSignature` (una firma verificada en una petición hablada confirmada), `camera.credentialsViaEnv` (la contraseña de una cámara IP por el entorno de su proceso, no por su línea de órdenes) y `install.newInstallTls` (TLS activado por una instalación nueva). Todos parten del valor conservador, cada uno muestra de dónde viene su valor (por defecto, guardado desde una pantalla o fijado por el entorno del servidor, que lo bloquea), solo se envía lo que cambió, todo cambio que baja la protección pregunta antes y un servidor que no ofrece una opción no la muestra. Véase `docs/REMOTE_API.md` de HYDRA-UMC-SERVER.
+- **Diez interruptores de acceso en Server Admin** (solo administradores): `health.open` (la ruta de salud sin iniciar sesión), `safety.publishGlobalStop` (anunciar la parada global en el puente MQTT), `connections.recordAddress` (guardar la dirección de cada cliente en el historial), `camera.open` (imágenes de cámara sin ticket), `websocket.allowQueryToken` (un token en la dirección del WebSocket), `logging.redactSecrets` (ocultar secretos en el registro), `voice.requireSignature` (una firma verificada en una petición hablada confirmada), `camera.credentialsViaEnv` (la contraseña de una cámara IP por el entorno de su proceso, no por su línea de órdenes), `install.newInstallTls` (TLS activado por una instalación nueva) y `updateManifest.flashEnabled` (la grabación con un manifiesto de actualización firmado, desactivada por defecto). Todos parten del valor conservador, cada uno muestra de dónde viene su valor (por defecto, guardado desde una pantalla o fijado por el entorno del servidor, que lo bloquea), solo se envía lo que cambió, todo cambio que baja la protección pregunta antes y un servidor que no ofrece una opción no la muestra. Véase `docs/REMOTE_API.md` de HYDRA-UMC-SERVER.
 - **Opciones del despachador de trabajos en Server Admin** (solo administradores): el interruptor y el mapa de robots de la entrega de las peticiones de parada (`jobDispatcher.stopRelay.enabled` y `robotMap`) y las dos opciones de la replanificación (`allowUnconfirmed`, `stopAckTimeoutSeconds`), que el servidor escribe en el fichero de configuración del despachador (necesita `HYDRA_UMC_JOB_DISPATCHER_CONFIG`; se le pide al despachador que lea el fichero de nuevo, y si no puede lo lee en su próximo arranque). Activar la entrega, o dejar que un trabajo pase a otro robot sin parada confirmada, pide antes una confirmación.
 - **Planificación y operación** (Ecosistema): la simulación de un plan (`POST /plan/simulate` del planificador semántico; nunca ejecuta nada, y una respuesta que diga que lo hizo no se muestra), las estimaciones del despachador de trabajos (cuándo debería empezar y acabar cada trabajo sin terminar, con su intervalo), la vida útil restante de una serie de puntuaciones, un lector de la salida de `train plan --json` del actualizador (se lee de un fichero y solo se muestra: desde aquí no se instala nada) y el estado de las estadísticas por ventana del data lake. Pasan por el relevo del servidor (solo esas peticiones exactas), y una función cuyo servicio tiene el interruptor apagado lo dice.
 - **Mallas desde un único paquete:** Los modelos 3D ya no están en el árbol del repositorio (pesan 221 MiB y se comparten con HYDRA-UMC-SUITE). `meshes.pack.json` fija el SHA-256 de un paquete (45 MB, publicado en HYDRA-UMC-MESHES) y de cada malla, y `npm run dev`, `npm run build` y las pruebas lo descargan en la primera ejecución: hace falta conexión a Internet una vez; después el paquete se guarda en `~/.cache/hydra-umc/meshes` (o en `HYDRA_UMC_MESH_CACHE`) y se reutiliza. Sin red, copia el paquete allí o indica su ruta en `HYDRA_UMC_MESH_PACKAGE`. `npm run meshes -- status | check | ensure | prepare` comprueba o repone `public/models/`. El origen es `auto` (por defecto), `local` (nunca descarga) o `download` (comprueba cada malla), elegido en `mesh_pack.config.json` o con `HYDRA_UMC_MESH_SOURCE`; un paquete que no coincide no instala nada y solo se aceptan direcciones `https`. Véase [`docs/MESH_PACKAGE.md`](docs/MESH_PACKAGE.md). Para tener una sola biblioteca para STUDIO, la aplicación de escritorio y el editor de STL, apunta `HYDRA_UMC_LIBRARY_DIR` a una carpeta con la misma estructura (categoría / modelo / ficheros): las tres la leen y el paquete nunca se instala encima; sin definir (lo predeterminado), cada una conserva su propia carpeta.
@@ -324,7 +324,7 @@ npm run typecheck && npm run lint  # types and lint
 
 ## 🧪 Pruebas
 
-2007 pruebas automáticas se ejecutan con `npm test`. No necesitan hardware ni nada fuera de esta máquina.
+2139 pruebas automáticas se ejecutan con `npm test`. No necesitan hardware ni nada fuera de esta máquina.
 
 El CI ejecuta `HYDRA_UMC_CI=1 python tools/ci_validate.py`, que comprueba el manifiesto, los documentos, los ocho README y las imágenes.
 
@@ -350,7 +350,7 @@ Ejecuta el propio servidor de desarrollo de Vite (`vite` simple, puerto `5173`) 
 ### Pruebas Automatizadas
 
 ```bash
-npm test          # vitest run - 2007 pruebas reales sobre src/examples/
+npm test          # vitest run - 2139 pruebas reales sobre src/examples/
 npm run typecheck # tsc -b --noEmit (src/) + tsc -p tsconfig.test.json --noEmit (tests/)
 ```
 

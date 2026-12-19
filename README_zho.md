@@ -20,8 +20,8 @@ GPL-3.0-or-later - see LICENSE
   <img src="https://img.shields.io/badge/Tool-Vite-646CFF.svg" alt="Tool">
   <img src="https://img.shields.io/badge/3D-Three.js-black.svg" alt="3D">
   <img src="https://img.shields.io/badge/Language-TypeScript-3178C6.svg" alt="Language">
-  <img src="https://img.shields.io/badge/Tests-2007%20passing-2ea44f.svg" alt="Tests">
-  <img src="https://img.shields.io/badge/Version-0.8.2.9-0f6cbd.svg" alt="Version">
+  <img src="https://img.shields.io/badge/Tests-2139%20passing-2ea44f.svg" alt="Tests">
+  <img src="https://img.shields.io/badge/Version-0.8.3.0-0f6cbd.svg" alt="Version">
   <img src="https://img.shields.io/badge/Maturity-functional-0F6CBD.svg" alt="Maturity">
 </p>
 
@@ -35,9 +35,9 @@ GPL-3.0-or-later - see LICENSE
 
 | | |
 |---|---|
-| 版本 | `0.8.2.9` |
+| 版本 | `0.8.3.0` |
 | 成熟度 | 可用 |
-| 测试 | 2007 (`npm test`) |
+| 测试 | 2139 (`npm test`) |
 | 技术栈 | React 19 / Vite / Three.js / Tailwind CSS |
 | 目标 | HYDRA-UMC 工作单元的 Raspberry Pi CM5 |
 | 真实硬件 | 已在试验台上运行：本 README 中的诚实性检查说明了哪些部分在真实硬件上运行过 |
@@ -53,7 +53,7 @@ GPL-3.0-or-later - see LICENSE
 | 领域 | 状态 | 在这里的含义 |
 |---|---|---|
 | 软件 | 🟡 | 主要用途可用；本 README 中的诚实性检查列出了仍然缺少的内容 |
-| 测试 | 🟢 | 2007 项自动测试，每次变更都会运行 |
+| 测试 | 🟢 | 2139 项自动测试，每次变更都会运行 |
 | 真实硬件 | 🟡 | 已在试验台上运行：本 README 中的诚实性检查说明了哪些部分在真实硬件上运行过 |
 | 接口与协议 | 🟡 | 提供的路由或消息已有文档，并用客户端测试过；尚未被所有客户端使用 |
 | 集成 | 🟡 | 其消息和路由已对照 SDK 的共享契约检查；尚未与真实设备一起运行 |
@@ -252,7 +252,7 @@ HYDRA-UMC STUDIO 本身是一个纯客户端——除了当前会话在内存中
 
 - **Connected Apps 中的连接历史：** 在实时连接列表下方，用简单视图显示谁登录过服务器：服务器见过的客户端（类型、用户、版本、本地或外部、当前打开的会话、成功或被拒绝的登录），以及最近的登录、被拒绝的登录、登出和已结束的会话，数据来自 `GET /api/connections/clients` 和 `GET /api/connections/events`。服务器太旧而无法提供时，会明确说明。两个列表都不含密码或令牌；只有在告知服务器保存地址时才会显示地址。
 - **生态系统健康：** 在 Ecosystem 下有一个视图，每个服务一张卡片（状态、原因、上报版本与期望版本、距上次响应的时间），可按状态和版本偏差筛选，并在服务器的 TLS 证书即将过期或某个服务上报的版本与其清单不同时给出提示。它读取服务器的 `GET /api/ecosystem/health`，该接口由管理员在 Server Admin 中开启；未开启时视图会如实说明，而且一个无响应的服务不会遮住其他服务。
-- **Server Admin 中的九个访问开关**（仅管理员）：`health.open`（无需登录的健康检查路由）、`safety.publishGlobalStop`（在 MQTT 桥上通告全局停止）、`connections.recordAddress`（在历史中保留每个客户端的地址）、`camera.open`（无需票据的摄像头画面）、`websocket.allowQueryToken`（WebSocket 地址中的令牌）、`logging.redactSecrets`（遮蔽日志中的机密）、`voice.requireSignature`（对已确认的语音请求要求经过验证的签名）、`camera.credentialsViaEnv`（通过进程的环境而非命令行交付 IP 摄像头的密码）和 `install.newInstallTls`（新安装自行开启 TLS）。全部以保守值开始，每个开关都显示其值的来源（默认、从界面保存，或由服务器环境固定并因此被锁定），只发送发生变化的部分，凡是降低保护的更改都会先询问，服务器不提供的选项不会显示。参见 HYDRA-UMC-SERVER 的 `docs/REMOTE_API.md`。
+- **Server Admin 中的十个访问开关**（仅管理员）：`health.open`（无需登录的健康检查路由）、`safety.publishGlobalStop`（在 MQTT 桥上通告全局停止）、`connections.recordAddress`（在历史中保留每个客户端的地址）、`camera.open`（无需票据的摄像头画面）、`websocket.allowQueryToken`（WebSocket 地址中的令牌）、`logging.redactSecrets`（遮蔽日志中的机密）、`voice.requireSignature`（对已确认的语音请求要求经过验证的签名）、`camera.credentialsViaEnv`（通过进程的环境而非命令行交付 IP 摄像头的密码）、`install.newInstallTls`（新安装自行开启 TLS）和 `updateManifest.flashEnabled`（通过已签名的更新清单刷写，默认关闭）。全部以保守值开始，每个开关都显示其值的来源（默认、从界面保存，或由服务器环境固定并因此被锁定），只发送发生变化的部分，凡是降低保护的更改都会先询问，服务器不提供的选项不会显示。参见 HYDRA-UMC-SERVER 的 `docs/REMOTE_API.md`。
 - **Server Admin 中的作业调度器选项**（仅管理员）：停止请求转交的开关和机器人映射表（`jobDispatcher.stopRelay.enabled` 与 `robotMap`），以及重新规划的两个选项（`allowUnconfirmed`、`stopAckTimeoutSeconds`），后者由服务器写入调度器的配置文件（需要 `HYDRA_UMC_JOB_DISPATCHER_CONFIG`；会请求调度器重新读取文件，否则在下次启动时读取）。开启转交，或允许作业在没有确认停止的情况下转给其他机器人，会先要求确认。
 - **规划与运行**（生态系统）：计划的试运行（语义规划器的 `POST /plan/simulate`；它从不执行任何东西，声称已执行的响应不会显示）、作业调度器的估算（每个未结束作业预计何时开始和结束，含范围）、一组评分的剩余使用寿命、更新器 `train plan --json` 输出的阅读器（从文件读取并仅作显示：不会从这里安装任何东西）以及数据湖窗口统计的状态。它们经由服务器的转发（只限这些确切的请求），服务开关处于关闭的功能会如实说明。
 - **网格来自单一软件包：** 3D 模型不再放在仓库目录树中（221 MiB，与 HYDRA-UMC-SUITE 共用）。`meshes.pack.json` 固定了一个软件包（45 MB，发布在 HYDRA-UMC-MESHES）及每个网格的 SHA-256；`npm run dev`、`npm run build` 和测试会在首次运行时获取它：只需联网一次，之后软件包保存在 `~/.cache/hydra-umc/meshes`（或 `HYDRA_UMC_MESH_CACHE`）并被重复使用。没有网络时，把软件包复制到该处，或在 `HYDRA_UMC_MESH_PACKAGE` 中给出其路径。`npm run meshes -- status | check | ensure | prepare` 用于检查或恢复 `public/models/`。来源可以是 `auto`（默认）、`local`（从不下载）或 `download`（检查每个网格），在 `mesh_pack.config.json` 中或用 `HYDRA_UMC_MESH_SOURCE` 选择；不匹配的软件包不会安装任何内容，且只接受 `https` 地址。参见 [`docs/MESH_PACKAGE.md`](docs/MESH_PACKAGE.md)。 若要让 STUDIO、桌面应用和 STL 编辑器共用一个库，请将 `HYDRA_UMC_LIBRARY_DIR` 指向一个结构相同的文件夹（类别 / 模型 / 文件）：三者都会读取它，软件包绝不会安装到其上；未设置（默认）时，各自使用自己的文件夹。
@@ -324,7 +324,7 @@ npm run typecheck && npm run lint  # types and lint
 
 ## 🧪 测试
 
-运行 `npm test` 会执行 2007 个自动测试。 不需要硬件，也不需要这台机器以外的任何东西。
+运行 `npm test` 会执行 2139 个自动测试。 不需要硬件，也不需要这台机器以外的任何东西。
 
 CI 运行 `HYDRA_UMC_CI=1 python tools/ci_validate.py`，检查清单、文档、八个 README 和图片。
 
