@@ -21,7 +21,7 @@ export function ModelsTab() {
              <div key={idx} className="flex items-center gap-3 bg-slate-950 p-4 rounded-xl border border-slate-800 shadow-xl group">
                <div className="p-2 bg-slate-900 rounded border border-slate-800 text-emerald-500"><Plus size={14}/></div>
                <input title={t('tips.md_name')} value={m} onChange={e => { const updated = [...settings.customModels]; updated[idx] = e.target.value; updateSettings({ customModels: updated }); }} className="bg-transparent outline-none flex-1 text-xs font-mono text-slate-200" />
-               <button title={t('tips.md_remove')} onClick={() => updateSettings({ customModels: settings.customModels.filter((_,i)=>i!==idx) })} className="text-slate-600 hover:text-rose-500 opacity-0 group-hover:opacity-100 transition-all"><Trash2 size={16}/></button>
+               <button title={t('tips.md_remove')} aria-label={t('tips.md_remove')} onClick={() => updateSettings({ customModels: settings.customModels.filter((_,i)=>i!==idx) })} className="text-slate-600 hover:text-rose-500 opacity-0 group-hover:opacity-100 transition-all"><Trash2 size={16}/></button>
              </div>
            ))}
            <button title={t('tips.md_register')} onClick={() => updateSettings({ customModels: [...(settings.customModels||[]), "new_model_v1.urdf"] })} className="w-full py-3 bg-slate-800 text-sky-400 rounded-xl border border-slate-700 text-[10px] font-black uppercase tracking-widest hover:bg-slate-700 transition-all">{t('config.register_urdf')}</button>

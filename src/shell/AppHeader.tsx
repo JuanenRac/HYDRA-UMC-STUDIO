@@ -32,7 +32,7 @@ export function AppHeader({ onToggleSidebar, onSettings, onHelp, onAbout, title,
   return (
     <header className="h-16 shrink-0 bg-slate-900 border-b border-slate-800 flex items-center justify-between px-6 z-20 shadow-xl relative">
       <div className="flex items-center gap-3">
-        <button title={t('tips.sh_sidebar')} onClick={onToggleSidebar} className="p-2 -ml-2 text-slate-400 hover:text-slate-200 hover:bg-slate-800 rounded-lg transition-colors"><Menu size={24} /></button>
+        <button title={t('tips.sh_sidebar')} aria-label={t('tips.sh_sidebar')} onClick={onToggleSidebar} className="p-2 -ml-2 text-slate-400 hover:text-slate-200 hover:bg-slate-800 rounded-lg transition-colors"><Menu size={24} /></button>
         <img src={HydraIcon} alt={t('dashboard.logo_alt')} className="w-8 h-8 object-contain" />
         <h1 className="text-2xl font-bold tracking-wider text-slate-100">HYDRA<span className="text-emerald-500">-UM</span><span className="text-rose-500">C</span> <span className="text-sky-400 font-medium">Studio</span></h1>
         {title && (

@@ -4115,7 +4115,7 @@
     "bt_scan": "Busca dispositivos Bluetooth cercanos al servidor.",
     "bt_pair": "Empareja este dispositivo con el servidor.",
     "cmv_all": "Muestra las fotos y vídeos de todas las cámaras.",
-    "cmv_one": "Muestra solo las fotos y vídeos de esta cámara.",
+    "cmv_camera": "Muestra solo las fotos y vídeos de esta cámara.",
     "cmv_item": "Abre esta foto o grabación en el visor.",
     "cmv_delete": "Borra este fichero del servidor tras confirmar.",
     "cmv_download": "Guarda una copia del fichero en tu equipo.",

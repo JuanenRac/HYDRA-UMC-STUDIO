@@ -273,7 +273,7 @@ export function CamerasView() {
                     )}
                   </div>
                   <div className="flex items-center gap-1">
-                  <button title={t('tips.cv_connect')} onClick={() => toggleConnection(c.id)} className={cn("p-1.5 rounded transition-colors", c.connected ? "text-emerald-400 hover:text-emerald-300 bg-emerald-500/10 border border-emerald-500/30 glow-border-emerald" : "text-slate-500 hover:text-emerald-400 border border-transparent")}>
+                  <button title={t('tips.cv_connect')} aria-label={t('tips.cv_connect')} onClick={() => toggleConnection(c.id)} className={cn("p-1.5 rounded transition-colors", c.connected ? "text-emerald-400 hover:text-emerald-300 bg-emerald-500/10 border border-emerald-500/30 glow-border-emerald" : "text-slate-500 hover:text-emerald-400 border border-transparent")}>
                     <Power size={14} />
                   </button>
                   {/* PTZ is IP-only - a USB webcam has no real
@@ -283,17 +283,17 @@ export function CamerasView() {
                       <Move size={14} />
                     </button>
                   )}
-                  <button title={t('tips.cv_yolo')} onClick={() => toggleYolo(c.id)} disabled={!c.connected} className={cn("p-1.5 rounded transition-colors disabled:opacity-50", c.yoloEnabled ? "text-sky-400 hover:text-sky-300 bg-sky-500/10 border border-sky-500/30 glow-border-sky" : "text-slate-500 hover:text-sky-400 border border-transparent")}>
+                  <button title={t('tips.cv_yolo')} aria-label={t('tips.cv_yolo')} onClick={() => toggleYolo(c.id)} disabled={!c.connected} className={cn("p-1.5 rounded transition-colors disabled:opacity-50", c.yoloEnabled ? "text-sky-400 hover:text-sky-300 bg-sky-500/10 border border-sky-500/30 glow-border-sky" : "text-slate-500 hover:text-sky-400 border border-transparent")}>
                     <ScanLine size={14} />
                   </button>
-                  <button title={t('tips.cv_photo')} onClick={() => takePhoto(c.id)} disabled={!c.connected} className={cn("p-1.5 rounded transition-colors disabled:opacity-50", "text-slate-500 hover:text-slate-200 border border-transparent")}>
+                  <button title={t('tips.cv_photo')} aria-label={t('tips.cv_photo')} onClick={() => takePhoto(c.id)} disabled={!c.connected} className={cn("p-1.5 rounded transition-colors disabled:opacity-50", "text-slate-500 hover:text-slate-200 border border-transparent")}>
                     <CameraIcon size={14} />
                   </button>
-                  <button title={t('tips.cv_record')} onClick={() => toggleRecording(c.id)} disabled={!c.connected} className={cn("p-1.5 rounded transition-colors disabled:opacity-50", recordingIds.has(c.id) ? "text-rose-400 hover:text-rose-300 bg-rose-500/10 border border-rose-500/30 glow-border-rose" : "text-slate-500 hover:text-rose-400 border border-transparent")}>
+                  <button title={t('tips.cv_record')} aria-label={t('tips.cv_record')} onClick={() => toggleRecording(c.id)} disabled={!c.connected} className={cn("p-1.5 rounded transition-colors disabled:opacity-50", recordingIds.has(c.id) ? "text-rose-400 hover:text-rose-300 bg-rose-500/10 border border-rose-500/30 glow-border-rose" : "text-slate-500 hover:text-rose-400 border border-transparent")}>
                     <CircleDot size={14} />
                   </button>
                   {!c.connected && (
-                    <button title={t('tips.cv_retry')} onClick={() => retryConnection(c.id)} disabled={connectingIds.has(c.id)} className="p-1.5 rounded transition-colors disabled:opacity-50 text-slate-500 hover:text-sky-400 border border-transparent">
+                    <button title={t('tips.cv_retry')} aria-label={t('tips.cv_retry')} onClick={() => retryConnection(c.id)} disabled={connectingIds.has(c.id)} className="p-1.5 rounded transition-colors disabled:opacity-50 text-slate-500 hover:text-sky-400 border border-transparent">
                       <RefreshCw size={14} className={cn(connectingIds.has(c.id) && "animate-spin text-sky-400")} />
                     </button>
                   )}
@@ -480,18 +480,18 @@ export function CamerasView() {
                         <div className="absolute bottom-2 left-2 z-30 bg-slate-950/85 backdrop-blur border border-violet-500/30 rounded-lg p-1.5 flex items-start gap-1.5">
                           <div className="grid grid-cols-3 grid-rows-3 gap-0.5 w-[78px]">
                             <div />
-                            <button title={t('tips.cv_tilt_up')} {...ptzHoldProps(c, 0, 60, 0)} className="p-1 rounded bg-slate-800 hover:bg-violet-500/20 text-slate-300 hover:text-violet-300 flex items-center justify-center"><ChevronUp size={12} /></button>
+                            <button title={t('tips.cv_tilt_up')} aria-label={t('tips.cv_tilt_up')} {...ptzHoldProps(c, 0, 60, 0)} className="p-1 rounded bg-slate-800 hover:bg-violet-500/20 text-slate-300 hover:text-violet-300 flex items-center justify-center"><ChevronUp size={12} /></button>
                             <div />
-                            <button title={t('tips.cv_pan_left')} {...ptzHoldProps(c, -60, 0, 0)} className="p-1 rounded bg-slate-800 hover:bg-violet-500/20 text-slate-300 hover:text-violet-300 flex items-center justify-center"><ChevronLeft size={12} /></button>
+                            <button title={t('tips.cv_pan_left')} aria-label={t('tips.cv_pan_left')} {...ptzHoldProps(c, -60, 0, 0)} className="p-1 rounded bg-slate-800 hover:bg-violet-500/20 text-slate-300 hover:text-violet-300 flex items-center justify-center"><ChevronLeft size={12} /></button>
                             <div className="flex items-center justify-center text-slate-700"><Move size={10} /></div>
-                            <button title={t('tips.cv_pan_right')} {...ptzHoldProps(c, 60, 0, 0)} className="p-1 rounded bg-slate-800 hover:bg-violet-500/20 text-slate-300 hover:text-violet-300 flex items-center justify-center"><ChevronRight size={12} /></button>
+                            <button title={t('tips.cv_pan_right')} aria-label={t('tips.cv_pan_right')} {...ptzHoldProps(c, 60, 0, 0)} className="p-1 rounded bg-slate-800 hover:bg-violet-500/20 text-slate-300 hover:text-violet-300 flex items-center justify-center"><ChevronRight size={12} /></button>
                             <div />
-                            <button title={t('tips.cv_tilt_down')} {...ptzHoldProps(c, 0, -60, 0)} className="p-1 rounded bg-slate-800 hover:bg-violet-500/20 text-slate-300 hover:text-violet-300 flex items-center justify-center"><ChevronDown size={12} /></button>
+                            <button title={t('tips.cv_tilt_down')} aria-label={t('tips.cv_tilt_down')} {...ptzHoldProps(c, 0, -60, 0)} className="p-1 rounded bg-slate-800 hover:bg-violet-500/20 text-slate-300 hover:text-violet-300 flex items-center justify-center"><ChevronDown size={12} /></button>
                             <div />
                           </div>
                           <div className="flex flex-col gap-0.5">
-                            <button title={t('tips.cv_zoom_in')} {...ptzHoldProps(c, 0, 0, 60)} className="p-1 rounded bg-slate-800 hover:bg-violet-500/20 text-slate-300 hover:text-violet-300"><ZoomIn size={12} /></button>
-                            <button title={t('tips.cv_zoom_out')} {...ptzHoldProps(c, 0, 0, -60)} className="p-1 rounded bg-slate-800 hover:bg-violet-500/20 text-slate-300 hover:text-violet-300"><ZoomOut size={12} /></button>
+                            <button title={t('tips.cv_zoom_in')} aria-label={t('tips.cv_zoom_in')} {...ptzHoldProps(c, 0, 0, 60)} className="p-1 rounded bg-slate-800 hover:bg-violet-500/20 text-slate-300 hover:text-violet-300"><ZoomIn size={12} /></button>
+                            <button title={t('tips.cv_zoom_out')} aria-label={t('tips.cv_zoom_out')} {...ptzHoldProps(c, 0, 0, -60)} className="p-1 rounded bg-slate-800 hover:bg-violet-500/20 text-slate-300 hover:text-violet-300"><ZoomOut size={12} /></button>
                           </div>
                           {ptzErrors[c.id] && (
                             <span className="text-[8px] text-rose-400 font-mono max-w-[90px] leading-tight break-words">{ptzErrors[c.id]}</span>

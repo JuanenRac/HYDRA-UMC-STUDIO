@@ -41,7 +41,7 @@ export function ControllersTab() {
                       <span className="px-2 py-1 rounded text-[10px] font-black uppercase bg-slate-700/40 text-slate-400" title={t('config.not_active_connection')}>{t('config.unverified')}</span>
                     )}
                   </td>
-                  <td className="px-4 py-3 text-right"><button title={t('tips.ct_remove')} onClick={() => removeController(c.id)} className="text-slate-600 hover:text-rose-500 transition-colors"><Trash2 size={16}/></button></td>
+                  <td className="px-4 py-3 text-right"><button title={t('tips.ct_remove')} aria-label={t('tips.ct_remove')} onClick={() => removeController(c.id)} className="text-slate-600 hover:text-rose-500 transition-colors"><Trash2 size={16}/></button></td>
                 </tr>
                 );
               })}

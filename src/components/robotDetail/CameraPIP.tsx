@@ -168,7 +168,7 @@ export const CameraPIP = ({ bot, initialX, initialY, label, t }: { bot: RobotSta
         <span className="text-[10px] font-bold text-slate-300 uppercase flex items-center gap-1 truncate"><CameraIcon size={12} className="shrink-0" /> {label}</span>
         <div className="flex items-center gap-2">
           <span className={cn("shrink-0 w-1.5 h-1.5 rounded-full shadow-[0_0_5px_rgba(16,185,129,0.8)]", bot.online ? "bg-emerald-500" : "bg-rose-500")} />
-          <button title={t('tips.cp_close')} 
+          <button title={t('tips.cp_close')} aria-label={t('tips.cp_close')} 
             onClick={(e) => {
               e.stopPropagation();
               updateSettings({

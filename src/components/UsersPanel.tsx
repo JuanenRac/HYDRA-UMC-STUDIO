@@ -154,7 +154,7 @@ export function UsersPanel() {
                 </td>
                 <td className="px-4 py-3 text-right">
                   <button onClick={() => setTotpResetTarget(u.username)} title={t('totp.reset_button')} aria-label={t('totp.reset_button')} className="text-slate-600 hover:text-amber-400 transition-colors mr-3"><ShieldOff size={16} /></button>
-                  <button title={t('tips.us_delete')} onClick={() => handleDelete(u.username)} className="text-slate-600 hover:text-rose-500 transition-colors"><Trash2 size={16} /></button>
+                  <button title={t('tips.us_delete')} aria-label={t('tips.us_delete')} onClick={() => handleDelete(u.username)} className="text-slate-600 hover:text-rose-500 transition-colors"><Trash2 size={16} /></button>
                 </td>
               </tr>
             ))}

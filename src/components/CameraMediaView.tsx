@@ -128,7 +128,7 @@ export function CameraMediaView() {
           {t('cameraMedia.all_cameras', 'All cameras')}
         </button>
         {cameraIds.map(id => (
-          <button title={t('tips.cmv_one')} key={id} onClick={() => setSelectedCameraId(id)} className={cn('px-3 py-1.5 rounded-lg text-xs font-bold uppercase tracking-wider transition-colors', selectedCameraId === id ? 'bg-emerald-500 text-slate-950' : 'bg-slate-800 text-slate-400 hover:text-slate-200')}>
+          <button title={t('tips.cmv_camera')} key={id} onClick={() => setSelectedCameraId(id)} className={cn('px-3 py-1.5 rounded-lg text-xs font-bold uppercase tracking-wider transition-colors', selectedCameraId === id ? 'bg-emerald-500 text-slate-950' : 'bg-slate-800 text-slate-400 hover:text-slate-200')}>
             {t('cameras.cam', 'Cam')} {id}
           </button>
         ))}

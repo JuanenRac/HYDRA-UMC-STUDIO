@@ -53,7 +53,7 @@ export function PointsPanel(props: PointsPanelProps) {
                   <span className={cn("font-mono font-bold", (robot.playbackState?.isPlaying && currentPlaybackStep(robot.playbackState?.activeStep) === i) ? "text-emerald-400" : "text-slate-400")}>{t('robot_detail.step_upper', 'STEP')} {i}</span>
                 </div>
                 <div className="flex items-center gap-1">
-                  <button title={t('tips.pt_up')} onClick={() => {
+                  <button title={t('tips.pt_up')} aria-label={t('tips.pt_up')} onClick={() => {
                     if (i === 0) return;
                     const newPts = [...robot.recordedPoints];
                     const temp = newPts[i];
@@ -63,7 +63,7 @@ export function PointsPanel(props: PointsPanelProps) {
                   }} className="text-slate-500 hover:text-sky-400 p-1 disabled:opacity-20 transition-colors" disabled={i === 0}>
                     <ArrowUp size={14} />
                   </button>
-                  <button title={t('tips.pt_down')} onClick={() => {
+                  <button title={t('tips.pt_down')} aria-label={t('tips.pt_down')} onClick={() => {
                     if (i === robot.recordedPoints.length - 1) return;
                     const newPts = [...robot.recordedPoints];
                     const temp = newPts[i];
@@ -73,13 +73,13 @@ export function PointsPanel(props: PointsPanelProps) {
                   }} className="text-slate-500 hover:text-sky-400 p-1 disabled:opacity-20 transition-colors" disabled={i === robot.recordedPoints.length - 1}>
                     <ArrowDown size={14} />
                   </button>
-                  <button title={t('tips.pt_edit')} onClick={() => {
+                  <button title={t('tips.pt_edit')} aria-label={t('tips.pt_edit')} onClick={() => {
                     setEditingPointKey(ptKey);
                     setEditingPointData(pt);
                   }} className="text-slate-500 hover:text-amber-400 p-1 transition-colors">
                     <Edit2 size={14} />
                   </button>
-                  <button title={t('tips.pt_delete')} onClick={() => {
+                  <button title={t('tips.pt_delete')} aria-label={t('tips.pt_delete')} onClick={() => {
                     const newPts = [...robot.recordedPoints];
                     newPts.splice(i, 1);
                     updateRobot(robot.id, { recordedPoints: newPts });
