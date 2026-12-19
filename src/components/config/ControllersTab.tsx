@@ -32,8 +32,8 @@ export function ControllersTab() {
                 const knownOnline = isActiveRow && serverReachable;
                 return (
                 <tr key={c.id} className="border-b border-slate-800/50 hover:bg-slate-900/50 transition-colors">
-                  <td className="px-4 py-3"><input value={c.name} onChange={e => updateController(c.id, { name: e.target.value })} className="bg-transparent outline-none w-full text-slate-200 font-bold" /></td>
-                  <td className="px-4 py-3 font-mono text-xs text-slate-400"><input value={c.ip} onChange={e => updateController(c.id, { ip: e.target.value })} className="bg-transparent outline-none w-full" /></td>
+                  <td className="px-4 py-3"><input title={t('tips.ct_name')} value={c.name} onChange={e => updateController(c.id, { name: e.target.value })} className="bg-transparent outline-none w-full text-slate-200 font-bold" /></td>
+                  <td className="px-4 py-3 font-mono text-xs text-slate-400"><input title={t('tips.ct_ip')} value={c.ip} onChange={e => updateController(c.id, { ip: e.target.value })} className="bg-transparent outline-none w-full" /></td>
                   <td className="px-4 py-3">
                     {isActiveRow ? (
                       <span className={cn("px-2 py-1 rounded text-[10px] font-black uppercase", knownOnline ? "bg-emerald-500/10 text-emerald-500" : "bg-rose-500/10 text-rose-500")}>{knownOnline ? t('config.online') : t('config.offline')}</span>
@@ -41,18 +41,18 @@ export function ControllersTab() {
                       <span className="px-2 py-1 rounded text-[10px] font-black uppercase bg-slate-700/40 text-slate-400" title={t('config.not_active_connection')}>{t('config.unverified')}</span>
                     )}
                   </td>
-                  <td className="px-4 py-3 text-right"><button onClick={() => removeController(c.id)} className="text-slate-600 hover:text-rose-500 transition-colors"><Trash2 size={16}/></button></td>
+                  <td className="px-4 py-3 text-right"><button title={t('tips.ct_remove')} aria-label={t('tips.ct_remove')} onClick={() => removeController(c.id)} className="text-slate-600 hover:text-rose-500 transition-colors"><Trash2 size={16}/></button></td>
                 </tr>
                 );
               })}
             </tbody>
           </table>
         </div>
-        <button onClick={() => addController({ id: 'new-' + Date.now(), name: 'New Controller', ip: '192.168.1.xxx', status: 'offline', fdcanBaudrate: 1000, fdcanDataBaudrate: 5000, robots: createDefaultRobots(), cameras: createDefaultCameras() })} className="flex items-center gap-2 px-4 py-2 bg-slate-800 text-sky-400 rounded-lg border border-slate-700 text-xs font-bold uppercase hover:bg-slate-700"><Plus size={14}/> {t('config.add_node')}</button>
+        <button title={t('tips.ct_add')} onClick={() => addController({ id: 'new-' + Date.now(), name: 'New Controller', ip: '192.168.1.xxx', status: 'offline', fdcanBaudrate: 1000, fdcanDataBaudrate: 5000, robots: createDefaultRobots(), cameras: createDefaultCameras() })} className="flex items-center gap-2 px-4 py-2 bg-slate-800 text-sky-400 rounded-lg border border-slate-700 text-xs font-bold uppercase hover:bg-slate-700"><Plus size={14}/> {t('config.add_node')}</button>
 
         <div className="pt-6 grid grid-cols-2 gap-4 border-t border-slate-800/50">
-           <div className="p-4 bg-slate-950 border border-slate-800 rounded-xl space-y-2"><label className="text-[10px] font-black text-slate-500 uppercase tracking-[0.2em]">{t('config.fdcan_protocol')}</label><select defaultValue="fdcan" className="w-full bg-slate-900 border border-slate-700 rounded p-2 text-sm text-slate-200 outline-none focus:border-sky-500"><option value="classic">{t('config.classic_can')} (2.0)</option><option value="fdcan">{t('config.fdcan_iso')}</option></select></div>
-           <div className="p-4 bg-slate-950 border border-slate-800 rounded-xl space-y-2"><label className="text-[10px] font-black text-slate-500 uppercase tracking-[0.2em]">{t('config.data_phase_bitrate')}</label><select
+           <div className="p-4 bg-slate-950 border border-slate-800 rounded-xl space-y-2"><label className="text-[10px] font-black text-slate-500 uppercase tracking-[0.2em]">{t('config.fdcan_protocol')}</label><select title={t('tips.ct_canmode')} defaultValue="fdcan" className="w-full bg-slate-900 border border-slate-700 rounded p-2 text-sm text-slate-200 outline-none focus:border-sky-500"><option value="classic">{t('config.classic_can')} (2.0)</option><option value="fdcan">{t('config.fdcan_iso')}</option></select></div>
+           <div className="p-4 bg-slate-950 border border-slate-800 rounded-xl space-y-2"><label className="text-[10px] font-black text-slate-500 uppercase tracking-[0.2em]">{t('config.data_phase_bitrate')}</label><select title={t('tips.ct_datarate')}
              value={activeController.fdcanDataBaudrate}
              onChange={e => updateController(activeController.id, { fdcanDataBaudrate: Number(e.target.value) })}
              className="w-full bg-slate-900 border border-slate-800 rounded p-2 text-sm text-slate-200 outline-none focus:border-sky-500"

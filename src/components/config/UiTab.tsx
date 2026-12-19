@@ -30,7 +30,7 @@ export function UiTab() {
       <div className="space-y-8 animate-in fade-in duration-300">
         <div className="space-y-4">
           <h3 className="text-xs font-black text-slate-400 uppercase tracking-[0.2em]">{t('config.visual_environment')}</h3>
-          <select className="w-full bg-slate-950 border border-slate-800 rounded-xl p-4 text-sm text-slate-200 outline-none focus:border-sky-400" value={settings.theme} onChange={e => updateSettings({ theme: e.target.value })}>
+          <select title={t('tips.ui_theme')} className="w-full bg-slate-950 border border-slate-800 rounded-xl p-4 text-sm text-slate-200 outline-none focus:border-sky-400" value={settings.theme} onChange={e => updateSettings({ theme: e.target.value })}>
             <option value="HYDRA-UMC Studio Fasion">HYDRA-UMC Studio Fasion</option>
             <option value="Dark Mode (Default)">Dark Mode (Default)</option>
             <option value="Matrix">Matrix Terminal</option>
@@ -44,7 +44,7 @@ export function UiTab() {
         </div>
         <div className="space-y-4">
           <h3 className="text-xs font-black text-slate-400 uppercase tracking-[0.2em]">{t('config.system_localization')}</h3>
-          <select data-testid="settings-language" className="w-full bg-slate-950 border border-slate-800 rounded-xl p-4 text-sm text-slate-200 outline-none focus:border-sky-400" value={settings.language} onChange={e => { updateSettings({ language: e.target.value }); void setLanguage(e.target.value); }}>
+          <select title={t('tips.ui_lang')} data-testid="settings-language" className="w-full bg-slate-950 border border-slate-800 rounded-xl p-4 text-sm text-slate-200 outline-none focus:border-sky-400" value={settings.language} onChange={e => { updateSettings({ language: e.target.value }); void setLanguage(e.target.value); }}>
             <option value="en">{t('config.language_en')} (US)</option><option value="es">{t('config.language_es')} (ES)</option><option value="de">{t('config.language_de')} (DE)</option><option value="fr">{t('config.language_fr')} (FR)</option><option value="it">{t('config.language_it')} (IT)</option><option value="zh">{t('config.language_zh')} (ZH)</option><option value="ja">{t('config.language_ja')} (JA)</option><option value="pt">{t('config.language_pt')} (PT)</option>
           </select>
         </div>
@@ -53,7 +53,7 @@ export function UiTab() {
           <div className="grid grid-cols-2 gap-3 bg-slate-950 p-6 rounded-2xl border border-slate-800">
             {moduleOptions.map(module => (
               <label key={module.key} className="flex items-center gap-3 group cursor-pointer">
-                <input type="checkbox" checked={settings.visibleModules.includes(module.key)} onChange={(e) => {
+                <input title={t('tips.ui_module')} type="checkbox" checked={settings.visibleModules.includes(module.key)} onChange={(e) => {
                     let newModules = [...settings.visibleModules];
                     if (e.target.checked) newModules.push(module.key); else newModules = newModules.filter(m => m !== module.key);
                     updateSettings({ visibleModules: newModules });

@@ -128,7 +128,7 @@ export function MjpegRecordingPlayer({ url, durationMs, frameCount: knownFrameCo
         >
           <Square size={16} />
         </button>
-        <input
+        <input title={t('tips.mj_seek')}
           type="range"
           min={0}
           max={Math.max(0, frameUrls.length - 1)}

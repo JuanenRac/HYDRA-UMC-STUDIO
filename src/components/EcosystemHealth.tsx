@@ -84,7 +84,7 @@ export function EcosystemHealth() {
           <h3 className="text-sm font-black text-sky-400 uppercase tracking-widest flex items-center gap-2"><HeartPulse size={16} /> {t('ecosystemHealth.title')}</h3>
           <p className="text-[10px] text-slate-600 leading-relaxed pt-2 max-w-2xl">{t('ecosystemHealth.desc')}</p>
         </div>
-        <button onClick={() => void load()} disabled={busy} className="flex items-center gap-1.5 px-3 py-2 bg-sky-500/20 hover:bg-sky-500/30 disabled:opacity-40 text-sky-400 border border-sky-500/30 rounded-lg text-xs font-black uppercase tracking-widest transition-colors" data-testid="health-refresh">
+        <button title={t('tips.gen_refresh')} onClick={() => void load()} disabled={busy} className="flex items-center gap-1.5 px-3 py-2 bg-sky-500/20 hover:bg-sky-500/30 disabled:opacity-40 text-sky-400 border border-sky-500/30 rounded-lg text-xs font-black uppercase tracking-widest transition-colors" data-testid="health-refresh">
           <RefreshCw size={14} className={busy ? 'animate-spin' : ''} /> {t('ecosystemHealth.refresh')}
         </button>
       </div>
@@ -119,7 +119,7 @@ export function EcosystemHealth() {
             {FILTERS.map(f => {
               const count = f === 'all' ? health.summary.total : f === 'drift' ? health.summary.drift : health.summary[f];
               return (
-                <button
+                <button title={t('tips.eh_filter')}
                   key={f}
                   onClick={() => setFilter(f)}
                   aria-pressed={filter === f}

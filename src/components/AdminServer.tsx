@@ -573,13 +573,13 @@ export function AdminServer() {
       <div className="bg-slate-950 p-5 rounded-2xl border border-slate-800 space-y-3 shadow-xl">
         <label className="text-[10px] font-black text-slate-500 uppercase tracking-widest">{t('ecosystem.admin_server_port_label', { port: currentPort ?? '...' })}</label>
         <div className="flex gap-2">
-          <input
+          <input title={t('tips.srv_port')}
             type="number" min={1} max={65535}
             value={pendingPort}
             onChange={e => setPendingPort(e.target.value)}
             className="flex-1 bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-sm text-slate-200 outline-none focus:border-sky-500"
           />
-          <button onClick={savePort} disabled={saving} className="flex items-center gap-1.5 px-4 bg-sky-500/20 hover:bg-sky-500/30 disabled:opacity-40 text-sky-400 border border-sky-500/30 rounded-lg text-xs font-black uppercase tracking-widest transition-colors">
+          <button title={t('tips.srv_port_save')} onClick={savePort} disabled={saving} className="flex items-center gap-1.5 px-4 bg-sky-500/20 hover:bg-sky-500/30 disabled:opacity-40 text-sky-400 border border-sky-500/30 rounded-lg text-xs font-black uppercase tracking-widest transition-colors">
             <Save size={14} /> {t('common.save')}
           </button>
         </div>
@@ -587,7 +587,7 @@ export function AdminServer() {
           <AlertTriangle size={14} className="shrink-0 mt-0.5" />
           <span>{t('ecosystem.admin_server_port_note')}</span>
         </div>
-        <button onClick={() => setConfirmRestart(true)} className="self-start flex items-center gap-1.5 px-4 py-2.5 bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 border border-rose-500/30 rounded-lg text-xs font-black uppercase tracking-widest transition-colors">
+        <button title={t('tips.srv_restart')} onClick={() => setConfirmRestart(true)} className="self-start flex items-center gap-1.5 px-4 py-2.5 bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 border border-rose-500/30 rounded-lg text-xs font-black uppercase tracking-widest transition-colors">
           <Power size={14} /> {t('ecosystem.admin_server_restart')}
         </button>
       </div>
@@ -603,7 +603,7 @@ export function AdminServer() {
 
           <div className="space-y-1">
             <label className="text-xs font-bold text-slate-200" htmlFor="admin-security-ai">{t('ecosystem.admin_security_ai_label')}</label>
-            <select
+            <select title={t('tips.srv_ai_access')}
               id="admin-security-ai"
               value={security.aiAccess.value}
               disabled={saving || isLocked(security.aiAccess.source)}
@@ -618,7 +618,7 @@ export function AdminServer() {
 
           <div className="space-y-1">
             <label className="flex items-center gap-2 text-xs font-bold text-slate-200">
-              <input
+              <input title={t('tips.srv_info_auth')}
                 type="checkbox"
                 checked={security.infoAuth.value}
                 disabled={saving || isLocked(security.infoAuth.source)}
@@ -631,7 +631,7 @@ export function AdminServer() {
 
           <div className="space-y-2">
             <label className="flex items-center gap-2 text-xs font-bold text-slate-200">
-              <input
+              <input title={t('tips.srv_tls_enabled')}
                 type="checkbox"
                 checked={tlsEnabled}
                 disabled={saving || isLocked(security.tls.source)}
@@ -639,20 +639,20 @@ export function AdminServer() {
               />
               {t('ecosystem.admin_security_tls_label')}
             </label>
-            <input
+            <input title={t('tips.srv_tls_cert')}
               type="text" value={tlsCert} placeholder={t('ecosystem.admin_security_tls_cert')} aria-label={t('ecosystem.admin_security_tls_cert')}
               disabled={saving || isLocked(security.tls.source)}
               onChange={e => setTlsCert(e.target.value)}
               className="w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-sm text-slate-200 outline-none focus:border-sky-500 disabled:opacity-50"
             />
-            <input
+            <input title={t('tips.srv_tls_key')}
               type="text" value={tlsKey} placeholder={t('ecosystem.admin_security_tls_key')} aria-label={t('ecosystem.admin_security_tls_key')}
               disabled={saving || isLocked(security.tls.source)}
               onChange={e => setTlsKey(e.target.value)}
               className="w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-sm text-slate-200 outline-none focus:border-sky-500 disabled:opacity-50"
             />
             <div className="flex items-center gap-2">
-              <button onClick={saveTls} disabled={saving || isLocked(security.tls.source)} className="flex items-center gap-1.5 px-4 py-2 bg-sky-500/20 hover:bg-sky-500/30 disabled:opacity-40 text-sky-400 border border-sky-500/30 rounded-lg text-xs font-black uppercase tracking-widest transition-colors">
+              <button title={t('tips.srv_tls_save')} onClick={saveTls} disabled={saving || isLocked(security.tls.source)} className="flex items-center gap-1.5 px-4 py-2 bg-sky-500/20 hover:bg-sky-500/30 disabled:opacity-40 text-sky-400 border border-sky-500/30 rounded-lg text-xs font-black uppercase tracking-widest transition-colors">
                 <Save size={14} /> {t('common.save')}
               </button>
               <span className="text-[10px] text-slate-500">{sourceText(security.tls.source)}</span>
@@ -669,7 +669,7 @@ export function AdminServer() {
           {security.ble && (
             <div className="space-y-2">
               <label className="text-xs font-bold text-slate-200" htmlFor="admin-security-ble">{t('ecosystem.admin_security_ble_label')}</label>
-              <select
+              <select title={t('tips.srv_ble_mode')}
                 id="admin-security-ble"
                 value={security.ble.mode.value}
                 disabled={saving || isLocked(security.ble.mode.source)}
@@ -682,7 +682,7 @@ export function AdminServer() {
               </select>
               <span className="text-[10px] text-slate-500">{sourceText(security.ble.mode.source)}</span>
               <label className="flex items-center gap-2 text-xs font-bold text-slate-200">
-                <input
+                <input title={t('tips.srv_ble_encrypt')}
                   type="checkbox"
                   checked={security.ble.requireEncryption.value}
                   disabled={saving || isLocked(security.ble.requireEncryption.source)}
@@ -701,7 +701,7 @@ export function AdminServer() {
           {security.mqtt && (
             <div className="space-y-2">
               <label className="text-xs font-bold text-slate-200" htmlFor="admin-security-mqtt">{t('ecosystem.admin_security_mqtt_label')}</label>
-              <select
+              <select title={t('tips.srv_mqtt_mode')}
                 id="admin-security-mqtt"
                 value={mqttMode}
                 disabled={saving || isLocked(security.mqtt.mode.source)}
@@ -713,16 +713,16 @@ export function AdminServer() {
                 <option value="commands">{t('ecosystem.admin_security_mqtt_commands')}</option>
               </select>
               <span className="text-[10px] text-slate-500">{sourceText(security.mqtt.mode.source)}</span>
-              <input value={mqttUrl} onChange={e => setMqttUrl(e.target.value)} placeholder={t('ecosystem.admin_security_mqtt_url')} aria-label={t('ecosystem.admin_security_mqtt_url')}
+              <input title={t('tips.srv_mqtt_url')} value={mqttUrl} onChange={e => setMqttUrl(e.target.value)} placeholder={t('ecosystem.admin_security_mqtt_url')} aria-label={t('ecosystem.admin_security_mqtt_url')}
                 className="w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-sm text-slate-200 outline-none focus:border-sky-500" />
-              <input value={mqttPrefix} onChange={e => setMqttPrefix(e.target.value)} placeholder={t('ecosystem.admin_security_mqtt_prefix')} aria-label={t('ecosystem.admin_security_mqtt_prefix')}
+              <input title={t('tips.srv_mqtt_prefix')} value={mqttPrefix} onChange={e => setMqttPrefix(e.target.value)} placeholder={t('ecosystem.admin_security_mqtt_prefix')} aria-label={t('ecosystem.admin_security_mqtt_prefix')}
                 className="w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-sm text-slate-200 outline-none focus:border-sky-500" />
-              <input value={mqttUser} onChange={e => setMqttUser(e.target.value)} placeholder={t('ecosystem.admin_security_mqtt_user')} aria-label={t('ecosystem.admin_security_mqtt_user')}
+              <input title={t('tips.srv_mqtt_user')} value={mqttUser} onChange={e => setMqttUser(e.target.value)} placeholder={t('ecosystem.admin_security_mqtt_user')} aria-label={t('ecosystem.admin_security_mqtt_user')}
                 className="w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-sm text-slate-200 outline-none focus:border-sky-500" />
-              <input value={mqttCommandUser} onChange={e => setMqttCommandUser(e.target.value)} placeholder={t('ecosystem.admin_security_mqtt_command_user')} aria-label={t('ecosystem.admin_security_mqtt_command_user')}
+              <input title={t('tips.srv_mqtt_cmduser')} value={mqttCommandUser} onChange={e => setMqttCommandUser(e.target.value)} placeholder={t('ecosystem.admin_security_mqtt_command_user')} aria-label={t('ecosystem.admin_security_mqtt_command_user')}
                 className="w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-sm text-slate-200 outline-none focus:border-sky-500" />
               <div className="text-[10px] text-slate-500">{t('ecosystem.admin_security_mqtt_passwords')}</div>
-              <button onClick={saveMqtt} disabled={saving} className="flex items-center gap-1.5 px-4 py-2 bg-sky-500/20 hover:bg-sky-500/30 disabled:opacity-40 text-sky-400 border border-sky-500/30 rounded-lg text-xs font-black uppercase tracking-widest transition-colors">
+              <button title={t('tips.srv_mqtt_save')} onClick={saveMqtt} disabled={saving} className="flex items-center gap-1.5 px-4 py-2 bg-sky-500/20 hover:bg-sky-500/30 disabled:opacity-40 text-sky-400 border border-sky-500/30 rounded-lg text-xs font-black uppercase tracking-widest transition-colors">
                 {t('ecosystem.admin_security_mqtt_save')}
               </button>
               <div className="text-[10px] text-slate-500">
@@ -736,7 +736,7 @@ export function AdminServer() {
             <div className="space-y-2">
               <h5 className="text-xs font-bold text-slate-200">{t('ecosystem.admin_security_voice_title')}</h5>
               <label className="flex items-center gap-2 text-xs font-bold text-slate-200">
-                <input
+                <input title={t('tips.srv_voice_heard')}
                   type="checkbox"
                   checked={voiceHeard}
                   disabled={saving || isLocked(security.voice.includeHeardText.source)}
@@ -746,7 +746,7 @@ export function AdminServer() {
               </label>
               <span className="text-[10px] text-slate-500">{sourceText(security.voice.includeHeardText.source)}</span>
               <label className="text-xs font-bold text-slate-200" htmlFor="admin-security-voice-confidence">{t('ecosystem.admin_security_voice_confidence_label')}</label>
-              <input
+              <input title={t('tips.srv_voice_conf')}
                 id="admin-security-voice-confidence" type="text" inputMode="decimal" value={voiceConfidence}
                 disabled={saving || isLocked(security.voice.minConfidence.source)}
                 onChange={e => setVoiceConfidence(e.target.value)}
@@ -754,7 +754,7 @@ export function AdminServer() {
               />
               <span className="text-[10px] text-slate-500">{sourceText(security.voice.minConfidence.source)}</span>
               <div className="text-[10px] text-slate-500">{t('ecosystem.admin_security_voice_help')}</div>
-              <button onClick={saveVoice} disabled={saving || (isLocked(security.voice.includeHeardText.source) && isLocked(security.voice.minConfidence.source))} className="flex items-center gap-1.5 px-4 py-2 bg-sky-500/20 hover:bg-sky-500/30 disabled:opacity-40 text-sky-400 border border-sky-500/30 rounded-lg text-xs font-black uppercase tracking-widest transition-colors">
+              <button title={t('tips.srv_voice_save')} onClick={saveVoice} disabled={saving || (isLocked(security.voice.includeHeardText.source) && isLocked(security.voice.minConfidence.source))} className="flex items-center gap-1.5 px-4 py-2 bg-sky-500/20 hover:bg-sky-500/30 disabled:opacity-40 text-sky-400 border border-sky-500/30 rounded-lg text-xs font-black uppercase tracking-widest transition-colors">
                 <Save size={14} /> {t('ecosystem.admin_security_voice_save')}
               </button>
             </div>
@@ -764,7 +764,7 @@ export function AdminServer() {
             <div className="space-y-2">
               <h5 className="text-xs font-bold text-slate-200">{t('ecosystem.admin_security_robots_title')}</h5>
               <label className="flex items-center gap-2 text-xs font-bold text-slate-200">
-                <input
+                <input title={t('tips.srv_robots_enable')}
                   type="checkbox"
                   data-testid="robots-allow-enable"
                   checked={robotsAllowEnable}
@@ -775,7 +775,7 @@ export function AdminServer() {
               </label>
               <span className="text-[10px] text-slate-500">{sourceText(security.robots.allowEnable.source)}</span>
               <div className="text-[10px] text-slate-500">{t('ecosystem.admin_security_robots_help')}</div>
-              <button onClick={saveRobots} disabled={saving || isLocked(security.robots.allowEnable.source)} className="flex items-center gap-1.5 px-4 py-2 bg-sky-500/20 hover:bg-sky-500/30 disabled:opacity-40 text-sky-400 border border-sky-500/30 rounded-lg text-xs font-black uppercase tracking-widest transition-colors">
+              <button title={t('tips.srv_robots_save')} onClick={saveRobots} disabled={saving || isLocked(security.robots.allowEnable.source)} className="flex items-center gap-1.5 px-4 py-2 bg-sky-500/20 hover:bg-sky-500/30 disabled:opacity-40 text-sky-400 border border-sky-500/30 rounded-lg text-xs font-black uppercase tracking-widest transition-colors">
                 <Save size={14} /> {t('ecosystem.admin_security_robots_save')}
               </button>
             </div>
@@ -785,7 +785,7 @@ export function AdminServer() {
             <div className="space-y-2">
               <h5 className="text-xs font-bold text-slate-200">{t('ecosystem.admin_security_readonly_title')}</h5>
               <label className="flex items-center gap-2 text-xs font-bold text-slate-200">
-                <input
+                <input title={t('tips.srv_readonly')}
                   type="checkbox"
                   data-testid="server-read-only"
                   checked={readOnlyOn}
@@ -796,7 +796,7 @@ export function AdminServer() {
               </label>
               <span className="text-[10px] text-slate-500">{sourceText(security.robots.readOnly.source)}</span>
               <div className="text-[10px] text-slate-500">{t('ecosystem.admin_security_readonly_help')}</div>
-              <button onClick={saveReadOnly} data-testid="server-read-only-save" disabled={saving || isLocked(security.robots.readOnly.source)} className="flex items-center gap-1.5 px-4 py-2 bg-sky-500/20 hover:bg-sky-500/30 disabled:opacity-40 text-sky-400 border border-sky-500/30 rounded-lg text-xs font-black uppercase tracking-widest transition-colors">
+              <button title={t('tips.srv_readonly_save')} onClick={saveReadOnly} data-testid="server-read-only-save" disabled={saving || isLocked(security.robots.readOnly.source)} className="flex items-center gap-1.5 px-4 py-2 bg-sky-500/20 hover:bg-sky-500/30 disabled:opacity-40 text-sky-400 border border-sky-500/30 rounded-lg text-xs font-black uppercase tracking-widest transition-colors">
                 <Save size={14} /> {t('ecosystem.admin_security_readonly_save')}
               </button>
             </div>
@@ -806,7 +806,7 @@ export function AdminServer() {
             <div className="space-y-2">
               <h5 className="text-xs font-bold text-slate-200">{t('ecosystem.admin_security_connections_title')}</h5>
               <label className="flex items-center gap-2 text-xs font-bold text-slate-200">
-                <input
+                <input title={t('tips.srv_conn_record')}
                   type="checkbox"
                   data-testid="connections-record-address"
                   checked={connectionsRecordAddress}
@@ -817,7 +817,7 @@ export function AdminServer() {
               </label>
               <span className="text-[10px] text-slate-500">{sourceText(security.connections.recordAddress.source)}</span>
               <div className="text-[10px] text-slate-500">{t('ecosystem.admin_security_connections_help')}</div>
-              <button onClick={saveConnections} disabled={saving || isLocked(security.connections.recordAddress.source)} className="flex items-center gap-1.5 px-4 py-2 bg-sky-500/20 hover:bg-sky-500/30 disabled:opacity-40 text-sky-400 border border-sky-500/30 rounded-lg text-xs font-black uppercase tracking-widest transition-colors">
+              <button title={t('tips.srv_conn_save')} onClick={saveConnections} disabled={saving || isLocked(security.connections.recordAddress.source)} className="flex items-center gap-1.5 px-4 py-2 bg-sky-500/20 hover:bg-sky-500/30 disabled:opacity-40 text-sky-400 border border-sky-500/30 rounded-lg text-xs font-black uppercase tracking-widest transition-colors">
                 <Save size={14} /> {t('ecosystem.admin_security_connections_save')}
               </button>
             </div>
@@ -827,7 +827,7 @@ export function AdminServer() {
             <div className="space-y-2" data-testid="production-section">
               <h5 className="text-xs font-bold text-slate-200">{t('ecosystem.admin_security_production_title')}</h5>
               <label className="flex items-center gap-2 text-xs font-bold text-slate-200">
-                <input
+                <input title={t('tips.srv_prod_rdp')}
                   type="checkbox"
                   data-testid="production-rdp-level"
                   checked={productionRdp}
@@ -838,13 +838,13 @@ export function AdminServer() {
               </label>
               <span className="text-[10px] text-slate-500">{sourceText(security.production.rdpLevel.source)}</span>
               <div className="text-[10px] text-slate-500">{t('ecosystem.admin_security_production_help')}</div>
-              <button onClick={saveProduction} disabled={saving || isLocked(security.production.rdpLevel.source)} className="flex items-center gap-1.5 px-4 py-2 bg-sky-500/20 hover:bg-sky-500/30 disabled:opacity-40 text-sky-400 border border-sky-500/30 rounded-lg text-xs font-bold">
+              <button title={t('tips.srv_prod_save')} onClick={saveProduction} disabled={saving || isLocked(security.production.rdpLevel.source)} className="flex items-center gap-1.5 px-4 py-2 bg-sky-500/20 hover:bg-sky-500/30 disabled:opacity-40 text-sky-400 border border-sky-500/30 rounded-lg text-xs font-bold">
                 <Save size={14} /> {t('ecosystem.admin_security_production_save')}
               </button>
               {security.production.requireAsymmetricSignature && (
                 <div className="space-y-2 pt-2" data-testid="production-asymmetric-section">
                   <label className="flex items-center gap-2 text-xs font-bold text-slate-200">
-                    <input
+                    <input title={t('tips.srv_asym_required')}
                       type="checkbox"
                       data-testid="production-require-asymmetric"
                       checked={requireAsymmetric}
@@ -855,7 +855,7 @@ export function AdminServer() {
                   </label>
                   <span className="text-[10px] text-slate-500">{sourceText(security.production.requireAsymmetricSignature.source)}</span>
                   <div className="text-[10px] text-slate-500">{t('ecosystem.admin_security_asymmetric_help')}</div>
-                  <button data-testid="production-asymmetric-save" onClick={saveAsymmetric} disabled={saving || isLocked(security.production.requireAsymmetricSignature.source)} className="flex items-center gap-1.5 px-4 py-2 bg-sky-500/20 hover:bg-sky-500/30 disabled:opacity-40 text-sky-400 border border-sky-500/30 rounded-lg text-xs font-bold">
+                  <button title={t('tips.srv_asym_save')} data-testid="production-asymmetric-save" onClick={saveAsymmetric} disabled={saving || isLocked(security.production.requireAsymmetricSignature.source)} className="flex items-center gap-1.5 px-4 py-2 bg-sky-500/20 hover:bg-sky-500/30 disabled:opacity-40 text-sky-400 border border-sky-500/30 rounded-lg text-xs font-bold">
                     <Save size={14} /> {t('ecosystem.admin_security_asymmetric_save')}
                   </button>
                 </div>
@@ -867,7 +867,7 @@ export function AdminServer() {
             <div className="space-y-2" data-testid="auth-section">
               <h5 className="text-xs font-bold text-slate-200">{t('ecosystem.admin_security_auth_title')}</h5>
               <label className="text-xs font-bold text-slate-200" htmlFor="auth-algorithm">{t('ecosystem.admin_security_auth_algorithm_label')}</label>
-              <select
+              <select title={t('tips.srv_auth_alg')}
                 id="auth-algorithm"
                 data-testid="auth-algorithm"
                 value={authAlgorithm}
@@ -879,7 +879,7 @@ export function AdminServer() {
               </select>
               <span className="text-[10px] text-slate-500">{sourceText(security.auth.jwtAlgorithm.source)}</span>
               <label className="flex items-center gap-2 text-xs font-bold text-slate-200">
-                <input
+                <input title={t('tips.srv_auth_hs256')}
                   type="checkbox"
                   data-testid="auth-accept-hs256"
                   checked={authAcceptHs256}
@@ -891,11 +891,11 @@ export function AdminServer() {
               <span className="text-[10px] text-slate-500">{sourceText(security.auth.acceptHs256.source)}</span>
               <div className="text-[10px] text-slate-500">{t('ecosystem.admin_security_auth_help')}</div>
               <div className="flex gap-2">
-                <button onClick={saveAuth} disabled={saving || authBody() === null || Object.keys(authBody()?.auth ?? {}).length === 0} data-testid="auth-save" className="flex items-center gap-1.5 px-4 py-2 bg-sky-500/20 hover:bg-sky-500/30 disabled:opacity-40 text-sky-400 border border-sky-500/30 rounded-lg text-xs font-black uppercase tracking-widest transition-colors">
+                <button title={t('tips.srv_auth_save')} onClick={saveAuth} disabled={saving || authBody() === null || Object.keys(authBody()?.auth ?? {}).length === 0} data-testid="auth-save" className="flex items-center gap-1.5 px-4 py-2 bg-sky-500/20 hover:bg-sky-500/30 disabled:opacity-40 text-sky-400 border border-sky-500/30 rounded-lg text-xs font-black uppercase tracking-widest transition-colors">
                   <Save size={14} /> {t('ecosystem.admin_security_auth_save')}
                 </button>
                 {security.auth.jwtAlgorithm.value === 'EdDSA' && (
-                  <button onClick={() => setPendingRotate(true)} disabled={saving} data-testid="auth-rotate" className="flex items-center gap-1.5 px-4 py-2 bg-sky-500/20 hover:bg-sky-500/30 disabled:opacity-40 text-sky-400 border border-sky-500/30 rounded-lg text-xs font-black uppercase tracking-widest transition-colors">
+                  <button title={t('tips.srv_auth_rotate')} onClick={() => setPendingRotate(true)} disabled={saving} data-testid="auth-rotate" className="flex items-center gap-1.5 px-4 py-2 bg-sky-500/20 hover:bg-sky-500/30 disabled:opacity-40 text-sky-400 border border-sky-500/30 rounded-lg text-xs font-black uppercase tracking-widest transition-colors">
                     {t('ecosystem.admin_security_auth_rotate')}
                   </button>
                 )}
@@ -907,7 +907,7 @@ export function AdminServer() {
             <div className="space-y-2">
               <h5 className="text-xs font-bold text-slate-200">{t('ecosystem.admin_security_health_title')}</h5>
               <label className="flex items-center gap-2 text-xs font-bold text-slate-200">
-                <input
+                <input title={t('tips.srv_health_open')}
                   type="checkbox"
                   data-testid="health-open"
                   checked={healthOpen}
@@ -918,7 +918,7 @@ export function AdminServer() {
               </label>
               <span className="text-[10px] text-slate-500">{sourceText(security.health.open.source)}</span>
               <div className="text-[10px] text-slate-500">{t('ecosystem.admin_security_health_help')}</div>
-              <button onClick={saveHealth} disabled={saving || isLocked(security.health.open.source)} className="flex items-center gap-1.5 px-4 py-2 bg-sky-500/20 hover:bg-sky-500/30 disabled:opacity-40 text-sky-400 border border-sky-500/30 rounded-lg text-xs font-black uppercase tracking-widest transition-colors">
+              <button title={t('tips.srv_health_save')} onClick={saveHealth} disabled={saving || isLocked(security.health.open.source)} className="flex items-center gap-1.5 px-4 py-2 bg-sky-500/20 hover:bg-sky-500/30 disabled:opacity-40 text-sky-400 border border-sky-500/30 rounded-lg text-xs font-black uppercase tracking-widest transition-colors">
                 <Save size={14} /> {t('ecosystem.admin_security_health_save')}
               </button>
             </div>
@@ -928,7 +928,7 @@ export function AdminServer() {
             <div className="space-y-2">
               <h5 className="text-xs font-bold text-slate-200">{t('ecosystem.admin_security_node_health_title')}</h5>
               <label className="flex items-center gap-2 text-xs font-bold text-slate-200">
-                <input
+                <input title={t('tips.srv_nodehealth')}
                   type="checkbox"
                   data-testid="node-health-enabled"
                   checked={nodeHealthOn}
@@ -939,7 +939,7 @@ export function AdminServer() {
               </label>
               <span className="text-[10px] text-slate-500">{sourceText(security.nodeHealth.enabled.source)}</span>
               <div className="text-[10px] text-slate-500">{t('ecosystem.admin_security_node_health_help')}</div>
-              <button onClick={() => void saveSecurity(nodeHealthPatch(nodeHealthOn))} disabled={saving || isLocked(security.nodeHealth.enabled.source)} className="flex items-center gap-1.5 px-4 py-2 bg-sky-500/20 hover:bg-sky-500/30 disabled:opacity-40 text-sky-400 border border-sky-500/30 rounded-lg text-xs font-bold uppercase tracking-wider">
+              <button title={t('tips.srv_nodehealth_save')} onClick={() => void saveSecurity(nodeHealthPatch(nodeHealthOn))} disabled={saving || isLocked(security.nodeHealth.enabled.source)} className="flex items-center gap-1.5 px-4 py-2 bg-sky-500/20 hover:bg-sky-500/30 disabled:opacity-40 text-sky-400 border border-sky-500/30 rounded-lg text-xs font-bold uppercase tracking-wider">
                 <Save size={14} /> {t('ecosystem.admin_security_node_health_save')}
               </button>
             </div>
@@ -949,7 +949,7 @@ export function AdminServer() {
             <div className="space-y-2">
               <h5 className="text-xs font-bold text-slate-200">{t('ecosystem.admin_security_ecosystem_health_title')}</h5>
               <label className="flex items-center gap-2 text-xs font-bold text-slate-200">
-                <input
+                <input title={t('tips.srv_ecohealth')}
                   type="checkbox"
                   data-testid="ecosystem-health-enabled"
                   checked={ecosystemHealthOn}
@@ -960,7 +960,7 @@ export function AdminServer() {
               </label>
               <span className="text-[10px] text-slate-500">{sourceText(security.ecosystemHealth.enabled.source)}</span>
               <div className="text-[10px] text-slate-500">{t('ecosystem.admin_security_ecosystem_health_help')}</div>
-              <button onClick={() => void saveSecurity(ecosystemHealthPatch(ecosystemHealthOn))} disabled={saving || isLocked(security.ecosystemHealth.enabled.source)} className="flex items-center gap-1.5 px-4 py-2 bg-sky-500/20 hover:bg-sky-500/30 disabled:opacity-40 text-sky-400 border border-sky-500/30 rounded-lg text-xs font-black uppercase tracking-widest transition-colors">
+              <button title={t('tips.srv_ecohealth_save')} onClick={() => void saveSecurity(ecosystemHealthPatch(ecosystemHealthOn))} disabled={saving || isLocked(security.ecosystemHealth.enabled.source)} className="flex items-center gap-1.5 px-4 py-2 bg-sky-500/20 hover:bg-sky-500/30 disabled:opacity-40 text-sky-400 border border-sky-500/30 rounded-lg text-xs font-black uppercase tracking-widest transition-colors">
                 <Save size={14} /> {t('ecosystem.admin_security_ecosystem_health_save')}
               </button>
             </div>
@@ -970,7 +970,7 @@ export function AdminServer() {
             <div className="space-y-2">
               <h5 className="text-xs font-bold text-slate-200">{t('ecosystem.admin_security_twin_relay_title')}</h5>
               <label className="flex items-center gap-2 text-xs font-bold text-slate-200">
-                <input
+                <input title={t('tips.srv_twin')}
                   type="checkbox"
                   data-testid="twin-relay-enabled"
                   checked={twinRelayOn}
@@ -981,7 +981,7 @@ export function AdminServer() {
               </label>
               <span className="text-[10px] text-slate-500">{sourceText(security.twinRelay.enabled.source)}</span>
               <div className="text-[10px] text-slate-500">{t('ecosystem.admin_security_twin_relay_help')}</div>
-              <button onClick={() => void saveSecurity(twinRelayPatch(twinRelayOn))} disabled={saving || isLocked(security.twinRelay.enabled.source)} className="flex items-center gap-1.5 px-4 py-2 bg-sky-500/20 hover:bg-sky-500/30 disabled:opacity-40 text-sky-400 border border-sky-500/30 rounded-lg text-xs font-black uppercase tracking-widest transition-colors">
+              <button title={t('tips.srv_twin_save')} onClick={() => void saveSecurity(twinRelayPatch(twinRelayOn))} disabled={saving || isLocked(security.twinRelay.enabled.source)} className="flex items-center gap-1.5 px-4 py-2 bg-sky-500/20 hover:bg-sky-500/30 disabled:opacity-40 text-sky-400 border border-sky-500/30 rounded-lg text-xs font-black uppercase tracking-widest transition-colors">
                 <Save size={14} /> {t('ecosystem.admin_security_twin_relay_save')}
               </button>
             </div>
@@ -991,7 +991,7 @@ export function AdminServer() {
             <div className="space-y-2">
               <h5 className="text-xs font-bold text-slate-200">{t('ecosystem.admin_security_bridge_gateway_title')}</h5>
               <label className="flex items-center gap-2 text-xs font-bold text-slate-200">
-                <input
+                <input title={t('tips.srv_gateway')}
                   type="checkbox"
                   data-testid="bridge-gateway-enabled"
                   checked={bridgeGatewayOn}
@@ -1002,7 +1002,7 @@ export function AdminServer() {
               </label>
               <span className="text-[10px] text-slate-500">{sourceText(security.bridgeGateway.enabled.source)}</span>
               <div className="text-[10px] text-slate-500">{t('ecosystem.admin_security_bridge_gateway_help')}</div>
-              <button onClick={() => void saveSecurity(bridgeGatewayPatch(bridgeGatewayOn))} disabled={saving || isLocked(security.bridgeGateway.enabled.source)} className="flex items-center gap-1.5 px-4 py-2 bg-sky-500/20 hover:bg-sky-500/30 disabled:opacity-50 text-sky-300 border border-sky-500/30 rounded-lg text-xs font-bold transition-all">
+              <button title={t('tips.srv_gateway_save')} onClick={() => void saveSecurity(bridgeGatewayPatch(bridgeGatewayOn))} disabled={saving || isLocked(security.bridgeGateway.enabled.source)} className="flex items-center gap-1.5 px-4 py-2 bg-sky-500/20 hover:bg-sky-500/30 disabled:opacity-50 text-sky-300 border border-sky-500/30 rounded-lg text-xs font-bold transition-all">
                 <Save size={14} /> {t('ecosystem.admin_security_bridge_gateway_save')}
               </button>
             </div>
@@ -1012,7 +1012,7 @@ export function AdminServer() {
             <div className="space-y-2">
               <h5 className="text-xs font-bold text-slate-200">{t('ecosystem.admin_security_trusted_networks_title')}</h5>
               <label className="flex items-center gap-2 text-xs font-bold text-slate-200">
-                <input
+                <input title={t('tips.srv_trusted')}
                   type="checkbox"
                   data-testid="trusted-networks-enabled"
                   checked={trustedNetworksOn}
@@ -1023,7 +1023,7 @@ export function AdminServer() {
               </label>
               <span className="text-[10px] text-slate-500">{sourceText(security.trustedNetworks.enabled.source)}</span>
               <div className="text-[10px] text-slate-500">{t('ecosystem.admin_security_trusted_networks_help')}</div>
-              <button onClick={saveTrustedNetworks} disabled={saving || isLocked(security.trustedNetworks.enabled.source)} className="flex items-center gap-1.5 px-4 py-2 bg-sky-500/20 hover:bg-sky-500/30 disabled:opacity-50 text-sky-300 border border-sky-500/30 rounded-lg text-xs font-bold transition-all">
+              <button title={t('tips.srv_trusted_save')} onClick={saveTrustedNetworks} disabled={saving || isLocked(security.trustedNetworks.enabled.source)} className="flex items-center gap-1.5 px-4 py-2 bg-sky-500/20 hover:bg-sky-500/30 disabled:opacity-50 text-sky-300 border border-sky-500/30 rounded-lg text-xs font-bold transition-all">
                 <Save size={14} /> {t('ecosystem.admin_security_trusted_networks_save')}
               </button>
             </div>
@@ -1050,7 +1050,7 @@ export function AdminServer() {
             <div className="space-y-2">
               <h5 className="text-xs font-bold text-slate-200">{t('ecosystem.admin_security_rul_title')}</h5>
               <label className="flex items-center gap-2 text-xs font-bold text-slate-200">
-                <input
+                <input title={t('tips.srv_rul')}
                   type="checkbox"
                   data-testid="rul-enabled"
                   checked={rulOn}
@@ -1061,7 +1061,7 @@ export function AdminServer() {
               </label>
               <span className="text-[10px] text-slate-500">{sourceText(security.rul.enabled.source)}</span>
               <div className="text-[10px] text-slate-500">{t('ecosystem.admin_security_rul_help')}</div>
-              <button onClick={() => void saveSecurity(rulPatch(rulOn))} disabled={saving || isLocked(security.rul.enabled.source)} className="flex items-center gap-1.5 px-4 py-2 bg-sky-500/20 hover:bg-sky-500/30 disabled:opacity-40 text-sky-400 border border-sky-500/30 rounded-lg text-xs font-black uppercase tracking-widest transition-colors">
+              <button title={t('tips.srv_rul_save')} onClick={() => void saveSecurity(rulPatch(rulOn))} disabled={saving || isLocked(security.rul.enabled.source)} className="flex items-center gap-1.5 px-4 py-2 bg-sky-500/20 hover:bg-sky-500/30 disabled:opacity-40 text-sky-400 border border-sky-500/30 rounded-lg text-xs font-black uppercase tracking-widest transition-colors">
                 <Save size={14} /> {t('ecosystem.admin_security_rul_save')}
               </button>
             </div>
@@ -1071,7 +1071,7 @@ export function AdminServer() {
             <div className="space-y-2">
               <h5 className="text-xs font-bold text-slate-200">{t('ecosystem.admin_security_exposure_title')}</h5>
               <label className="flex items-center gap-2 text-xs font-bold text-slate-200">
-                <input
+                <input title={t('tips.srv_exp_camera')}
                   type="checkbox"
                   data-testid="exposure-camera-open"
                   checked={exposure.cameraOpen}
@@ -1082,7 +1082,7 @@ export function AdminServer() {
               </label>
               <span className="text-[10px] text-slate-500">{sourceText(security.exposure.cameraOpen.source)}</span>
               <label className="flex items-center gap-2 text-xs font-bold text-slate-200">
-                <input
+                <input title={t('tips.srv_exp_wstoken')}
                   type="checkbox"
                   data-testid="exposure-ws-query-token"
                   checked={exposure.wsQueryToken}
@@ -1093,7 +1093,7 @@ export function AdminServer() {
               </label>
               <span className="text-[10px] text-slate-500">{sourceText(security.exposure.wsQueryToken.source)}</span>
               <label className="flex items-center gap-2 text-xs font-bold text-slate-200">
-                <input
+                <input title={t('tips.srv_exp_redact')}
                   type="checkbox"
                   data-testid="exposure-log-redaction"
                   checked={exposure.logRedaction}
@@ -1104,7 +1104,7 @@ export function AdminServer() {
               </label>
               <span className="text-[10px] text-slate-500">{sourceText(security.exposure.logRedaction.source)}</span>
               <label className="flex items-center gap-2 text-xs font-bold text-slate-200">
-                <input
+                <input title={t('tips.srv_exp_voicesig')}
                   type="checkbox"
                   data-testid="exposure-voice-signature"
                   checked={exposure.voiceSignature}
@@ -1115,7 +1115,7 @@ export function AdminServer() {
               </label>
               <span className="text-[10px] text-slate-500">{sourceText(security.exposure.voiceSignature.source)}</span>
               <div className="text-[10px] text-slate-500">{t('ecosystem.admin_security_exposure_help')}</div>
-              <button onClick={saveExposure} disabled={saving} className="flex items-center gap-1.5 px-4 py-2 bg-sky-500/20 hover:bg-sky-500/30 disabled:opacity-40 text-sky-400 border border-sky-500/30 rounded-lg text-xs font-black uppercase tracking-widest transition-colors">
+              <button title={t('tips.srv_exposure_save')} onClick={saveExposure} disabled={saving} className="flex items-center gap-1.5 px-4 py-2 bg-sky-500/20 hover:bg-sky-500/30 disabled:opacity-40 text-sky-400 border border-sky-500/30 rounded-lg text-xs font-black uppercase tracking-widest transition-colors">
                 <Save size={14} /> {t('ecosystem.admin_security_exposure_save')}
               </button>
             </div>
@@ -1125,7 +1125,7 @@ export function AdminServer() {
             <div className="space-y-2">
               <h5 className="text-xs font-bold text-slate-200">{t('ecosystem.admin_security_install_title')}</h5>
               <label className="flex items-center gap-2 text-xs font-bold text-slate-200">
-                <input
+                <input title={t('tips.srv_inst_camenv')}
                   type="checkbox"
                   data-testid="install-camera-credentials-via-env"
                   checked={install.cameraCredentialsViaEnv}
@@ -1136,7 +1136,7 @@ export function AdminServer() {
               </label>
               <span className="text-[10px] text-slate-500">{sourceText(security.install.cameraCredentialsViaEnv.source)}</span>
               <label className="flex items-center gap-2 text-xs font-bold text-slate-200">
-                <input
+                <input title={t('tips.srv_inst_tls')}
                   type="checkbox"
                   data-testid="install-new-install-tls"
                   checked={install.newInstallTls}
@@ -1147,7 +1147,7 @@ export function AdminServer() {
               </label>
               <span className="text-[10px] text-slate-500">{sourceText(security.install.newInstallTls.source)}</span>
               <div className="text-[10px] text-slate-500">{t('ecosystem.admin_security_install_help')}</div>
-              <button onClick={saveInstall} disabled={saving} className="flex items-center gap-1.5 px-4 py-2 bg-sky-500/20 hover:bg-sky-500/30 disabled:opacity-40 text-sky-400 border border-sky-500/30 rounded-lg text-xs font-black uppercase tracking-widest transition-colors">
+              <button title={t('tips.srv_install_save')} onClick={saveInstall} disabled={saving} className="flex items-center gap-1.5 px-4 py-2 bg-sky-500/20 hover:bg-sky-500/30 disabled:opacity-40 text-sky-400 border border-sky-500/30 rounded-lg text-xs font-black uppercase tracking-widest transition-colors">
                 <Save size={14} /> {t('ecosystem.admin_security_install_save')}
               </button>
             </div>
@@ -1157,7 +1157,7 @@ export function AdminServer() {
             <div className="space-y-2" data-testid="security-rate-limits">
               <h5 className="text-xs font-bold text-slate-200">{t('ecosystem.admin_security_rl_title')}</h5>
               <label className="flex items-center gap-2 text-xs font-bold text-slate-200">
-                <input
+                <input title={t('tips.srv_rl_enabled')}
                   type="checkbox"
                   data-testid="rl-enabled"
                   checked={rlEnabled}
@@ -1172,7 +1172,7 @@ export function AdminServer() {
                 return (
                   <div key={key} className="flex flex-col gap-0.5">
                     <label className="text-xs font-bold text-slate-200" htmlFor={`rl-${key}`}>{t(RL_LABELS[key])}</label>
-                    <input
+                    <input title={t('tips.srv_rl_value')}
                       id={`rl-${key}`}
                       data-testid={`rl-${key}`}
                       type="text"
@@ -1187,7 +1187,7 @@ export function AdminServer() {
                 );
               })}
               <div className="text-[10px] text-slate-500">{t('ecosystem.admin_security_rl_help')}</div>
-              <button onClick={saveRateLimits} disabled={saving} data-testid="rl-save" className="flex items-center gap-1.5 px-4 py-2 bg-sky-500/20 hover:bg-sky-500/30 disabled:opacity-40 text-sky-400 border border-sky-500/30 rounded-lg text-xs font-black uppercase tracking-wider">
+              <button title={t('tips.srv_rl_save')} onClick={saveRateLimits} disabled={saving} data-testid="rl-save" className="flex items-center gap-1.5 px-4 py-2 bg-sky-500/20 hover:bg-sky-500/30 disabled:opacity-40 text-sky-400 border border-sky-500/30 rounded-lg text-xs font-black uppercase tracking-wider">
                 <Save size={14} /> {t('ecosystem.admin_security_rl_save')}
               </button>
             </div>
@@ -1219,7 +1219,7 @@ export function AdminServer() {
                     {o.choices ? (
                       <label className="flex items-center gap-2 text-xs font-bold text-slate-200">
                         {label}
-                        <select
+                        <select title={t('tips.srv_bridge_select')}
                           data-testid={`bridge-select-${id}`}
                           value={String(value)}
                           disabled={saving}
@@ -1231,7 +1231,7 @@ export function AdminServer() {
                       </label>
                     ) : (
                       <label className="flex items-center gap-2 text-xs font-bold text-slate-200">
-                        <input
+                        <input title={t('tips.srv_bridge_check')}
                           type="checkbox"
                           data-testid={`bridge-check-${id}`}
                           checked={value === true}
@@ -1247,7 +1247,7 @@ export function AdminServer() {
                   </div>
                 );
               })}
-              <button onClick={saveBridges} disabled={saving} data-testid="bridges-save" className="flex items-center gap-1.5 px-4 py-2 bg-sky-500/20 hover:bg-sky-500/30 disabled:opacity-40 text-sky-400 border border-sky-500/30 rounded-lg text-xs font-black uppercase tracking-wider">
+              <button title={t('tips.srv_bridges_save')} onClick={saveBridges} disabled={saving} data-testid="bridges-save" className="flex items-center gap-1.5 px-4 py-2 bg-sky-500/20 hover:bg-sky-500/30 disabled:opacity-40 text-sky-400 border border-sky-500/30 rounded-lg text-xs font-black uppercase tracking-wider">
                 <Save size={14} /> {t('ecosystem.admin_bridges_save')}
               </button>
             </div>
@@ -1257,7 +1257,7 @@ export function AdminServer() {
             <div className="space-y-2">
               <h5 className="text-xs font-bold text-slate-200">{t('ecosystem.admin_security_stop_title')}</h5>
               <label className="flex items-center gap-2 text-xs font-bold text-slate-200">
-                <input
+                <input title={t('tips.srv_stop_publish')}
                   type="checkbox"
                   data-testid="safety-publish-stop"
                   checked={safetyPublish}
@@ -1271,7 +1271,7 @@ export function AdminServer() {
               {security.safety.latchGlobalStop && (
                 <div className="space-y-1">
                   <label className="flex items-center gap-2 text-xs font-bold text-slate-200">
-                    <input
+                    <input title={t('tips.srv_stop_latch')}
                       type="checkbox"
                       data-testid="safety-latch-stop"
                       checked={latchStop}
@@ -1287,7 +1287,7 @@ export function AdminServer() {
               {security.safety.framErase && (
                 <div className="space-y-1">
                   <label className="flex items-center gap-2 text-xs font-bold text-slate-200">
-                    <input
+                    <input title={t('tips.srv_fram')}
                       type="checkbox"
                       data-testid="safety-fram-erase"
                       checked={framErase}
@@ -1304,7 +1304,7 @@ export function AdminServer() {
                 <div className="space-y-1">
                   <label className="flex items-center gap-2 text-xs font-bold text-slate-200">
                     {t('ecosystem.admin_security_estop_watch_label')}
-                    <input
+                    <input title={t('tips.srv_estop_watch')}
                       type="text"
                       inputMode="numeric"
                       data-testid="safety-estop-watch"
@@ -1320,13 +1320,13 @@ export function AdminServer() {
                   {parseEstopWatchText(estopWatchText) === null && <div className="text-[10px] text-red-400" data-testid="safety-estop-watch-invalid">{t('ecosystem.admin_security_estop_watch_invalid')}</div>}
                 </div>
               )}
-              <button onClick={saveStopOptions} disabled={saving || (isLocked(security.safety.publishGlobalStop.source) && !security.safety.latchGlobalStop && !security.safety.framErase && !security.safety.estopWatchMs) || parseEstopWatchText(estopWatchText) === null} className="flex items-center gap-1.5 px-4 py-2 bg-sky-500/20 hover:bg-sky-500/30 disabled:opacity-40 text-sky-400 border border-sky-500/30 rounded-lg text-xs font-black uppercase tracking-widest transition-colors">
+              <button title={t('tips.srv_stopopt_save')} onClick={saveStopOptions} disabled={saving || (isLocked(security.safety.publishGlobalStop.source) && !security.safety.latchGlobalStop && !security.safety.framErase && !security.safety.estopWatchMs) || parseEstopWatchText(estopWatchText) === null} className="flex items-center gap-1.5 px-4 py-2 bg-sky-500/20 hover:bg-sky-500/30 disabled:opacity-40 text-sky-400 border border-sky-500/30 rounded-lg text-xs font-black uppercase tracking-widest transition-colors">
                 <Save size={14} /> {t('ecosystem.admin_security_stop_save')}
               </button>
               {security.safety.globalStopSigning && (
                 <div className="space-y-1" data-testid="stop-signing">
                   <label className="flex items-center gap-2 text-xs font-bold text-slate-200">
-                    <input
+                    <input title={t('tips.srv_stopsign')}
                       type="checkbox"
                       data-testid="stop-signing-switch"
                       checked={signStop}
@@ -1357,11 +1357,11 @@ export function AdminServer() {
                       {stopKeyText !== '' && !validStopKey(stopKeyText) && <div className="text-[10px] text-red-400" data-testid="stop-signing-invalid">{t('ecosystem.admin_security_stopsign_key_invalid')}</div>}
                       <div className="text-[10px] text-slate-500">{t('ecosystem.admin_security_stopsign_refused_http')}</div>
                       <div className="flex gap-2">
-                        <button data-testid="stop-signing-save" onClick={() => saveStopSigning(stopSigningPatch(security.safety!.globalStopSigning!, signStop, stopKeyText))} disabled={saving || stopSigningPatch(security.safety.globalStopSigning, signStop, stopKeyText) === null} className="flex items-center gap-1.5 px-4 py-2 bg-sky-500/20 hover:bg-sky-500/30 disabled:opacity-40 text-sky-400 border border-sky-500/30 rounded-lg text-xs font-black uppercase tracking-widest transition-colors">
+                        <button title={t('tips.srv_stopsign_save')} data-testid="stop-signing-save" onClick={() => saveStopSigning(stopSigningPatch(security.safety!.globalStopSigning!, signStop, stopKeyText))} disabled={saving || stopSigningPatch(security.safety.globalStopSigning, signStop, stopKeyText) === null} className="flex items-center gap-1.5 px-4 py-2 bg-sky-500/20 hover:bg-sky-500/30 disabled:opacity-40 text-sky-400 border border-sky-500/30 rounded-lg text-xs font-black uppercase tracking-widest transition-colors">
                           <Save size={14} /> {t('ecosystem.admin_security_stopsign_save')}
                         </button>
                         {security.safety.globalStopSigning.keyStored && (
-                          <button data-testid="stop-signing-remove" onClick={() => saveStopSigning(removeStopKeyPatch())} disabled={saving} className="px-4 py-2 border border-slate-700 rounded-lg text-xs font-bold text-slate-300 disabled:opacity-40">
+                          <button title={t('tips.srv_stopsign_remove')} data-testid="stop-signing-remove" onClick={() => saveStopSigning(removeStopKeyPatch())} disabled={saving} className="px-4 py-2 border border-slate-700 rounded-lg text-xs font-bold text-slate-300 disabled:opacity-40">
                             {t('ecosystem.admin_security_stopsign_remove')}
                           </button>
                         )}
@@ -1379,7 +1379,7 @@ export function AdminServer() {
             <div className="space-y-2">
               <h5 className="text-xs font-bold text-slate-200">{t('ecosystem.admin_security_jd_title')}</h5>
               <label className="flex items-center gap-2 text-xs font-bold text-slate-200">
-                <input
+                <input title={t('tips.srv_jd_relay')}
                   type="checkbox"
                   data-testid="jd-relay"
                   checked={jdRelay}
@@ -1391,7 +1391,7 @@ export function AdminServer() {
               <span className="text-[10px] text-slate-500">{sourceText(security.jobDispatcher.stopRelay.enabled.source)}</span>
               <div className="text-[10px] text-slate-500">{t('ecosystem.admin_security_jd_relay_help')}</div>
               <label className="text-xs font-bold text-slate-200" htmlFor="admin-security-jd-map">{t('ecosystem.admin_security_jd_map_label')}</label>
-              <textarea
+              <textarea title={t('tips.srv_jd_map')}
                 id="admin-security-jd-map" data-testid="jd-map" rows={4} value={jdMapText} placeholder={t('ecosystem.admin_security_jd_map_placeholder')}
                 disabled={saving}
                 onChange={e => setJdMapText(e.target.value)}
@@ -1401,7 +1401,7 @@ export function AdminServer() {
               {security.jobDispatcher.stopRelay.silentRobot !== undefined && (
                 <>
                   <label className="text-xs font-bold text-slate-200" htmlFor="admin-security-jd-silent">{t('ecosystem.admin_security_jd_silent_label')}</label>
-                  <select
+                  <select title={t('tips.srv_jd_silent')}
                     id="admin-security-jd-silent" data-testid="jd-silent" value={jdSilent} disabled={saving}
                     onChange={e => setJdSilent(e.target.value as SilentRobot)}
                     className="w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-sm text-slate-200 outline-none"
@@ -1415,7 +1415,7 @@ export function AdminServer() {
                 <>
                   <h5 className="text-xs font-bold text-slate-200">{t('ecosystem.admin_security_jd_exec_title')}</h5>
                   <label className="flex items-center gap-2 text-xs text-slate-200">
-                    <input
+                    <input title={t('tips.srv_jd_exec')}
                       type="checkbox"
                       data-testid="jd-exec-enabled"
                       checked={jdExecEnabled}
@@ -1427,7 +1427,7 @@ export function AdminServer() {
                   <span className="text-[10px] text-slate-500">{sourceText(security.jobDispatcher.executor.enabled.source)}</span>
                   <div className="text-[10px] text-slate-500">{t('ecosystem.admin_security_jd_exec_enabled_help')}</div>
                   <label className="flex items-center gap-2 text-xs text-slate-200">
-                    <input
+                    <input title={t('tips.srv_jd_live')}
                       type="checkbox"
                       data-testid="jd-exec-live"
                       checked={jdExecLive}
@@ -1442,7 +1442,7 @@ export function AdminServer() {
               )}
               <h5 className="text-xs font-bold text-slate-200">{t('ecosystem.admin_security_jd_replan_title')}</h5>
               <label className="flex items-center gap-2 text-xs font-bold text-slate-200">
-                <input
+                <input title={t('tips.srv_jd_allow')}
                   type="checkbox"
                   data-testid="jd-allow-unconfirmed"
                   checked={jdAllow}
@@ -1452,7 +1452,7 @@ export function AdminServer() {
                 {t('ecosystem.admin_security_jd_allow_label')}
               </label>
               <label className="text-xs font-bold text-slate-200" htmlFor="admin-security-jd-timeout">{t('ecosystem.admin_security_jd_timeout_label')}</label>
-              <input
+              <input title={t('tips.srv_jd_timeout')}
                 id="admin-security-jd-timeout" data-testid="jd-timeout" type="text" inputMode="decimal" value={jdTimeout}
                 disabled={saving || !security.jobDispatcher.replan.editable}
                 onChange={e => setJdTimeout(e.target.value)}
@@ -1467,7 +1467,7 @@ export function AdminServer() {
                 </div>
               )}
               <div className="text-[10px] text-slate-500">{security.jobDispatcher.replan.editable ? t('ecosystem.admin_security_jd_replan_help') : t('ecosystem.admin_security_jd_not_editable')}</div>
-              <button onClick={saveJobDispatcher} disabled={saving} className="flex items-center gap-1.5 px-4 py-2 bg-sky-500/20 hover:bg-sky-500/30 disabled:opacity-40 text-sky-400 border border-sky-500/30 rounded-lg text-xs font-black uppercase tracking-widest transition-all">
+              <button title={t('tips.srv_jd_save')} onClick={saveJobDispatcher} disabled={saving} className="flex items-center gap-1.5 px-4 py-2 bg-sky-500/20 hover:bg-sky-500/30 disabled:opacity-40 text-sky-400 border border-sky-500/30 rounded-lg text-xs font-black uppercase tracking-widest transition-all">
                 <Save size={14} /> {t('ecosystem.admin_security_jd_save')}
               </button>
             </div>
@@ -1477,7 +1477,7 @@ export function AdminServer() {
             <div className="space-y-2">
               <h5 className="text-xs font-bold text-slate-200">{t('ecosystem.admin_security_mavlink_title')}</h5>
               <label className="text-xs font-bold text-slate-200" htmlFor="admin-security-mavlink-key">{t('ecosystem.admin_security_mavlink_key_label')}</label>
-              <input
+              <input title={t('tips.srv_mavlink_key')}
                 id="admin-security-mavlink-key" type="text" value={mavlinkKey} placeholder={t('ecosystem.admin_security_mavlink_key_placeholder')}
                 disabled={saving || isLocked(security.mavlink.signingKeyFile.source)}
                 onChange={e => setMavlinkKey(e.target.value)}
@@ -1485,7 +1485,7 @@ export function AdminServer() {
               />
               <span className="text-[10px] text-slate-500">{sourceText(security.mavlink.signingKeyFile.source)}</span>
               <label className="flex items-center gap-2 text-xs font-bold text-slate-200">
-                <input
+                <input title={t('tips.srv_mavlink_unsigned')}
                   type="checkbox"
                   checked={mavlinkUnsigned}
                   disabled={saving || isLocked(security.mavlink.signingAllowUnsigned.source)}
@@ -1495,7 +1495,7 @@ export function AdminServer() {
               </label>
               <span className="text-[10px] text-slate-500">{sourceText(security.mavlink.signingAllowUnsigned.source)}</span>
               <div className="text-[10px] text-slate-500">{t('ecosystem.admin_security_mavlink_help')}</div>
-              <button onClick={saveMavlink} disabled={saving || (isLocked(security.mavlink.signingKeyFile.source) && isLocked(security.mavlink.signingAllowUnsigned.source))} className="flex items-center gap-1.5 px-4 py-2 bg-sky-500/20 hover:bg-sky-500/30 disabled:opacity-40 text-sky-400 border border-sky-500/30 rounded-lg text-xs font-black uppercase tracking-widest transition-colors">
+              <button title={t('tips.srv_mavlink_save')} onClick={saveMavlink} disabled={saving || (isLocked(security.mavlink.signingKeyFile.source) && isLocked(security.mavlink.signingAllowUnsigned.source))} className="flex items-center gap-1.5 px-4 py-2 bg-sky-500/20 hover:bg-sky-500/30 disabled:opacity-40 text-sky-400 border border-sky-500/30 rounded-lg text-xs font-black uppercase tracking-widest transition-colors">
                 <Save size={14} /> {t('ecosystem.admin_security_mavlink_save')}
               </button>
               <div className="text-[10px] text-slate-500">

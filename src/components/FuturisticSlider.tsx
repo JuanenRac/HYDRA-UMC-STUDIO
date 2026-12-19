@@ -4,6 +4,7 @@
 // GPL-3.0 - see LICENSE
 // =============================================================================
 
+import { useTranslation } from 'react-i18next';
 import React, { useRef, useState, useEffect } from 'react';
 import { clsx } from 'clsx';
 
@@ -18,6 +19,7 @@ interface FuturisticSliderProps {
 }
 
 export function FuturisticSlider({ min, max, value, onChange, className, step }: FuturisticSliderProps) {
+  const { t } = useTranslation();
   const trackRef = useRef<HTMLDivElement>(null);
   const [isDragging, setIsDragging] = useState(false);
   const onChangeRef = useRef(onChange);
@@ -84,7 +86,7 @@ export function FuturisticSlider({ min, max, value, onChange, className, step }:
   }, [isDragging]); // eslint-disable-line
 
   return (
-    <div 
+    <div title={t('tips.fsl_track')} 
       className={clsx("relative h-6 flex items-center cursor-pointer group touch-none", className)}
       onPointerDown={handlePointerDown}
       ref={trackRef}

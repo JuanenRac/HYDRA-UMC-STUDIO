@@ -45,7 +45,7 @@ export class ErrorBoundary extends Component<Props, State> {
             {i18n.t('errorBoundary.hint', 'This usually clears up after a reload - especially right after HYDRA-UMC STUDIO itself was just updated on this server.')}
           </p>
           <button
-            onClick={() => window.location.reload()}
+            title={i18n.t('tips.eb_reload')} onClick={() => window.location.reload()}
             className="flex items-center gap-2 px-4 py-2 bg-sky-500/20 text-sky-400 border border-sky-500/40 rounded-lg text-xs font-black uppercase tracking-wider hover:bg-sky-500/30 transition-colors"
           >
             <RefreshCw size={14} /> {i18n.t('errorBoundary.reload', 'Reload')}

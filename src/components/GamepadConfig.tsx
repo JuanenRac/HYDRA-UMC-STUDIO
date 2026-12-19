@@ -117,7 +117,7 @@ export function GamepadConfig() {
         </h3>
         <div className="flex items-center gap-3">
           {gamepadEnabled && (
-            <select
+            <select title={t('tips.gp_conn')}
               value={settings.gamepadConnectionType || 'USB'}
               onChange={(e) => updateSettings({ gamepadConnectionType: e.target.value as 'USB' | 'Bluetooth' })}
               className="bg-slate-900 border border-slate-700 rounded p-1 text-xs text-slate-300 outline-none"
@@ -126,7 +126,7 @@ export function GamepadConfig() {
               <option value="Bluetooth">{t('gamepad_config.bluetooth_connection', 'Bluetooth Connection')}</option>
             </select>
           )}
-          <button
+          <button title={t('tips.gp_enable')}
             onClick={toggleGamepad}
             className={`px-3 py-1 rounded text-xs font-bold transition-colors border ${gamepadEnabled ? 'bg-sky-500/20 text-sky-400 border-sky-500/50' : 'bg-slate-800 text-slate-500 border-slate-700'}`}
           >
@@ -168,7 +168,7 @@ export function GamepadConfig() {
               <h4 className="text-xs font-bold text-slate-200 uppercase tracking-wider">{t('gamepad_config.mode.title')}</h4>
               <p className="text-xs text-slate-500">{t(session.armed ? 'gamepad_config.mode.armed_hint' : 'gamepad_config.mode.off_hint', { robot: selectedName })}</p>
             </div>
-            <button
+            <button title={t('tips.gp_arm')}
               type="button"
               data-testid="gamepad-arm"
               onClick={session.armed ? disarmGamepad : askToArm}
@@ -183,25 +183,25 @@ export function GamepadConfig() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs text-slate-300">
             <label className="space-y-1 block">
               <span>{t('gamepad_config.mode.deadzone')}: {Math.round(modeConfig.deadzone * 100)} %</span>
-              <input type="range" className="w-full" min={GAMEPAD_MODE_LIMITS.deadzone[0]} max={GAMEPAD_MODE_LIMITS.deadzone[1]} step={0.01} value={modeConfig.deadzone} onChange={(e) => setMode({ deadzone: Number(e.target.value) })} />
+              <input title={t('tips.gp_deadzone')} type="range" className="w-full" min={GAMEPAD_MODE_LIMITS.deadzone[0]} max={GAMEPAD_MODE_LIMITS.deadzone[1]} step={0.01} value={modeConfig.deadzone} onChange={(e) => setMode({ deadzone: Number(e.target.value) })} />
             </label>
             <label className="space-y-1 block">
               <span>{t('gamepad_config.mode.max_speed')}: {Math.round(modeConfig.maxSpeedPercent)} %</span>
-              <input type="range" className="w-full" min={GAMEPAD_MODE_LIMITS.maxSpeedPercent[0]} max={GAMEPAD_MODE_LIMITS.maxSpeedPercent[1]} step={5} value={modeConfig.maxSpeedPercent} onChange={(e) => setMode({ maxSpeedPercent: Number(e.target.value) })} />
+              <input title={t('tips.gp_speed')} type="range" className="w-full" min={GAMEPAD_MODE_LIMITS.maxSpeedPercent[0]} max={GAMEPAD_MODE_LIMITS.maxSpeedPercent[1]} step={5} value={modeConfig.maxSpeedPercent} onChange={(e) => setMode({ maxSpeedPercent: Number(e.target.value) })} />
             </label>
             <label className="space-y-1 block">
               <span>{t('gamepad_config.mode.interval')}: {modeConfig.heldIntervalMs} ms</span>
-              <input type="range" className="w-full" min={GAMEPAD_MODE_LIMITS.heldIntervalMs[0]} max={GAMEPAD_MODE_LIMITS.heldIntervalMs[1]} step={10} value={modeConfig.heldIntervalMs} onChange={(e) => setMode({ heldIntervalMs: Number(e.target.value) })} />
+              <input title={t('tips.gp_interval')} type="range" className="w-full" min={GAMEPAD_MODE_LIMITS.heldIntervalMs[0]} max={GAMEPAD_MODE_LIMITS.heldIntervalMs[1]} step={10} value={modeConfig.heldIntervalMs} onChange={(e) => setMode({ heldIntervalMs: Number(e.target.value) })} />
             </label>
             <label className="space-y-1 block">
               <span>{t('gamepad_config.mode.max_unanswered')}: {modeConfig.maxUnanswered}</span>
-              <input type="range" className="w-full" min={GAMEPAD_MODE_LIMITS.maxUnanswered[0]} max={GAMEPAD_MODE_LIMITS.maxUnanswered[1]} step={1} value={modeConfig.maxUnanswered} onChange={(e) => setMode({ maxUnanswered: Number(e.target.value) })} />
+              <input title={t('tips.gp_unanswered')} type="range" className="w-full" min={GAMEPAD_MODE_LIMITS.maxUnanswered[0]} max={GAMEPAD_MODE_LIMITS.maxUnanswered[1]} step={1} value={modeConfig.maxUnanswered} onChange={(e) => setMode({ maxUnanswered: Number(e.target.value) })} />
             </label>
           </div>
           <div className="space-y-1 text-xs text-slate-300">
             {([['requireClaim', 'require_claim'], ['stopOnDisconnect', 'stop_on_disconnect'], ['requireFocus', 'require_focus']] as const).map(([key, text]) => (
               <label key={key} className="flex items-center gap-2">
-                <input type="checkbox" checked={modeConfig[key]} onChange={(e) => setMode({ [key]: e.target.checked })} />
+                <input title={t('tips.gp_guard')} type="checkbox" checked={modeConfig[key]} onChange={(e) => setMode({ [key]: e.target.checked })} />
                 <span>{t(`gamepad_config.mode.${text}`)}</span>
               </label>
             ))}
@@ -295,7 +295,7 @@ export function GamepadConfig() {
                     </td>
                     <td className={`py-2 font-medium ${isLive ? 'text-sky-300' : 'text-slate-300'}`}>{btn.name}</td>
                     <td className="py-2">
-                      <select 
+                      <select title={t('tips.gp_map')} 
                         value={mapping[btn.id] || ''} 
                         onChange={(e) => updateMapping(btn.id, e.target.value)}
                         className="w-full bg-slate-950 border border-slate-700 rounded p-1 text-slate-200 outline-none focus:border-sky-500"

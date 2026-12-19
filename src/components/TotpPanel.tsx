@@ -134,7 +134,7 @@ export function TotpPanel() {
           <p className="text-[10px] text-slate-500">{t('totp.status_off')}</p>
           <label className="text-xs font-bold text-slate-200" htmlFor="totp-password">{t('totp.password_label')}</label>
           <PasswordInput id="totp-password" autoComplete="current-password" value={password} disabled={busy} onChange={e => setPassword(e.target.value)} className={inputClass} />
-          <button onClick={begin} disabled={busy || !password} className={buttonClass}><KeyRound size={14} /> {t('totp.start')}</button>
+          <button title={t('tips.tp_start')} onClick={begin} disabled={busy || !password} className={buttonClass}><KeyRound size={14} /> {t('totp.start')}</button>
         </div>
       )}
 
@@ -144,12 +144,12 @@ export function TotpPanel() {
           <QrImage text={enrolment.uri} />
           <div className="text-xs font-bold text-slate-200">{t('common.key')}</div>
           <code data-testid="totp-key" className="block bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-sm text-sky-300 break-all select-all">{groupedKey(enrolment.secret)}</code>
-          <button onClick={copyKey} className={buttonClass}>{t('totp.copy')}</button>
+          <button title={t('tips.tp_copy')} onClick={copyKey} className={buttonClass}>{t('totp.copy')}</button>
           <label className="text-xs font-bold text-slate-200" htmlFor="totp-code">{t('totp.code_label')}</label>
-          <input id="totp-code" inputMode="numeric" autoComplete="one-time-code" value={code} disabled={busy} onChange={e => setCode(e.target.value)} className={inputClass} />
+          <input title={t('tips.tp_code')} id="totp-code" inputMode="numeric" autoComplete="one-time-code" value={code} disabled={busy} onChange={e => setCode(e.target.value)} className={inputClass} />
           <div className="flex gap-2">
-            <button onClick={confirm} disabled={busy || !code.trim()} className={buttonClass}><ShieldCheck size={14} /> {t('totp.confirm')}</button>
-            <button onClick={() => { setEnrolment(null); setCode(''); setError(''); setStep('off'); }} disabled={busy} className={buttonClass}>{t('common.cancel')}</button>
+            <button title={t('tips.tp_confirm')} onClick={confirm} disabled={busy || !code.trim()} className={buttonClass}><ShieldCheck size={14} /> {t('totp.confirm')}</button>
+            <button title={t('tips.tp_cancel')} onClick={() => { setEnrolment(null); setCode(''); setError(''); setStep('off'); }} disabled={busy} className={buttonClass}>{t('common.cancel')}</button>
           </div>
         </div>
       )}
@@ -161,7 +161,7 @@ export function TotpPanel() {
           <ul data-testid="totp-recovery" className="grid grid-cols-2 gap-1 bg-slate-900 border border-slate-800 rounded-lg p-3 text-sm text-sky-300 font-mono">
             {recovery.map(item => <li key={item} className="select-all">{item}</li>)}
           </ul>
-          <button onClick={closeRecovery} className={buttonClass}>{t('totp.recovery_saved')}</button>
+          <button title={t('tips.tp_saved')} onClick={closeRecovery} className={buttonClass}>{t('totp.recovery_saved')}</button>
         </div>
       )}
 
@@ -172,11 +172,11 @@ export function TotpPanel() {
           <label className="text-xs font-bold text-slate-200" htmlFor="totp-password">{t('totp.password_label')}</label>
           <PasswordInput id="totp-password" autoComplete="current-password" value={password} disabled={busy} onChange={e => setPassword(e.target.value)} className={inputClass} />
           <label className="text-xs font-bold text-slate-200" htmlFor="totp-code">{t('totp.turn_off_code')}</label>
-          <input id="totp-code" autoComplete="one-time-code" value={code} disabled={busy} onChange={e => setCode(e.target.value)} className={inputClass} />
+          <input title={t('tips.tp_code_or_rec')} id="totp-code" autoComplete="one-time-code" value={code} disabled={busy} onChange={e => setCode(e.target.value)} className={inputClass} />
           <p className="text-[10px] text-slate-500">{t('totp.regenerate_help')}</p>
           <div className="flex gap-2">
-            <button onClick={disable} disabled={busy || !password || !code.trim()} className={buttonClass}><ShieldOff size={14} /> {t('totp.turn_off')}</button>
-            <button onClick={regenerate} disabled={busy || !password || !code.trim()} className={buttonClass} data-testid="totp-regenerate"><KeyRound size={14} /> {t('totp.regenerate')}</button>
+            <button title={t('tips.tp_off')} onClick={disable} disabled={busy || !password || !code.trim()} className={buttonClass}><ShieldOff size={14} /> {t('totp.turn_off')}</button>
+            <button title={t('tips.tp_regen')} onClick={regenerate} disabled={busy || !password || !code.trim()} className={buttonClass} data-testid="totp-regenerate"><KeyRound size={14} /> {t('totp.regenerate')}</button>
           </div>
         </div>
       )}

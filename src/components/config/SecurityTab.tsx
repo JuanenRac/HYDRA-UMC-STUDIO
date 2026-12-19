@@ -86,7 +86,7 @@ export function SecurityTab() {
         <div className="bg-slate-950 rounded-xl border border-slate-800 p-4 space-y-3" data-testid="security-keys">
           <div className="flex items-center justify-between">
             <span className="text-[10px] font-black uppercase tracking-widest text-slate-400 flex items-center gap-2"><KeyRound size={14} /> {t('security.keys_title')}</span>
-            <button type="button" onClick={() => void load()} className="flex items-center gap-1 text-[10px] text-sky-400"><RefreshCw size={12} /> {t('updates.refresh')}</button>
+            <button title={t('tips.gen_refresh')} type="button" onClick={() => void load()} className="flex items-center gap-1 text-[10px] text-sky-400"><RefreshCw size={12} /> {t('updates.refresh')}</button>
           </div>
           <p className="text-[10px] text-slate-600 leading-relaxed">{t('security.keys_intro')}</p>
           {keysFailure && <p role="alert" data-testid="security-keys-error" className="text-xs text-amber-400">{t(failureKey(keysFailure))}</p>}
@@ -105,8 +105,8 @@ export function SecurityTab() {
                   ))}
                 </tbody>
               </table>
-              <label className="flex items-center gap-2 text-xs text-slate-300"><input type="checkbox" data-testid="security-allow-rotation" checked={allowRotation} onChange={(e) => setAllowRotation(e.target.checked)} /> {t('security.allow_rotation')}</label>
-              <button type="button" data-testid="security-rotate" disabled={!allowRotation} onClick={() => setConfirming(true)} className="px-4 py-2 text-xs font-bold uppercase tracking-widest rounded-lg border border-amber-500/40 bg-amber-500/10 text-amber-400 disabled:opacity-40">{t('security.rotate')}</button>
+              <label className="flex items-center gap-2 text-xs text-slate-300"><input title={t('tips.sec_allow')} type="checkbox" data-testid="security-allow-rotation" checked={allowRotation} onChange={(e) => setAllowRotation(e.target.checked)} /> {t('security.allow_rotation')}</label>
+              <button title={t('tips.sec_rotate')} type="button" data-testid="security-rotate" disabled={!allowRotation} onClick={() => setConfirming(true)} className="px-4 py-2 text-xs font-bold uppercase tracking-widest rounded-lg border border-amber-500/40 bg-amber-500/10 text-amber-400 disabled:opacity-40">{t('security.rotate')}</button>
             </>
           )}
           {notice && <p role="status" data-testid="security-notice" className={notice.kind === 'ok' ? 'text-xs text-emerald-400' : 'text-xs text-amber-400'}>{notice.text}</p>}

@@ -71,7 +71,7 @@ export function OverviewView({ nextSteps, onGo, onGuide }: { nextSteps: NextStep
                     <span className="text-[9px] font-bold text-amber-400/90 uppercase tracking-widest mt-0.5">{t('dashboard.combined_with')}: {combinedNames.join(', ')}</span>
                   )}
                 </div>
-                <button
+                <button title={t('tips.ov_connect')}
                   onClick={(e) => { e.stopPropagation(); updateRobot(r.id, { online: !r.online }) }}
                   className={cn("px-6 py-3 rounded-full text-[11px] font-black tracking-widest uppercase transition-all shadow-[0_0_20px_rgba(16,185,129,0.3)] border-2",
                   r.online ? "bg-[#10b981] text-white border-[#34d399] hover:bg-[#059669]" : "bg-slate-800 text-slate-500 border-slate-700 hover:border-slate-500")}
@@ -145,7 +145,7 @@ function ModuleRow({ label, active, color, description, onClick, readyLabel }: {
     rose: "text-rose-400 bg-rose-400/5 border-rose-400/30 shadow-[0_0_15px_rgba(251,113,133,0.15)]",
   };
   return (
-    <div
+    <div title={t('tips.ov_card')}
       onClick={onClick}
       className={cn(
         "flex flex-col px-3 py-2 rounded-2xl border transition-all duration-500 min-h-[48px] justify-center gap-0.5",

@@ -96,7 +96,7 @@ export function EcosystemMap() {
         <MapIcon size={18} className="text-sky-400" />
         <h3 className="text-sm font-black uppercase tracking-wider text-slate-100">{t('ecosystemMap.title')}</h3>
         <label className="ml-auto flex items-center gap-1.5 text-xs font-bold text-slate-300">
-          <input
+          <input title={t('tips.em_evidence')}
             type="checkbox"
             data-testid="map-evidence-toggle"
             checked={showEvidence}
@@ -107,7 +107,7 @@ export function EcosystemMap() {
           />
           {t('ecosystemMap.evidence_show')}
         </label>
-        <button onClick={() => void load()} disabled={busy} className="flex items-center gap-1.5 rounded-lg border border-slate-700 px-3 py-1.5 text-xs font-bold text-slate-300 hover:bg-slate-800 disabled:opacity-50">
+        <button title={t('tips.gen_refresh')} onClick={() => void load()} disabled={busy} className="flex items-center gap-1.5 rounded-lg border border-slate-700 px-3 py-1.5 text-xs font-bold text-slate-300 hover:bg-slate-800 disabled:opacity-50">
           <RefreshCw size={14} className={busy ? 'animate-spin' : ''} /> {t('ecosystemMap.refresh')}
         </button>
       </div>
@@ -120,17 +120,17 @@ export function EcosystemMap() {
       {reading && (
         <>
           <div className="flex flex-wrap items-center gap-2" data-testid="map-summary">
-            <button onClick={() => setFilter('all')} className={`rounded-lg border px-3 py-1.5 text-xs font-bold ${filter === 'all' ? 'border-sky-500 text-sky-300' : 'border-slate-700 text-slate-400'}`}>
+            <button title={t('tips.em_all')} onClick={() => setFilter('all')} className={`rounded-lg border px-3 py-1.5 text-xs font-bold ${filter === 'all' ? 'border-sky-500 text-sky-300' : 'border-slate-700 text-slate-400'}`}>
               {t('ecosystemMap.all')} {summary.total}
             </button>
             {MAP_STATES.map((state) => (
-              <button key={state} onClick={() => setFilter(filter === state ? 'all' : state)} className={`flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-bold ${filter === state ? 'border-sky-500' : 'border-slate-700'} ${STATE_STYLE[state].split(' ')[1]}`}>
+              <button title={t('tips.em_state')} key={state} onClick={() => setFilter(filter === state ? 'all' : state)} className={`flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-bold ${filter === state ? 'border-sky-500' : 'border-slate-700'} ${STATE_STYLE[state].split(' ')[1]}`}>
                 <span className={`h-2 w-2 rounded-full ${DOT_STYLE[state]}`} aria-hidden /> {t(`ecosystemMap.state_${state}`)} {summary[state]}
               </button>
             ))}
             <label className="ml-auto flex items-center gap-1.5 rounded-lg border border-slate-700 px-2 py-1 text-xs text-slate-300">
               <Search size={14} />
-              <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder={t('ecosystemMap.search')} className="bg-transparent outline-none placeholder:text-slate-600" data-testid="map-search" />
+              <input title={t('tips.em_search')} value={query} onChange={(e) => setQuery(e.target.value)} placeholder={t('ecosystemMap.search')} className="bg-transparent outline-none placeholder:text-slate-600" data-testid="map-search" />
             </label>
           </div>
 

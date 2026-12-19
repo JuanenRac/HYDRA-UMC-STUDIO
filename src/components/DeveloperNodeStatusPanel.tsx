@@ -54,11 +54,11 @@ export function DeveloperNodeStatusPanel({ refreshKey = 0 }: { refreshKey?: numb
         </>
       )}
       <div className="flex gap-2">
-        <button onClick={() => void load(false)} disabled={busy} data-testid="developer-node-status-refresh" className="flex items-center gap-1.5 px-3 py-1.5 bg-slate-700/40 hover:bg-slate-700/60 disabled:opacity-50 text-slate-200 border border-slate-600 rounded-lg text-xs font-bold">
+        <button title={t('tips.gen_refresh')} onClick={() => void load(false)} disabled={busy} data-testid="developer-node-status-refresh" className="flex items-center gap-1.5 px-3 py-1.5 bg-slate-700/40 hover:bg-slate-700/60 disabled:opacity-50 text-slate-200 border border-slate-600 rounded-lg text-xs font-bold">
           <RefreshCw size={14} /> {t('developerNodeStatus.refresh')}
         </button>
         {status && (
-          <button onClick={() => void load(true)} disabled={busy} data-testid="developer-node-status-verify" className="px-3 py-1.5 bg-slate-700/40 hover:bg-slate-700/60 disabled:opacity-50 text-slate-200 border border-slate-600 rounded-lg text-xs font-bold">
+          <button title={t('tips.dn_verify')} onClick={() => void load(true)} disabled={busy} data-testid="developer-node-status-verify" className="px-3 py-1.5 bg-slate-700/40 hover:bg-slate-700/60 disabled:opacity-50 text-slate-200 border border-slate-600 rounded-lg text-xs font-bold">
             {t('developerNodeStatus.verify')}
           </button>
         )}

@@ -384,7 +384,7 @@ export function Flasher({ tiers = ALL_TIERS }: { tiers?: CanOtaTier[] } = {}) {
         {/* Firmware file */}
         <div className="bg-slate-950 border border-slate-800 rounded-xl p-4 space-y-3">
           <h3 className="text-xs font-bold text-slate-400 uppercase tracking-wider">{t('flasher.firmware_file', 'Firmware File')}</h3>
-          <input ref={fileInputRef} type="file" accept=".bin" onChange={handleFileChange} className="hidden" />
+          <input title={t('tips.fw_file')} ref={fileInputRef} type="file" accept=".bin" onChange={handleFileChange} className="hidden" />
           <div className="flex items-center gap-3 flex-wrap">
             <button title={t('flasher.tip_browse')} onClick={() => fileInputRef.current?.click()} className="flex items-center gap-2 px-4 py-2 bg-slate-800 hover:bg-slate-700 text-slate-200 rounded-lg text-sm font-semibold transition-colors">
               <Upload size={14} /> {t('flasher.browse', 'Browse .bin')}

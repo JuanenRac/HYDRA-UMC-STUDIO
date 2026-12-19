@@ -32,7 +32,7 @@ export function UpdateNotice() {
     <div role="status" data-testid="update-notice" className="flex items-center gap-3 px-4 py-2 bg-sky-500/10 border-b border-sky-500/30 text-xs text-sky-200">
       <BellRing size={14} className="shrink-0" />
       <span className="flex-1">{t('selfupdate.notice_text', { latest: notice.latest, installed: notice.installed })}</span>
-      {notice.url && <a data-testid="update-notice-link" href={notice.url} target="_blank" rel="noopener noreferrer" className="font-bold underline">{t('selfupdate.notice_download')}</a>}
+      {notice.url && <a title={t('tips.un_download')} data-testid="update-notice-link" href={notice.url} target="_blank" rel="noopener noreferrer" className="font-bold underline">{t('selfupdate.notice_download')}</a>}
       <button type="button" data-testid="update-notice-dismiss" aria-label={t('selfupdate.notice_dismiss')} title={t('selfupdate.notice_dismiss')} onClick={() => setStudioPrefs({ updateNoticeDismissed: notice.latest })} className="p-1 hover:text-white"><X size={14} /></button>
     </div>
   );

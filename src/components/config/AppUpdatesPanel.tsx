@@ -76,7 +76,7 @@ export function AppUpdatesPanel() {
                     <td className="px-4 py-2 text-[10px] text-slate-500">{held ? t(`apps.source_${held.source}`) : '-'}</td>
                     <td className="px-4 py-2 text-right">
                       {held?.source === 'upload' && (
-                        <button type="button" data-testid={`apps-remove-${app}`} disabled={busy || !proof.ready} onClick={() => void change(() => removeApp(app), t('apps.removed'))} className="inline-flex items-center gap-1 text-[10px] text-slate-400 disabled:opacity-40"><Trash2 size={12} /> {t('apps.remove')}</button>
+                        <button title={t('tips.app_remove')} type="button" data-testid={`apps-remove-${app}`} disabled={busy || !proof.ready} onClick={() => void change(() => removeApp(app), t('apps.removed'))} className="inline-flex items-center gap-1 text-[10px] text-slate-400 disabled:opacity-40"><Trash2 size={12} /> {t('apps.remove')}</button>
                       )}
                     </td>
                   </tr>
@@ -86,11 +86,11 @@ export function AppUpdatesPanel() {
           </table>
           <div className="px-4 py-3 border-t border-slate-800 space-y-3">
             <label className="block text-[10px] text-slate-400">{t('apps.choose', { max: megabytes(status.maxBytes) })}
-              <input type="file" accept=".apk" data-testid="apps-file" disabled={busy} onChange={(event) => { setFile(event.target.files?.[0] ?? null); setMessage(null); }} className="mt-1 block text-xs text-slate-300" />
+              <input title={t('tips.app_file')} type="file" accept=".apk" data-testid="apps-file" disabled={busy} onChange={(event) => { setFile(event.target.files?.[0] ?? null); setMessage(null); }} className="mt-1 block text-xs text-slate-300" />
             </label>
             {tooLarge && <p role="alert" data-testid="apps-too-large" className="text-[10px] text-amber-400">{t('apps.refused_app_too_large')}</p>}
             <UpdateProofFields needs={proof.needs} proof={proof.proof} onChange={proof.setProof} prefix="apps" />
-            <button type="button" data-testid="apps-upload" disabled={!file || tooLarge || busy || !proof.ready} onClick={() => { if (file) void change(() => uploadApp(file), t('apps.uploaded')); }} className="flex items-center gap-1 text-[10px] text-sky-400 disabled:opacity-40"><Upload size={12} /> {busy ? t('apps.uploading') : t('apps.upload')}</button>
+            <button title={t('tips.app_upload')} type="button" data-testid="apps-upload" disabled={!file || tooLarge || busy || !proof.ready} onClick={() => { if (file) void change(() => uploadApp(file), t('apps.uploaded')); }} className="flex items-center gap-1 text-[10px] text-sky-400 disabled:opacity-40"><Upload size={12} /> {busy ? t('apps.uploading') : t('apps.upload')}</button>
           </div>
         </div>
       )}

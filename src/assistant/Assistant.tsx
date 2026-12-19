@@ -192,11 +192,11 @@ export function Assistant({ view, go, openHelp, openSettings }: Props) {
               <small className="assistant-asked">{t('assistant.step_of', { step: guide.step + 1, total: steps.length })}</small>
               <p>{steps[guide.step]}</p>
               <div className="assistant-actions">
-                <button type="button" disabled={guide.step === 0} onClick={() => setGuide({ ...guide, step: guide.step - 1 })}>{t('common.previous')}</button>
+                <button title={t('tips.as_prev')} type="button" disabled={guide.step === 0} onClick={() => setGuide({ ...guide, step: guide.step - 1 })}>{t('common.previous')}</button>
                 {guide.step < steps.length - 1
-                  ? <button type="button" className="primary" onClick={() => setGuide({ ...guide, step: guide.step + 1 })}>{t('common.next')}</button>
-                  : <button type="button" className="primary" onClick={() => setGuide(null)}>{t('common.done')}</button>}
-                {guide.topic.view !== view && <button type="button" onClick={() => goTo(guide.topic.view)}>{t('assistant.goto')}</button>}
+                  ? <button title={t('tips.as_next')} type="button" className="primary" onClick={() => setGuide({ ...guide, step: guide.step + 1 })}>{t('common.next')}</button>
+                  : <button title={t('tips.as_done')} type="button" className="primary" onClick={() => setGuide(null)}>{t('common.done')}</button>}
+                {guide.topic.view !== view && <button title={t('tips.as_goto')} type="button" onClick={() => goTo(guide.topic.view)}>{t('assistant.goto')}</button>}
               </div>
             </>
           ) : reply ? (
@@ -205,14 +205,14 @@ export function Assistant({ view, go, openHelp, openSettings }: Props) {
               {reply.answer.kind === 'topic' && <strong>{reply.answer.topic.q[index]}</strong>}
               {reply.answer.kind === 'help' && <strong>{t(`help.tabs.${reply.answer.view}.label`)}</strong>}
               <p>{replyText(reply.answer)}</p>
-              {(reply.answer.kind === 'none' || reply.answer.kind === 'hello' || reply.answer.kind === 'thanks') && <div className="assistant-chips">{examples.map(example => <button key={example} type="button" onClick={() => ask(example)}>{example}</button>)}</div>}
-              {reply.answer.kind === 'topic' && reply.answer.others.length > 0 && <div className="assistant-chips"><small>{t('assistant.see_also')}</small>{reply.answer.others.map(other => <button key={other.id} type="button" onClick={() => showTopic(other)}>{other.q[index]}</button>)}</div>}
+              {(reply.answer.kind === 'none' || reply.answer.kind === 'hello' || reply.answer.kind === 'thanks') && <div className="assistant-chips">{examples.map(example => <button title={t('tips.as_example')} key={example} type="button" onClick={() => ask(example)}>{example}</button>)}</div>}
+              {reply.answer.kind === 'topic' && reply.answer.others.length > 0 && <div className="assistant-chips"><small>{t('assistant.see_also')}</small>{reply.answer.others.map(other => <button title={t('tips.as_related')} key={other.id} type="button" onClick={() => showTopic(other)}>{other.q[index]}</button>)}</div>}
               <div className="assistant-actions">
-                {statusScreen && <button type="button" className="primary" onClick={() => goTo(statusScreen)}>{t('assistant.goto')}</button>}
-                {targetTopic && <button type="button" className="primary" onClick={() => setGuide({ topic: targetTopic, step: 0 })}>{t('assistant.show')}</button>}
-                {targetTopic && targetTopic.view !== view && <button type="button" onClick={() => goTo(targetTopic.view)}>{t('assistant.goto')}</button>}
-                <button type="button" onClick={() => openHelp(reply.answer.kind === 'help' ? reply.answer.view : undefined, targetTopic?.id)}>{t('assistant.help')}</button>
-                <button type="button" onClick={() => setReply(null)}>{t('assistant.back')}</button>
+                {statusScreen && <button title={t('tips.as_goto')} type="button" className="primary" onClick={() => goTo(statusScreen)}>{t('assistant.goto')}</button>}
+                {targetTopic && <button title={t('tips.as_show')} type="button" className="primary" onClick={() => setGuide({ topic: targetTopic, step: 0 })}>{t('assistant.show')}</button>}
+                {targetTopic && targetTopic.view !== view && <button title={t('tips.as_goto')} type="button" onClick={() => goTo(targetTopic.view)}>{t('assistant.goto')}</button>}
+                <button title={t('tips.as_openhelp')} type="button" onClick={() => openHelp(reply.answer.kind === 'help' ? reply.answer.view : undefined, targetTopic?.id)}>{t('assistant.help')}</button>
+                <button title={t('tips.as_back')} type="button" onClick={() => setReply(null)}>{t('assistant.back')}</button>
               </div>
             </>
           ) : (
@@ -220,12 +220,12 @@ export function Assistant({ view, go, openHelp, openSettings }: Props) {
               <strong>{heading}</strong>
               <p>{short}</p>
               <div className="assistant-actions">
-                {here[0] && <button type="button" className="primary" onClick={() => setGuide({ topic: here[0]!, step: 0 })}>{t('assistant.show')}</button>}
-                {paragraphs.length > 1 && <button type="button" onClick={() => setTip(value => value + 1)}>{t('assistant.more')} ({(tip % paragraphs.length) + 1}/{paragraphs.length})</button>}
-                <button type="button" onClick={() => openHelp(tab)}>{t('assistant.help')}</button>
-                <button type="button" onClick={() => setAway(current => new Set(current).add(view))}>{t('assistant.hide')}</button>
+                {here[0] && <button title={t('tips.as_show')} type="button" className="primary" onClick={() => setGuide({ topic: here[0]!, step: 0 })}>{t('assistant.show')}</button>}
+                {paragraphs.length > 1 && <button title={t('tips.as_more')} type="button" onClick={() => setTip(value => value + 1)}>{t('assistant.more')} ({(tip % paragraphs.length) + 1}/{paragraphs.length})</button>}
+                <button title={t('tips.as_openhelp')} type="button" onClick={() => openHelp(tab)}>{t('assistant.help')}</button>
+                <button title={t('tips.as_hide')} type="button" onClick={() => setAway(current => new Set(current).add(view))}>{t('assistant.hide')}</button>
               </div>
-              <div className="assistant-chips"><small>{t('assistant.try')}</small>{examples.map(example => <button key={example} type="button" onClick={() => ask(example)}>{example}</button>)}</div>
+              <div className="assistant-chips"><small>{t('assistant.try')}</small>{examples.map(example => <button title={t('tips.as_example')} key={example} type="button" onClick={() => ask(example)}>{example}</button>)}</div>
             </>
           )}
           <div className="assistant-corner">
@@ -242,8 +242,8 @@ export function Assistant({ view, go, openHelp, openSettings }: Props) {
             {(free || prefs.assistantPinned) && <button type="button" title={t('assistant.home')} aria-label={t('assistant.home')} onClick={() => setPrefs({ assistantX: null, assistantY: null, assistantPinned: false })}>↩</button>}
           </div>
           <form className="assistant-ask" onSubmit={event => { event.preventDefault(); ask(question); }}>
-            <input value={question} onChange={event => setQuestion(event.target.value)} placeholder={t('assistant.ask_ph')} aria-label={t('assistant.ask_ph')} maxLength={200} />
-            <button type="submit" className="primary" disabled={!question.trim()}>{t('assistant.ask_send')}</button>
+            <input title={t('tips.as_input')} value={question} onChange={event => setQuestion(event.target.value)} placeholder={t('assistant.ask_ph')} aria-label={t('assistant.ask_ph')} maxLength={200} />
+            <button title={t('tips.as_send')} type="submit" className="primary" disabled={!question.trim()}>{t('assistant.ask_send')}</button>
           </form>
         </div>
       )}

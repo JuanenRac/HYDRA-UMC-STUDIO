@@ -136,13 +136,13 @@ export function AdminLogs() {
       <div className="flex items-center justify-between shrink-0">
         <h3 className="text-sm font-black text-sky-400 uppercase tracking-widest border-b border-slate-800 pb-2 flex items-center gap-2"><FileText size={16} /> {t('ecosystem.logs_title')}</h3>
         <div className="flex items-center gap-2">
-          <button
+          <button title={t('tips.lg_clear')}
             onClick={handleClear}
             className="flex items-center gap-1.5 px-4 py-2 bg-slate-900 hover:bg-slate-800 border border-slate-800 rounded-lg text-[10px] font-black uppercase tracking-widest text-slate-400 hover:text-sky-400 transition-colors"
           >
             <Eraser size={12} /> {t('common.clear')}
           </button>
-          <button
+          <button title={t('tips.lg_pause')}
             onClick={() => setLive(l => !l)}
             className="flex items-center gap-1.5 px-4 py-2 bg-slate-900 hover:bg-slate-800 border border-slate-800 rounded-lg text-[10px] font-black uppercase tracking-widest text-slate-400 hover:text-sky-400 transition-colors"
           >
@@ -156,7 +156,7 @@ export function AdminLogs() {
       <div className="flex items-center gap-3 flex-wrap shrink-0">
         <div className="relative flex-1 min-w-[180px]">
           <Search size={13} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-600" />
-          <input
+          <input title={t('tips.lg_search')}
             value={search}
             onChange={e => setSearch(e.target.value)}
             placeholder={t('ecosystem.logs_search_placeholder')}
@@ -164,14 +164,14 @@ export function AdminLogs() {
           />
         </div>
         <div className="flex gap-1.5 flex-wrap">
-          <button
+          <button title={t('tips.lg_alltags')}
             onClick={() => setTagFilter(null)}
             className={`px-2.5 py-1 rounded-lg text-[9px] font-black uppercase tracking-widest transition-colors ${tagFilter === null ? 'bg-sky-500/20 border border-sky-500/50 text-sky-400' : 'bg-slate-900 border border-slate-800 text-slate-500 hover:text-slate-300'}`}
           >
             {t('ecosystem.logs_all_tags')}
           </button>
           {tags.map(tag => (
-            <button
+            <button title={t('tips.lg_tag')}
               key={tag}
               onClick={() => setTagFilter(tag)}
               className={`px-2.5 py-1 rounded-lg text-[9px] font-black uppercase tracking-widest font-mono transition-colors ${tagFilter === tag ? 'bg-sky-500/20 border border-sky-500/50 text-sky-400' : 'bg-slate-900 border border-slate-800 text-slate-500 hover:text-slate-300'}`}

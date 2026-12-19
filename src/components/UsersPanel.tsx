@@ -154,7 +154,7 @@ export function UsersPanel() {
                 </td>
                 <td className="px-4 py-3 text-right">
                   <button onClick={() => setTotpResetTarget(u.username)} title={t('totp.reset_button')} aria-label={t('totp.reset_button')} className="text-slate-600 hover:text-amber-400 transition-colors mr-3"><ShieldOff size={16} /></button>
-                  <button onClick={() => handleDelete(u.username)} className="text-slate-600 hover:text-rose-500 transition-colors"><Trash2 size={16} /></button>
+                  <button title={t('tips.us_delete')} aria-label={t('tips.us_delete')} onClick={() => handleDelete(u.username)} className="text-slate-600 hover:text-rose-500 transition-colors"><Trash2 size={16} /></button>
                 </td>
               </tr>
             ))}
@@ -168,15 +168,15 @@ export function UsersPanel() {
       {/* Rename / change password */}
       <form onSubmit={handleRename} className="bg-slate-950 p-5 rounded-2xl border border-slate-800 space-y-3 shadow-xl">
         <h4 className="text-xs font-black text-slate-400 uppercase tracking-[0.2em] flex items-center gap-2"><KeyRound size={14} /> {t('config.users_change_title')}</h4>
-        <select value={renameTarget} onChange={e => setRenameTarget(e.target.value)} className="w-full bg-slate-900 border border-slate-800 rounded-lg p-2 text-sm text-slate-200 outline-none focus:border-sky-500">
+        <select title={t('tips.us_rename_pick')} value={renameTarget} onChange={e => setRenameTarget(e.target.value)} className="w-full bg-slate-900 border border-slate-800 rounded-lg p-2 text-sm text-slate-200 outline-none focus:border-sky-500">
           <option value="">{t('config.users_select_account')}</option>
           {users.map(u => <option key={u.username} value={u.username}>{u.username}</option>)}
         </select>
         <div className="grid grid-cols-2 gap-3">
-          <input value={renameNewName} onChange={e => setRenameNewName(e.target.value)} placeholder={t('config.users_new_username')} className="bg-slate-900 border border-slate-800 rounded-lg p-2 text-sm text-slate-200 outline-none focus:border-sky-500" />
+          <input title={t('tips.us_newname')} value={renameNewName} onChange={e => setRenameNewName(e.target.value)} placeholder={t('config.users_new_username')} className="bg-slate-900 border border-slate-800 rounded-lg p-2 text-sm text-slate-200 outline-none focus:border-sky-500" />
           <PasswordInput value={renamePassword} onChange={e => setRenamePassword(e.target.value)} placeholder={t('config.users_new_password')} className="w-full bg-slate-900 border border-slate-800 rounded-lg p-2 text-sm text-slate-200 outline-none focus:border-sky-500" />
         </div>
-        <button type="submit" disabled={!renameTarget} className="w-full py-2.5 bg-sky-500/20 hover:bg-sky-500/30 disabled:opacity-40 text-sky-400 border border-sky-500/30 rounded-lg text-xs font-black uppercase tracking-widest transition-colors">
+        <button title={t('tips.us_rename')} type="submit" disabled={!renameTarget} className="w-full py-2.5 bg-sky-500/20 hover:bg-sky-500/30 disabled:opacity-40 text-sky-400 border border-sky-500/30 rounded-lg text-xs font-black uppercase tracking-widest transition-colors">
           {t('config.users_apply')}
         </button>
       </form>
@@ -185,16 +185,16 @@ export function UsersPanel() {
       <form onSubmit={handleCreate} className="bg-slate-950 p-5 rounded-2xl border border-slate-800 space-y-3 shadow-xl">
         <h4 className="text-xs font-black text-slate-400 uppercase tracking-[0.2em] flex items-center gap-2"><UserPlus size={14} /> {t('config.users_create_title')}</h4>
         <div className="grid grid-cols-2 gap-3">
-          <input value={newUsername} onChange={e => setNewUsername(e.target.value)} placeholder={t('config.users_username')} className="bg-slate-900 border border-slate-800 rounded-lg p-2 text-sm text-slate-200 outline-none focus:border-sky-500" />
+          <input title={t('tips.us_name')} value={newUsername} onChange={e => setNewUsername(e.target.value)} placeholder={t('config.users_username')} className="bg-slate-900 border border-slate-800 rounded-lg p-2 text-sm text-slate-200 outline-none focus:border-sky-500" />
           <PasswordInput value={newPassword} onChange={e => setNewPassword(e.target.value)} placeholder={t('config.users_new_password')} className="w-full bg-slate-900 border border-slate-800 rounded-lg p-2 text-sm text-slate-200 outline-none focus:border-sky-500" />
         </div>
-        <select value={newRole} onChange={e => setNewRole(e.target.value as 'admin' | 'operator' | 'viewer')} className="w-full bg-slate-900 border border-slate-800 rounded-lg p-2 text-sm text-slate-200 outline-none focus:border-sky-500">
+        <select title={t('tips.us_role')} value={newRole} onChange={e => setNewRole(e.target.value as 'admin' | 'operator' | 'viewer')} className="w-full bg-slate-900 border border-slate-800 rounded-lg p-2 text-sm text-slate-200 outline-none focus:border-sky-500">
           <option value="operator">{t('config.users_role_operator')}</option>
           <option value="viewer">{t('config.users_role_viewer')}</option>
           <option value="admin">{t('common.administrator')}</option>
         </select>
         <p className="text-[9px] text-slate-600 leading-relaxed">{t('config.users_role_hint')}</p>
-        <button type="submit" disabled={!newUsername || !newPassword} className="w-full py-2.5 bg-emerald-500/20 hover:bg-emerald-500/30 disabled:opacity-40 text-emerald-400 border border-emerald-500/30 rounded-lg text-xs font-black uppercase tracking-widest transition-colors">
+        <button title={t('tips.us_create')} type="submit" disabled={!newUsername || !newPassword} className="w-full py-2.5 bg-emerald-500/20 hover:bg-emerald-500/30 disabled:opacity-40 text-emerald-400 border border-emerald-500/30 rounded-lg text-xs font-black uppercase tracking-widest transition-colors">
           {t('config.users_create_button')}
         </button>
       </form>

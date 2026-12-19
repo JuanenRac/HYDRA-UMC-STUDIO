@@ -234,7 +234,7 @@ export function Tester({ tiers = ALL_TIERS }: { tiers?: CanOtaTier[] } = {}) {
           <h3 className="text-xs font-bold text-slate-400 uppercase tracking-wider">{t('flasher.target', 'Target')}</h3>
           <div className="flex flex-col gap-1.5">
             <label className="text-[10px] text-slate-500 uppercase font-bold">{t('flasher.board', 'Board')}</label>
-            <select value={tier} onChange={e => setTier(e.target.value as CanOtaTier)} aria-label={t('flasher.board', 'Board')} className="bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-sm text-slate-200 outline-none focus:border-emerald-500">
+            <select title={t('tips.ts_tier')} value={tier} onChange={e => setTier(e.target.value as CanOtaTier)} aria-label={t('flasher.board', 'Board')} className="bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-sm text-slate-200 outline-none focus:border-emerald-500">
               {tiers.includes('kinematicBrain') && <option value="kinematicBrain">{t('flasher.target_kinematic_brain')} ({chipNameFor('kinematicBrain')})</option>}
               {tiers.includes('controllerBoard') && <option value="controllerBoard">{t('flasher.target_controller_board')} ({chipNameFor('controllerBoard')})</option>}
               {tiers.includes('urtcHead') && <option value="urtcHead" disabled={!robot?.urtcConnected}>{t('flasher.target_urtc_head')} ({chipNameFor('urtcHead')})</option>}
@@ -244,7 +244,7 @@ export function Tester({ tiers = ALL_TIERS }: { tiers?: CanOtaTier[] } = {}) {
           {needsRobotSlot && (
             <div className="flex flex-col gap-1.5">
               <label className="text-[10px] text-slate-500 uppercase font-bold">{t('flasher.robot_slot', 'Robot Slot')}</label>
-              <select value={robotId} onChange={e => setRobotId(Number(e.target.value))} aria-label={t('flasher.robot_slot', 'Robot Slot')} className="bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-sm text-slate-200 outline-none focus:border-emerald-500">
+              <select title={t('tips.ts_slot')} value={robotId} onChange={e => setRobotId(Number(e.target.value))} aria-label={t('flasher.robot_slot', 'Robot Slot')} className="bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-sm text-slate-200 outline-none focus:border-emerald-500">
                 {robots.map((r, i) => (
                   <option key={r.id} value={r.id}>{slotLabel(i)} - {r.name}</option>
                 ))}
@@ -264,7 +264,7 @@ export function Tester({ tiers = ALL_TIERS }: { tiers?: CanOtaTier[] } = {}) {
                 <span className="text-slate-500">{t('flasher.no_version_known')}</span>
               )}
             </div>
-            <button onClick={handleQueryVersion} disabled={querying} className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold bg-slate-800 hover:bg-slate-700 disabled:opacity-40 text-slate-300 rounded-lg transition-colors">
+            <button title={t('tips.ts_version')} onClick={handleQueryVersion} disabled={querying} className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold bg-slate-800 hover:bg-slate-700 disabled:opacity-40 text-slate-300 rounded-lg transition-colors">
               <RefreshCw size={12} className={querying ? 'animate-spin' : ''} /> {t('flasher.query_version', 'Query Version')}
             </button>
           </div>
@@ -277,17 +277,17 @@ export function Tester({ tiers = ALL_TIERS }: { tiers?: CanOtaTier[] } = {}) {
               <h3 className="text-xs font-bold text-slate-400 uppercase tracking-wider">{t('tester.global_controls', 'Global Controls')}</h3>
               <div className="flex items-center justify-between">
                 <span className="text-xs text-slate-400">{t('tester.status_led', 'Status LED')}</span>
-                <input type="color" aria-label={t('tester.status_led', 'Status LED')} value={statusColor} onChange={e => setStatusColor(e.target.value)} className="w-10 h-7 rounded bg-transparent border border-slate-800 cursor-pointer" />
+                <input title={t('tips.ts_led')} type="color" aria-label={t('tester.status_led', 'Status LED')} value={statusColor} onChange={e => setStatusColor(e.target.value)} className="w-10 h-7 rounded bg-transparent border border-slate-800 cursor-pointer" />
               </div>
               <div className="flex items-center justify-between">
                 <span className="text-xs text-slate-400">{t('tester.ring_led', 'Ring LED')}</span>
-                <button onClick={() => setRingOn(!ringOn)} className={cn('px-3 py-1 rounded text-[10px] font-bold uppercase transition-colors', ringOn ? 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/40' : 'bg-slate-800 text-slate-500 border border-slate-700')}>
+                <button title={t('tips.ts_ring')} onClick={() => setRingOn(!ringOn)} className={cn('px-3 py-1 rounded text-[10px] font-bold uppercase transition-colors', ringOn ? 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/40' : 'bg-slate-800 text-slate-500 border border-slate-700')}>
                   {ringOn ? t('modules.on', 'ON') : t('modules.off', 'OFF')}
                 </button>
               </div>
               <div className="flex items-center justify-between">
                 <span className="text-xs text-slate-400">{t('tester.oled_mode', 'OLED Mode')}</span>
-                <select value={oledMode} onChange={e => setOledMode(e.target.value as any)} aria-label={t('tester.oled_mode', 'OLED Mode')} className="bg-slate-900 border border-slate-800 rounded px-2 py-1 text-xs text-slate-200 outline-none">
+                <select title={t('tips.ts_oled')} value={oledMode} onChange={e => setOledMode(e.target.value as any)} aria-label={t('tester.oled_mode', 'OLED Mode')} className="bg-slate-900 border border-slate-800 rounded px-2 py-1 text-xs text-slate-200 outline-none">
                   <option value="standard">{t('tester.oled_standard', 'Standard')}</option>
                   <option value="night">{t('tester.oled_night', 'Night')}</option>
                   <option value="off">{t('tester.oled_off', 'Off')}</option>
@@ -316,10 +316,10 @@ export function Tester({ tiers = ALL_TIERS }: { tiers?: CanOtaTier[] } = {}) {
                 )}
               </div>
               <div className="flex gap-2">
-                <button onClick={handleFramQuery} className="flex-1 flex items-center justify-center gap-1.5 px-3 py-1.5 text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-lg transition-colors">
+                <button title={t('tips.ts_fram_query')} onClick={handleFramQuery} className="flex-1 flex items-center justify-center gap-1.5 px-3 py-1.5 text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-lg transition-colors">
                   <RefreshCw size={12} /> {t('tester.fram_query', 'Query')}
                 </button>
-                <button onClick={() => setFramState({ hasValidState: false })} className="flex-1 flex items-center justify-center gap-1.5 px-3 py-1.5 text-xs font-semibold bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 border border-rose-500/30 rounded-lg transition-colors">
+                <button title={t('tips.ts_fram_erase')} onClick={() => setFramState({ hasValidState: false })} className="flex-1 flex items-center justify-center gap-1.5 px-3 py-1.5 text-xs font-semibold bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 border border-rose-500/30 rounded-lg transition-colors">
                   <Trash2 size={12} /> {t('tester.fram_erase', 'Erase')}
                 </button>
               </div>
@@ -341,7 +341,7 @@ export function Tester({ tiers = ALL_TIERS }: { tiers?: CanOtaTier[] } = {}) {
         <div className="bg-slate-950 border border-slate-800 rounded-xl p-4 space-y-3">
           <div className="flex items-center justify-between">
             <h3 className="text-xs font-bold text-slate-400 uppercase tracking-wider">{t('tester.self_test', 'Self-Test')}</h3>
-            <button onClick={handleSelfTest} disabled={testing || !target} className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold bg-emerald-500/10 hover:bg-emerald-500/20 disabled:opacity-40 text-emerald-400 border border-emerald-500/30 rounded-lg transition-colors">
+            <button title={t('tips.ts_selftest')} onClick={handleSelfTest} disabled={testing || !target} className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold bg-emerald-500/10 hover:bg-emerald-500/20 disabled:opacity-40 text-emerald-400 border border-emerald-500/30 rounded-lg transition-colors">
               <Beaker size={12} className={testing ? 'animate-pulse' : ''} /> {testing ? t('tester.testing', 'Testing...') : t('tester.run_self_test', 'Run Self-Test')}
             </button>
           </div>
@@ -362,7 +362,7 @@ export function Tester({ tiers = ALL_TIERS }: { tiers?: CanOtaTier[] } = {}) {
         <div className="bg-slate-950 border border-slate-800 rounded-xl p-4 space-y-3">
           <div className="flex items-center justify-between">
             <h3 className="text-xs font-bold text-slate-400 uppercase tracking-wider">{t('tester.bus_monitor', 'Raw Bus Monitor')}</h3>
-            <button onClick={toggleMonitor} disabled={!target} aria-pressed={monitorActive} aria-label={monitorActive ? t('tester.monitor_stop', 'Stop') : t('tester.monitor_start', 'Start')} className={cn('flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg transition-colors border', monitorActive ? 'bg-rose-500/10 text-rose-400 border-rose-500/30' : 'bg-slate-800 text-slate-300 border-slate-700 hover:bg-slate-700')}>
+            <button title={t('tips.ts_monitor')} onClick={toggleMonitor} disabled={!target} aria-pressed={monitorActive} aria-label={monitorActive ? t('tester.monitor_stop', 'Stop') : t('tester.monitor_start', 'Start')} className={cn('flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg transition-colors border', monitorActive ? 'bg-rose-500/10 text-rose-400 border-rose-500/30' : 'bg-slate-800 text-slate-300 border-slate-700 hover:bg-slate-700')}>
               <Circle size={10} className={monitorActive ? 'fill-rose-400 text-rose-400 animate-pulse' : 'fill-slate-500 text-slate-500'} />
               {monitorActive ? t('tester.monitor_stop', 'Stop') : t('tester.monitor_start', 'Start')}
             </button>

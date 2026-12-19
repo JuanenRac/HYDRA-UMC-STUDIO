@@ -113,10 +113,10 @@ export function EcosystemPlanning() {
       <section className={card} data-testid="planning-simulation">
         <h3 className="text-sm font-bold text-slate-200 flex items-center gap-2"><PlayCircle size={16} /> {t('ecosystem.planning_sim_title')}</h3>
         <p className="text-[11px] text-slate-500">{t('ecosystem.planning_sim_help')}</p>
-        <textarea data-testid="plan-text" rows={10} value={planText} onChange={e => setPlanText(e.target.value)} className={`${input} font-mono`} spellCheck={false} />
+        <textarea title={t('tips.pl_plan_text')} data-testid="plan-text" rows={10} value={planText} onChange={e => setPlanText(e.target.value)} className={`${input} font-mono`} spellCheck={false} />
         <div className="flex flex-wrap gap-2">
-          <button onClick={() => void runSimulation('sim')} disabled={busy === 'sim' || busy === 'traj'} className={button}><PlayCircle size={14} /> {t('ecosystem.planning_sim_run')}</button>
-          <button data-testid="plan-trajectory-run" onClick={() => void runSimulation('traj')} disabled={busy === 'sim' || busy === 'traj'} className={button}><PlayCircle size={14} /> {t('ecosystem.planning_traj_run')}</button>
+          <button title={t('tips.pl_sim')} onClick={() => void runSimulation('sim')} disabled={busy === 'sim' || busy === 'traj'} className={button}><PlayCircle size={14} /> {t('ecosystem.planning_sim_run')}</button>
+          <button title={t('tips.pl_traj')} data-testid="plan-trajectory-run" onClick={() => void runSimulation('traj')} disabled={busy === 'sim' || busy === 'traj'} className={button}><PlayCircle size={14} /> {t('ecosystem.planning_traj_run')}</button>
         </div>
         <p className="text-[11px] text-slate-500">{t('ecosystem.planning_traj_help')}</p>
         {simulationError && <div role="alert" className="text-xs text-rose-400">{simulationError}</div>}
@@ -158,7 +158,7 @@ export function EcosystemPlanning() {
       <section className={card} data-testid="planning-eta">
         <h3 className="text-sm font-bold text-slate-200 flex items-center gap-2"><CalendarClock size={16} /> {t('ecosystem.planning_eta_title')}</h3>
         <p className="text-[11px] text-slate-500">{t('ecosystem.planning_eta_help')}</p>
-        <button onClick={() => void readEta()} disabled={busy === 'eta'} className={button}><RefreshCw size={14} /> {t('ecosystem.planning_eta_load')}</button>
+        <button title={t('tips.pl_eta')} onClick={() => void readEta()} disabled={busy === 'eta'} className={button}><RefreshCw size={14} /> {t('ecosystem.planning_eta_load')}</button>
         {etaError && <div role="alert" className="text-xs text-rose-400">{etaError}</div>}
         {etaState && (
           <div className="space-y-1">
@@ -181,10 +181,10 @@ export function EcosystemPlanning() {
         <h3 className="text-sm font-bold text-slate-200 flex items-center gap-2"><Gauge size={16} /> {t('ecosystem.planning_rul_title')}</h3>
         <p className="text-[11px] text-slate-500">{t('ecosystem.planning_rul_help')}</p>
         <label className="text-xs font-bold text-slate-200" htmlFor="planning-rul-points">{t('ecosystem.planning_rul_points')}</label>
-        <textarea id="planning-rul-points" data-testid="rul-points" rows={5} value={pointsText} onChange={e => setPointsText(e.target.value)} className={`${input} font-mono`} spellCheck={false} />
+        <textarea title={t('tips.pl_rul_points')} id="planning-rul-points" data-testid="rul-points" rows={5} value={pointsText} onChange={e => setPointsText(e.target.value)} className={`${input} font-mono`} spellCheck={false} />
         <label className="text-xs font-bold text-slate-200" htmlFor="planning-rul-limit">{t('ecosystem.planning_rul_limit')}</label>
-        <input id="planning-rul-limit" data-testid="rul-limit" type="text" inputMode="decimal" value={limitText} onChange={e => setLimitText(e.target.value)} className={`${input} w-32`} />
-        <div><button onClick={() => void runRul()} disabled={busy === 'rul'} className={button}><Gauge size={14} /> {t('ecosystem.planning_rul_run')}</button></div>
+        <input title={t('tips.pl_rul_limit')} id="planning-rul-limit" data-testid="rul-limit" type="text" inputMode="decimal" value={limitText} onChange={e => setLimitText(e.target.value)} className={`${input} w-32`} />
+        <div><button title={t('tips.pl_rul')} onClick={() => void runRul()} disabled={busy === 'rul'} className={button}><Gauge size={14} /> {t('ecosystem.planning_rul_run')}</button></div>
         {rulError && <div role="alert" className="text-xs text-rose-400">{rulError}</div>}
         {rul && (
           <div className="text-xs text-slate-300 space-y-1" data-testid="rul-result">
@@ -199,8 +199,8 @@ export function EcosystemPlanning() {
       <section className={card} data-testid="planning-train">
         <h3 className="text-sm font-bold text-slate-200 flex items-center gap-2"><TrainFront size={16} /> {t('ecosystem.planning_train_title')}</h3>
         <p className="text-[11px] text-slate-500">{t('ecosystem.planning_train_help')}</p>
-        <input ref={fileInput} data-testid="train-file" type="file" accept=".json,application/json" className="hidden" onChange={e => { void openTrain(e.target.files?.[0]); e.target.value = ''; }} />
-        <button onClick={() => fileInput.current?.click()} className={button}><TrainFront size={14} /> {t('ecosystem.planning_train_load')}</button>
+        <input title={t('tips.pl_train_file')} ref={fileInput} data-testid="train-file" type="file" accept=".json,application/json" className="hidden" onChange={e => { void openTrain(e.target.files?.[0]); e.target.value = ''; }} />
+        <button title={t('tips.pl_train_load')} onClick={() => fileInput.current?.click()} className={button}><TrainFront size={14} /> {t('ecosystem.planning_train_load')}</button>
         {trainError && <div role="alert" className="text-xs text-rose-400">{trainError}</div>}
         {train && (
           <div className="space-y-2" data-testid="train-result">

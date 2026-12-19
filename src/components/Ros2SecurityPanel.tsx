@@ -70,7 +70,7 @@ export function Ros2SecurityPanel() {
       {settings ? (
         <div className="space-y-2" data-testid="ros2-security-live">
           <label className="flex items-center gap-2 text-xs font-bold text-slate-200">
-            <input type="checkbox" data-testid="ros2-security-require" checked={wanted} disabled={saving} onChange={e => { setWanted(e.target.checked); setMessage(''); }} />
+            <input title={t('tips.ros_require')} type="checkbox" data-testid="ros2-security-require" checked={wanted} disabled={saving} onChange={e => { setWanted(e.target.checked); setMessage(''); }} />
             {t('ros2Security.label_live')}
           </label>
           <span className={`block text-[10px] font-bold ${settings.requireSros2 ? 'text-emerald-400' : 'text-slate-400'}`} data-testid="ros2-security-state">
@@ -83,7 +83,7 @@ export function Ros2SecurityPanel() {
           </div>
           {blocked && <div className="text-[10px] text-amber-400" role="alert" data-testid="ros2-security-blocked">{t(`ros2Security.${blocked}`)}</div>}
           {message && <div className="text-[10px] text-emerald-400" role="status" data-testid="ros2-security-saved">{message}</div>}
-          <button
+          <button title={t('tips.sw_save')}
             onClick={save}
             data-testid="ros2-security-save"
             disabled={saving || blocked !== '' || wanted === settings.requireSros2}
@@ -96,7 +96,7 @@ export function Ros2SecurityPanel() {
         <div className="space-y-2" data-testid="ros2-security-fallback">
           <p role="status" className="text-[10px] text-amber-400" data-testid="ros2-security-honest">{t('ros2Security.not_reported')}</p>
           <label className="flex items-center gap-2 text-xs font-bold text-slate-200">
-            <input type="checkbox" data-testid="ros2-security-require" checked={wanted} onChange={e => setWanted(e.target.checked)} />
+            <input title={t('tips.ros_require')} type="checkbox" data-testid="ros2-security-require" checked={wanted} onChange={e => setWanted(e.target.checked)} />
             {t('ros2Security.label')}
           </label>
           <span className={`text-[10px] font-bold ${wanted ? 'text-sky-300' : 'text-slate-400'}`} data-testid="ros2-security-state">

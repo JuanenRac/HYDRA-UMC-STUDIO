@@ -84,7 +84,7 @@ export function TwinLivePanel() {
       <h5 className="text-xs font-bold text-slate-200">{t('twinLive.title')}</h5>
       <div className="text-[10px] text-slate-500">{t('twinLive.desc')}</div>
       <label className="flex items-center gap-2 text-xs font-bold text-slate-200">
-        <input type="checkbox" data-testid="twin-live-watch" checked={watching} onChange={e => change(e.target.checked)} />
+        <input title={t('tips.tw_watch')} type="checkbox" data-testid="twin-live-watch" checked={watching} onChange={e => change(e.target.checked)} />
         {t('twinLive.label')}
       </label>
       <span className="text-[10px] font-bold text-slate-400" data-testid="twin-live-link" role="status">

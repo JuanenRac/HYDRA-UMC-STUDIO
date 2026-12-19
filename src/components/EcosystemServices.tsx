@@ -254,7 +254,7 @@ export function EcosystemServices() {
           <h3 className="text-sm font-black text-sky-400 uppercase tracking-widest border-b border-slate-800 pb-2 flex items-center gap-2"><Boxes size={16} /> {t('ecosystem.services_title')}</h3>
           <p className="text-[10px] text-slate-600 leading-relaxed pt-2 max-w-2xl">{t('ecosystem.services_desc')}</p>
         </div>
-        <button onClick={load} className="flex items-center gap-2 px-4 py-2 bg-slate-900 hover:bg-slate-800 border border-slate-800 rounded-lg text-[10px] font-black uppercase tracking-widest text-slate-400 hover:text-sky-400 transition-colors shrink-0">
+        <button title={t('tips.gen_refresh')} onClick={load} className="flex items-center gap-2 px-4 py-2 bg-slate-900 hover:bg-slate-800 border border-slate-800 rounded-lg text-[10px] font-black uppercase tracking-widest text-slate-400 hover:text-sky-400 transition-colors shrink-0">
           <RefreshCw size={12} className={loading ? 'animate-spin' : ''} /> {t('ecosystem.refresh')}
         </button>
       </div>
@@ -303,7 +303,7 @@ export function EcosystemServices() {
           <div className="flex items-center gap-3 flex-wrap shrink-0">
             <div className="relative flex-1 min-w-[200px]">
               <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-600" />
-              <input
+              <input title={t('tips.es_search')}
                 value={search}
                 onChange={e => setSearch(e.target.value)}
                 placeholder={t('ecosystem.services_search_placeholder')}
@@ -311,14 +311,14 @@ export function EcosystemServices() {
               />
             </div>
             <div className="flex gap-1.5 flex-wrap">
-              <button
+              <button title={t('tips.es_allfam')}
                 onClick={() => setFamilyFilter(null)}
                 className={`px-3 py-1.5 rounded-lg text-[9px] font-black uppercase tracking-widest transition-colors ${familyFilter === null ? 'bg-sky-500/20 border border-sky-500/50 text-sky-400' : 'bg-slate-900 border border-slate-800 text-slate-500 hover:text-slate-300'}`}
               >
                 {t('ecosystem.services_all_families')}
               </button>
               {families.map(f => (
-                <button
+                <button title={t('tips.es_fam')}
                   key={f}
                   onClick={() => setFamilyFilter(f)}
                   className={`px-3 py-1.5 rounded-lg text-[9px] font-black uppercase tracking-widest transition-colors ${familyFilter === f ? 'bg-sky-500/20 border border-sky-500/50 text-sky-400' : 'bg-slate-900 border border-slate-800 text-slate-500 hover:text-slate-300'}`}

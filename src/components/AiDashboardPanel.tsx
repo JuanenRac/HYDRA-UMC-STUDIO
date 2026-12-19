@@ -57,7 +57,7 @@ export function AiDashboardPanel() {
       ) : (
         <div className="rounded-xl border border-amber-500/30 bg-amber-500/10 p-4 text-xs text-amber-200">
           <p>{t('ecosystem.ai_dashboard_other_origin')}</p>
-          <a className="mt-3 inline-flex items-center gap-2 font-bold text-sky-300 underline" href={url} target="_blank" rel="noopener noreferrer">
+          <a title={t('tips.ai_open')} className="mt-3 inline-flex items-center gap-2 font-bold text-sky-300 underline" href={url} target="_blank" rel="noopener noreferrer">
             <ExternalLink size={14} /> {t('ecosystem.ai_dashboard_open')}
           </a>
         </div>

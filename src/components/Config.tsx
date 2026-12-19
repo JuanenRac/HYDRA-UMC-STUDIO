@@ -162,7 +162,7 @@ export function Config({ onClose = () => undefined, variant = 'window' }: { onCl
     </>
   );
   const factoryButton = (
-    <button onClick={() => setShowResetConfirm(true)} className="w-full min-h-11 px-4 py-2 bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 border border-rose-500/50 rounded-lg text-[10px] font-bold uppercase tracking-widest transition-colors flex items-center justify-center gap-2"><RefreshCw size={14} /> {t('config.factory_reset_upper')}</button>
+    <button title={t('tips.cf_factory')} onClick={() => setShowResetConfirm(true)} className="w-full min-h-11 px-4 py-2 bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 border border-rose-500/50 rounded-lg text-[10px] font-bold uppercase tracking-widest transition-colors flex items-center justify-center gap-2"><RefreshCw size={14} /> {t('config.factory_reset_upper')}</button>
   );
 
   if (variant === 'screen') {
@@ -179,7 +179,7 @@ export function Config({ onClose = () => undefined, variant = 'window' }: { onCl
                 const ids: readonly ConfigTab[] = typeof item === 'string' ? [item] : item;
                 const active = ids.includes(configTab);
                 return (
-                  <button key={ids[0]} data-config-tab={ids[0]} aria-current={active ? 'page' : undefined} onClick={() => { if (!active) setConfigTab(ids[0]!); }} className={button(active)}>{label(ids[0]!)}</button>
+                  <button title={t('tips.cf_section')} key={ids[0]} data-config-tab={ids[0]} aria-current={active ? 'page' : undefined} onClick={() => { if (!active) setConfigTab(ids[0]!); }} className={button(active)}>{label(ids[0]!)}</button>
                 );
               })}
             </div>
@@ -190,7 +190,7 @@ export function Config({ onClose = () => undefined, variant = 'window' }: { onCl
           {pair && (
             <div role="group" aria-label={label(pair[0])} className="shrink-0 flex gap-2 px-6 pt-4">
               {pair.map((id) => (
-                <button key={id} data-config-tab={id} aria-pressed={configTab === id} onClick={() => setConfigTab(id)} className={cn(button(configTab === id), "w-auto")}>{label(id)}</button>
+                <button title={t('tips.cf_section')} key={id} data-config-tab={id} aria-pressed={configTab === id} onClick={() => setConfigTab(id)} className={cn(button(configTab === id), "w-auto")}>{label(id)}</button>
               ))}
             </div>
           )}
@@ -206,13 +206,13 @@ export function Config({ onClose = () => undefined, variant = 'window' }: { onCl
       <div className="bg-slate-900 border border-slate-700 rounded-xl shadow-2xl w-[850px] max-w-full overflow-hidden flex flex-col h-250 max-h-full">
         <div className="p-4 border-b border-slate-800 flex justify-between items-center bg-slate-950 shrink-0">
           <h2 className="text-lg font-bold text-slate-100 flex items-center gap-2"><Settings className="text-sky-400" size={20} /> {t('config.title')}</h2>
-          <button onClick={onClose} className="text-slate-400 hover:text-slate-200 p-1" aria-label={t('dashboard.close', 'Close')}>&times;</button>
+          <button title={t('tips.cf_close')} onClick={onClose} className="text-slate-400 hover:text-slate-200 p-1" aria-label={t('dashboard.close', 'Close')}>&times;</button>
         </div>
 
         <div className="flex flex-1 overflow-hidden">
           <div className="w-52 bg-slate-950 border-r border-slate-800 flex flex-col shrink-0">
             {tabs.map(tab => (
-              <button key={tab.id} onClick={() => setConfigTab(tab.id)} className={cn("px-4 py-3 text-xs font-bold uppercase tracking-widest text-left transition-colors", configTab === tab.id ? 'bg-slate-800 text-sky-400 border-l-2 border-sky-400' : 'text-slate-500 hover:bg-slate-900')}>{tab.label}</button>
+              <button title={t('tips.cf_section')} key={tab.id} onClick={() => setConfigTab(tab.id)} className={cn("px-4 py-3 text-xs font-bold uppercase tracking-widest text-left transition-colors", configTab === tab.id ? 'bg-slate-800 text-sky-400 border-l-2 border-sky-400' : 'text-slate-500 hover:bg-slate-900')}>{tab.label}</button>
             ))}
             <div className="mt-auto border-t border-slate-800 p-4">
               {factoryButton}
@@ -223,7 +223,7 @@ export function Config({ onClose = () => undefined, variant = 'window' }: { onCl
         </div>
 
         <div className="p-4 border-t border-slate-800 flex justify-end bg-slate-950 shrink-0">
-          <button onClick={onClose} className="px-12 py-3 text-sm bg-sky-500 text-slate-950 font-black rounded-xl shadow-[0_0_30px_rgba(0,229,255,0.4)] border border-sky-400 uppercase hover:bg-sky-400 transition-all tracking-[0.2em]">{t('config.commit_close')}</button>
+          <button title={t('tips.cf_commit')} onClick={onClose} className="px-12 py-3 text-sm bg-sky-500 text-slate-950 font-black rounded-xl shadow-[0_0_30px_rgba(0,229,255,0.4)] border border-sky-400 uppercase hover:bg-sky-400 transition-all tracking-[0.2em]">{t('config.commit_close')}</button>
         </div>
       </div>
       {dialogs}

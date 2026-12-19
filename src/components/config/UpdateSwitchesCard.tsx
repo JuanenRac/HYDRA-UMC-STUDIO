@@ -51,7 +51,7 @@ export function UpdateSwitchesCard({ onChanged }: { onChanged?: () => void }) {
 
   const row = (testId: string, kind: 'look' | 'apply' | 'requireReauth' | 'requireTotp', value: boolean, title: string, hint: string) => (
     <label className="flex items-start gap-3 text-xs text-slate-300">
-      <input type="checkbox" data-testid={testId} checked={value} onChange={(event) => change({ kind, value: event.target.checked })} className="mt-0.5" />
+      <input title={t('tips.usw_switch')} type="checkbox" data-testid={testId} checked={value} onChange={(event) => change({ kind, value: event.target.checked })} className="mt-0.5" />
       <span><strong className="block">{t(title)}</strong><span className="text-slate-500 text-[10px]">{t(hint)}</span></span>
     </label>
   );
@@ -70,8 +70,8 @@ export function UpdateSwitchesCard({ onChanged }: { onChanged?: () => void }) {
       {row('updsw-totp', 'requireTotp', switches.requireTotp, 'updsw.totp_title', 'updsw.totp_hint')}
       <label className="block text-[10px] text-slate-400">{t('updsw.seconds_label')}
         <span className="flex items-center gap-2 mt-1">
-          <input type="text" inputMode="numeric" value={seconds} data-testid="updsw-seconds" onChange={(event) => setSeconds(event.target.value.replace(/[^0-9]/g, ''))} className="w-24 rounded border border-slate-700 bg-slate-900 px-2 py-1 text-xs text-slate-200" />
-          <button type="button" data-testid="updsw-seconds-save" disabled={!secondsOk || Number(seconds) === switches.reauthSeconds} onClick={() => void apply({ kind: 'reauthSeconds', value: Number(seconds) }, false)} className="px-2 py-1 rounded border border-slate-700 text-slate-300 text-[10px] disabled:opacity-40">{t('updsw.seconds_save')}</button>
+          <input title={t('tips.us_secs')} type="text" inputMode="numeric" value={seconds} data-testid="updsw-seconds" onChange={(event) => setSeconds(event.target.value.replace(/[^0-9]/g, ''))} className="w-24 rounded border border-slate-700 bg-slate-900 px-2 py-1 text-xs text-slate-200" />
+          <button title={t('tips.us_secs_apply')} type="button" data-testid="updsw-seconds-save" disabled={!secondsOk || Number(seconds) === switches.reauthSeconds} onClick={() => void apply({ kind: 'reauthSeconds', value: Number(seconds) }, false)} className="px-2 py-1 rounded border border-slate-700 text-slate-300 text-[10px] disabled:opacity-40">{t('updsw.seconds_save')}</button>
           <span className="text-slate-600">{t('updsw.seconds_range', { min: REAUTH_MIN_SECONDS, max: REAUTH_MAX_SECONDS })}</span>
         </span>
       </label>
@@ -79,8 +79,8 @@ export function UpdateSwitchesCard({ onChanged }: { onChanged?: () => void }) {
         <div role="alertdialog" aria-label={t('updsw.confirm_title')} data-testid="updsw-confirm" className="border border-amber-500/40 rounded-xl p-4 space-y-3 bg-slate-950">
           <p className="text-xs text-slate-200">{t(ask.kind === 'apply' ? 'updsw.confirm_apply' : 'updsw.confirm_weaken')}</p>
           <div className="flex gap-3">
-            <button type="button" data-testid="updsw-confirm-yes" onClick={() => void apply(ask, true)} className="px-3 py-1 rounded bg-sky-600 text-white text-xs">{t('updsw.confirm_yes')}</button>
-            <button type="button" data-testid="updsw-confirm-no" onClick={() => setAsk(null)} className="px-3 py-1 rounded border border-slate-700 text-slate-300 text-xs">{t('updsw.confirm_no')}</button>
+            <button title={t('tips.op_yes')} type="button" data-testid="updsw-confirm-yes" onClick={() => void apply(ask, true)} className="px-3 py-1 rounded bg-sky-600 text-white text-xs">{t('updsw.confirm_yes')}</button>
+            <button title={t('tips.mt_no')} type="button" data-testid="updsw-confirm-no" onClick={() => setAsk(null)} className="px-3 py-1 rounded border border-slate-700 text-slate-300 text-xs">{t('updsw.confirm_no')}</button>
           </div>
         </div>
       )}

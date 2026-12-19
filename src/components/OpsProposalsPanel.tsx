@@ -82,11 +82,11 @@ export function OpsProposalsPanel() {
           <div className="text-[10px] text-slate-400">{p.symptom}</div>
           <div className="text-[10px] text-slate-500">{t('opsProposals.meta', { id: p.incidentId, node: p.sourceNode, severity: p.severity, at: p.detectedAt })}</div>
           <div className="flex gap-2">
-            <button onClick={() => ask(p.incidentId, 'approved')} disabled={busy} data-testid="ops-proposal-approve"
+            <button title={t('tips.ops_yes')} onClick={() => ask(p.incidentId, 'approved')} disabled={busy} data-testid="ops-proposal-approve"
               className="flex items-center gap-1.5 px-3 py-1.5 bg-emerald-500/20 hover:bg-emerald-500/30 disabled:opacity-50 text-emerald-300 border border-emerald-500/30 rounded-lg text-xs font-bold">
               <Check size={14} /> {t('common.approve')}
             </button>
-            <button onClick={() => ask(p.incidentId, 'rejected')} disabled={busy} data-testid="ops-proposal-reject"
+            <button title={t('tips.ops_no')} onClick={() => ask(p.incidentId, 'rejected')} disabled={busy} data-testid="ops-proposal-reject"
               className="flex items-center gap-1.5 px-3 py-1.5 bg-rose-500/20 hover:bg-rose-500/30 disabled:opacity-50 text-rose-300 border border-rose-500/30 rounded-lg text-xs font-bold">
               <X size={14} /> {t('opsProposals.reject')}
             </button>

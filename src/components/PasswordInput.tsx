@@ -20,7 +20,7 @@ export function PasswordInput({ wrapperClassName, className, ...input }: Props) 
   const label = t(shown ? 'common.hide_password' : 'common.show_password');
   return (
     <span className={`relative flex items-center ${wrapperClassName ?? ''}`}>
-      <input {...input} type={shown ? 'text' : 'password'} className={`${className ?? ''} pr-9`} />
+      <input title={t('tips.pw_input')} {...input} type={shown ? 'text' : 'password'} className={`${className ?? ''} pr-9`} />
       <button
         type="button"
         aria-label={label}

@@ -19,7 +19,7 @@ import { cn } from './shared';
  * Renders the  camera p i p component.
  * Responsible for displaying the UI elements and handling user interactions related to this feature.
  */
-export const CameraPIP = ({ bot, initialX, initialY, label, t: _t }: { bot: RobotState, initialX: number, initialY: number, label: string, t: any }) => {
+export const CameraPIP = ({ bot, initialX, initialY, label, t }: { bot: RobotState, initialX: number, initialY: number, label: string, t: any }) => {
   const { authToken } = useSession();
   const { settings, updateSettings } = useSettingsStore();
   const { cameras } = useFleet();
@@ -158,7 +158,7 @@ export const CameraPIP = ({ bot, initialX, initialY, label, t: _t }: { bot: Robo
       style={{ width: size.w, height: size.h }}
       className="absolute bottom-4 right-4 bg-slate-950/80 backdrop-blur border border-slate-700 rounded-lg overflow-hidden shadow-2xl z-50 flex flex-col pointer-events-auto"
     >
-      <div 
+      <div title={t('tips.cp_drag')} 
         className="bg-slate-900/90 px-2 py-1 flex justify-between items-center border-b border-slate-800 cursor-move"
         onPointerDown={(e) => {
           e.stopPropagation();
@@ -168,7 +168,7 @@ export const CameraPIP = ({ bot, initialX, initialY, label, t: _t }: { bot: Robo
         <span className="text-[10px] font-bold text-slate-300 uppercase flex items-center gap-1 truncate"><CameraIcon size={12} className="shrink-0" /> {label}</span>
         <div className="flex items-center gap-2">
           <span className={cn("shrink-0 w-1.5 h-1.5 rounded-full shadow-[0_0_5px_rgba(16,185,129,0.8)]", bot.online ? "bg-emerald-500" : "bg-rose-500")} />
-          <button 
+          <button title={t('tips.cp_close')} aria-label={t('tips.cp_close')} 
             onClick={(e) => {
               e.stopPropagation();
               updateSettings({
@@ -207,7 +207,7 @@ export const CameraPIP = ({ bot, initialX, initialY, label, t: _t }: { bot: Robo
            {bot.pos.tx?.toFixed(1) || 0} {bot.pos.ty?.toFixed(1) || 0}
          </div>
       </div>
-      <div 
+      <div title={t('tips.cp_resize')} 
         className="absolute bottom-0 right-0 w-6 h-6 cursor-nwse-resize z-20 flex items-end justify-end p-1"
         onPointerDown={(e) => {
           e.preventDefault();

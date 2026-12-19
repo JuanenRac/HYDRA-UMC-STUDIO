@@ -102,7 +102,7 @@ export function ToolArmsPanel({ canReset = false }: { canReset?: boolean } = {})
                     <span className="text-slate-500">{t('toolArms.age', { value: age.value, unit: t(`toolArms.unit_${age.unit}`) })}</span>
                     {arm.by && <span className="text-slate-500">{t('toolArms.by', { by: arm.by })}</span>}
                     {canReset && canOfferReset(arm) && (
-                      <button onClick={() => { setResetting(arm); setTyped(''); setResetMessage(null); }} data-testid={`tool-arm-reset-${arm.robot}-${arm.toolId}`} className="text-sky-300 hover:text-sky-200 underline">{t('toolArms.reset_button')}</button>
+                      <button title={t('tips.ta_reset')} onClick={() => { setResetting(arm); setTyped(''); setResetMessage(null); }} data-testid={`tool-arm-reset-${arm.robot}-${arm.toolId}`} className="text-sky-300 hover:text-sky-200 underline">{t('toolArms.reset_button')}</button>
                     )}
                   </li>
                 );
@@ -115,10 +115,10 @@ export function ToolArmsPanel({ canReset = false }: { canReset?: boolean } = {})
               <div className="text-xs font-bold text-amber-300">{t('toolArms.reset_title', { robot: resetting.robot, id: resetting.toolId })}</div>
               <div className="text-[10px] text-slate-400">{t('toolArms.reset_hint')}</div>
               <label className="block text-[10px] text-slate-300" htmlFor="tool-arms-reset-typed">{t('toolArms.reset_type_label', { robot: resetting.robot })}</label>
-              <input id="tool-arms-reset-typed" data-testid="tool-arms-reset-typed" value={typed} onChange={e => setTyped(e.target.value)} autoComplete="off" spellCheck={false} disabled={busy} className="w-full max-w-xs bg-slate-900 border border-slate-700 rounded-lg px-3 py-1.5 text-xs text-slate-200 font-mono" />
+              <input title={t('tips.ta_typed')} id="tool-arms-reset-typed" data-testid="tool-arms-reset-typed" value={typed} onChange={e => setTyped(e.target.value)} autoComplete="off" spellCheck={false} disabled={busy} className="w-full max-w-xs bg-slate-900 border border-slate-700 rounded-lg px-3 py-1.5 text-xs text-slate-200 font-mono" />
               <div className="flex gap-2">
-                <button onClick={() => void doReset()} data-testid="tool-arms-reset-confirm" disabled={busy || !resetConfirmed(resetting, typed)} className="px-3 py-1.5 bg-rose-500/20 hover:bg-rose-500/30 disabled:opacity-50 text-rose-300 border border-rose-500/30 rounded-lg text-xs font-bold">{t('toolArms.reset_confirm')}</button>
-                <button onClick={closeReset} data-testid="tool-arms-reset-cancel" disabled={busy} className="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 disabled:opacity-50 text-slate-300 rounded-lg text-xs font-bold">{t('toolArms.reset_cancel')}</button>
+                <button title={t('tips.ta_confirm')} onClick={() => void doReset()} data-testid="tool-arms-reset-confirm" disabled={busy || !resetConfirmed(resetting, typed)} className="px-3 py-1.5 bg-rose-500/20 hover:bg-rose-500/30 disabled:opacity-50 text-rose-300 border border-rose-500/30 rounded-lg text-xs font-bold">{t('toolArms.reset_confirm')}</button>
+                <button title={t('tips.mt_no')} onClick={closeReset} data-testid="tool-arms-reset-cancel" disabled={busy} className="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 disabled:opacity-50 text-slate-300 rounded-lg text-xs font-bold">{t('toolArms.reset_cancel')}</button>
               </div>
             </div>
           )}

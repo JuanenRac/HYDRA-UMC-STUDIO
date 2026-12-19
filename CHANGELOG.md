@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- **Every control of the interface explains itself:** the buttons, fields, lists, sliders, drag bars and links of all the screens that had no tooltip now say, in the eight languages, what they do when the pointer rests on them; the buttons that show only an icon also give that text to screen readers. A test reads every screen and fails on a new control without a tooltip, and on a tooltip text that is missing, unused or left in English.
+
 - **Tooltips on the tool changer, XY table and firmware screens:** their selectors, fields and buttons say in a few words what they do when the pointer rests on them, in the eight languages. A test keeps the catalogue and the screens in step.
 
 - **Moves with presets (motion request of version 2.0), off by default:** Configuration, Preferences has the option of this browser and the preset (slow, medium or fast). With it on, and only when the server announces the capability, the joint sliders, plain jogs and the reset of the arm go out as `POST /api/robot/{id}/motion`; the server clips them to the limits of the machine. A jog of amount zero that only carries joints goes as a joint move; jogs that move an axis and carry the joints solved on screen, the XY table and STOP are sent as before, and a server that does not announce it gets the commands of always. The texts are in the eight languages. Evidence: simulator.

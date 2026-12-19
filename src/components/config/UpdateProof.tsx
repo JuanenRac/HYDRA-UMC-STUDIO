@@ -52,7 +52,7 @@ export function UpdateProofFields({ needs, proof, onChange, prefix }: { needs: P
       )}
       {needs.code && (
         <label className="block text-[10px] text-slate-400">{t('guard.code_label')}
-          <input type="text" inputMode="numeric" autoComplete="one-time-code" maxLength={20} value={proof.code} data-testid={`${prefix}-proof-code`} className={field}
+          <input title={t('tips.tp_code')} type="text" inputMode="numeric" autoComplete="one-time-code" maxLength={20} value={proof.code} data-testid={`${prefix}-proof-code`} className={field}
             onChange={(event) => onChange({ ...proof, code: event.target.value.replace(/[^0-9a-zA-Z-]/g, '') })} />
         </label>
       )}

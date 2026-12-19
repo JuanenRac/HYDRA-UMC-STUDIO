@@ -96,7 +96,7 @@ export function RobotsCatalogView() {
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4 flex-1 min-h-0">
         <div className="flex flex-col gap-3 min-h-0 order-2 md:order-1">
           <div className="flex items-center gap-2 flex-wrap">
-            <select
+            <select title={t('tips.rc_maker')}
               value={manufacturerFilter}
               onChange={e => setManufacturerFilter(e.target.value)}
               className="bg-slate-900 border border-slate-700 rounded px-3 py-2 text-sm text-slate-200 outline-none"
@@ -104,7 +104,7 @@ export function RobotsCatalogView() {
               <option value="all">{t('robotsCatalog.all_manufacturers', 'All manufacturers')}</option>
               {manufacturers.map(m => <option key={m} value={m}>{m}</option>)}
             </select>
-            <select
+            <select title={t('tips.rc_dof')}
               value={dofFilter}
               onChange={e => setDofFilter(e.target.value)}
               className="bg-slate-900 border border-slate-700 rounded px-3 py-2 text-sm text-slate-200 outline-none"
@@ -119,7 +119,7 @@ export function RobotsCatalogView() {
             {filtered.map(model => {
               const enabled = isEnabled(model);
               return (
-                <button
+                <button title={t('tips.rc_pick')}
                   key={model}
                   onClick={() => setSelected(model)}
                   className={cn(
@@ -132,7 +132,7 @@ export function RobotsCatalogView() {
                     <div className="text-sm font-bold text-slate-200 truncate">{model}</div>
                     <div className="text-[10px] uppercase tracking-wider text-slate-500">{ROBOT_MANUFACTURERS[model]} · {robotModelDof(model)}-DOF</div>
                   </div>
-                  <span
+                  <span title={t('tips.rc_enable')}
                     role="button"
                     onClick={e => { e.stopPropagation(); toggleEnabled(model); }}
                     className={cn('shrink-0 flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider px-2 py-1 rounded-lg border', enabled ? 'text-emerald-400 border-emerald-500/40 hover:bg-emerald-500/10' : 'text-slate-500 border-slate-700 hover:bg-slate-800')}

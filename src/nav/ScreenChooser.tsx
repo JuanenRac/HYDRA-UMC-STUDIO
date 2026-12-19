@@ -22,7 +22,7 @@ export function ScreenChooser({ view, setView, selectedRobotId }: Props) {
     return (
       <div data-testid="robot-chooser" role="group" aria-label={t('nav.pick_robot')} className="shrink-0 flex gap-2 overflow-x-auto custom-scrollbar px-8 pt-3">
         {robots.map((robot) => (
-          <button key={robot.id} type="button" aria-pressed={robot.id === selectedRobotId} onClick={() => setSelectedRobotId(robot.id)} className={chip(robot.id === selectedRobotId)}>
+          <button title={t('tips.nv_pickrobot')} key={robot.id} type="button" aria-pressed={robot.id === selectedRobotId} onClick={() => setSelectedRobotId(robot.id)} className={chip(robot.id === selectedRobotId)}>
             <span className={cn("w-2 h-2 rounded-full shrink-0", robot.online ? "bg-emerald-500" : "bg-slate-700")} />
             <span className="whitespace-nowrap">{robot.name}</span>
             <span className="text-[9px] uppercase opacity-50">{robot.model.split(" ")[0]}</span>
@@ -37,7 +37,7 @@ export function ScreenChooser({ view, setView, selectedRobotId }: Props) {
   return (
     <div data-testid="screen-chooser" role="group" aria-label={t('nav.screens_of')} className="shrink-0 flex gap-2 overflow-x-auto px-8 pt-3">
       {views.map((item) => (
-        <button key={item} type="button" aria-pressed={item === view} onClick={() => setView(item)} className={chip(item === view)}>{t(VIEW_TABS[item]!)}</button>
+        <button title={t('tips.nv_open')} key={item} type="button" aria-pressed={item === view} onClick={() => setView(item)} className={chip(item === view)}>{t(VIEW_TABS[item]!)}</button>
       ))}
     </div>
   );

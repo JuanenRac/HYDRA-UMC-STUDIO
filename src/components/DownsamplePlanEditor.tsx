@@ -121,7 +121,7 @@ export function DownsamplePlanEditor() {
             <ul className="list-disc pl-4 text-[10px] text-amber-300/80">{failure.details.map((d, i) => <li key={i}>{d}</li>)}</ul>
           )}
           {failure.failure === 'plan_changed' && (
-            <button onClick={() => void reload()} className="mt-1 px-3 py-1 rounded-lg border border-amber-500/40 text-[10px] font-black uppercase tracking-widest flex items-center gap-1.5"><RefreshCw size={11} /> {t('ecosystem.plan_reload')}</button>
+            <button title={t('tips.dp_reload')} onClick={() => void reload()} className="mt-1 px-3 py-1 rounded-lg border border-amber-500/40 text-[10px] font-black uppercase tracking-widest flex items-center gap-1.5"><RefreshCw size={11} /> {t('ecosystem.plan_reload')}</button>
           )}
         </div>
       )}
@@ -134,7 +134,7 @@ export function DownsamplePlanEditor() {
             <span className={`px-3 py-1 rounded-lg text-[10px] font-black uppercase tracking-widest border ${state.switches.effectiveMode === 'delete' ? 'bg-rose-500/10 border-rose-500/40 text-rose-400' : 'bg-slate-900 border-slate-800 text-slate-400'}`}>
               {state.switches.effectiveMode === 'delete' ? t('ecosystem.plan_mode_delete') : t('ecosystem.plan_mode_dryrun')}
             </span>
-            <button onClick={() => void reload()} disabled={loading || busy} className="px-3 py-1 rounded-lg border border-slate-800 text-[10px] font-black uppercase tracking-widest text-slate-400 flex items-center gap-1.5 disabled:opacity-40"><RefreshCw size={11} /> {t('ecosystem.plan_reload')}</button>
+            <button title={t('tips.dp_reload')} onClick={() => void reload()} disabled={loading || busy} className="px-3 py-1 rounded-lg border border-slate-800 text-[10px] font-black uppercase tracking-widest text-slate-400 flex items-center gap-1.5 disabled:opacity-40"><RefreshCw size={11} /> {t('ecosystem.plan_reload')}</button>
           </div>
 
           <p className="text-[10px] text-slate-500 leading-relaxed max-w-3xl flex gap-2"><ShieldCheck size={14} className="shrink-0 text-sky-500" /> {t('ecosystem.plan_strict_note')}</p>
@@ -157,7 +157,7 @@ export function DownsamplePlanEditor() {
                         const fineOff = !state.switches.fineRollups && (c.key === 'fineBucket' || c.key === 'fineRetention');
                         return (
                           <td key={c.key} className="pr-2 pb-2">
-                            <input
+                            <input title={t('tips.dp_cell')}
                               value={row[c.key]}
                               onChange={(e) => edit(index, c.key, e.target.value)}
                               list={c.key === 'kind' ? 'plan-known-kinds' : undefined}
@@ -178,7 +178,7 @@ export function DownsamplePlanEditor() {
               </tbody>
             </table>
             <datalist id="plan-known-kinds">{state.knownKinds.map((k) => <option key={k} value={k} />)}</datalist>
-            <button onClick={() => { setEffects(null); setDraft((d) => ({ ...d, tiers: [...d.tiers, emptyTier()] })); }} className="px-3 py-1.5 rounded-lg border border-slate-800 text-[10px] font-black uppercase tracking-widest text-slate-400 flex items-center gap-1.5"><Plus size={12} /> {t('ecosystem.plan_add_tier')}</button>
+            <button title={t('tips.dp_add')} onClick={() => { setEffects(null); setDraft((d) => ({ ...d, tiers: [...d.tiers, emptyTier()] })); }} className="px-3 py-1.5 rounded-lg border border-slate-800 text-[10px] font-black uppercase tracking-widest text-slate-400 flex items-center gap-1.5"><Plus size={12} /> {t('ecosystem.plan_add_tier')}</button>
             <p className="text-[10px] text-slate-600">{t('ecosystem.plan_duration_hint')}</p>
             {state.knownKinds.length > 0 && <p className="text-[10px] text-slate-600">{t('ecosystem.plan_known_kinds', { kinds: state.knownKinds.join(', ') })}</p>}
           </div>
@@ -197,7 +197,7 @@ export function DownsamplePlanEditor() {
           )}
 
           <label className={`flex items-start gap-2 text-xs ${state.switches.allowDelete ? 'text-slate-300' : 'text-slate-600'}`}>
-            <input
+            <input title={t('tips.dp_delete')}
               type="checkbox"
               checked={draft.delete}
               disabled={!state.switches.allowDelete}
@@ -228,8 +228,8 @@ export function DownsamplePlanEditor() {
           )}
 
           <div className="flex flex-wrap gap-2">
-            <button onClick={() => void check()} disabled={!valid || busy} className="px-4 py-2 rounded-lg bg-slate-900 border border-slate-700 text-slate-300 text-[10px] font-black uppercase tracking-widest disabled:opacity-40">{t('ecosystem.plan_preview')}</button>
-            <button onClick={() => void askToSave()} disabled={!valid || !changed || busy} className="px-4 py-2 rounded-lg bg-sky-500/20 border border-sky-500/40 text-sky-400 text-[10px] font-black uppercase tracking-widest disabled:opacity-40" data-testid="plan-save">{t('ecosystem.plan_save')}</button>
+            <button title={t('tips.dp_preview')} onClick={() => void check()} disabled={!valid || busy} className="px-4 py-2 rounded-lg bg-slate-900 border border-slate-700 text-slate-300 text-[10px] font-black uppercase tracking-widest disabled:opacity-40">{t('ecosystem.plan_preview')}</button>
+            <button title={t('tips.dp_save')} onClick={() => void askToSave()} disabled={!valid || !changed || busy} className="px-4 py-2 rounded-lg bg-sky-500/20 border border-sky-500/40 text-sky-400 text-[10px] font-black uppercase tracking-widest disabled:opacity-40" data-testid="plan-save">{t('ecosystem.plan_save')}</button>
           </div>
 
           <div>

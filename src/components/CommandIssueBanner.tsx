@@ -74,7 +74,7 @@ export function CommandIssueBanner() {
               })}
             </div>
             {commandIssue.code === 'jog_not_armed' && commandIssue.robotIds.length > 0 && (
-              <button
+              <button title={t('tips.ci_rearm')}
                 type="button"
                 data-testid="arm-from-banner"
                 onClick={() => {
@@ -87,7 +87,7 @@ export function CommandIssueBanner() {
               </button>
             )}
             {commandIssue.code === 'estop_failed' && (
-              <button
+              <button title={t('tips.ci_estop')}
                 type="button"
                 onClick={() => { void emergencyStop(); }}
                 className="mt-2 px-3 py-1 rounded bg-rose-600 hover:bg-rose-500 text-white font-black uppercase tracking-widest"

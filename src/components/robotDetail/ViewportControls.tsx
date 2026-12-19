@@ -66,7 +66,7 @@ export function ViewportToolbars({ t, robotId, controlMode, toggleControl, isFul
       </div>
 
       <div className="absolute top-4 right-4 z-50 flex gap-2 pointer-events-auto">
-        <button
+        <button title={t('tips.vw_full')}
           onClick={() => setIsFullscreen(!isFullscreen)}
           className="p-2 rounded bg-slate-950/80 border border-slate-800 text-slate-400 hover:text-slate-300 backdrop-blur-sm transition-colors"
         >

@@ -4,6 +4,7 @@
 // GPL-3.0 - see LICENSE
 // =============================================================================
 
+import { useTranslation } from 'react-i18next';
 import React, { useState, useEffect, useRef } from 'react';
 
 interface RotaryKnobProps {
@@ -17,6 +18,7 @@ interface RotaryKnobProps {
 }
 
 export function RotaryKnob({ min, max, value, onChange, size = 48, step }: RotaryKnobProps) {
+  const { t } = useTranslation();
   const knobRef = useRef<HTMLDivElement>(null);
   const [isDragging, setIsDragging] = useState(false);
   const onChangeRef = useRef(onChange);
@@ -105,7 +107,8 @@ export function RotaryKnob({ min, max, value, onChange, size = 48, step }: Rotar
 
   return (
     <div 
-      ref={knobRef}
+      title={t('tips.knob_turn')}
+        ref={knobRef}
       className="relative rounded-full cursor-pointer touch-none group flex-shrink-0"
       style={{ width: size, height: size }}
       onPointerDown={handlePointerDown}

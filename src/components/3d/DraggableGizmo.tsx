@@ -4,6 +4,7 @@
 // GPL-3.0 - see LICENSE
 // =============================================================================
 
+import { useTranslation } from 'react-i18next';
 import React from 'react';
 import { Html, TransformControls } from '@react-three/drei';
 import * as THREE from 'three';
@@ -23,6 +24,7 @@ export interface DraggableGizmoProps {
  * This function handles the necessary computations and state updates.
  */
 export default function DraggableGizmo({ position, controlMode, onMouseUp, children, initialRotation = 0, scale = [1, 1, 1] }: DraggableGizmoProps) {
+  const { t } = useTranslation();
   const coordRef = React.useRef<HTMLDivElement>(null);
   const [targetObj, setTargetObj] = React.useState<THREE.Group | null>(null);
 
@@ -117,7 +119,7 @@ export default function DraggableGizmo({ position, controlMode, onMouseUp, child
             {controlMode === 'scale' ? (
                <div className="bg-slate-950/90 backdrop-blur p-2 rounded border border-amber-500 shadow-lg pointer-events-auto flex flex-col items-center gap-1">
                  <div className="text-amber-400 font-mono text-[10px] font-bold">Scale: {localScale.toFixed(2)}x</div>
-                 <input
+                 <input title={t('tips.gz_scale')}
                     type="range"
                     min="0.10" max="3.00" step="0.05"
                     value={localScale}

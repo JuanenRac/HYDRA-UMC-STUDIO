@@ -84,7 +84,7 @@ export function AuthGate({ children }: { children: React.ReactNode }) {
         <div className="w-full space-y-3">
           <div className="flex items-center gap-2 bg-slate-950 border border-slate-800 rounded-xl px-3 py-2.5 focus-within:border-sky-400 transition-all">
             <User size={16} className="text-slate-500 shrink-0" />
-            <input
+            <input title={t('tips.ag_user')}
               value={username}
               onChange={e => setUsername(e.target.value)}
               placeholder={t('auth.username')}
@@ -108,7 +108,7 @@ export function AuthGate({ children }: { children: React.ReactNode }) {
         {loginNeedsCode && (
           <div className="w-full flex items-center gap-2 bg-slate-950 border border-slate-800 rounded-xl px-3 py-2.5 focus-within:border-sky-400 transition-all">
             <ShieldCheck size={16} className="text-slate-500 shrink-0" />
-            <input
+            <input title={t('tips.tp_code_or_rec')}
               value={totpCode}
               onChange={e => setTotpCode(e.target.value)}
               placeholder={t('auth.totp_code')}
@@ -122,7 +122,7 @@ export function AuthGate({ children }: { children: React.ReactNode }) {
         )}
 
         <label className="w-full flex items-start gap-2 text-xs text-slate-400 cursor-pointer">
-          <input
+          <input title={t('tips.ag_keep')}
             type="checkbox"
             checked={keepSignedIn}
             onChange={e => setKeepSignedIn(e.target.checked)}
@@ -136,7 +136,7 @@ export function AuthGate({ children }: { children: React.ReactNode }) {
 
         {loginError && <p className="text-xs text-rose-400 text-center">{loginError}</p>}
 
-        <button
+        <button title={t('tips.ag_signin')}
           type="submit"
           disabled={isSubmitting}
           className="w-full flex items-center justify-center gap-2 px-6 py-3 text-sm bg-sky-500 hover:bg-sky-400 disabled:opacity-50 text-slate-950 font-bold rounded-xl shadow-lg border border-sky-400 uppercase tracking-wide transition-all"
@@ -145,7 +145,7 @@ export function AuthGate({ children }: { children: React.ReactNode }) {
         </button>
 
         <div className="w-full pt-3 border-t border-slate-800 text-center space-y-1">
-          <button type="button" onClick={() => setReadOnly(true)} className="text-xs text-slate-500 hover:text-slate-300 underline transition-colors">
+          <button title={t('tips.ag_readonly')} type="button" onClick={() => setReadOnly(true)} className="text-xs text-slate-500 hover:text-slate-300 underline transition-colors">
             {t('auth.continue_read_only')}
           </button>
           <p className="text-[10px] text-slate-600">{t('auth.read_only_hint')}</p>
@@ -177,7 +177,7 @@ export function AuthGate({ children }: { children: React.ReactNode }) {
         </button>
       </div>
 
-      <a
+      <a title={t('tips.ag_admin')}
         href={apiUrl('/admin')}
         className="fixed bottom-4 right-4 flex items-center gap-1.5 px-3 py-2 text-xs bg-slate-900/80 hover:bg-slate-800 text-slate-400 hover:text-sky-300 border border-slate-800 hover:border-sky-800 rounded-lg backdrop-blur-sm transition-colors"
       >

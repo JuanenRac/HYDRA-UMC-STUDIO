@@ -57,12 +57,12 @@ export function JointControlsOverlay({
       initial={{ x: 16, y: 16 }}
       className="absolute top-0 left-0 z-40 bg-slate-950/85 backdrop-blur border border-slate-700 rounded-xl shadow-2xl pointer-events-auto w-[300px] max-w-[90%]"
     >
-      <div
+      <div title={t('tips.fj_drag')}
         className="bg-slate-900/90 px-3 py-1.5 flex justify-between items-center border-b border-slate-800 cursor-move rounded-t-xl"
         onPointerDown={(e) => { e.stopPropagation(); controls.start(e); }}
       >
         <span className="text-[10px] font-bold text-sky-400 uppercase tracking-widest">{t('robot_detail.joint_controls_overlay', 'Joint Controls')}</span>
-        <button onClick={() => setCollapsed(c => !c)} className="text-slate-400 hover:text-white transition-colors text-[10px] font-bold px-2">
+        <button title={t('tips.fj_collapse')} onClick={() => setCollapsed(c => !c)} className="text-slate-400 hover:text-white transition-colors text-[10px] font-bold px-2">
           {collapsed ? '▸' : '▾'}
         </button>
       </div>
@@ -71,7 +71,7 @@ export function JointControlsOverlay({
         <div className="p-3 space-y-3 max-h-[70vh] overflow-y-auto custom-scrollbar">
           <div className="flex items-center gap-2 bg-slate-900/80 px-2 py-1.5 rounded-lg border border-slate-800">
             <span className="text-[9px] text-slate-400 font-bold uppercase w-14 shrink-0">{t('robot_detail.step', 'Step:')}</span>
-            <select
+            <select title={t('tips.fj_step')}
               value={jogStep}
               onChange={e => onJogStepChange(Number(e.target.value))}
               className="flex-1 bg-slate-950 border border-slate-800 rounded px-2 py-1 text-[10px] font-mono text-slate-200 outline-none"
@@ -148,12 +148,12 @@ export function JoystickOverlay({
       initial={{ x: 332, y: 16 }}
       className="absolute top-0 left-0 z-40 bg-slate-950/85 backdrop-blur border border-slate-700 rounded-xl shadow-2xl pointer-events-auto w-fit max-w-[90%]"
     >
-      <div
+      <div title={t('tips.fj_drag')}
         className="bg-slate-900/90 px-3 py-1.5 flex justify-between items-center border-b border-slate-800 cursor-move rounded-t-xl"
         onPointerDown={(e) => { e.stopPropagation(); controls.start(e); }}
       >
         <span className="text-[10px] font-bold text-sky-400 uppercase tracking-widest">{t('robot_detail.xyz_jog', 'XYZ Jog')} ({jogStep})</span>
-        <button onClick={() => setCollapsed(c => !c)} className="text-slate-400 hover:text-white transition-colors text-[10px] font-bold px-2">
+        <button title={t('tips.fj_collapse')} onClick={() => setCollapsed(c => !c)} className="text-slate-400 hover:text-white transition-colors text-[10px] font-bold px-2">
           {collapsed ? '▸' : '▾'}
         </button>
       </div>
@@ -215,12 +215,12 @@ export function XYTableOverlay({
       initial={{ x: 332, y: 140 }}
       className="absolute top-0 left-0 z-40 bg-slate-950/85 backdrop-blur border border-slate-700 rounded-xl shadow-2xl pointer-events-auto w-[260px] max-w-[90%]"
     >
-      <div
+      <div title={t('tips.fj_drag')}
         className="bg-slate-900/90 px-3 py-1.5 flex justify-between items-center border-b border-slate-800 cursor-move rounded-t-xl"
         onPointerDown={(e) => { e.stopPropagation(); controls.start(e); }}
       >
         <span className="text-[10px] font-bold text-amber-400 uppercase tracking-widest">{t('robot_detail.xy_table_controls', 'XY Table Controls')}</span>
-        <button onClick={() => setCollapsed(c => !c)} className="text-slate-400 hover:text-white transition-colors text-[10px] font-bold px-2">
+        <button title={t('tips.fj_collapse')} onClick={() => setCollapsed(c => !c)} className="text-slate-400 hover:text-white transition-colors text-[10px] font-bold px-2">
           {collapsed ? '▸' : '▾'}
         </button>
       </div>

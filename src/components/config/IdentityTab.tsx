@@ -17,7 +17,7 @@ export function IdentityTab() {
         <div className="p-6 bg-slate-950 border border-slate-800 rounded-2xl space-y-4 shadow-xl">
           <div className="space-y-2">
             <label className="text-[10px] font-bold text-slate-500 uppercase tracking-widest">{t('config.server_name')}</label>
-            <input
+            <input title={t('tips.id_name')}
               value={settings.serverName || "HYDRA-UMC TEST"}
               onChange={e => updateSettings({ serverName: e.target.value })}
               className="w-full bg-slate-900 border border-slate-800 rounded-xl p-3 text-sm text-slate-100 font-bold outline-none focus:border-sky-400 focus:glow-border-sky transition-all shadow-inner"

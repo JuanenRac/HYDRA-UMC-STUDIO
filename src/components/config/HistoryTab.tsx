@@ -28,7 +28,7 @@ export function HistoryTab() {
       </div>
       <div role="tablist" className="flex gap-2">
         {parts.map((item) => (
-          <button key={item} type="button" role="tab" aria-selected={part === item} data-testid={`history-part-${item}`} onClick={() => setPart(item)} className={part === item ? 'px-3 py-1.5 rounded-full text-xs font-bold border bg-sky-500 text-slate-950 border-sky-400' : 'px-3 py-1.5 rounded-full text-xs font-bold border bg-slate-950 text-slate-400 border-slate-800'}>{t(`history_tab.part_${item}`)}</button>
+          <button title={t('tips.ht_part')} key={item} type="button" role="tab" aria-selected={part === item} data-testid={`history-part-${item}`} onClick={() => setPart(item)} className={part === item ? 'px-3 py-1.5 rounded-full text-xs font-bold border bg-sky-500 text-slate-950 border-sky-400' : 'px-3 py-1.5 rounded-full text-xs font-bold border bg-slate-950 text-slate-400 border-slate-800'}>{t(`history_tab.part_${item}`)}</button>
         ))}
       </div>
       {!isAdmin && <p data-testid="history-audit-admin-only" className="text-[10px] text-slate-500">{t('history_tab.audit_admin_only')}</p>}

@@ -64,7 +64,7 @@ export function UpdatesTab() {
       <div className="bg-slate-950 rounded-xl border border-slate-800 overflow-hidden">
         <div className="flex items-center justify-between px-4 py-3 border-b border-slate-800">
           <span className="text-[10px] font-black uppercase tracking-widest text-slate-400">{t('updates.programs_title')}</span>
-          <button type="button" onClick={() => void load()} disabled={busy} className="flex items-center gap-1 text-[10px] text-sky-400 disabled:opacity-40"><RefreshCw size={12} className={busy ? 'animate-spin' : ''} /> {t('updates.refresh')}</button>
+          <button title={t('tips.gen_refresh')} type="button" onClick={() => void load()} disabled={busy} className="flex items-center gap-1 text-[10px] text-sky-400 disabled:opacity-40"><RefreshCw size={12} className={busy ? 'animate-spin' : ''} /> {t('updates.refresh')}</button>
         </div>
         {projects && projects.length === 0 && <p data-testid="updates-empty" className="p-4 text-xs text-slate-500">{t('updates.none_found')}</p>}
         {projects && projects.length > 0 && (

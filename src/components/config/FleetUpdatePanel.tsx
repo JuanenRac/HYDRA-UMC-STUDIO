@@ -144,8 +144,8 @@ export function FleetUpdatePanel({ pollMs, silenceMs, reloadMs }: FleetUpdatePan
           <div className="flex items-center justify-between px-4 py-3 border-b border-slate-800">
             <span className="text-[10px] font-black uppercase tracking-widest text-slate-400" data-testid="fleet-run-state">{report ? (report.state === 'failed' ? t('fleet.run_failed', { name: report.stoppedAt || report.error }) : report.state === 'blocked' ? t('fleet.run_blocked', { name: report.stoppedAt || report.error }) : t(`fleet.run_${report.state}`)) : t('fleet.no_plan')}</span>
             <span className="flex gap-3">
-              <button type="button" data-testid="fleet-look" onClick={() => void look()} disabled={looking || running} className="flex items-center gap-1 text-[10px] text-sky-400 disabled:opacity-40"><RefreshCw size={12} className={looking ? 'animate-spin' : ''} /> {looking ? t('fleet.looking') : t('fleet.look')}</button>
-              <button type="button" data-testid="fleet-update-all" onClick={() => ask('update', todo.map((row) => row.name))} disabled={!canApply || todo.length === 0 || looking} className="flex items-center gap-1 text-[10px] text-sky-400 disabled:opacity-30"><Download size={12} /> {t('fleet.update_all')}</button>
+              <button title={t('tips.fl_look')} type="button" data-testid="fleet-look" onClick={() => void look()} disabled={looking || running} className="flex items-center gap-1 text-[10px] text-sky-400 disabled:opacity-40"><RefreshCw size={12} className={looking ? 'animate-spin' : ''} /> {looking ? t('fleet.looking') : t('fleet.look')}</button>
+              <button title={t('tips.fl_all')} type="button" data-testid="fleet-update-all" onClick={() => ask('update', todo.map((row) => row.name))} disabled={!canApply || todo.length === 0 || looking} className="flex items-center gap-1 text-[10px] text-sky-400 disabled:opacity-30"><Download size={12} /> {t('fleet.update_all')}</button>
             </span>
           </div>
           {report && <p className="px-4 py-2 text-[10px] text-slate-500" data-testid="fleet-summary">{t('fleet.summary', summary(report))}</p>}
@@ -172,8 +172,8 @@ export function FleetUpdatePanel({ pollMs, silenceMs, reloadMs }: FleetUpdatePan
                       ) : null}
                     </td>
                     <td className="px-4 py-2 text-right whitespace-nowrap">
-                      {resumable(row) && <button type="button" data-testid={`fleet-resume-${row.name}`} disabled={!canApply} onClick={() => (needsCode || proof.needs.password ? ask('resume', [row.name]) : void start('resume', [row.name]))} className="inline-flex items-center gap-1 text-[10px] text-sky-400 disabled:opacity-30"><RotateCcw size={12} /> {t('fleet.resume')}</button>}
-                      {report.helper === 'root' && row.previous && !running && <button type="button" data-testid={`fleet-rollback-${row.name}`} disabled={!canApply} onClick={() => ask('rollback', [row.name])} className="ml-3 inline-flex items-center gap-1 text-[10px] text-slate-400 disabled:opacity-30"><Undo2 size={12} /> {t('fleet.go_back')}</button>}
+                      {resumable(row) && <button title={t('tips.fl_resume')} type="button" data-testid={`fleet-resume-${row.name}`} disabled={!canApply} onClick={() => (needsCode || proof.needs.password ? ask('resume', [row.name]) : void start('resume', [row.name]))} className="inline-flex items-center gap-1 text-[10px] text-sky-400 disabled:opacity-30"><RotateCcw size={12} /> {t('fleet.resume')}</button>}
+                      {report.helper === 'root' && row.previous && !running && <button title={t('tips.fl_back')} type="button" data-testid={`fleet-rollback-${row.name}`} disabled={!canApply} onClick={() => ask('rollback', [row.name])} className="ml-3 inline-flex items-center gap-1 text-[10px] text-slate-400 disabled:opacity-30"><Undo2 size={12} /> {t('fleet.go_back')}</button>}
                     </td>
                   </tr>
                 ))}
@@ -193,20 +193,20 @@ export function FleetUpdatePanel({ pollMs, silenceMs, reloadMs }: FleetUpdatePan
           {confirming.names.includes('server') && <p className="text-[10px] text-slate-500" data-testid="fleet-confirm-server">{t('fleet.confirm_server')}</p>}
           {needsCode && (
             <label className="block text-[10px] text-slate-400">{t('fleet.code_label')}
-              <input type="text" inputMode="numeric" autoComplete="one-time-code" maxLength={6} value={code} data-testid="fleet-code" onChange={(event) => setCode(event.target.value.replace(/[^0-9]/g, ''))} className="mt-1 block w-32 rounded border border-slate-700 bg-slate-900 px-2 py-1 font-mono text-sm text-slate-200" />
+              <input title={t('tips.tp_code')} type="text" inputMode="numeric" autoComplete="one-time-code" maxLength={6} value={code} data-testid="fleet-code" onChange={(event) => setCode(event.target.value.replace(/[^0-9]/g, ''))} className="mt-1 block w-32 rounded border border-slate-700 bg-slate-900 px-2 py-1 font-mono text-sm text-slate-200" />
             </label>
           )}
           <UpdateProofFields needs={proof.needs} proof={proof.proof} onChange={proof.setProof} prefix="fleet" />
           <div className="flex gap-3">
-            <button type="button" data-testid="fleet-confirm-yes" disabled={(needsCode && code.length !== 6) || !proof.ready} onClick={() => void start(confirming.kind, confirming.names)} className="px-3 py-1 rounded bg-sky-600 text-white text-xs disabled:opacity-40">{confirming.kind === 'rollback' ? t('fleet.go_back') : confirming.kind === 'resume' ? t('fleet.resume') : t('fleet.confirm_yes')}</button>
-            <button type="button" data-testid="fleet-confirm-no" onClick={() => setConfirming(null)} className="px-3 py-1 rounded border border-slate-700 text-slate-300 text-xs">{t('fleet.confirm_no')}</button>
+            <button title={t('tips.fl_confirm')} type="button" data-testid="fleet-confirm-yes" disabled={(needsCode && code.length !== 6) || !proof.ready} onClick={() => void start(confirming.kind, confirming.names)} className="px-3 py-1 rounded bg-sky-600 text-white text-xs disabled:opacity-40">{confirming.kind === 'rollback' ? t('fleet.go_back') : confirming.kind === 'resume' ? t('fleet.resume') : t('fleet.confirm_yes')}</button>
+            <button title={t('tips.mt_no')} type="button" data-testid="fleet-confirm-no" onClick={() => setConfirming(null)} className="px-3 py-1 rounded border border-slate-700 text-slate-300 text-xs">{t('fleet.confirm_no')}</button>
           </div>
         </div>
       )}
 
       {message && <p role="alert" data-testid="fleet-message" className="text-xs text-amber-400">{message}</p>}
       {silent !== null && running && !gaveUp && <p className="text-xs text-amber-400" role="status" data-testid="fleet-waiting">{t('fleet.waiting', { seconds: silent })}</p>}
-      {gaveUp && <p className="text-xs text-amber-400" role="alert" data-testid="fleet-gaveup">{t('fleet.gave_up')} <button type="button" data-testid="fleet-again" className="underline" onClick={() => void load()}>{t('fleet.look_again')}</button></p>}
+      {gaveUp && <p className="text-xs text-amber-400" role="alert" data-testid="fleet-gaveup">{t('fleet.gave_up')} <button title={t('tips.su_look')} type="button" data-testid="fleet-again" className="underline" onClick={() => void load()}>{t('fleet.look_again')}</button></p>}
       {report?.state === 'interrupted' && <p className="text-xs text-amber-400" role="alert" data-testid="fleet-interrupted">{t('fleet.run_interrupted')}</p>}
       {serverUpdated && <p className="text-xs text-emerald-400" data-testid="fleet-reloading">{t('fleet.reloading')}</p>}
     </section>

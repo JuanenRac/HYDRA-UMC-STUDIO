@@ -67,7 +67,7 @@ export function HilBridgePanel() {
       {settings && (
         <>
           <label className="flex items-center gap-2 text-xs font-bold text-slate-200">
-            <input type="checkbox" data-testid="hil-bridge-require" checked={wanted} disabled={saving} onChange={e => { setWanted(e.target.checked); setMessage(''); }} />
+            <input title={t('tips.hil_switch')} type="checkbox" data-testid="hil-bridge-require" checked={wanted} disabled={saving} onChange={e => { setWanted(e.target.checked); setMessage(''); }} />
             {t('hilBridge.label')}
           </label>
           <span className={`text-[10px] font-bold ${settings.requireTwinPass ? 'text-emerald-400' : 'text-slate-400'}`} data-testid="hil-bridge-state">
@@ -77,7 +77,7 @@ export function HilBridgePanel() {
           {settings.locked && <div className="text-[10px] text-amber-400">{t('hilBridge.locked')}</div>}
           {blocked && <div className="text-[10px] text-amber-400" role="alert" data-testid="hil-bridge-blocked">{t(`hilBridge.${blocked}`)}</div>}
           {message && <div className="text-[10px] text-emerald-400" role="status">{message}</div>}
-          <button
+          <button title={t('tips.sw_save')}
             onClick={save}
             data-testid="hil-bridge-save"
             disabled={saving || blocked !== '' || wanted === settings.requireTwinPass}

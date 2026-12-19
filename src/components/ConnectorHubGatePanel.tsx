@@ -67,7 +67,7 @@ export function ConnectorHubGatePanel() {
       {settings && (
         <>
           <label className="flex items-center gap-2 text-xs font-bold text-slate-200">
-            <input type="checkbox" data-testid="hub-gate-allow" checked={wanted} disabled={saving} onChange={e => { setWanted(e.target.checked); setMessage(''); }} />
+            <input title={t('tips.chg_switch')} type="checkbox" data-testid="hub-gate-allow" checked={wanted} disabled={saving} onChange={e => { setWanted(e.target.checked); setMessage(''); }} />
             {t('hubGate.label')}
           </label>
           <span className={`text-[10px] font-bold ${settings.allowLoopbackNoIdentity ? 'text-amber-400' : 'text-emerald-400'}`} data-testid="hub-gate-state">
@@ -76,7 +76,7 @@ export function ConnectorHubGatePanel() {
           <div className="text-[10px] text-slate-500">{settings.persisted ? t('hubGate.kept_file') : t('hubGate.kept_memory')}</div>
           {blocked && <div className="text-[10px] text-amber-400" role="alert">{wanted ? t('hubGate.loopback_only') : t('hubGate.needs_key')}</div>}
           {message && <div className="text-[10px] text-emerald-400" role="status">{message}</div>}
-          <button
+          <button title={t('tips.sw_save')}
             onClick={save}
             data-testid="hub-gate-save"
             disabled={saving || blocked || wanted === settings.allowLoopbackNoIdentity}

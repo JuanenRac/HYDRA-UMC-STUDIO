@@ -5,6 +5,7 @@
 //
 // Asks for the name of the trajectory file to save, inside the page: window.prompt() would freeze it, with the STOP button in it.
 // =============================================================================
+import { useTranslation } from 'react-i18next';
 import { useEffect, useRef } from 'react';
 import { ConfirmDialog } from '../ConfirmDialog';
 
@@ -16,6 +17,7 @@ export function SaveNameDialog({ label, name, onChange, onConfirm, onCancel }: {
   onConfirm: () => void;
   onCancel: () => void;
 }) {
+  const { t } = useTranslation();
   const input = useRef<HTMLInputElement>(null);
   const open = name !== null;
   // runs after the effect of the dialog, which focuses Cancel
@@ -25,7 +27,7 @@ export function SaveNameDialog({ label, name, onChange, onConfirm, onCancel }: {
       open={open}
       message={label}
       danger={false}
-      details={<input ref={input} type="text" value={name ?? ''} aria-label={label} data-testid="save-name" autoComplete="off" spellCheck={false}
+      details={<input title={t('tips.sn_name')} ref={input} type="text" value={name ?? ''} aria-label={label} data-testid="save-name" autoComplete="off" spellCheck={false}
         onChange={(e) => onChange(e.target.value)}
         onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); onConfirm(); } }}
         className="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-sm font-mono text-slate-200" />}

@@ -83,11 +83,11 @@ export function RackConfigView() {
           <h3 className="font-semibold text-slate-200">{title}</h3>
           <div className="flex items-center gap-2">
         {config.enabled && (
-          <button onClick={handleReset} className="px-3 py-2 bg-slate-800 hover:bg-slate-700 rounded text-slate-200 text-sm flex items-center gap-2 transition-colors">
+          <button title={t('tips.rk_reset')} onClick={handleReset} className="px-3 py-2 bg-slate-800 hover:bg-slate-700 rounded text-slate-200 text-sm flex items-center gap-2 transition-colors">
             <RotateCcw size={16} /> {t('modules.reset', 'Reset')}
           </button>
         )}
-        <select 
+        <select title={t('tips.rk_type')} 
             value={rack.type}
             onChange={(e) => updateRack(rackId, { type: e.target.value as any })}
             className="bg-slate-950 border border-slate-700 rounded px-2 py-1 text-xs text-slate-200 focus:border-sky-500 outline-none"
@@ -103,18 +103,18 @@ export function RackConfigView() {
           <div className="p-4 space-y-4">
             <p className="text-xs text-slate-400">{t('modules.rack_geometry_note')}</p>
             <div className="flex gap-4 text-xs text-sky-400">
-              <a href={import.meta.env.BASE_URL+'models/racks/default/assembly.stl'} download>STL · 160 × 160 · 24</a>
-              <a href={import.meta.env.BASE_URL+'models/racks/default/Rack.scad'} download>OpenSCAD</a>
+              <a title={t('tips.rk_stl')} href={import.meta.env.BASE_URL+'models/racks/default/assembly.stl'} download>STL · 160 × 160 · 24</a>
+              <a title={t('tips.rk_scad')} href={import.meta.env.BASE_URL+'models/racks/default/Rack.scad'} download>OpenSCAD</a>
             </div>
             <div className="grid grid-cols-3 gap-2">
               {(['width', 'depth'] as const).map(axis => <label key={axis} className="text-xs text-slate-300">
                 {t('modules.rack_' + axis)}
-                <input type="number" min="40" max="1000" step="1" value={spec[axis]}
+                <input title={t('tips.rk_dim')} type="number" min="40" max="1000" step="1" value={spec[axis]}
                   className="w-full bg-slate-950 border border-slate-700 rounded p-2"
                   onChange={e => { const v=e.target.valueAsNumber; if(validRackDimension(v)) updateRack(rackId,{[axis]:v}); }}/>
               </label>)}
               <label className="text-xs text-slate-300">{t('modules.rack_color')}
-                <input type="color" value={spec.color} onChange={e=>updateRack(rackId,{color:e.target.value})} className="w-full h-9"/>
+                <input title={t('tips.rk_color')} type="color" value={spec.color} onChange={e=>updateRack(rackId,{color:e.target.value})} className="w-full h-9"/>
               </label>
             </div>
             <div className="h-64 bg-slate-950 rounded">
@@ -129,7 +129,7 @@ export function RackConfigView() {
                 <label className="text-xs font-bold text-slate-400 uppercase">{t('modules.capacity', 'Capacity (Plates)')}</label>
                 <span className="text-xs font-mono text-sky-400">{rack.capacity}</span>
               </div>
-              <input 
+              <input title={t('tips.rk_capacity')} 
                 type="range" min="1" max="24" 
                 value={rack.capacity}
                 onChange={(e) => updateRack(rackId, { capacity: Number(e.target.value) })}
@@ -141,7 +141,7 @@ export function RackConfigView() {
               <label className="text-xs font-bold text-slate-400 uppercase mb-2 block">{t('modules.usable_slots', 'Usable Slots Config')}</label>
               <div className="grid grid-cols-6 gap-2">
                 {Array.from({ length: rack.capacity }).map((_, i) => (
-                  <button 
+                  <button title={t('tips.rk_slot')} 
                     key={i}
                     onClick={() => toggleSlot(rackId, i)}
                     className={cnm("flex flex-col items-center justify-center p-2 rounded border transition-colors", rack.usableSlots[i] ? "bg-sky-500/10 border-sky-500/30 text-sky-400" : "bg-slate-950 border-slate-800 text-slate-600 hover:text-slate-400")}
@@ -159,7 +159,7 @@ export function RackConfigView() {
                 {['j1', 'j2', 'j3', 'j4', 'j5', 'j6'].map(f => (
                   <div key={f}>
                     <label className="block text-[9px] font-bold text-slate-500 uppercase">{f.toUpperCase()} (°)</label>
-                    <input type="number" value={(rack.basePickupPos as any)[f] || 0} onChange={(e) => handlePosUpdate(rackId, f, Number(e.target.value))} className="w-full bg-slate-950 border border-slate-800 rounded px-2 py-1 text-xs text-slate-300 font-mono focus:border-sky-500 outline-none" />
+                    <input title={t('tips.rk_pickpos')} type="number" value={(rack.basePickupPos as any)[f] || 0} onChange={(e) => handlePosUpdate(rackId, f, Number(e.target.value))} className="w-full bg-slate-950 border border-slate-800 rounded px-2 py-1 text-xs text-slate-300 font-mono focus:border-sky-500 outline-none" />
                   </div>
                 ))}
               </div>
@@ -168,7 +168,7 @@ export function RackConfigView() {
                   {['tx', 'ty'].map(f => (
                     <div key={f}>
                       <label className="block text-[9px] font-bold text-amber-500/80 uppercase">Table {f.replace('t', '').toUpperCase()} (mm)</label>
-                      <input type="number" value={(rack.basePickupPos as any)[f] || 0} onChange={(e) => handlePosUpdate(rackId, f, Number(e.target.value))} className="w-full bg-slate-950 border border-slate-800 rounded px-2 py-1 text-xs text-slate-300 font-mono focus:border-amber-500 outline-none" />
+                      <input title={t('tips.rk_pickpos')} type="number" value={(rack.basePickupPos as any)[f] || 0} onChange={(e) => handlePosUpdate(rackId, f, Number(e.target.value))} className="w-full bg-slate-950 border border-slate-800 rounded px-2 py-1 text-xs text-slate-300 font-mono focus:border-amber-500 outline-none" />
                     </div>
                   ))}
                 </div>
@@ -188,7 +188,7 @@ export function RackConfigView() {
         </h2>
         
         <div className="flex items-center gap-2">
-          <select 
+          <select title={t('tips.rk_robot')} 
             className="bg-slate-900 border border-slate-700 rounded px-3 py-1.5 min-h-[36px] text-sm font-medium text-slate-200 focus:outline-none focus:border-sky-500"
             value={selectedRobotId}
             onChange={(e) => setSelectedRobotId(Number(e.target.value))}
@@ -203,7 +203,7 @@ export function RackConfigView() {
       {config.enabled ? (
         <div className="flex-1 flex flex-col">
           <div className="flex justify-end mb-4">
-            <button 
+            <button title={t('tips.rk_remove')} 
               onClick={handleToggleSystem}
               className="text-[10px] text-rose-400 hover:text-rose-300 uppercase tracking-wider font-semibold"
             >
@@ -222,7 +222,7 @@ export function RackConfigView() {
           <p className="text-slate-400 text-sm max-w-md mb-6">
             {t('modules.no_module_desc', 'This robot does not currently have a Rack configured. Add one to enable input and output buffers.')}
           </p>
-          <button 
+          <button title={t('tips.rk_enable')} 
             onClick={handleToggleSystem}
             className="flex items-center gap-2 bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/50 text-rose-400 px-4 py-2 rounded-lg font-medium transition-colors"
           >

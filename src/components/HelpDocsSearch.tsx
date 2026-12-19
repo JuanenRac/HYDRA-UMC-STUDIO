@@ -36,10 +36,10 @@ export function HelpDocsSearch({ initialQuestion }: { initialQuestion?: string }
       <form className="flex flex-wrap gap-2" onSubmit={(event) => { event.preventDefault(); void ask(); }}>
         <div className="relative flex-1 min-w-48">
           <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500" />
-          <input data-testid="help-docs-input" value={question} onChange={(e) => setQuestion(e.target.value)} placeholder={t('helpDocs.placeholder')} aria-label={t('helpDocs.placeholder')}
+          <input title={t('tips.hd_question')} data-testid="help-docs-input" value={question} onChange={(e) => setQuestion(e.target.value)} placeholder={t('helpDocs.placeholder')} aria-label={t('helpDocs.placeholder')}
             maxLength={DOCS_QUESTION_MAX + 1} className="w-full bg-slate-950 border border-slate-800 rounded-lg pl-8 pr-3 py-2 text-sm text-slate-200 outline-none focus:border-sky-400" />
         </div>
-        <button type="submit" data-testid="help-docs-ask" disabled={problem !== null || busy}
+        <button title={t('tips.hd_ask')} type="submit" data-testid="help-docs-ask" disabled={problem !== null || busy}
           className="px-4 py-2 text-xs font-bold rounded-lg bg-sky-500 text-slate-950 border border-sky-400 uppercase disabled:opacity-40">{busy ? t('helpDocs.asking') : t('helpDocs.ask')}</button>
       </form>
       {problem === 'long' && <p data-testid="help-docs-long" className="text-xs text-amber-300">{t('helpDocs.error_long', { max: DOCS_QUESTION_MAX })}</p>}

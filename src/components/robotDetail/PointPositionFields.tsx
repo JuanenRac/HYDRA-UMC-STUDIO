@@ -63,10 +63,10 @@ export function PointPositionFields({ model, point, onMoved, t }: PointPositionF
         {(['x', 'y', 'z'] as const).map((axis) => (
           <div key={axis} className="flex flex-col gap-1 col-span-1">
             <label className="text-[9px] text-slate-500 uppercase">{t(`robot_detail.edit_${axis}`)}</label>
-            <input type="text" inputMode="decimal" data-testid={`point-position-${axis}`} className={fieldClass} value={text[axis]} onChange={(e) => setText({ ...text, [axis]: e.target.value })} />
+            <input title={t('tips.pp_axis')} type="text" inputMode="decimal" data-testid={`point-position-${axis}`} className={fieldClass} value={text[axis]} onChange={(e) => setText({ ...text, [axis]: e.target.value })} />
           </div>
         ))}
-        <button type="button" data-testid="point-position-apply" onClick={apply} className="col-span-3 px-2 py-1.5 bg-slate-800 hover:bg-slate-700 text-sky-300 rounded text-[10px] font-bold transition-colors">
+        <button title={t('tips.pp_apply')} type="button" data-testid="point-position-apply" onClick={apply} className="col-span-3 px-2 py-1.5 bg-slate-800 hover:bg-slate-700 text-sky-300 rounded text-[10px] font-bold transition-colors">
           {t('robot_detail.edit_apply')}
         </button>
       </div>
