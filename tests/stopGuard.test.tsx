@@ -1,3 +1,5 @@
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
+// GPL-3.0-or-later - see LICENSE
 // @vitest-environment jsdom
 // The floating STOP appears only while no marked STOP can be pressed. What covers what in a real page is checked in a browser (tools/check_stop_visible.mjs).
 import { act, cleanup, render, screen } from '@testing-library/react';

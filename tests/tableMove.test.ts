@@ -1,3 +1,5 @@
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
+// GPL-3.0-or-later - see LICENSE
 import { afterEach, describe, expect, it } from 'vitest';
 import { FALLBACK_LIMITS } from '../src/lib/safetyLimits';
 import { checkTable, isUnknownCommand, markTableCommand, serverHasTableCommand, tableAsJogs, tableParams } from '../src/lib/tableMove';

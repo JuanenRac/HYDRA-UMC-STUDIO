@@ -4,7 +4,7 @@
  * the steps (`a`, one numbered step per line). Every list is in the order English, Spanish, German, French, Italian, Japanese, Chinese, Portuguese. The Help text of every tab is searched
  * as well (engine.ts), so what is not here is still answered from the Help.
  * `view` is where the task is done: the id of a Dashboard tab, or "settings" for the Config window.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0
  */
 export type Locale = "en" | "es" | "de" | "fr" | "it" | "ja" | "zh" | "pt";
 export type Eight = readonly [string, string, string, string, string, string, string, string];

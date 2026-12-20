@@ -2,7 +2,7 @@
  * Where the assistant's bubble opens, relative to the mascot: to its right, left, below or above, or on one of the four diagonals, whichever leaves the whole bubble inside the work area.
  * The sides are tried first (the bubble is moved along the mascot, never over it, to fit across), then the diagonals; if nothing fits whole, the one that sticks out least is
  * used and pushed back inside. Pure: the component measures, this decides.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0.
  */
 export type Box = { left: number; top: number; width: number; height: number };
 export type Size = { width: number; height: number };

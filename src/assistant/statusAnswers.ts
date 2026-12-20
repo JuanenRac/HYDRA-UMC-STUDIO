@@ -1,7 +1,7 @@
 /**
  * "What am I missing?" and "what is wrong?" asked in words: the assistant answers them from the same data as the next steps of the start screen (what the server and the fleet already
  * report), never from a guess. A step the server does not report is said to be unknown, it is not counted as done or as pending. Nothing here reads the server or changes anything.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0
  */
 import { hasCjk, normalize } from './engine';
 import type { AttentionItem, NextStep } from '../lib/nextSteps';
