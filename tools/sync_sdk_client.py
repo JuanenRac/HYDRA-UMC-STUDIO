@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # =============================================================================
 # HYDRA-UMC-STUDIO - tools/sync_sdk_client.py
-# Copyright (C) 2026 JuanenRac (Electro Hobby 3D)
+# Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
 # GPL-3.0-or-later - see LICENSE
 # =============================================================================
 """Keeps src/generated/hydra-server-client.ts identical to the typed server client the SDK generates from the server contract.

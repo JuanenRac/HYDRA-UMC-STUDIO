@@ -1,6 +1,6 @@
 /**
  * How the screens of the Dashboard map to the tabs of the Help, and how the paragraphs of a tab are read (the Help text lives in the locale files, under "help.tabs").
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0
  */
 import type { TFunction } from 'i18next';
 import { screenOf } from '../nav/navModel';

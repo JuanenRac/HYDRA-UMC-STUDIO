@@ -1,3 +1,5 @@
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
+// GPL-3.0-or-later - see LICENSE
 // Characterization tests for the pure helpers that live next to the robot
 // detail screen: they pin the current behaviour so the screen can be split
 // into smaller modules in small, verifiable steps.

@@ -1,7 +1,7 @@
 /**
  * Reading the assistant aloud with the browser's own speech synthesis (no server, no download). A voice for the interface language is chosen when the browser has one; if it has none the
  * text is simply not read. Nothing here can fail loudly: speech is an extra, never a requirement.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0
  */
 import type { Locale } from './knowledge';
 

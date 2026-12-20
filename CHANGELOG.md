@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Changed
+
+- The name and e-mail of the author are now in the file headers.
+
 ## [0.8.3.0] - Tooltips on every control, motion presets and two new switches in Configuration, Updates
 
 - **Every control of the interface explains itself:** the buttons, fields, lists, sliders, drag bars and links of all the screens that had no tooltip now say, in the eight languages, what they do when the pointer rests on them; the buttons that show only an icon also give that text to screen readers. A test reads every screen and fails on a new control without a tooltip, and on a tooltip text that is missing, unused or left in English.

@@ -1,7 +1,7 @@
 /**
  * The person's choices about the assistant (shown or not, read aloud or not, pinned, where it was put, how big): a per-browser convenience kept in localStorage, so it is read through
  * a small external store and never needs the server. Reading or writing storage can fail (private window, blocked site data): the defaults are used then.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0
  */
 import { useSyncExternalStore } from 'react';
 import { bool, browserStorage, createPrefs, nullableFraction, oneOf, type Prefs } from 'hydra-umc-studio-kit';

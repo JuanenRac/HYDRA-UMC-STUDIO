@@ -1,3 +1,5 @@
+/* Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
+   GPL-3.0-or-later - see LICENSE */
 .assistant, .assistant-call { position: fixed; z-index: 40; display: block; transition: left .6s cubic-bezier(.3, .9, .3, 1), top .6s cubic-bezier(.3, .9, .3, 1); pointer-events: none; }
 .assistant > *, .assistant-call { pointer-events: auto; }
 .assistant-call { padding: 0; border: 0; background: none; cursor: pointer; opacity: .85; } .assistant-call:hover { opacity: 1; }

@@ -2,7 +2,7 @@
  * The assistant: a small animated mascot ("Hydri") that floats in a corner of the work area and says, in a bubble, what the screen the person is in is for. It can walk through a task step
  * by step, answer a question typed in words (in any of the eight languages, with no server and no model), read the answer aloud, be dragged anywhere and pinned there, and be put away.
  * It never covers the work: the bubble can be closed and the mascot itself can be put away until the next screen.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0
  */
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
