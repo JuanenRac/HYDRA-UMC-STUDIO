@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Tests
+
+- Boundary and failure tests for the camera stream labels, the Help tab lookup and paragraph reader, the heated bed footprint limits (exactly 25 and 5000 mm, NaN, infinity, fractions, strings, booleans, the Object prototype names) and the role read of a token with unusual payloads.
+
 ### Changed
 
 - The name and e-mail of the author are now in the file headers.
