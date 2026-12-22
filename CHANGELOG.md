@@ -8,6 +8,7 @@
 
 ### Changed
 
+- The READMEs state the current number of automated tests (2159).
 - The name and e-mail of the author are now in the file headers.
 
 ## [0.8.3.0] - Tooltips on every control, motion presets and two new switches in Configuration, Updates
