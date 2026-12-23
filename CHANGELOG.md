@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Security
+
+- The lock file takes `es-toolkit` 1.53.2 (used by the charts library) in place of 1.50.0, which has a high severity advisory in its `compat` `template` function (GHSA-mc5p-3gj7-h877).
+
 ### Tests
 
 - Boundary and failure tests for the camera stream labels, the Help tab lookup and paragraph reader, the heated bed footprint limits (exactly 25 and 5000 mm, NaN, infinity, fractions, strings, booleans, the Object prototype names) and the role read of a token with unusual payloads.
