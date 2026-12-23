@@ -12,6 +12,7 @@
 
 ### Changed
 
+- The screenshots of the README are taken again from the current interface, with made-up data.
 - The READMEs state the current number of automated tests (2159).
 - The name and e-mail of the author are now in the file headers.
 
