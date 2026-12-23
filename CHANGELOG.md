@@ -2,10 +2,24 @@
 
 ## [Unreleased]
 
+### Security
+
+- The lock file takes `es-toolkit` 1.53.2 (used by the charts library) in place of 1.50.0, which has a high severity advisory in its `compat` `template` function (GHSA-mc5p-3gj7-h877).
+
+### Tests
+
+- Boundary and failure tests for the camera stream labels, the Help tab lookup and paragraph reader, the heated bed footprint limits (exactly 25 and 5000 mm, NaN, infinity, fractions, strings, booleans, the Object prototype names) and the role read of a token with unusual payloads.
+
 ### Changed
 
-- The lock of the shared tools records the current text of `tools/status_lights.py` and `tools/universal_readme_check.py`.
+- The screenshots of the README are taken again from the current interface, with made-up data.
+- The READMEs state the current number of automated tests (2159).
 - The name and e-mail of the author are now in the file headers.
+- The lock of the shared tools records the current text of `tools/status_lights.py` and `tools/universal_readme_check.py`.
+
+## [0.8.3.1]
+
+- Build version synchronized with `hydra-umc.project.json` and the repository-native version source.
 
 ## [0.8.3.0] - Tooltips on every control, motion presets and two new switches in Configuration, Updates
 
