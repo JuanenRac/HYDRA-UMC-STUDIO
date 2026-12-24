@@ -15,6 +15,7 @@
 - The screenshots of the README are taken again from the current interface, with made-up data.
 - The READMEs state the current number of automated tests (2159).
 - The name and e-mail of the author are now in the file headers.
+- The lock of the shared tools records the current text of `tools/status_lights.py` and `tools/universal_readme_check.py`.
 
 ## [0.8.3.1]
 
