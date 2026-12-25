@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [0.8.3.2] - Chart library security update and boundary tests
+
 ### Security
 
 - The lock file takes `es-toolkit` 1.53.2 (used by the charts library) in place of 1.50.0, which has a high severity advisory in its `compat` `template` function (GHSA-mc5p-3gj7-h877).
