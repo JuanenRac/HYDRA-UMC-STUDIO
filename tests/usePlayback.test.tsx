@@ -170,3 +170,23 @@ describe('the step being played', () => {
     expect(updateRobot).not.toHaveBeenCalled();
   });
 });
+
+describe('a double press on STOP', () => {
+  it('keeps STOP in place for a moment and does not let the second press play', () => {
+    vi.useFakeTimers();
+    try {
+      const { sendRobotCommand, result, rerender } = setup({ playbackState: { isPlaying: true, activeStep: 1, speed: 100 } as never });
+      act(() => result.current.handleStop());
+      rerender({ robot: robotWith({ playbackState: { isPlaying: false, activeStep: -1, speed: 100 } as never }) });
+      expect(result.current.stopHeld).toBe(true);
+      act(() => { void result.current.handlePlay(); });
+      expect((sendRobotCommand.mock.calls as unknown as [number, string][]).map((c) => c[1])).toEqual(['stop']);
+      act(() => { vi.advanceTimersByTime(1100); });
+      expect(result.current.stopHeld).toBe(false);
+      act(() => { void result.current.handlePlay(); });
+      expect((sendRobotCommand.mock.calls as unknown as [number, string][]).map((c) => c[1])).toEqual(['stop', 'play']);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+});

@@ -7,7 +7,7 @@
 // the step being played and the correction of the joints during playback. The server's playback engine is the only
 // driver of the motion: this hook sends the commands and renders what comes back. Moved out of the robot screen unchanged.
 // =============================================================================
-import { useEffect, useLayoutEffect, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import type { CommandResult } from '../lib/commandResult';
 import type { RobotState } from '../store';
 import { resolveTargetJoints } from '../examples/robotKinematicsDispatch';
@@ -36,11 +36,23 @@ export function playbackJointsNeedCorrection(resolved: Record<string, number | u
   return (['j1', 'j2', 'j3', 'j4', 'j5', 'j6'] as const).some((k) => Math.abs((resolved[k] ?? 0) - (joints[k] ?? 0)) > 0.01);
 }
 
+/** How long STOP keeps its place after being pressed: START is not offered, so a double press cannot start the robot again. */
+export const STOP_HOLD_MS = 1000;
+
 export function usePlayback({ robot, sendRobotCommand, updateRobot }: PlaybackOptions) {
   // stop/play fire the atomic command (the server fans it out to combinedWith itself) with a matching optimistic
   // update covering self + combinedWith, mirroring what the server's own "stop"/"play" case does (isFinished reset
   // included) so the optimistic mutation and the real delta that follows agree.
+  // The optimistic update turns the button into START at once, in the same place: the second press of a double press
+  // would send "play". For a moment the button stays STOP (pressing it again only stops again) and Play is ignored.
+  const [heldRobot, setHeldRobot] = useState<number | null>(null);
+  const holdRef = useRef<{ id: number; timer: ReturnType<typeof setTimeout> } | null>(null);
+  useEffect(() => () => { if (holdRef.current) clearTimeout(holdRef.current.timer); }, []);
+  const stopHeld = heldRobot === robot.id;
   const handleStop = () => {
+    if (holdRef.current) clearTimeout(holdRef.current.timer);
+    holdRef.current = { id: robot.id, timer: setTimeout(() => { holdRef.current = null; setHeldRobot(null); }, STOP_HOLD_MS) };
+    setHeldRobot(robot.id);
     sendRobotCommand(
       robot.id,
       'stop',
@@ -55,7 +67,7 @@ export function usePlayback({ robot, sendRobotCommand, updateRobot }: PlaybackOp
   const [pendingPreview, setPendingPreview] = useState<PreviewReport | null>(null);
   const changePreviewOn = (on: boolean) => setPreviewOn(savePreviewEnabled(browserStorage(), on));
   const handlePlay = async () => {
-    if (robot.recordedPoints.length === 0) return;
+    if (robot.recordedPoints.length === 0 || holdRef.current?.id === robot.id) return;
     if (previewOn) {
       setPendingPreview(analyzeTrajectory(robot.recordedPoints, robot.model));
       return;
@@ -141,7 +153,7 @@ export function usePlayback({ robot, sendRobotCommand, updateRobot }: PlaybackOp
   ]);
 
   return {
-    handleStop, handlePlay, previewOn, changePreviewOn, pendingPreview, runPendingPreview, cancelPreview,
+    handleStop, stopHeld, handlePlay, previewOn, changePreviewOn, pendingPreview, runPendingPreview, cancelPreview,
     playbackSpeed, playbackAcceleration, handleSpeedChange, handleAccelerationChange,
   };
 }

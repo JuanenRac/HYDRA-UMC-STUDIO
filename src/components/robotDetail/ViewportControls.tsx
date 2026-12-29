@@ -152,13 +152,14 @@ export function CameraLayer({ t, robot, combinedBotsInfo, isVisionActive, settin
 }
 
 /** The compact panel over the 3D view of the embedded Android screen (portrait: STOP/START/PAUSE; landscape: every other control too). */
-export function ViewportActionOverlay({ t, robot, isStartAll, handleEmergencyStop, handlePlay, handleStop, handleHome, handleResetXY, handleReset, handleReset3D, handleAddPoint, setPendingAction, sendRobotCommand, updateRobot }: {
+export function ViewportActionOverlay({ t, robot, isStartAll, handleEmergencyStop, handlePlay, handleStop, stopHeld, handleHome, handleResetXY, handleReset, handleReset3D, handleAddPoint, setPendingAction, sendRobotCommand, updateRobot }: {
   t: any;
   robot: RobotState;
   isStartAll: boolean;
   handleEmergencyStop: () => void;
   handlePlay: () => void;
   handleStop: () => void;
+  stopHeld?: boolean;
   handleHome: () => void;
   handleResetXY: Commands['handleResetXY'];
   handleReset: () => void;
@@ -180,7 +181,7 @@ export function ViewportActionOverlay({ t, robot, isStartAll, handleEmergencySto
         <span className="ml-1 text-xs font-black uppercase tracking-widest">{t('robot_detail.estop', 'STOP')}</span>
       </button>
 
-      {!robot.playbackState?.isPlaying ? (
+      {!robot.playbackState?.isPlaying && !stopHeld ? (
         <button
           onClick={() => handlePlay()}
           disabled={robot.recordedPoints.length === 0}
