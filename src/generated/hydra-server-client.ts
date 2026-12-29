@@ -436,6 +436,19 @@ export interface NodeHealth {
   source: "brain-health";
 }
 
+export interface OperatorPinOrderAccepted {
+  ordered: boolean;
+  counter: number;
+  orderedAt: string;
+}
+
+export interface OperatorPinStatus {
+  enabled: boolean;
+  keyConfigured: boolean;
+  pending: { counter: number; orderedAt: string };
+  last: { counter: number; result: "applied" | "bad_mac" | "replay" | "write_failed" | "disabled" | "bad_order"; at: string };
+}
+
 export interface OperatorPresence {
   state: "unknown" | "present" | "lost" | "left" | "recovering";
   lastSequence: unknown;
@@ -863,6 +876,16 @@ export class HydraServerClient {
   /** GET /api/admin/maintenance/status (access: admin) */
   getAdminMaintenanceStatus(args?: { query?: { component?: string } }): Promise<MaintenanceOutcome> {
     return this.transport({ method: "GET", path: "/api/admin/maintenance/status", query: queryOf(args?.query), headers: {}, body: undefined, access: "admin" }) as Promise<MaintenanceOutcome>;
+  }
+
+  /** GET /api/admin/operator-pin (access: admin) */
+  getAdminOperatorPin(): Promise<OperatorPinStatus> {
+    return this.transport({ method: "GET", path: "/api/admin/operator-pin", query: {}, headers: {}, body: undefined, access: "admin" }) as Promise<OperatorPinStatus>;
+  }
+
+  /** POST /api/admin/operator-pin/reset (access: admin) */
+  postAdminOperatorPinReset(args: { body: { code: string; confirm: true } }): Promise<OperatorPinOrderAccepted> {
+    return this.transport({ method: "POST", path: "/api/admin/operator-pin/reset", query: {}, headers: {}, body: args?.body, access: "admin" }) as Promise<OperatorPinOrderAccepted>;
   }
 
   /** GET /api/admin/push (access: admin) */
@@ -1609,6 +1632,8 @@ export const HYDRA_CLIENT_OPERATIONS: readonly string[] = [
   "postAdminMaintenancePrune",
   "postAdminMaintenanceRollback",
   "getAdminMaintenanceStatus",
+  "getAdminOperatorPin",
+  "postAdminOperatorPinReset",
   "getAdminPush",
   "postAdminRestart",
   "getAdminRobotIds",
