@@ -151,6 +151,13 @@ describe('JoystickOverlay', () => {
 });
 
 describe('XYTableOverlay', () => {
+  it('opens at the right of the viewport, away from the XYZ jog window', () => {
+    const robot = { id: 1, hasXYTable: true, pos: { tx: 0, ty: 0 }, xyTable: { tableSize: { width: 500, length: 500 } } } as any;
+    const { container } = render(<XYTableOverlay robot={robot} jogStep={1} onAxisChange={vi.fn()} t={t} />);
+    const window = container.firstElementChild as HTMLElement;
+    expect(window.className).toContain('right-0');
+    expect(window.className).not.toContain('left-0');
+  });
   it('shows both axes with their position and the size of the table as the limit', () => {
     render(<XYTableOverlay robot={robot} jogStep={2} onAxisChange={vi.fn()} t={t} />);
     expect(screen.getByText('tx')).toBeTruthy();
