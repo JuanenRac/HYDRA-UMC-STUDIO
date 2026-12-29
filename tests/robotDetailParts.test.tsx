@@ -8,7 +8,7 @@
 // what it sends to the screen and that nothing happens without the operator's click. Component tests with a real DOM.
 // =============================================================================
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
 import '../src/i18n';
 import { RobotDetailDialogs } from '../src/components/robotDetail/RobotDetailDialogs';
 import { ActionRow } from '../src/components/robotDetail/ActionRow';
@@ -127,6 +127,27 @@ describe('ActionRow', () => {
     const call = (playing.sendRobotCommand as unknown as ReturnType<typeof vi.fn>).mock.calls[0];
     expect(call.slice(0, 3)).toEqual([7, 'pause', { paused: true }]);
     expect(call[4]).toEqual([7, 8]);
+  });
+
+  it('does not continue on the second press of a double press on PAUSE, until the server has answered', async () => {
+    vi.useFakeTimers();
+    try {
+      let answer: (v: unknown) => void = () => {};
+      const sendRobotCommand = vi.fn(() => new Promise((resolve) => { answer = resolve; }));
+      const running = rowProps({ robot: robotWith({ playbackState: { isPlaying: true } }), sendRobotCommand });
+      const { rerender } = render(<ActionRow {...running} />);
+      fireEvent.click(screen.getByTitle('PAUSE'));
+      rerender(<ActionRow {...running} robot={robotWith({ playbackState: { isPlaying: true, isPaused: true } })} />);
+      fireEvent.click(screen.getByTitle('CONTINUE'));
+      await act(async () => { await vi.advanceTimersByTimeAsync(5000); });
+      fireEvent.click(screen.getByTitle('CONTINUE'));
+      expect(sendRobotCommand).toHaveBeenCalledTimes(1);
+      await act(async () => { answer({ ok: true }); });
+      fireEvent.click(screen.getByTitle('CONTINUE'));
+      expect((sendRobotCommand.mock.calls as unknown[][])[1].slice(1, 3)).toEqual(['pause', { paused: false }]);
+    } finally {
+      vi.useRealTimers();
+    }
   });
 
   it('asks before HOME and before deleting the points, and hides HOME XY without an XY table', () => {
