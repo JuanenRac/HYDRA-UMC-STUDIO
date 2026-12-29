@@ -7,6 +7,7 @@
 // camera window, the camera windows themselves, and the compact STOP/START/PAUSE panel of the embedded (viewport-only) screen.
 import { RotateCcw, Home, AlertOctagon, ArrowUp, Play, Square, Pause, Crosshair, RefreshCw, Maximize2, Minimize2, Camera as CameraIcon, Trash2, Repeat, Grid3x3, Plus } from 'lucide-react';
 import { cn } from './shared';
+import { usePauseHold } from '../../hooks/usePlayback';
 import { CameraPIP } from './CameraPIP';
 import type { RobotState } from '../../store';
 import type { useFleet, useSettingsStore } from '../../storeContexts';
@@ -169,6 +170,7 @@ export function ViewportActionOverlay({ t, robot, isStartAll, handleEmergencySto
   sendRobotCommand: Fleet['sendRobotCommand'];
   updateRobot: Fleet['updateRobot'];
 }) {
+  const pauseHold = usePauseHold(robot.id);
   return (
     <div className="absolute z-50 pointer-events-auto bottom-2 left-1/2 -translate-x-1/2 flex flex-wrap items-center justify-center landscape:gap-1 portrait:gap-1.5 bg-slate-950/70 backdrop-blur-md border border-slate-800 rounded-xl landscape:p-1 portrait:p-1.5 max-w-[calc(100%-1rem)]">
       <button
@@ -203,15 +205,17 @@ export function ViewportActionOverlay({ t, robot, isStartAll, handleEmergencySto
       <button
         onClick={() => {
           const isPaused = robot.playbackState?.isPaused || false;
-          sendRobotCommand(
+          if (isPaused && pauseHold.isHeld()) return;
+          const sent = sendRobotCommand(
             robot.id,
             'pause',
             { paused: !isPaused },
             (r) => ({ playbackState: { ...(r.playbackState || {}), isPlaying: true, playing: true, isPaused: !isPaused, paused: !isPaused, requestPause: !isPaused, requestStop: false, isFinished: false, finished: false } }),
             isStartAll ? [robot.id, ...(robot.combinedWith || [])] : [robot.id]
           );
+          if (!isPaused) pauseHold.hold(sent);
         }}
-        disabled={!robot.playbackState?.isPlaying}
+        disabled={!robot.playbackState?.isPlaying || (robot.playbackState?.isPaused === true && pauseHold.held)}
         className="flex items-center justify-center landscape:p-1.5 portrait:p-2.5 landscape:min-h-[36px] landscape:min-w-[36px] portrait:min-h-[44px] portrait:min-w-[44px] bg-slate-950/80 disabled:opacity-40 border border-slate-800 hover:border-amber-800 text-amber-400 rounded-lg transition-colors"
         title={robot.playbackState?.isPaused ? t('robot_detail.continue', 'CONTINUE') : (isStartAll ? t('robot_detail.pause_all', 'PAUSE ALL') : t('robot_detail.pause', 'PAUSE'))}
       >

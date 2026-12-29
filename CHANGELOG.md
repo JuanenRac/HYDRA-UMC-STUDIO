@@ -4,6 +4,7 @@
 
 ### Fixed
 
+- **A double press on PAUSE no longer continues the movement:** CONTINUE is accepted only once the server has answered the pause and one second has passed.
 - **A double press on STOP no longer starts the robot again:** STOP keeps its place for one second and START is not offered or accepted until then.
 - **The top bar no longer cuts or wraps its texts on a 1920 pixel window:** the product name stays on one line, the buttons take less room and the name of the screen is shown without its group (the group comes back on very wide windows).
 - **The XY table window no longer covers the XYZ jog window:** it opens at the right of the 3D view.

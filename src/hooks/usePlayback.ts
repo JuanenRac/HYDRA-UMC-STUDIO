@@ -39,6 +39,32 @@ export function playbackJointsNeedCorrection(resolved: Record<string, number | u
 /** How long STOP keeps its place after being pressed: START is not offered, so a double press cannot start the robot again. */
 export const STOP_HOLD_MS = 1000;
 
+/**
+ * Pause and Continue share one button, so the second press of a double press would continue at once. Continue is not
+ * accepted until the server has answered the pause AND the same moment as for STOP has passed.
+ */
+export function usePauseHold(robotId: number) {
+  const [heldRobot, setHeldRobot] = useState<number | null>(null);
+  const holdRef = useRef<{ id: number; timer?: ReturnType<typeof setTimeout> } | null>(null);
+  useEffect(() => () => { if (holdRef.current) clearTimeout(holdRef.current.timer); }, []);
+  const hold = (sent: unknown) => {
+    if (holdRef.current) clearTimeout(holdRef.current.timer);
+    const mine: { id: number; timer?: ReturnType<typeof setTimeout> } = { id: robotId };
+    holdRef.current = mine;
+    setHeldRobot(robotId);
+    let waiting = 2;
+    const release = () => {
+      waiting -= 1;
+      if (waiting > 0 || holdRef.current !== mine) return;
+      holdRef.current = null;
+      setHeldRobot(null);
+    };
+    mine.timer = setTimeout(release, STOP_HOLD_MS);
+    void Promise.resolve(sent).then(release, release);
+  };
+  return { held: heldRobot === robotId, isHeld: () => holdRef.current?.id === robotId, hold };
+}
+
 export function usePlayback({ robot, sendRobotCommand, updateRobot }: PlaybackOptions) {
   // stop/play fire the atomic command (the server fans it out to combinedWith itself) with a matching optimistic
   // update covering self + combinedWith, mirroring what the server's own "stop"/"play" case does (isFinished reset

@@ -8,6 +8,7 @@
 import type { Ref } from 'react';
 import { RotateCcw, Home, AlertOctagon, Play, Square, Pause, RefreshCw, Trash2, Repeat, Grid3x3, Plus } from 'lucide-react';
 import { cn } from './shared';
+import { usePauseHold } from '../../hooks/usePlayback';
 import type { RobotState } from '../../store';
 import type { useFleet } from '../../storeContexts';
 import type { useRobotCommands } from '../../hooks/useRobotCommands';
@@ -36,6 +37,7 @@ export function ActionRow({ t, robot, isStartAll, isAndroidApp, fileInputRef, lo
   sendRobotCommand: Fleet['sendRobotCommand'];
   updateRobot: Fleet['updateRobot'];
 }) {
+  const pauseHold = usePauseHold(robot.id);
   return (
     <div className="flex-1 flex flex-col gap-4 overflow-y-auto min-h-0 pr-2 pb-2">
       {/* Action Buttons */}
@@ -82,15 +84,17 @@ export function ActionRow({ t, robot, isStartAll, isAndroidApp, fileInputRef, lo
           // this button's original isStartAll-gated scope - a
           // sibling not included here still ends up paused once its
           // own delta arrives, same as PLAY's own comment above).
-          sendRobotCommand(
+          if (isPaused && pauseHold.isHeld()) return;
+          const sent = sendRobotCommand(
             robot.id,
             'pause',
             { paused: !isPaused },
             (r) => ({ playbackState: { ...(r.playbackState || {}), isPlaying: true, playing: true, isPaused: !isPaused, paused: !isPaused, requestPause: !isPaused, requestStop: false, isFinished: false, finished: false } }),
             isStartAll ? [robot.id, ...(robot.combinedWith || [])] : [robot.id]
           );
+          if (!isPaused) pauseHold.hold(sent);
         }}
-        disabled={!robot.playbackState?.isPlaying}
+        disabled={!robot.playbackState?.isPlaying || (robot.playbackState?.isPaused === true && pauseHold.held)}
         className={cn(
           "flex-1 flex items-center justify-center gap-2 min-h-[48px] text-white text-sm font-bold uppercase tracking-widest rounded-lg transition-all border disabled:opacity-50 disabled:cursor-not-allowed",
           isAndroidApp ? "px-3 py-2 min-h-[40px] flex-initial" : "px-4 py-3",
