@@ -212,8 +212,9 @@ export function XYTableOverlay({
       dragListener={false}
       dragControls={controls}
       dragMomentum={false}
-      initial={{ x: 332, y: 140 }}
-      className="absolute top-0 left-0 z-40 bg-slate-950/85 backdrop-blur border border-slate-700 rounded-xl shadow-2xl pointer-events-auto w-[260px] max-w-[90%]"
+      // anchored to the right edge (clear of the full screen button) so that it does not cover the XYZ jog window
+      initial={{ x: -64, y: 16 }}
+      className="absolute top-0 right-0 z-40 bg-slate-950/85 backdrop-blur border border-slate-700 rounded-xl shadow-2xl pointer-events-auto w-[260px] max-w-[90%]"
     >
       <div title={t('tips.fj_drag')}
         className="bg-slate-900/90 px-3 py-1.5 flex justify-between items-center border-b border-slate-800 cursor-move rounded-t-xl"
