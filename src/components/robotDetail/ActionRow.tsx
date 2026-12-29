@@ -16,7 +16,7 @@ import type { PendingAction } from './RobotDetailDialogs';
 type Fleet = ReturnType<typeof useFleet>;
 type Commands = ReturnType<typeof useRobotCommands>;
 
-export function ActionRow({ t, robot, isStartAll, isAndroidApp, fileInputRef, loadKinematics, handleEmergencyStop, handlePlay, handleStop, handleHome, handleResetXY, handleReset, handleReset3D, handleAddPoint, setPendingAction, sendRobotCommand, updateRobot }: {
+export function ActionRow({ t, robot, isStartAll, isAndroidApp, fileInputRef, loadKinematics, handleEmergencyStop, handlePlay, handleStop, stopHeld, handleHome, handleResetXY, handleReset, handleReset3D, handleAddPoint, setPendingAction, sendRobotCommand, updateRobot }: {
   t: any;
   robot: RobotState;
   isStartAll: boolean;
@@ -26,6 +26,7 @@ export function ActionRow({ t, robot, isStartAll, isAndroidApp, fileInputRef, lo
   handleEmergencyStop: () => void;
   handlePlay: () => void;
   handleStop: () => void;
+  stopHeld?: boolean;
   handleHome: () => void;
   handleResetXY: Commands['handleResetXY'];
   handleReset: () => void;
@@ -50,7 +51,7 @@ export function ActionRow({ t, robot, isStartAll, isAndroidApp, fileInputRef, lo
       </button>
 
       {/* START/STOP Button */}
-      {!robot.playbackState?.isPlaying ? (
+      {!robot.playbackState?.isPlaying && !stopHeld ? (
         <button
           onClick={() => handlePlay()}
           disabled={robot.recordedPoints.length === 0}

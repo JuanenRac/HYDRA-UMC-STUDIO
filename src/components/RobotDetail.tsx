@@ -103,7 +103,7 @@ export function RobotDetail({ robot, viewportOnly = false, onNavigateToRobot }: 
   // Play, stop, the preview before Play, speed and acceleration and the correction of the joints while it plays:
   // hooks/usePlayback.ts.
   const {
-    handleStop, handlePlay, previewOn, changePreviewOn, pendingPreview, runPendingPreview, cancelPreview,
+    handleStop, stopHeld, handlePlay, previewOn, changePreviewOn, pendingPreview, runPendingPreview, cancelPreview,
     playbackSpeed, playbackAcceleration, handleSpeedChange, handleAccelerationChange,
   } = usePlayback({ robot, sendRobotCommand, updateRobot });
 
@@ -280,7 +280,7 @@ export function RobotDetail({ robot, viewportOnly = false, onNavigateToRobot }: 
                 buttons above - real per the operator's own request. */}
             {viewportOnly && (
               <ViewportActionOverlay
-                t={t} robot={robot} isStartAll={isStartAll} handleEmergencyStop={handleEmergencyStop} handlePlay={handlePlay} handleStop={handleStop}
+                t={t} robot={robot} isStartAll={isStartAll} handleEmergencyStop={handleEmergencyStop} handlePlay={handlePlay} handleStop={handleStop} stopHeld={stopHeld}
                 handleHome={handleHome} handleResetXY={handleResetXY} handleReset={handleReset} handleReset3D={handleReset3D} handleAddPoint={handleAddPoint}
                 setPendingAction={setPendingAction} sendRobotCommand={sendRobotCommand} updateRobot={updateRobot}
               />
@@ -293,7 +293,7 @@ export function RobotDetail({ robot, viewportOnly = false, onNavigateToRobot }: 
           {!viewportOnly && (
             <ActionRow
               t={t} robot={robot} isStartAll={isStartAll} isAndroidApp={isAndroidApp} fileInputRef={fileInputRef} loadKinematics={loadKinematics}
-              handleEmergencyStop={handleEmergencyStop} handlePlay={handlePlay} handleStop={handleStop} handleHome={handleHome} handleResetXY={handleResetXY}
+              handleEmergencyStop={handleEmergencyStop} handlePlay={handlePlay} handleStop={handleStop} stopHeld={stopHeld} handleHome={handleHome} handleResetXY={handleResetXY}
               handleReset={handleReset} handleReset3D={handleReset3D} handleAddPoint={handleAddPoint} setPendingAction={setPendingAction}
               sendRobotCommand={sendRobotCommand} updateRobot={updateRobot}
             />
