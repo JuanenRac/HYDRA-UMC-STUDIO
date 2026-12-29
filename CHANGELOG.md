@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- READMEs: the safety note says which real machines motion commands have moved (a 3D printer and a pick and place machine, not a CNC or a laser).
+
 ## [0.8.3.2] - Chart library security update and boundary tests
 
 ### Security
