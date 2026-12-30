@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Security
+
+- The lock file takes `minimatch` 11.0.31 (development tools only) in place of 11.0.10, which has a medium severity denial of service advisory (GHSA-p9q2-3w37-w9wr).
+
 ### Fixed
 
 - **A double press on PAUSE no longer continues the movement:** CONTINUE is accepted only once the server has answered the pause and one second has passed.
