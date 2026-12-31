@@ -153,6 +153,8 @@
     "restored_after_restart": "Arrêté après un redémarrage du serveur : un administrateur doit le libérer"
   },
   "command_issue": {
+    "points_damaged": "Le fichier de points de {{robots}} est endommagé : ses points enregistrés ne sont pas affichés. Le serveur en a gardé une copie et n'écrira rien par-dessus tant que de nouveaux points ne sont pas enregistrés.",
+    "points_unreadable": "Le fichier de points de {{robots}} est illisible : ce qui est affiché n'est peut-être pas ce qui est stocké. Il est laissé tel quel tant que de nouveaux points ne sont pas enregistrés.",
     "session_renewed": "Votre session avait expiré et a été renouvelée - la commande {{command}} pour le robot {{robots}} n'a PAS été envoyée. Appuyez de nouveau si vous la voulez toujours.",
     "title": "Commande non livrée",
     "session_expired": "Votre session a expiré et n'a pas pu être renouvelée - la commande {{command}} pour le robot {{robots}} n'a PAS été envoyée. Reconnectez-vous.",

@@ -153,6 +153,8 @@
     "restored_after_restart": "Fermo dopo il riavvio del server: un amministratore deve rilasciarlo"
   },
   "command_issue": {
+    "points_damaged": "Il file dei punti di {{robots}} è danneggiato: i punti registrati non sono mostrati. Il server ne ha conservato una copia e non vi scriverà sopra finché non si registrano nuovi punti.",
+    "points_unreadable": "Il file dei punti di {{robots}} non si può leggere: ciò che si vede può non essere ciò che è salvato. Resta com'è finché non si registrano nuovi punti.",
     "session_renewed": "La sessione era scaduta ed è stata rinnovata: il comando {{command}} per il robot {{robots}} NON è stato inviato. Premilo di nuovo se lo vuoi ancora.",
     "title": "Comando non consegnato",
     "session_expired": "La sessione è scaduta e non è stato possibile rinnovarla - il comando {{command}} per il robot {{robots}} NON è stato inviato. Accedi di nuovo.",

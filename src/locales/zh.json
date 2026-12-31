@@ -153,6 +153,8 @@
     "restored_after_restart": "服务器重启后保持停止:需要管理员解除"
   },
   "command_issue": {
+    "points_damaged": "{{robots}} 的点位文件已损坏：已记录的点不会显示。服务器保留了一份副本，在记录新的点之前不会覆盖它。",
+    "points_unreadable": "无法读取 {{robots}} 的点位文件：显示内容可能与已保存内容不一致。在记录新的点之前，该文件保持原样。",
     "session_renewed": "会话已过期并已续期：发给机器人 {{robots}} 的 {{command}} 指令没有发送。如仍需要，请再按一次。",
     "title": "命令未送达",
     "session_expired": "会话已过期且无法续期——发给机器人 {{robots}} 的 {{command}} 命令没有发出。请重新登录。",

@@ -153,6 +153,8 @@
     "restored_after_restart": "Parado após o reinício do servidor: um administrador tem de o libertar"
   },
   "command_issue": {
+    "points_damaged": "O ficheiro de pontos de {{robots}} está danificado: os pontos gravados não são mostrados. O servidor guardou uma cópia e não escreve por cima até se gravarem pontos novos.",
+    "points_unreadable": "O ficheiro de pontos de {{robots}} não pode ser lido: o que se vê pode não ser o que está guardado. Fica como está até se gravarem pontos novos.",
     "session_renewed": "A sua sessão tinha expirado e foi renovada - o comando {{command}} para o robô {{robots}} NÃO foi enviado. Prima novamente se ainda o quiser.",
     "title": "Comando não entregue",
     "session_expired": "A sua sessão expirou e não foi possível renová-la - o comando {{command}} para o robô {{robots}} NÃO foi enviado. Inicie sessão de novo.",

@@ -153,6 +153,8 @@
     "restored_after_restart": "Stopped after a server restart: an administrator must release it"
   },
   "command_issue": {
+    "points_damaged": "The points file of {{robots}} is damaged: its recorded points are not shown. The server kept a copy and will not write over them until new points are recorded.",
+    "points_unreadable": "The points file of {{robots}} cannot be read: what is shown may not be what is stored. It is left as it is until new points are recorded.",
     "session_renewed": "Your session had expired and has been renewed - the {{command}} command for robot {{robots}} was NOT sent. Press it again if you still want it.",
     "title": "Command not delivered",
     "session_expired": "Your session expired and could not be renewed - the {{command}} command for robot {{robots}} was NOT sent. Sign in again.",
