@@ -127,6 +127,9 @@
     "flag_setup_failed_safe_state": "初始化失败，处于安全状态"
   },
   "stop_all": {
+    "release": "解除停止",
+    "release_confirm": "解除全局停止？机器人将可再次接收指令。不会有任何部件自行运动。",
+    "release_failed": "无法解除停止。",
     "sent_no_reply": "已发送停止指令，尚无响应",
     "label": "STOP",
     "tooltip": "STOP：立即停止所有机器人 - 单击即可，无需确认（{{shortcut}}）",
@@ -150,6 +153,7 @@
     "restored_after_restart": "服务器重启后保持停止:需要管理员解除"
   },
   "command_issue": {
+    "session_renewed": "会话已过期并已续期：发给机器人 {{robots}} 的 {{command}} 指令没有发送。如仍需要，请再按一次。",
     "title": "命令未送达",
     "session_expired": "会话已过期且无法续期——发给机器人 {{robots}} 的 {{command}} 命令没有发出。请重新登录。",
     "forbidden": "此账户无权向机器人 {{robots}} 发送 {{command}} 命令。",
@@ -476,6 +480,8 @@
     "point": "第 {{index}} 点"
   },
   "robot_detail": {
+    "confirm_moves": "将会运动的机器人：{{names}}。",
+    "confirm_play": "现在播放已记录的点吗？",
     "status": {
       "connected": "在线"
     },

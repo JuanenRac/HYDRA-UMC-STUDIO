@@ -5,7 +5,8 @@
 // =============================================================================
 
 import { useTranslation } from 'react-i18next';
-import React, { useRef, useState, useEffect } from 'react';
+import { usePointerDrag } from './usePointerDrag';
+import React, { useEffect, useRef } from 'react';
 import { clsx } from 'clsx';
 
 interface FuturisticSliderProps {
@@ -16,12 +17,15 @@ interface FuturisticSliderProps {
   className?: string;
   /** Snaps dragged values to the nearest multiple of this (relative to min) - e.g. the Robot module's own jogStep combobox. Undefined/0 keeps the old continuous, 1-decimal behavior. */
   step?: number;
+  /** For controls that move a robot: pressing sends nothing, the drag adds to the current value and one
+   * pointer event never changes it by more than this. Left out, the value goes where the pointer is. */
+  maxStep?: number;
 }
 
-export function FuturisticSlider({ min, max, value, onChange, className, step }: FuturisticSliderProps) {
+export function FuturisticSlider({ min, max, value, onChange, className, step, maxStep }: FuturisticSliderProps) {
   const { t } = useTranslation();
   const trackRef = useRef<HTMLDivElement>(null);
-  const [isDragging, setIsDragging] = useState(false);
+  const startDrag = usePointerDrag();
   const onChangeRef = useRef(onChange);
   const minRef = useRef(min);
   const maxRef = useRef(max);
@@ -31,59 +35,52 @@ export function FuturisticSlider({ min, max, value, onChange, className, step }:
   const clampedValue = Math.min(max, Math.max(min, value || 0));
   const pct = (clampedValue - min) / (max - min);
 
-  const handlePointerDown = (e: React.PointerEvent) => {
-    e.preventDefault();
-    setIsDragging(true);
-    updateValueFromEvent(e.clientX);
+  const emit = (raw: number) => {
+    let newVal = raw;
+    if (stepRef.current) {
+      newVal = minRef.current + Math.round((newVal - minRef.current) / stepRef.current) * stepRef.current;
+      newVal = Math.min(maxRef.current, Math.max(minRef.current, newVal));
+    }
+    return Number(newVal.toFixed(2));
+  };
+
+  // Relative drag: `travel` is how far the pointer moved since the last event, in value units.
+  const relativeDrag = (travelOf: (e: PointerEvent) => number) => {
+    let target = clampedValue;
+    let sent = clampedValue;
+    return (e: PointerEvent) => {
+      const limit = maxStep as number;
+      const travel = Math.min(limit, Math.max(-limit, travelOf(e)));
+      target = Math.min(maxRef.current, Math.max(minRef.current, target + travel));
+      const next = emit(target);
+      if (next === sent) return;
+      sent = next;
+      onChangeRef.current(next);
+    };
   };
 
   const updateValueFromEvent = (clientX: number) => {
     if (!trackRef.current) return;
     const rect = trackRef.current.getBoundingClientRect();
-
-    let newPct = (clientX - rect.left) / rect.width;
-    newPct = Math.max(0, Math.min(1, newPct));
-
-    let newVal = minRef.current + newPct * (maxRef.current - minRef.current);
-    if (stepRef.current) {
-      newVal = minRef.current + Math.round((newVal - minRef.current) / stepRef.current) * stepRef.current;
-      newVal = Math.min(maxRef.current, Math.max(minRef.current, newVal));
-    }
-    onChangeRef.current(Number(newVal.toFixed(2)));
+    const at = Math.max(0, Math.min(1, (clientX - rect.left) / rect.width));
+    onChangeRef.current(emit(minRef.current + at * (maxRef.current - minRef.current)));
   };
 
-  // isDragging isn't read here (unlike before): this function is only
-  // ever attached as a window listener while the effect below sees
-  // isDragging true, and that effect's own cleanup removes this exact
-  // listener instance the moment isDragging changes - by the time any
-  // pointermove event reaches this function, isDragging is guaranteed
-  // true from the same render that registered it, so the extra check
-  // was redundant with the effect's own gating.
-  const handlePointerMove = (e: PointerEvent) => {
+  const handlePointerDown = (e: React.PointerEvent) => {
     e.preventDefault();
-    updateValueFromEvent(e.clientX);
-  };
-
-  const handlePointerUp = () => {
-    setIsDragging(false);
-  };
-
-  useEffect(() => {
-    if (isDragging) {
-      window.addEventListener('pointermove', handlePointerMove, { passive: false });
-      window.addEventListener('pointerup', handlePointerUp);
+    if (maxStep === undefined) {
+      updateValueFromEvent(e.clientX);
+      startDrag(e, (move) => updateValueFromEvent(move.clientX));
+      return;
     }
-    return () => {
-      window.removeEventListener('pointermove', handlePointerMove);
-      window.removeEventListener('pointerup', handlePointerUp);
-    };
-    // handlePointerMove/handlePointerUp/updateValueFromEvent read only
-    // refs (already kept fresh above) plus isDragging itself, which is
-    // already this effect's sole real dependency - listing the plain,
-    // every-render-fresh functions too would just re-run the listener
-    // add/remove cycle on every render instead of only on isDragging
-    // transitions.
-  }, [isDragging]); // eslint-disable-line
+    let last = e.clientX;
+    startDrag(e, relativeDrag((move) => {
+      const width = trackRef.current?.getBoundingClientRect().width ?? 0;
+      const moved = move.clientX - last;
+      last = move.clientX;
+      return width ? (moved / width) * (maxRef.current - minRef.current) : 0;
+    }));
+  };
 
   return (
     <div title={t('tips.fsl_track')} 

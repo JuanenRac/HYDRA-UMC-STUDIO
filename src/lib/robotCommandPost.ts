@@ -14,6 +14,14 @@ import { activeMotionRequest, setMotionAnnounced } from './motionRequest';
 import { revisionOf, robotRevisions } from './revisions';
 import { tableAsJogs } from './tableMove';
 
+/** The commands that start or continue a movement. */
+const MOTION = new Set(['jog', 'table', 'joints', 'play', 'home', 'reset']);
+
+/** Whether sending this command moves a robot: a movement asked for some time ago must not start by itself. */
+export function startsMotion(command: string, params?: Record<string, unknown>): boolean {
+  return MOTION.has(command) || (command === 'pause' && params?.paused === false);
+}
+
 export interface CommandPostDeps {
   /** Renews the access token once; true when a new one is held. */
   attemptTokenRefresh: () => Promise<boolean>;
@@ -25,7 +33,8 @@ export type PostRobotCommand = (id: number, command: string, params?: Record<str
 
 /**
  * One POST of a robot command, answered as a typed result. A 401 means the access token ran out: it is refreshed
- * once and the command sent again before giving up, so an expired session no longer makes a STOP vanish.
+ * once. A STOP, a pause or a setting is then sent again, so an expired session does not make a STOP vanish. A
+ * movement is not: the person is told it was not sent and decides whether to press again.
  */
 export async function postRobotCommand(
   deps: CommandPostDeps,
@@ -57,7 +66,9 @@ export async function postRobotCommand(
     }
   };
   let result = await send();
-  if (!result.ok && result.code === 'session_expired' && (await deps.attemptTokenRefresh())) result = await send();
+  if (!result.ok && result.code === 'session_expired' && (await deps.attemptTokenRefresh())) {
+    result = startsMotion(command, params) ? { ...result, code: 'session_renewed' } : await send();
+  }
   return result;
 }
 

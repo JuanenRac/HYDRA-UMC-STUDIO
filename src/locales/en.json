@@ -127,6 +127,9 @@
     "flag_setup_failed_safe_state": "Set-up failed, safe state"
   },
   "stop_all": {
+    "release": "Release STOP",
+    "release_confirm": "Release the global stop? Robots can be commanded again. Nothing moves by itself.",
+    "release_failed": "The stop could NOT be released.",
     "sent_no_reply": "STOP sent, no reply yet",
     "label": "STOP",
     "tooltip": "STOP all robots now - one click, no confirmation ({{shortcut}})",
@@ -150,6 +153,7 @@
     "restored_after_restart": "Stopped after a server restart: an administrator must release it"
   },
   "command_issue": {
+    "session_renewed": "Your session had expired and has been renewed - the {{command}} command for robot {{robots}} was NOT sent. Press it again if you still want it.",
     "title": "Command not delivered",
     "session_expired": "Your session expired and could not be renewed - the {{command}} command for robot {{robots}} was NOT sent. Sign in again.",
     "forbidden": "This account is not allowed to send the {{command}} command to robot {{robots}}.",
@@ -476,6 +480,8 @@
     "point": "Point {{index}}"
   },
   "robot_detail": {
+    "confirm_moves": "Robots that will move: {{names}}.",
+    "confirm_play": "Play the recorded points now?",
     "status": {
       "connected": "Online"
     },

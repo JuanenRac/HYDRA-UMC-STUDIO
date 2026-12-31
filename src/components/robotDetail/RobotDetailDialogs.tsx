@@ -9,11 +9,13 @@ import { TrajectoryPreview } from '../TrajectoryPreview';
 import type { usePlayback } from '../../hooks/usePlayback';
 import type { useReachGate } from '../../hooks/useReachGate';
 
-export type PendingAction = 'home' | 'reset' | 'delete_points' | null;
+export type PendingAction = 'home' | 'reset' | 'play' | 'delete_points' | null;
 
 export interface RobotDetailDialogsProps {
   t: any;
   robotModel: string;
+  /** Every robot a movement of this screen moves, when it is combined with others; empty otherwise. */
+  movingNames?: string[];
   pendingAction: PendingAction;
   setPendingAction: (action: PendingAction) => void;
   runPendingAction: () => void;
@@ -32,14 +34,15 @@ export interface RobotDetailDialogsProps {
 }
 
 export function RobotDetailDialogs({
-  t, robotModel, pendingAction, setPendingAction, runPendingAction, pendingPreview, runPendingPreview, cancelPreview,
+  t, robotModel, movingNames = [], pendingAction, setPendingAction, runPendingAction, pendingPreview, runPendingPreview, cancelPreview,
   pendingReach, runPendingReach, cancelPendingReach, pendingTool, setPendingTool, runPendingTool, pendingModel, setPendingModel, runPendingModel,
 }: RobotDetailDialogsProps) {
+  const movers = movingNames.length > 0 ? ` ${t('robot_detail.confirm_moves', { names: movingNames.join(', ') })}` : '';
   return (
     <>
       <ConfirmDialog
         open={pendingAction !== null}
-        message={pendingAction ? t(`robot_detail.confirm_${pendingAction}`) : ''}
+        message={pendingAction ? t(`robot_detail.confirm_${pendingAction}`) + (pendingAction === 'delete_points' ? '' : movers) : ''}
         danger={pendingAction === 'delete_points'}
         onConfirm={runPendingAction}
         onCancel={() => setPendingAction(null)}
@@ -47,7 +50,7 @@ export function RobotDetailDialogs({
       <ConfirmDialog
         open={pendingPreview !== null}
         title={t('trajectory_preview.title')}
-        message={pendingPreview ? (pendingPreview.clean ? t('trajectory_preview.ask_clean') : t('trajectory_preview.ask_issues', { count: pendingPreview.issues.length })) : ''}
+        message={pendingPreview ? (pendingPreview.clean ? t('trajectory_preview.ask_clean') : t('trajectory_preview.ask_issues', { count: pendingPreview.issues.length })) + movers : ''}
         details={pendingPreview && <TrajectoryPreview report={pendingPreview} />}
         confirmLabel={pendingPreview && !pendingPreview.clean ? t('trajectory_preview.play_anyway') : t('trajectory_preview.play')}
         danger={pendingPreview ? !pendingPreview.clean : false}

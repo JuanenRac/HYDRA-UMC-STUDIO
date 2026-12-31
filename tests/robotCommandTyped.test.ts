@@ -56,17 +56,32 @@ describe('the robot command through the typed client', () => {
     expect(await postRobotCommand(deps, 3, 'jog', {})).toMatchObject({ ok: false, status: 0, code: 'network' });
   });
 
-  it('refreshes the session once on a 401 and sends the command again', async () => {
+  it('refreshes the session once on a 401 and sends the stop again', async () => {
     const statuses = [401, 200];
     vi.stubGlobal('fetch', vi.fn(async (input: RequestInfo | URL, init?: RequestInit) => {
       calls.push({ url: String(input), init: init ?? {} });
       const status = statuses.shift() ?? 200;
       return { ok: status < 300, status, json: async () => ({ success: true }) } as unknown as Response;
     }));
-    const result = await postRobotCommand({ ...deps, attemptTokenRefresh: async () => true }, 3, 'jog', {});
+    const result = await postRobotCommand({ ...deps, attemptTokenRefresh: async () => true }, 3, 'stop');
     expect(result.ok).toBe(true);
     expect(calls).toHaveLength(2);
   });
+
+  it.each([['jog', {}], ['table', {}], ['joints', {}], ['play', undefined], ['home', undefined], ['reset', undefined], ['pause', { paused: false }]] as const)(
+    'does not send %s again after renewing the session: the movement is not started late',
+    async (command, params) => {
+      vi.stubGlobal('fetch', vi.fn(async (input: RequestInfo | URL, init?: RequestInit) => {
+        calls.push({ url: String(input), init: init ?? {} });
+        return { ok: false, status: 401, json: async () => ({ error: 'expired' }) } as unknown as Response;
+      }));
+      const renew = vi.fn(async () => true);
+      const result = await postRobotCommand({ ...deps, attemptTokenRefresh: renew }, 3, command, params);
+      expect(result).toMatchObject({ ok: false, code: 'session_renewed' });
+      expect(renew).toHaveBeenCalledTimes(1);
+      expect(calls).toHaveLength(1);
+    },
+  );
 });
 
 describe('arming the jog and reading one robot through the typed client', () => {

@@ -127,6 +127,9 @@
     "flag_setup_failed_safe_state": "初期化失敗（安全状態）"
   },
   "stop_all": {
+    "release": "停止を解除",
+    "release_confirm": "全体停止を解除しますか？ロボットは再び指令を受け付けます。自動的には何も動きません。",
+    "release_failed": "停止を解除できませんでした。",
     "sent_no_reply": "STOP を送信しました。応答待ちです",
     "label": "STOP",
     "tooltip": "STOP：全ロボットを今すぐ停止 - ワンクリック、確認なし（{{shortcut}}）",
@@ -150,6 +153,7 @@
     "restored_after_restart": "サーバー再起動後に停止中:管理者による解除が必要です"
   },
   "command_issue": {
+    "session_renewed": "セッションの期限が切れていたため更新しました。ロボット {{robots}} への {{command}} 指令は送信されていません。必要ならもう一度押してください。",
     "title": "コマンドが届いていません",
     "session_expired": "セッションの期限が切れ、更新できませんでした。ロボット {{robots}} への {{command}} コマンドは送信されていません。もう一度サインインしてください。",
     "forbidden": "このアカウントにはロボット {{robots}} へ {{command}} コマンドを送る権限がありません。",
@@ -476,6 +480,8 @@
     "point": "点 {{index}}"
   },
   "robot_detail": {
+    "confirm_moves": "動くロボット: {{names}}。",
+    "confirm_play": "記録した点を今再生しますか？",
     "status": {
       "connected": "オンライン"
     },

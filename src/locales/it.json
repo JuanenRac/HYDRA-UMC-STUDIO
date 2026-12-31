@@ -127,6 +127,9 @@
     "flag_setup_failed_safe_state": "Inizializzazione fallita, stato sicuro"
   },
   "stop_all": {
+    "release": "Rilascia STOP",
+    "release_confirm": "Rilasciare l'arresto globale? I robot potranno ricevere di nuovo comandi. Nulla si muove da solo.",
+    "release_failed": "NON è stato possibile rilasciare l'arresto.",
     "sent_no_reply": "STOP inviato, nessuna risposta",
     "label": "STOP",
     "tooltip": "STOP: ferma subito tutti i robot - un clic, senza conferma ({{shortcut}})",
@@ -150,6 +153,7 @@
     "restored_after_restart": "Fermo dopo il riavvio del server: un amministratore deve rilasciarlo"
   },
   "command_issue": {
+    "session_renewed": "La sessione era scaduta ed è stata rinnovata: il comando {{command}} per il robot {{robots}} NON è stato inviato. Premilo di nuovo se lo vuoi ancora.",
     "title": "Comando non consegnato",
     "session_expired": "La sessione è scaduta e non è stato possibile rinnovarla - il comando {{command}} per il robot {{robots}} NON è stato inviato. Accedi di nuovo.",
     "forbidden": "Questo account non può inviare il comando {{command}} al robot {{robots}}.",
@@ -476,6 +480,8 @@
     "point": "Punto {{index}}"
   },
   "robot_detail": {
+    "confirm_moves": "Robot che si muoveranno: {{names}}.",
+    "confirm_play": "Riprodurre ora i punti registrati?",
     "status": {
       "connected": "Online"
     },
