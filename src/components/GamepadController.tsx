@@ -4,7 +4,9 @@
 // GPL-3.0 - see LICENSE
 // =============================================================================
 
-import { useEffect, useMemo, useRef } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
+import { ConfirmDialog } from './ConfirmDialog';
 import { useTranslation } from 'react-i18next';
 import { AlertTriangle, X } from 'lucide-react';
 import { jointsToCartesianForModel, jointLimitsFor, resolveTargetJoints } from '../examples/robotKinematicsDispatch';
@@ -65,6 +67,13 @@ export function GamepadController() {
   const tokenRef = useRef(authToken);
   const unanswered = useRef(createInFlightCounter());
   const engineRef = useRef<GamepadModeEngine | null>(null);
+  // A PLAY of the pad that would move combined robots waits here until it is confirmed on screen: the pad cannot confirm it.
+  const [pendingPlay, setPendingPlay] = useState<{ ids: number[]; names: string[] } | null>(null);
+  const pendingPlayRef = useRef(pendingPlay);
+  const keepPendingPlay = (next: { ids: number[]; names: string[] } | null) => {
+    pendingPlayRef.current = next;
+    setPendingPlay(next);
+  };
 
   const config = useMemo(() => parseGamepadMode(settings.gamepadMode), [settings.gamepadMode]);
   const configRef = useRef(config);
@@ -93,8 +102,31 @@ export function GamepadController() {
     engineRef.current = createGamepadModeEngine(config);
   }, [config]);
 
+  const sendPlay = (id: number) => sendTracked(id, 'play', undefined,
+    (r) => ({ playbackState: { ...(r.playbackState || {}), isPlaying: true, activeStep: 0, isPaused: false, paused: false, isFinished: false } }));
+
+  // Plays at once when none of the robots is combined; otherwise asks first and names every robot that will move.
+  const requestPlay = (targets: RobotState[]) => {
+    if (targets.length === 0 || pendingPlayRef.current) return;
+    if (!targets.some((r) => (r.combinedWith ?? []).length > 0)) {
+      targets.forEach((r) => sendPlay(r.id));
+      return;
+    }
+    const robots = activeControllerRef.current.robots;
+    const moving = new Set(targets.flatMap((r) => [r.id, ...(r.combinedWith ?? [])]));
+    keepPendingPlay({ ids: targets.map((r) => r.id), names: robots.filter((r) => moving.has(r.id)).map((r) => r.name) });
+  };
+
+  const confirmPlay = () => {
+    const pending = pendingPlayRef.current;
+    keepPendingPlay(null);
+    pending?.ids.forEach(sendPlay);
+  };
+
   useEffect(() => {
     if (!settings.gamepadEnabled || !session.armed) {
+      // Disarmed: a PLAY still waiting is forgotten.
+      keepPendingPlay(null);
       if (requestRef.current) cancelAnimationFrame(requestRef.current);
       engineRef.current?.reset();
       return;
@@ -103,6 +135,10 @@ export function GamepadController() {
     // One event of the engine, carried out. A STOP and a lost pad are the global stop: what was counted as unanswered is forgotten.
     const carryOut = (event: GamepadModeEvent) => {
       const currentRobot = activeControllerRef.current.robots.find((r) => r.id === getSelectedRobotId());
+      // A STOP or a lost pad also forgets a PLAY that was waiting for its confirmation.
+      if (event.type === 'stop' || event.type === 'lost' || (event.type === 'press' && (event.action === 'STOP' || event.action === 'STOP ALL'))) {
+        keepPendingPlay(null);
+      }
       if (event.type === 'stop') {
         unanswered.current.reset();
         void emergencyStopRef.current();
@@ -211,16 +247,9 @@ export function GamepadController() {
         const next = (index + (action === 'NEXT_ROBOT' ? 1 : -1) + robots.length) % robots.length;
         setSelectedRobotId(robots[next].id);
       } else if (action === 'START') {
-        if (currentRobot && currentRobot.recordedPoints.length > 0) {
-          sendTracked(currentRobot.id, 'play', undefined,
-            (r) => ({ playbackState: { ...(r.playbackState || {}), isPlaying: true, activeStep: 0, isPaused: false, paused: false, isFinished: false } }));
-        }
+        if (currentRobot && currentRobot.recordedPoints.length > 0) requestPlay([currentRobot]);
       } else if (action === 'START ALL') {
-        robots.forEach((r) => {
-          if (r.recordedPoints.length === 0) return;
-          sendTracked(r.id, 'play', undefined,
-            (robot) => ({ playbackState: { ...(robot.playbackState || {}), isPlaying: true, activeStep: 0, isPaused: false, paused: false, isFinished: false } }));
-        });
+        requestPlay(robots.filter((r) => r.recordedPoints.length > 0));
       } else if (action === 'STOP') {
         if (currentRobot) {
           sendTracked(currentRobot.id, 'stop', undefined,
@@ -282,8 +311,23 @@ export function GamepadController() {
     };
   }, [settings.gamepadEnabled, session.armed]);
 
-  if (!session.notice) return null;
+  const confirmation = pendingPlay && createPortal(
+    <div className="fixed inset-0 z-[96]">
+      <ConfirmDialog
+        open
+        message={`${t('robot_detail.confirm_play')} ${t('robot_detail.confirm_moves', { names: pendingPlay.names.join(', ') })}`}
+        danger={false}
+        onConfirm={confirmPlay}
+        onCancel={() => keepPendingPlay(null)}
+      />
+    </div>,
+    document.body,
+  );
+
+  if (!session.notice) return <>{confirmation}</>;
   return (
+    <>
+    {confirmation}
     <div role="alert" data-testid="gamepad-notice" className="fixed top-[4.5rem] left-1/2 -translate-x-1/2 z-[60] flex items-center gap-3 px-4 py-3 rounded-lg border border-rose-500/60 bg-rose-950/90 text-rose-100 shadow-2xl text-sm">
       <AlertTriangle size={18} className="shrink-0 text-rose-300" />
       <span>{t(`gamepad_config.mode.notice_${session.notice}`)}</span>
@@ -291,5 +335,6 @@ export function GamepadController() {
         <X size={14} />
       </button>
     </div>
+    </>
   );
 }
