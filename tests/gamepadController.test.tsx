@@ -73,7 +73,7 @@ afterEach(() => {
 
 const MAPPING = { B0: 'E-STOP', B6: 'X+', B1: 'START', AXIS_0_POS: 'X+' };
 
-function mount(over: { settings?: Record<string, unknown>; claim?: 'mine' | 'other' | 'none' } = {}) {
+function mount(over: { settings?: Record<string, unknown>; claim?: 'mine' | 'other' | 'none'; robots?: RobotState[] } = {}) {
   const sendRobotCommand = vi.fn(async () => ({ ok: true, status: 200, code: null, detail: null, warnings: [] }));
   const emergencyStop = vi.fn(async () => {});
   const reportCommandIssue = vi.fn();
@@ -87,7 +87,7 @@ function mount(over: { settings?: Record<string, unknown>; claim?: 'mine' | 'oth
   const value = {
     authToken: token('ana'), isAdmin: false,
     settings: { gamepadEnabled: true, gamepadMapping: MAPPING, gamepadMode: { heldIntervalMs: 30, maxSpeedPercent: 100 }, ...over.settings },
-    updateSettings: vi.fn(), activeController: { ...defaultControllers[0], robots: [robot] }, robots: [robot],
+    updateSettings: vi.fn(), activeController: { ...defaultControllers[0], robots: over.robots ?? [robot] }, robots: over.robots ?? [robot],
     sendRobotCommand, emergencyStop, reportCommandIssue, updateRobot: vi.fn(),
   };
   const ui = render(
@@ -260,7 +260,7 @@ describe('when armed', () => {
     expect(getGamepadSession().armed).toBe(true);
     const value = {
       authToken: token('ana'), isAdmin: false, settings: { gamepadEnabled: false, gamepadMapping: MAPPING },
-      updateSettings: vi.fn(), activeController: { ...defaultControllers[0], robots: [robot] }, robots: [robot],
+      updateSettings: vi.fn(), activeController: { ...defaultControllers[0], robots: over.robots ?? [robot] }, robots: over.robots ?? [robot],
       sendRobotCommand: vi.fn(), emergencyStop: vi.fn(), reportCommandIssue: vi.fn(), updateRobot: vi.fn(),
     };
     rerender(<HydraStoreProviders value={value as never}><GamepadController /></HydraStoreProviders>);
@@ -282,5 +282,50 @@ describe('the panel', () => {
     mount();
     frame(makePad());
     expect(screen.getByTestId('gamepad-preview').textContent).toContain('Nothing is pushed');
+  });
+});
+
+describe('PLAY of the pad with combined robots', () => {
+  const point = { id: 'p1', name: 'P1' } as unknown as RobotState['recordedPoints'][number];
+  const other = { ...robot, id: robot.id + 1, name: 'Second arm', recordedPoints: [] } as RobotState;
+  const combined = { ...robot, recordedPoints: [point], combinedWith: [other.id] } as RobotState;
+
+  function pressStart(robots: RobotState[]) {
+    const ui = mount({ robots });
+    armAndSettle();
+    frame(makePad([1]));
+    frame(makePad());
+    return ui;
+  }
+
+  it('asks first, names every robot, and plays only when confirmed on screen', () => {
+    const { sendRobotCommand } = pressStart([combined, other]);
+    expect(sendRobotCommand).not.toHaveBeenCalled();
+    const text = screen.getByRole('dialog').textContent ?? '';
+    expect(text).toContain(combined.name);
+    expect(text).toContain('Second arm');
+    fireEvent.click(screen.getByRole('dialog').querySelectorAll('button')[screen.getByRole('dialog').querySelectorAll('button').length - 1]);
+    expect(sendRobotCommand).toHaveBeenCalledTimes(1);
+    expect(sendRobotCommand).toHaveBeenCalledWith(combined.id, 'play', undefined, expect.any(Function));
+    expect(screen.queryByRole('dialog')).toBeNull();
+  });
+
+  it('forgets the waiting PLAY on STOP', () => {
+    const { sendRobotCommand } = pressStart([combined, other]);
+    frame(makePad([0]));
+    expect(screen.queryByRole('dialog')).toBeNull();
+    expect(sendRobotCommand).not.toHaveBeenCalledWith(combined.id, 'play', undefined, expect.any(Function));
+  });
+
+  it('forgets the waiting PLAY when the mode is disarmed', () => {
+    pressStart([combined, other]);
+    act(() => disarmGamepad());
+    expect(screen.queryByRole('dialog')).toBeNull();
+  });
+
+  it('plays a robot that is alone at once', () => {
+    const { sendRobotCommand } = pressStart([{ ...robot, recordedPoints: [point], combinedWith: [] } as RobotState]);
+    expect(screen.queryByRole('dialog')).toBeNull();
+    expect(sendRobotCommand).toHaveBeenCalledWith(robot.id, 'play', undefined, expect.any(Function));
   });
 });
