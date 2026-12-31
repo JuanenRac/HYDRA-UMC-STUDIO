@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [0.8.3.3] - Safer movement controls and global stop release from the top bar
+
 ### Added
 
 - **An administrator can release the global stop from the top bar**, after a confirmation. Releasing it starts no movement.
