@@ -153,6 +153,8 @@
     "restored_after_restart": "Parado tras reiniciar el servidor: un administrador debe liberarlo"
   },
   "command_issue": {
+    "points_damaged": "El fichero de puntos de {{robots}} está dañado: sus puntos grabados no se muestran. El servidor guardó una copia y no escribirá encima hasta que se graben puntos nuevos.",
+    "points_unreadable": "El fichero de puntos de {{robots}} no se puede leer: lo que se ve puede no ser lo guardado. Se deja como está hasta que se graben puntos nuevos.",
     "session_renewed": "Tu sesión había caducado y se ha renovado: la orden {{command}} para el robot {{robots}} NO se ha enviado. Vuelve a pulsarla si aún la quieres.",
     "title": "Comando no entregado",
     "session_expired": "Tu sesión caducó y no se pudo renovar: el comando {{command}} para el robot {{robots}} NO se envió. Inicia sesión de nuevo.",

@@ -10,6 +10,7 @@
 // past unnoticed.
 // =============================================================================
 
+import { PointsProblemBanner } from './PointsProblemBanner';
 import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { AlertOctagon, X } from 'lucide-react';
@@ -34,14 +35,13 @@ export function CommandIssueBanner() {
     return () => clearTimeout(timer);
   }, [commandIssue, fades, dismissCommandIssue]);
 
-  if (!commandIssue && settingsLoadError !== 'login_required' && !listenOnly) return null;
-
   const robotsLabel = commandIssue
     ? commandIssue.robotIds.map((id) => robots.find((r) => r.id === id)?.name ?? `#${id}`).join(', ')
     : '';
 
   return (
     <div className="fixed top-[4.5rem] inset-x-0 z-[100] flex flex-col items-center gap-1 p-2 pointer-events-none">
+      <PointsProblemBanner />
       {listenOnly && (
         <div role="status" data-testid="listen-only-banner" className="pointer-events-auto max-w-3xl w-full rounded-lg border border-amber-500/50 bg-amber-950/95 text-amber-200 text-xs font-bold px-4 py-2 shadow-2xl">
           {t('prefs.listen_only_banner')}

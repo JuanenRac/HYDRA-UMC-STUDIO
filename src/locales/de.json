@@ -153,6 +153,8 @@
     "restored_after_restart": "Nach einem Server-Neustart gestoppt: Ein Administrator muss ihn freigeben"
   },
   "command_issue": {
+    "points_damaged": "Die Punktedatei von {{robots}} ist beschädigt: Die aufgezeichneten Punkte werden nicht angezeigt. Der Server hat eine Kopie behalten und überschreibt nichts, bis neue Punkte aufgezeichnet werden.",
+    "points_unreadable": "Die Punktedatei von {{robots}} kann nicht gelesen werden: Die Anzeige entspricht vielleicht nicht dem Gespeicherten. Sie bleibt unverändert, bis neue Punkte aufgezeichnet werden.",
     "session_renewed": "Ihre Sitzung war abgelaufen und wurde erneuert - der Befehl {{command}} für Roboter {{robots}} wurde NICHT gesendet. Drücken Sie erneut, wenn Sie ihn noch wollen.",
     "title": "Befehl nicht zugestellt",
     "session_expired": "Ihre Sitzung ist abgelaufen und konnte nicht erneuert werden - der Befehl {{command}} für Roboter {{robots}} wurde NICHT gesendet. Bitte erneut anmelden.",

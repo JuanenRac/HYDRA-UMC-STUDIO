@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Added
+
+- **A warning when the points file of a robot is damaged or cannot be read,** naming the robots, so an empty list of points is not taken for one that was never recorded (with a server that reports it).
+
 ### Changed
 
 - **PLAY of the gamepad asks first with combined robots:** START and START ALL show a confirmation that names every robot that will move. It is confirmed on screen, not with the pad, and STOP or disarming forgets it.
