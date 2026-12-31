@@ -9,7 +9,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { act, cleanup, renderHook } from '@testing-library/react';
 import { useAuthSession } from '../src/hooks/useAuthSession';
-import { readRefreshToken, readToken } from '../src/lib/session';
+import { readRefreshToken, readToken, saveLoginTokens } from '../src/lib/session';
 
 function jwt(payload: Record<string, unknown>): string {
   const part = (o: unknown) => btoa(JSON.stringify(o)).replace(/=+$/, '').replace(/\+/g, '-').replace(/\//g, '_');
@@ -121,5 +121,20 @@ describe('the silent renewal', () => {
     expect(ok).toBe(true);
     expect(result.current.authToken).toBe(fresh);
     expect(readRefreshToken()).toBe('r1');
+  });
+});
+
+describe('the renewal of an expired session', () => {
+  it('is one request for every caller that needs it at the same moment', async () => {
+    saveLoginTokens(jwt({ role: 'operator', username: 'ana' }), 'r1');
+    const next = jwt({ role: 'operator', username: 'ana', n: 2 });
+    const fetched = vi.spyOn(globalThis, 'fetch').mockImplementation(async () => answer(200, { token: next, refreshToken: 'r2' }));
+    const { result } = renderHook(() => useAuthSession());
+    let both: boolean[] = [];
+    await act(async () => { both = await Promise.all([result.current.attemptTokenRefresh(), result.current.attemptTokenRefresh()]); });
+    expect(both).toEqual([true, true]);
+    expect(fetched).toHaveBeenCalledTimes(1);
+    await act(async () => { await result.current.attemptTokenRefresh(); });
+    expect(fetched).toHaveBeenCalledTimes(2);
   });
 });
