@@ -6,6 +6,11 @@
 
 - **A warning when the points file of a robot is damaged or cannot be read,** naming the robots, so an empty list of points is not taken for one that was never recorded (with a server that reports it).
 
+### Fixed
+
+- **The STOP of one robot no longer waits without limit:** it has three seconds and one repeat, then the screen says it was not delivered; until the server answers, the button stays STOP and PLAY is not accepted. PAUSE has the same limit.
+- **A Work or example that cannot be loaded keeps the previous choice** and says so on screen, so PLAY does not run other points than the name shown; when two are chosen one after the other, only the last one is loaded.
+
 ### Changed
 
 - **PLAY of the gamepad asks first with combined robots:** START and START ALL show a confirmation that names every robot that will move. It is confirmed on screen, not with the pad, and STOP or disarming forgets it.

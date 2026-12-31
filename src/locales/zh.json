@@ -172,6 +172,7 @@
     "login_required": "正在显示示例数据：服务器要求先登录才会显示真实系统。",
     "power_failed": "{{command}} 请求被拒绝（HTTP {{detail}}）。重启和关机只能在设备本机上使用。",
     "import_invalid": "该文件不是有效的 {{command}}，未导入：{{detail}}。",
+    "load_failed": "无法为机器人 {{robots}} 加载 {{command}}（{{detail}}）。保留之前的选择及其点位。",
     "claim_other_account": "机器人 {{robots}} 已被其他账户预留，{{command}} 命令被拒绝。{{detail}}",
     "claim_other_controller": "机器人 {{robots}} 已由您的账户在另一个窗口或设备上预留，{{command}} 命令被拒绝。请使用该窗口，或在那里释放预留。",
     "claim_controller_required": "机器人 {{robots}} 已为特定控制器预留，而此请求未指明控制器，{{command}} 命令被拒绝。{{detail}}",

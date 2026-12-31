@@ -172,6 +172,7 @@
     "login_required": "Sono mostrati dati di esempio: il server richiede l'accesso prima di mostrare il sistema reale.",
     "power_failed": "La richiesta {{command}} è stata rifiutata (HTTP {{detail}}). Riavvio e spegnimento funzionano solo sul dispositivo stesso.",
     "import_invalid": "Il file non è un'importazione valida ({{command}}) e non è stato importato: {{detail}}.",
+    "load_failed": "Impossibile caricare {{command}} per il robot {{robots}} ({{detail}}). La scelta precedente e i suoi punti restano invariati.",
     "claim_other_account": "Il robot {{robots}} è riservato da un altro account - il comando {{command}} è stato rifiutato. {{detail}}",
     "claim_other_controller": "Il robot {{robots}} è riservato dal tuo account da un'altra finestra o dispositivo - il comando {{command}} è stato rifiutato. Usa quella finestra o rilascia lì la prenotazione.",
     "claim_controller_required": "Il robot {{robots}} è riservato a un controller specifico e questa richiesta non ne indicava nessuno - il comando {{command}} è stato rifiutato. {{detail}}",

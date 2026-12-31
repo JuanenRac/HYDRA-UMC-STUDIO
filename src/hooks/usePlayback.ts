@@ -36,7 +36,7 @@ export function playbackJointsNeedCorrection(resolved: Record<string, number | u
   return (['j1', 'j2', 'j3', 'j4', 'j5', 'j6'] as const).some((k) => Math.abs((resolved[k] ?? 0) - (joints[k] ?? 0)) > 0.01);
 }
 
-/** How long STOP keeps its place after being pressed: START is not offered, so a double press cannot start the robot again. */
+/** The least time STOP keeps its place after being pressed: START is not offered, so a double press cannot start the robot again. */
 export const STOP_HOLD_MS = 1000;
 
 /**
@@ -70,22 +70,17 @@ export function usePlayback({ robot, sendRobotCommand, updateRobot }: PlaybackOp
   // update covering self + combinedWith, mirroring what the server's own "stop"/"play" case does (isFinished reset
   // included) so the optimistic mutation and the real delta that follows agree.
   // The optimistic update turns the button into START at once, in the same place: the second press of a double press
-  // would send "play". For a moment the button stays STOP (pressing it again only stops again) and Play is ignored.
-  const [heldRobot, setHeldRobot] = useState<number | null>(null);
-  const holdRef = useRef<{ id: number; timer: ReturnType<typeof setTimeout> } | null>(null);
-  useEffect(() => () => { if (holdRef.current) clearTimeout(holdRef.current.timer); }, []);
-  const stopHeld = heldRobot === robot.id;
+  // would send "play". The button stays STOP (pressing it again only stops again) and Play is ignored until the server
+  // has answered the STOP and a moment has passed.
+  const { held: stopHeld, isHeld: isStopHeld, hold: holdStop } = usePauseHold(robot.id);
   const handleStop = () => {
-    if (holdRef.current) clearTimeout(holdRef.current.timer);
-    holdRef.current = { id: robot.id, timer: setTimeout(() => { holdRef.current = null; setHeldRobot(null); }, STOP_HOLD_MS) };
-    setHeldRobot(robot.id);
-    sendRobotCommand(
+    holdStop(sendRobotCommand(
       robot.id,
       'stop',
       undefined,
       playbackMutation({ isPlaying: false, activeStep: -1, isPaused: false, paused: false, isFinished: false }),
       [robot.id, ...(robot.combinedWith || [])],
-    );
+    ));
   };
 
   // With the check switched on (Config tab, off by default) Play first shows the path and what is wrong with it.
@@ -93,7 +88,7 @@ export function usePlayback({ robot, sendRobotCommand, updateRobot }: PlaybackOp
   const [pendingPreview, setPendingPreview] = useState<PreviewReport | null>(null);
   const changePreviewOn = (on: boolean) => setPreviewOn(savePreviewEnabled(browserStorage(), on));
   const handlePlay = async () => {
-    if (robot.recordedPoints.length === 0 || holdRef.current?.id === robot.id) return;
+    if (robot.recordedPoints.length === 0 || isStopHeld()) return;
     if (previewOn) {
       setPendingPreview(analyzeTrajectory(robot.recordedPoints, robot.model));
       return;

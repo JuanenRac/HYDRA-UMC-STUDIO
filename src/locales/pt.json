@@ -172,6 +172,7 @@
     "login_required": "São mostrados dados de exemplo: o servidor exige que inicie sessão antes de mostrar o sistema real.",
     "power_failed": "O pedido {{command}} foi recusado (HTTP {{detail}}). Reiniciar e desligar só funcionam no próprio dispositivo.",
     "import_invalid": "O ficheiro não é um {{command}} válido e não foi importado: {{detail}}.",
+    "load_failed": "Não foi possível carregar {{command}} para o robô {{robots}} ({{detail}}). A escolha anterior e os seus pontos mantêm-se.",
     "claim_other_account": "O robô {{robots}} está reservado por outra conta - o comando {{command}} foi recusado. {{detail}}",
     "claim_other_controller": "O robô {{robots}} está reservado pela sua conta noutra janela ou dispositivo - o comando {{command}} foi recusado. Use essa janela ou liberte lá a reserva.",
     "claim_controller_required": "O robô {{robots}} está reservado para um controlador específico e este pedido não indicou nenhum - o comando {{command}} foi recusado. {{detail}}",

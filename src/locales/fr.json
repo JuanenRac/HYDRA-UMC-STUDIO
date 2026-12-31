@@ -172,6 +172,7 @@
     "login_required": "Des données d'exemple sont affichées : le serveur exige une connexion avant de montrer le vrai système.",
     "power_failed": "La demande {{command}} a été refusée (HTTP {{detail}}). Le redémarrage et l'arrêt ne fonctionnent que sur l'appareil lui-même.",
     "import_invalid": "Le fichier n'est pas un import valide ({{command}}) et n'a pas été importé : {{detail}}.",
+    "load_failed": "Impossible de charger {{command}} pour le robot {{robots}} ({{detail}}). Le choix précédent et ses points sont conservés.",
     "claim_other_account": "Le robot {{robots}} est réservé par un autre compte - la commande {{command}} a été refusée. {{detail}}",
     "claim_other_controller": "Le robot {{robots}} est réservé par votre compte depuis une autre fenêtre ou un autre appareil - la commande {{command}} a été refusée. Utilisez cette fenêtre ou libérez la réservation depuis celle-ci.",
     "claim_controller_required": "Le robot {{robots}} est réservé à un contrôleur précis et cette requête n'en indiquait aucun - la commande {{command}} a été refusée. {{detail}}",

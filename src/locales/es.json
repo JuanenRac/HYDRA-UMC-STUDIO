@@ -172,6 +172,7 @@
     "login_required": "Se muestran datos de ejemplo: el servidor necesita que inicies sesión para mostrar el sistema real.",
     "power_failed": "Se rechazó la petición {{command}} (HTTP {{detail}}). Reiniciar y apagar solo funcionan en el propio dispositivo.",
     "import_invalid": "El archivo no es un {{command}} válido y no se importó: {{detail}}.",
+    "load_failed": "No se pudo cargar {{command}} para el robot {{robots}} ({{detail}}). Se mantienen la elección anterior y sus puntos.",
     "claim_other_account": "El robot {{robots}} está reservado por otra cuenta: se rechazó el comando {{command}}. {{detail}}",
     "claim_other_controller": "El robot {{robots}} está reservado por tu cuenta desde otra ventana o dispositivo: se rechazó el comando {{command}}. Usa esa ventana o libera la reserva allí.",
     "claim_controller_required": "El robot {{robots}} está reservado para un controlador concreto y esta petición no indicó ninguno: se rechazó el comando {{command}}. {{detail}}",
