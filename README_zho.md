@@ -414,7 +414,7 @@ HYDRA-UMC-STUDIO/
 ├── docs/                            真空台、热床、机架和机器模型的指南
 ├── public/                          3D 模型：机器人、机架、热床、真空台、机器（STL 和 OpenSCAD）
 ├── images/                          README 横幅和截图
-├── tests/                           真实的 Vitest 套件(610 个测试)——只测 src/examples/ 的 FK/IK 数学逻辑,不涉及 React/DOM
+├── tests/                           真实的 Vitest 套件（2212 个测试）——运动学、服务器客户端、界面和翻译
 ├── tools/                           项目工具和 CI 检查
 ├── scripts/                         bump-version.mjs (显式升版) 和 csp.ts (构建后页面的内容安全策略)
 ├── .github/                         CI 工作流和 Issue 模板

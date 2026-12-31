@@ -415,7 +415,7 @@ HYDRA-UMC-STUDIO/
 ├── docs/                            Anleitungen zu Vakuumtisch-, Heizbett-, Rack- und Maschinenmodellen
 ├── public/                          3D-Modelle: Roboter, Racks, Heizbetten, Vakuumtische, Maschinen (STL und OpenSCAD)
 ├── images/                          README-Banner und Screenshots
-├── tests/                           Echte Vitest-Suite (610 Tests) - nur die FK/IK-Mathematik aus src/examples/, ohne React/DOM
+├── tests/                           Echte Vitest-Suite (2212 Tests) - Kinematik, Server-Clients, Bildschirme und Übersetzungen
 ├── tools/                           Projektwerkzeuge und CI-Prüfungen
 ├── scripts/                         bump-version.mjs (ausdrückliche Versionserhöhung) und csp.ts (die Content-Security-Policy der gebauten Seite)
 ├── .github/                         CI-Workflow und Issue-Vorlagen

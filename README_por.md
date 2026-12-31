@@ -417,7 +417,7 @@ HYDRA-UMC-STUDIO/
 ├── docs/                            guias dos modelos de mesa de vácuo, cama aquecida, rack e máquinas
 ├── public/                          modelos 3D: robôs, racks, camas aquecidas, mesas de vácuo, máquinas (STL e OpenSCAD)
 ├── images/                          Faixa e capturas de ecrã do README
-├── tests/                           Suite Vitest real - matemática FK/IK de src/examples/, o assistente, as traduções, sem React/DOM
+├── tests/                           Suite Vitest real (2212 testes) - cinemática, clientes do servidor, ecrãs e traduções
 ├── tools/                           ferramentas do projeto e verificações da CI
 ├── scripts/                         bump-version.mjs (subida de versão explícita) e csp.ts (a política de segurança de conteúdo da página compilada)
 ├── .github/                         fluxo de CI e modelos de problemas

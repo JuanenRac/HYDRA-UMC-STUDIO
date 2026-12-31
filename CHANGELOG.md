@@ -2,6 +2,7 @@
 
 ## [Unreleased]
 
+- Repository structure: the number of automated tests shown in the tree and in the picture is the current one (2212).
 ### Added
 
 - **A warning when the points file of a robot is damaged or cannot be read,** naming the robots, so an empty list of points is not taken for one that was never recorded (with a server that reports it).

@@ -415,7 +415,7 @@ HYDRA-UMC-STUDIO/
 ├── docs/                            guides des modèles de table à vide, lit chauffant, rack et machines
 ├── public/                          modèles 3D : robots, racks, lits chauffants, tables à vide, machines (STL et OpenSCAD)
 ├── images/                          Bannière et captures du README
-├── tests/                           Vraie suite Vitest (610 tests) - uniquement les maths FK/IK de src/examples/, sans React/DOM
+├── tests/                           Vraie suite Vitest (2212 tests) - cinématique, clients du serveur, écrans et traductions
 ├── tools/                           outils du projet et vérifications de la CI
 ├── scripts/                         bump-version.mjs (montée de version explicite) et csp.ts (la politique de sécurité du contenu de la page compilée)
 ├── .github/                         workflow de CI et modèles de tickets
