@@ -6,6 +6,8 @@
 
 - **PLAY of the gamepad asks first with combined robots:** START and START ALL show a confirmation that names every robot that will move. It is confirmed on screen, not with the pad, and STOP or disarming forgets it.
 
+## [0.8.3.3] - Safer movement controls and global stop release from the top bar
+
 ### Added
 
 - **An administrator can release the global stop from the top bar**, after a confirmation. Releasing it starts no movement.
