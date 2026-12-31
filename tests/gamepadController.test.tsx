@@ -260,7 +260,7 @@ describe('when armed', () => {
     expect(getGamepadSession().armed).toBe(true);
     const value = {
       authToken: token('ana'), isAdmin: false, settings: { gamepadEnabled: false, gamepadMapping: MAPPING },
-      updateSettings: vi.fn(), activeController: { ...defaultControllers[0], robots: over.robots ?? [robot] }, robots: over.robots ?? [robot],
+      updateSettings: vi.fn(), activeController: { ...defaultControllers[0], robots: [robot] }, robots: [robot],
       sendRobotCommand: vi.fn(), emergencyStop: vi.fn(), reportCommandIssue: vi.fn(), updateRobot: vi.fn(),
     };
     rerender(<HydraStoreProviders value={value as never}><GamepadController /></HydraStoreProviders>);
