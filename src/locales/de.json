@@ -127,6 +127,9 @@
     "flag_setup_failed_safe_state": "Initialisierung fehlgeschlagen, sicherer Zustand"
   },
   "stop_all": {
+    "release": "STOPP aufheben",
+    "release_confirm": "Den globalen Stopp aufheben? Die Roboter nehmen wieder Befehle an. Nichts bewegt sich von selbst.",
+    "release_failed": "Der Stopp konnte NICHT aufgehoben werden.",
     "sent_no_reply": "STOP gesendet, noch keine Antwort",
     "label": "STOP",
     "tooltip": "STOP: alle Roboter jetzt anhalten - ein Klick, ohne Bestätigung ({{shortcut}})",
@@ -150,6 +153,7 @@
     "restored_after_restart": "Nach einem Server-Neustart gestoppt: Ein Administrator muss ihn freigeben"
   },
   "command_issue": {
+    "session_renewed": "Ihre Sitzung war abgelaufen und wurde erneuert - der Befehl {{command}} für Roboter {{robots}} wurde NICHT gesendet. Drücken Sie erneut, wenn Sie ihn noch wollen.",
     "title": "Befehl nicht zugestellt",
     "session_expired": "Ihre Sitzung ist abgelaufen und konnte nicht erneuert werden - der Befehl {{command}} für Roboter {{robots}} wurde NICHT gesendet. Bitte erneut anmelden.",
     "forbidden": "Dieses Konto darf den Befehl {{command}} nicht an Roboter {{robots}} senden.",
@@ -476,6 +480,8 @@
     "point": "Punkt {{index}}"
   },
   "robot_detail": {
+    "confirm_moves": "Diese Roboter werden sich bewegen: {{names}}.",
+    "confirm_play": "Die aufgezeichneten Punkte jetzt abspielen?",
     "status": {
       "connected": "Online"
     },

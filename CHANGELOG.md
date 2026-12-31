@@ -2,12 +2,21 @@
 
 ## [Unreleased]
 
+### Added
+
+- **An administrator can release the global stop from the top bar**, after a confirmation. Releasing it starts no movement.
+
 ### Security
 
 - The lock file takes `minimatch` 11.0.31 (development tools only) in place of 11.0.10, which has a medium severity denial of service advisory (GHSA-p9q2-3w37-w9wr).
 
 ### Fixed
 
+- **The joint and table knobs and sliders no longer jump:** pressing one sends nothing, the drag adds to the current value and one movement of the pointer changes it by 20 degrees (or millimetres) at most.
+- **A drag ends when the pointer is lost** (cancelled by the browser, capture lost, window out of focus) and another finger or pointer is ignored.
+- **A movement is no longer sent late after the session is renewed:** STOP, pause and settings are sent again, jog, table, joints, PLAY, HOME and reset are not, and the screen says so.
+- **Several requests that find the session expired share one renewal**, so the person is no longer signed out by the second one.
+- **With combined robots PLAY asks first, and the dialogs of PLAY, HOME and reset name every robot that will move.**
 - **A double press on PAUSE no longer continues the movement:** CONTINUE is accepted only once the server has answered the pause and one second has passed.
 - **A double press on STOP no longer starts the robot again:** STOP keeps its place for one second and START is not offered or accepted until then.
 - **The top bar no longer cuts or wraps its texts on a 1920 pixel window:** the product name stays on one line, the buttons take less room and the name of the screen is shown without its group (the group comes back on very wide windows).

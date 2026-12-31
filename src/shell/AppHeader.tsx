@@ -10,6 +10,7 @@ import { HelpCircle, Info, ListChecks, Menu, Settings } from 'lucide-react';
 import HydraIcon from '../assets/HYDRA_UMC_ICON.svg';
 import { cn } from '../components/robotDetail/shared';
 import { StopAllButton, StopStateBadge } from '../components/StopAll';
+import { StopReleaseButton } from '../components/StopRelease';
 import { useFleet, useServerStatus, useSettingsStore } from '../storeContexts';
 
 type Props = {
@@ -45,6 +46,7 @@ export function AppHeader({ onToggleSidebar, onSettings, onHelp, onAbout, title,
       <div className="flex items-center gap-2">
         {/* The global STOP: one click, every robot, always in sight (Ctrl+Shift+Space does the same). */}
         <StopStateBadge />
+        <StopReleaseButton />
         <span data-tour="stop" className="inline-flex"><StopAllButton variant="header" /></span>
         {nextSteps && <IconButton onClick={nextSteps.onOpen} tip={t('tips.sh_next')} icon={<ListChecks size={18}/>} label={t('nextSteps.button', { count: nextSteps.count })} tour="next-steps" />}
         <IconButton onClick={onSettings} tip={t('tips.sh_settings')} icon={<Settings size={18}/>} label={t('dashboard.configure')} tour="settings" />

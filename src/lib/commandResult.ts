@@ -13,6 +13,7 @@ import { revisionOf } from './revisions';
 /** Why a command did not reach the robot, as a code the interface has a translated sentence for. */
 export type CommandFailureCode =
   | 'session_expired' // 401: the access token ran out (a refresh is tried first)
+  | 'session_renewed' // 401 on a movement: the session was renewed and the movement was not sent again
   | 'forbidden'       // 403: this account may not do that
   | 'not_found'       // 404: the server knows no such robot
   | 'claimed'         // 409: another operator holds the robot (a server that gives no reason)
@@ -117,7 +118,7 @@ export interface CommandIssue {
 export function summarizeBulk(results: { robotId: number; result: CommandResult }[]): { failed: number[]; code: CommandFailureCode | null; detail: string | null } {
   const failed = results.filter((r) => !r.result.ok);
   if (failed.length === 0) return { failed: [], code: null, detail: null };
-  const order: CommandFailureCode[] = ['network', 'session_expired', 'forbidden', 'server_read_only', 'enable_not_allowed', 'admin_required', 'robot_disabled', 'jog_not_armed', 'revision_changed', 'stale_sequence', 'home_rejected', 'server', 'claim_other_account', 'claim_other_controller', 'claim_controller_required', 'claimed', 'not_found', 'rejected'];
+  const order: CommandFailureCode[] = ['network', 'session_expired', 'session_renewed', 'forbidden', 'server_read_only', 'enable_not_allowed', 'admin_required', 'robot_disabled', 'jog_not_armed', 'revision_changed', 'stale_sequence', 'home_rejected', 'server', 'claim_other_account', 'claim_other_controller', 'claim_controller_required', 'claimed', 'not_found', 'rejected'];
   const present = new Set(failed.map((r) => r.result.code));
   const code = order.find((c) => present.has(c)) ?? 'rejected';
   const detail = failed.find((r) => r.result.code === code)?.result.detail ?? null;

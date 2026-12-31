@@ -127,6 +127,9 @@
     "flag_setup_failed_safe_state": "Falha de arranque, estado seguro"
   },
   "stop_all": {
+    "release": "Libertar STOP",
+    "release_confirm": "Libertar a paragem global? Os robôs voltam a aceitar ordens. Nada se move sozinho.",
+    "release_failed": "NÃO foi possível libertar a paragem.",
     "sent_no_reply": "STOP enviado, sem resposta",
     "label": "STOP",
     "tooltip": "STOP: parar todos os robôs agora - um clique, sem confirmação ({{shortcut}})",
@@ -150,6 +153,7 @@
     "restored_after_restart": "Parado após o reinício do servidor: um administrador tem de o libertar"
   },
   "command_issue": {
+    "session_renewed": "A sua sessão tinha expirado e foi renovada - o comando {{command}} para o robô {{robots}} NÃO foi enviado. Prima novamente se ainda o quiser.",
     "title": "Comando não entregue",
     "session_expired": "A sua sessão expirou e não foi possível renová-la - o comando {{command}} para o robô {{robots}} NÃO foi enviado. Inicie sessão de novo.",
     "forbidden": "Esta conta não tem permissão para enviar o comando {{command}} ao robô {{robots}}.",
@@ -476,6 +480,8 @@
     "point": "Ponto {{index}}"
   },
   "robot_detail": {
+    "confirm_moves": "Robôs que se vão mover: {{names}}.",
+    "confirm_play": "Reproduzir agora os pontos gravados?",
     "status": {
       "connected": "Online"
     },

@@ -5,7 +5,8 @@
 // =============================================================================
 
 import { useTranslation } from 'react-i18next';
-import React, { useState, useEffect, useRef } from 'react';
+import { usePointerDrag } from './usePointerDrag';
+import React, { useEffect, useRef } from 'react';
 
 interface RotaryKnobProps {
   min: number;
@@ -15,12 +16,15 @@ interface RotaryKnobProps {
   size?: number;
   /** Snaps dragged values to the nearest multiple of this (relative to min) - e.g. the Robot module's own jogStep combobox. Undefined/0 keeps the old continuous, 1-decimal behavior. */
   step?: number;
+  /** For controls that move a robot: pressing sends nothing, the drag adds to the current value and one
+   * pointer event never changes it by more than this. Left out, the value goes where the pointer is. */
+  maxStep?: number;
 }
 
-export function RotaryKnob({ min, max, value, onChange, size = 48, step }: RotaryKnobProps) {
+export function RotaryKnob({ min, max, value, onChange, size = 48, step, maxStep }: RotaryKnobProps) {
   const { t } = useTranslation();
   const knobRef = useRef<HTMLDivElement>(null);
-  const [isDragging, setIsDragging] = useState(false);
+  const startDrag = usePointerDrag();
   const onChangeRef = useRef(onChange);
   const minRef = useRef(min);
   const maxRef = useRef(max);
@@ -35,73 +39,60 @@ export function RotaryKnob({ min, max, value, onChange, size = 48, step }: Rotar
     return -135 + (pct * 270);
   };
 
-  const handlePointerDown = (e: React.PointerEvent) => {
-    e.preventDefault();
-    setIsDragging(true);
-    updateValueFromEvent(e);
+  // The pointer's angle on the dial, 0 at the top, clockwise positive.
+  const pointerAngle = (e: React.PointerEvent | PointerEvent) => {
+    const rect = knobRef.current?.getBoundingClientRect();
+    if (!rect) return 0;
+    const x = e.clientX - (rect.left + rect.width / 2);
+    const y = e.clientY - (rect.top + rect.height / 2);
+    const angle = Math.atan2(y, x) * (180 / Math.PI) + 90;
+    return angle > 180 ? angle - 360 : angle;
   };
 
-  // isDragging isn't read here: this function is only ever attached as a
-  // window listener while the effect below sees isDragging true, and that
-  // effect's own cleanup removes this exact listener instance the moment
-  // isDragging changes - by the time any pointermove event reaches this
-  // function, isDragging is guaranteed true from the same render that
-  // registered it, so the extra check was redundant with the effect's own
-  // gating (same reasoning FuturisticSlider.tsx's own handlePointerMove
-  // documents).
-  const handlePointerMove = (e: PointerEvent) => {
-    e.preventDefault();
-    updateValueFromEvent(e);
-  };
-
-  const handlePointerUp = () => {
-    setIsDragging(false);
-  };
-
-  const updateValueFromEvent = (e: React.PointerEvent | PointerEvent) => {
-    if (!knobRef.current) return;
-    const rect = knobRef.current.getBoundingClientRect();
-    const centerX = rect.left + rect.width / 2;
-    const centerY = rect.top + rect.height / 2;
-    
-    const x = e.clientX - centerX;
-    const y = e.clientY - centerY;
-    
-    let angle = Math.atan2(y, x) * (180 / Math.PI);
-    
-    angle = angle + 90;
-    if (angle > 180) angle -= 360;
-    
-    if (angle > 135) angle = 135;
-    if (angle < -135) angle = -135;
-
-    const pct = (angle + 135) / 270;
-    let newVal = minRef.current + pct * (maxRef.current - minRef.current);
+  const emit = (raw: number) => {
+    let newVal = raw;
     if (stepRef.current) {
       newVal = minRef.current + Math.round((newVal - minRef.current) / stepRef.current) * stepRef.current;
       newVal = Math.min(maxRef.current, Math.max(minRef.current, newVal));
     }
-
-    onChangeRef.current(Number(newVal.toFixed(2)));
+    return Number(newVal.toFixed(2));
   };
 
-  useEffect(() => {
-    if (isDragging) {
-      window.addEventListener('pointermove', handlePointerMove, { passive: false });
-      window.addEventListener('pointerup', handlePointerUp);
-    } else {
-      window.removeEventListener('pointermove', handlePointerMove);
-      window.removeEventListener('pointerup', handlePointerUp);
-    }
-    return () => {
-      window.removeEventListener('pointermove', handlePointerMove);
-      window.removeEventListener('pointerup', handlePointerUp);
+  // Relative drag: `travel` is how far the pointer moved since the last event, in value units.
+  const relativeDrag = (travelOf: (e: PointerEvent) => number) => {
+    let target = clampedValue;
+    let sent = clampedValue;
+    return (e: PointerEvent) => {
+      const limit = maxStep as number;
+      const travel = Math.min(limit, Math.max(-limit, travelOf(e)));
+      target = Math.min(maxRef.current, Math.max(minRef.current, target + travel));
+      const next = emit(target);
+      if (next === sent) return;
+      sent = next;
+      onChangeRef.current(next);
     };
-    // handlePointerMove/handlePointerUp/updateValueFromEvent read only
-    // refs plus isDragging itself, which is already this effect's sole
-    // real dependency - listing the plain, every-render-fresh functions
-    // too would just re-run the listener add/remove cycle every render.
-  }, [isDragging]); // eslint-disable-line
+  };
+
+  const updateValueFromEvent = (e: React.PointerEvent | PointerEvent) => {
+    const angle = Math.min(135, Math.max(-135, pointerAngle(e)));
+    onChangeRef.current(emit(minRef.current + ((angle + 135) / 270) * (maxRef.current - minRef.current)));
+  };
+
+  const handlePointerDown = (e: React.PointerEvent) => {
+    e.preventDefault();
+    if (maxStep === undefined) {
+      updateValueFromEvent(e);
+      startDrag(e, updateValueFromEvent);
+      return;
+    }
+    let last = pointerAngle(e);
+    startDrag(e, relativeDrag((move) => {
+      const angle = pointerAngle(move);
+      const turned = ((angle - last + 540) % 360) - 180;
+      last = angle;
+      return (turned / 270) * (maxRef.current - minRef.current);
+    }));
+  };
 
   const currentAngle = valueToAngle(clampedValue);
 

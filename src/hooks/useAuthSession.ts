@@ -86,7 +86,7 @@ export function useAuthSession() {
   // rotates both tokens, failure (revoked account, expired refresh token,
   // or the server simply predating this feature) means a real re-login is
   // the only correct next step, same as before this fix existed.
-  const attemptTokenRefresh = useCallback(async (): Promise<boolean> => {
+  const renew = useCallback(async (): Promise<boolean> => {
     const refreshToken = readRefreshToken();
     if (!refreshToken) return false;
     try {
@@ -107,6 +107,14 @@ export function useAuthSession() {
       return false;
     }
   }, []);
+
+  // Several callers can find the session expired at the same moment. The server rotates the refresh token, so
+  // a second request with the old one would be refused and sign the person out: they all share one renewal.
+  const renewalRef = useRef<Promise<boolean> | null>(null);
+  const attemptTokenRefresh = useCallback((): Promise<boolean> => {
+    renewalRef.current ??= renew().finally(() => { renewalRef.current = null; });
+    return renewalRef.current;
+  }, [renew]);
 
   // Sign Out from the footer (Dashboard.tsx): clearing just authToken did nothing visible when the
   // session had actually gone through AuthGate's "Continue read-only"

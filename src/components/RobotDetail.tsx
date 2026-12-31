@@ -15,7 +15,7 @@ import { VirtualKinematics } from './VirtualKinematics';
 import { JointControlsOverlay, JoystickOverlay, XYTableOverlay } from './robotDetail/FloatingJogOverlays';
 import { jointLimitsFor } from '../examples/robotKinematicsDispatch';
 import { ActionRow } from './robotDetail/ActionRow';
-import { RobotDetailDialogs } from './robotDetail/RobotDetailDialogs';
+import { RobotDetailDialogs, type PendingAction } from './robotDetail/RobotDetailDialogs';
 import { CameraLayer, ViewportActionOverlay, ViewportToolbars, type ControlMode } from './robotDetail/ViewportControls';
 import { usePanelLayout } from '../hooks/usePanelLayout';
 import { useRobotCommands } from '../hooks/useRobotCommands';
@@ -132,7 +132,7 @@ export function RobotDetail({ robot, viewportOnly = false, onNavigateToRobot }: 
 
   // HOME and RESET send the robot to an absolute pose in one jump, and "delete points" empties the whole trajectory:
   // none of them is undone by pressing again, so each asks first.
-  const [pendingAction, setPendingAction] = useState<'home' | 'reset' | 'delete_points' | null>(null);
+  const [pendingAction, setPendingAction] = useState<PendingAction>(null);
   // Changing the tool changes what the robot does with the following moves, so it asks first too.
   const [pendingTool, setPendingTool] = useState<string | null>(null);
   // Same for the model: kinematics, joint limits and the 3D view all follow it.
@@ -147,6 +147,11 @@ export function RobotDetail({ robot, viewportOnly = false, onNavigateToRobot }: 
   const { handleAddPoint, handleXYZJog, handleJ1Jog, resetPose, handleResetXY, handleReset3D, handleXYAxisChange, toggleValve, togglePump } = useRobotCommands({ robot, jogStep, sendRobotCommand, updateRobot, reportCommandIssue, stopPlayback: handleStop });
   const handleHome = () => setPendingAction('home');
   const handleReset = () => setPendingAction('reset');
+  // A combined robot moves the others with it: PLAY then asks first, as HOME does.
+  const requestPlay = () => {
+    if (!isStartAll) void handlePlay();
+    else if (robot.recordedPoints.length > 0) setPendingAction('play');
+  };
   const runPendingTool = () => {
     const tool = pendingTool;
     setPendingTool(null);
@@ -160,7 +165,8 @@ export function RobotDetail({ robot, viewportOnly = false, onNavigateToRobot }: 
   const runPendingAction = () => {
     const action = pendingAction;
     setPendingAction(null);
-    if (action === 'home') resetPose(false);
+    if (action === 'play') void handlePlay();
+    else if (action === 'home') resetPose(false);
     else if (action === 'reset') resetPose(true);
     else if (action === 'delete_points') updateRobot(robot.id, { recordedPoints: [] });
   };
@@ -170,7 +176,7 @@ export function RobotDetail({ robot, viewportOnly = false, onNavigateToRobot }: 
     <div className="relative flex flex-col h-full bg-slate-950 text-slate-200">
       <SaveNameDialog label={t('robot_detail.save_filename', 'Filename (without .json):')} name={nameToSave} onChange={setNameToSave} onConfirm={() => { void confirmSave(); }} onCancel={cancelSave} />
       <RobotDetailDialogs
-        t={t} robotModel={robot.model} pendingAction={pendingAction} setPendingAction={setPendingAction} runPendingAction={runPendingAction}
+        t={t} robotModel={robot.model} movingNames={isStartAll ? [robot.name, ...combinedBotsInfo.map(b => b.name)] : []} pendingAction={pendingAction} setPendingAction={setPendingAction} runPendingAction={runPendingAction}
         pendingPreview={pendingPreview} runPendingPreview={runPendingPreview} cancelPreview={cancelPreview}
         pendingReach={pendingReach} runPendingReach={runPendingReach} cancelPendingReach={cancelPendingReach}
         pendingTool={pendingTool} setPendingTool={setPendingTool} runPendingTool={runPendingTool}
@@ -280,7 +286,7 @@ export function RobotDetail({ robot, viewportOnly = false, onNavigateToRobot }: 
                 buttons above - real per the operator's own request. */}
             {viewportOnly && (
               <ViewportActionOverlay
-                t={t} robot={robot} isStartAll={isStartAll} handleEmergencyStop={handleEmergencyStop} handlePlay={handlePlay} handleStop={handleStop} stopHeld={stopHeld}
+                t={t} robot={robot} isStartAll={isStartAll} handleEmergencyStop={handleEmergencyStop} handlePlay={requestPlay} handleStop={handleStop} stopHeld={stopHeld}
                 handleHome={handleHome} handleResetXY={handleResetXY} handleReset={handleReset} handleReset3D={handleReset3D} handleAddPoint={handleAddPoint}
                 setPendingAction={setPendingAction} sendRobotCommand={sendRobotCommand} updateRobot={updateRobot}
               />
@@ -293,7 +299,7 @@ export function RobotDetail({ robot, viewportOnly = false, onNavigateToRobot }: 
           {!viewportOnly && (
             <ActionRow
               t={t} robot={robot} isStartAll={isStartAll} isAndroidApp={isAndroidApp} fileInputRef={fileInputRef} loadKinematics={loadKinematics}
-              handleEmergencyStop={handleEmergencyStop} handlePlay={handlePlay} handleStop={handleStop} stopHeld={stopHeld} handleHome={handleHome} handleResetXY={handleResetXY}
+              handleEmergencyStop={handleEmergencyStop} handlePlay={requestPlay} handleStop={handleStop} stopHeld={stopHeld} handleHome={handleHome} handleResetXY={handleResetXY}
               handleReset={handleReset} handleReset3D={handleReset3D} handleAddPoint={handleAddPoint} setPendingAction={setPendingAction}
               sendRobotCommand={sendRobotCommand} updateRobot={updateRobot}
             />

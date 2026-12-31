@@ -32,6 +32,9 @@ export const JOG_STEP_OPTIONS = [0.1, 1, 5, 10, 22.5, 25, 45, 50, 90, 100];
  * robot, so extending this to A2-A8 is a one-line change to that flag,
  * not new component work.
  */
+/** Largest change one drag movement may ask of a joint (degrees) or a table axis (mm). */
+const DRAG_MAX_STEP = 20;
+
 export function JointControlsOverlay({
   robot, jogStep, onJogStepChange, playbackSpeed, playbackAcceleration, onSpeedChange, onAccelerationChange, onJointChange, t,
 }: {
@@ -102,8 +105,8 @@ export function JointControlsOverlay({
                     <span className="text-[9px] font-mono text-sky-400">{robot.joints[j]?.toFixed(1)}°</span>
                   </div>
                   <div className="flex items-center gap-2">
-                    <RotaryKnob min={jMin} max={jMax} value={robot.joints[j]} onChange={val => onJointChange(j, val)} size={26} step={jogStep} />
-                    <FuturisticSlider min={jMin} max={jMax} value={robot.joints[j]} onChange={val => onJointChange(j, val)} className="flex-1" step={jogStep} />
+                    <RotaryKnob min={jMin} max={jMax} value={robot.joints[j]} onChange={val => onJointChange(j, val)} maxStep={DRAG_MAX_STEP} size={26} step={jogStep} />
+                    <FuturisticSlider min={jMin} max={jMax} value={robot.joints[j]} onChange={val => onJointChange(j, val)} maxStep={DRAG_MAX_STEP} className="flex-1" step={jogStep} />
                   </div>
                 </div>
               );
@@ -236,8 +239,8 @@ export function XYTableOverlay({
                   <span className="text-[9px] font-mono text-sky-400">{robot.pos[axis]?.toFixed(2) || 0}</span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <RotaryKnob min={0} max={maxVal} value={robot.pos[axis] || 0} onChange={val => onAxisChange(axis, val)} size={30} step={jogStep} />
-                  <FuturisticSlider min={0} max={maxVal} value={robot.pos[axis] || 0} onChange={val => onAxisChange(axis, val)} className="flex-1" step={jogStep} />
+                  <RotaryKnob min={0} max={maxVal} value={robot.pos[axis] || 0} onChange={val => onAxisChange(axis, val)} maxStep={DRAG_MAX_STEP} size={30} step={jogStep} />
+                  <FuturisticSlider min={0} max={maxVal} value={robot.pos[axis] || 0} onChange={val => onAxisChange(axis, val)} maxStep={DRAG_MAX_STEP} className="flex-1" step={jogStep} />
                 </div>
               </div>
             );
