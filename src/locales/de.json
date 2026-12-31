@@ -172,6 +172,7 @@
     "login_required": "Es werden Beispieldaten angezeigt: Der Server verlangt eine Anmeldung, bevor er das echte System zeigt.",
     "power_failed": "Die Anfrage {{command}} wurde abgelehnt (HTTP {{detail}}). Neustart und Herunterfahren funktionieren nur am Gerät selbst.",
     "import_invalid": "Die Datei ist kein gültiger Import ({{command}}) und wurde nicht übernommen: {{detail}}.",
+    "load_failed": "{{command}} konnte für Roboter {{robots}} nicht geladen werden ({{detail}}). Die vorherige Auswahl und ihre Punkte bleiben erhalten.",
     "claim_other_account": "Roboter {{robots}} ist von einem anderen Konto reserviert - der Befehl {{command}} wurde abgelehnt. {{detail}}",
     "claim_other_controller": "Roboter {{robots}} ist von Ihrem Konto in einem anderen Fenster oder auf einem anderen Gerät reserviert - der Befehl {{command}} wurde abgelehnt. Verwenden Sie jenes Fenster oder geben Sie die Reservierung dort frei.",
     "claim_controller_required": "Roboter {{robots}} ist für einen bestimmten Controller reserviert und diese Anfrage nannte keinen - der Befehl {{command}} wurde abgelehnt. {{detail}}",

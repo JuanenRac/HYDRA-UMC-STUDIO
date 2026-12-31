@@ -172,6 +172,7 @@
     "login_required": "Showing sample data: the server needs you to sign in before it shows the real system.",
     "power_failed": "The {{command}} request was refused (HTTP {{detail}}). Restart and shut down only work on the device itself.",
     "import_invalid": "The file is not a valid {{command}} and was not imported: {{detail}}.",
+    "load_failed": "{{command}} could not be loaded for robot {{robots}} ({{detail}}). The previous choice and its points are kept.",
     "claim_other_account": "Robot {{robots}} is reserved by another account - the {{command}} command was refused. {{detail}}",
     "claim_other_controller": "Robot {{robots}} is reserved by your account from another window or device - the {{command}} command was refused. Use that window, or release the reservation there.",
     "claim_controller_required": "Robot {{robots}} is reserved for a specific controller and this request did not name one - the {{command}} command was refused. {{detail}}",

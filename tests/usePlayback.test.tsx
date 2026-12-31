@@ -172,11 +172,24 @@ describe('the step being played', () => {
 });
 
 describe('a double press on STOP', () => {
-  it('keeps STOP in place for a moment and does not let the second press play', () => {
+  it('keeps STOP in place while the server has not answered it', async () => {
+    vi.useFakeTimers();
+    try {
+      const { sendRobotCommand, result } = setup({ playbackState: { isPlaying: true, activeStep: 1, speed: 100 } as never });
+      sendRobotCommand.mockImplementationOnce(() => new Promise(() => undefined));
+      await act(async () => { result.current.handleStop(); });
+      await act(async () => { await vi.advanceTimersByTimeAsync(10_000); });
+      expect(result.current.stopHeld).toBe(true);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it('keeps STOP in place for a moment and does not let the second press play', async () => {
     vi.useFakeTimers();
     try {
       const { sendRobotCommand, result, rerender } = setup({ playbackState: { isPlaying: true, activeStep: 1, speed: 100 } as never });
-      act(() => result.current.handleStop());
+      await act(async () => { result.current.handleStop(); });
       rerender({ robot: robotWith({ playbackState: { isPlaying: false, activeStep: -1, speed: 100 } as never }) });
       expect(result.current.stopHeld).toBe(true);
       act(() => { void result.current.handlePlay(); });

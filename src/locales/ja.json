@@ -172,6 +172,7 @@
     "login_required": "サンプルデータを表示しています。実際のシステムを表示するには、サーバーへのサインインが必要です。",
     "power_failed": "{{command}} の要求は拒否されました (HTTP {{detail}})。再起動とシャットダウンは、その機器自体でのみ動作します。",
     "import_invalid": "このファイルは有効な{{command}}ではないため、取り込まれませんでした: {{detail}}。",
+    "load_failed": "ロボット {{robots}} に {{command}} を読み込めませんでした ({{detail}})。直前の選択とそのポイントはそのまま残ります。",
     "claim_other_account": "ロボット {{robots}} は別のアカウントが予約しているため、{{command}} コマンドは拒否されました。{{detail}}",
     "claim_other_controller": "ロボット {{robots}} は、あなたのアカウントが別のウィンドウまたは端末から予約しています。{{command}} コマンドは拒否されました。そのウィンドウを使うか、そこで予約を解除してください。",
     "claim_controller_required": "ロボット {{robots}} は特定のコントローラ用に予約されていますが、この要求にはコントローラが指定されていなかったため、{{command}} コマンドは拒否されました。{{detail}}",

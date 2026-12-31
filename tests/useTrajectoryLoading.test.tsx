@@ -25,12 +25,13 @@ function setup(over: Partial<Parameters<typeof useTrajectoryLoading>[0]> = {}) {
   const setSelectedWorkFile = vi.fn();
   const setSelectedExample = vi.fn();
   const uploadWorkFileRef = { current: { value: 'x' } as unknown as HTMLInputElement };
+  const reportCommandIssue = vi.fn();
   const view = renderHook(() => useTrajectoryLoading({
     robot: robotA, robots: [robotA, robotB], worksPaths: undefined, authToken: null,
     sendRobotCommand: sendRobotCommand as never, updateRobot, sendUnlessUnreachable: sendUnlessUnreachable as never,
-    fetchWorks, setSelectedWorkFile, setSelectedExample, uploadWorkFileRef, ...over,
+    fetchWorks, setSelectedWorkFile, setSelectedExample, uploadWorkFileRef, reportCommandIssue, ...over,
   }));
-  return { ...view, sendRobotCommand, updateRobot, sendUnlessUnreachable, fetchWorks, setSelectedWorkFile, setSelectedExample, uploadWorkFileRef };
+  return { ...view, sendRobotCommand, updateRobot, sendUnlessUnreachable, fetchWorks, setSelectedWorkFile, setSelectedExample, uploadWorkFileRef, reportCommandIssue };
 }
 
 afterEach(() => { cleanup(); vi.restoreAllMocks(); vi.unstubAllGlobals(); });
@@ -107,20 +108,43 @@ describe('loading a saved Work', () => {
     expect(h.sendRobotCommand).toHaveBeenCalledTimes(1);
   });
 
-  it('keeps the selection when the file cannot be read', async () => {
-    vi.stubGlobal('fetch', vi.fn(async () => ({ ok: false })));
+  it('goes back to the previous choice and says so when the file cannot be read', async () => {
+    vi.stubGlobal('fetch', vi.fn(async () => ({ ok: false, status: 404 })));
     const h = setup();
     await act(() => h.result.current.loadWorkFile('a.json'));
-    expect(h.updateRobot).toHaveBeenCalledWith(1, { selectedWorkFile: 'a.json' });
+    expect(h.setSelectedWorkFile).toHaveBeenLastCalledWith(robotA.selectedWorkFile || '');
+    expect(h.updateRobot).not.toHaveBeenCalled();
     expect(h.sendRobotCommand).not.toHaveBeenCalled();
+    expect(h.reportCommandIssue).toHaveBeenCalledWith({ code: 'load_failed', command: 'a.json', robotIds: [1], detail: 'HTTP 404' });
   });
 
-  it('keeps the selection when the request fails', async () => {
+  it('goes back to the previous choice and says so when the file is not JSON or the request fails', async () => {
     vi.spyOn(console, 'error').mockImplementation(() => undefined);
-    vi.stubGlobal('fetch', vi.fn(async () => { throw new Error('down'); }));
+    for (const answer of [async () => { throw new Error('down'); }, async () => ({ ok: true, json: async () => { throw new SyntaxError('bad'); } })]) {
+      vi.stubGlobal('fetch', vi.fn(answer));
+      const h = setup();
+      await act(() => h.result.current.loadWorkFile('a.json'));
+      expect(h.setSelectedWorkFile).toHaveBeenLastCalledWith(robotA.selectedWorkFile || '');
+      expect(h.updateRobot).not.toHaveBeenCalled();
+      expect(h.reportCommandIssue).toHaveBeenCalledTimes(1);
+    }
+  });
+
+  it('drops the answer of a Work that was chosen before the last one', async () => {
+    let answerFirst: (value: unknown) => void = () => undefined;
+    const points = async () => examples[0].points;
+    vi.stubGlobal('fetch', vi.fn()
+      .mockImplementationOnce(() => new Promise((resolve) => { answerFirst = resolve; }))
+      .mockImplementation(async () => ({ ok: true, json: points })));
     const h = setup();
-    await act(() => h.result.current.loadWorkFile('a.json'));
-    expect(h.updateRobot).toHaveBeenCalledWith(1, { selectedWorkFile: 'a.json' });
+    await act(async () => {
+      const first = h.result.current.loadWorkFile('a.json');
+      await h.result.current.loadWorkFile('b.json');
+      answerFirst({ ok: true, json: points });
+      await first;
+    });
+    expect(h.sendRobotCommand).toHaveBeenCalledTimes(1);
+    expect(h.setSelectedWorkFile).toHaveBeenLastCalledWith('b.json');
   });
 });
 

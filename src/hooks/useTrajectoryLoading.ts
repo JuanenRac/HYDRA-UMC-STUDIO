@@ -8,7 +8,8 @@
 // into the joints of the target robot and goes through the reach gate before the atomic trajectory command is sent.
 // Moved out of RobotDetail unchanged.
 // =============================================================================
-import type { ChangeEvent, RefObject } from 'react';
+import { useRef, type ChangeEvent, type RefObject } from 'react';
+import type { CommandIssue } from '../lib/commandResult';
 import { apiUrl } from '../lib/apiBase';
 import { makeTokenClient, settle } from '../lib/serverClient';
 import { examples } from '../examples/kinematics';
@@ -36,6 +37,7 @@ export interface UseTrajectoryLoadingInput {
   setSelectedWorkFile: (name: string) => void;
   setSelectedExample: (id: string) => void;
   uploadWorkFileRef: RefObject<HTMLInputElement | null>;
+  reportCommandIssue: (issue: Omit<CommandIssue, 'id'>) => void;
 }
 
 /** The folder of the Works of a robot: the configured one, or WORKS/<name without blanks>. */
@@ -44,7 +46,11 @@ export function worksFolderFor(robot: Pick<RobotState, 'id' | 'name'>, worksPath
 }
 
 export function useTrajectoryLoading(input: UseTrajectoryLoadingInput) {
-  const { robot, robots, worksPaths, authToken, sendRobotCommand, updateRobot, sendUnlessUnreachable, fetchWorks, setSelectedWorkFile, setSelectedExample, uploadWorkFileRef } = input;
+  const { robot, robots, worksPaths, authToken, sendRobotCommand, updateRobot, sendUnlessUnreachable, fetchWorks, setSelectedWorkFile, setSelectedExample, uploadWorkFileRef, reportCommandIssue } = input;
+  // Only the last Work or example chosen is loaded: an earlier one that answers later is dropped.
+  const loadRef = useRef(0);
+  const reportLoadFailure = (name: string, robotId: number, detail: unknown) =>
+    reportCommandIssue({ code: 'load_failed', command: name, robotIds: [robotId], detail: detail instanceof Error ? detail.message : String(detail) });
 
   const handleUploadWorkFile = (e: ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -74,6 +80,7 @@ export function useTrajectoryLoading(input: UseTrajectoryLoadingInput) {
   };
 
   const loadWorkFile = async (fileName: string) => {
+    const mine = ++loadRef.current;
     setSelectedWorkFile(fileName);
     if (!fileName) {
       updateRobot(robot.id, { selectedWorkFile: fileName });
@@ -82,8 +89,10 @@ export function useTrajectoryLoading(input: UseTrajectoryLoadingInput) {
     try {
       const folderPath = worksFolderFor(robot, worksPaths);
       const res = await fetch(apiUrl(`/${folderPath}/${fileName}`));
+      if (mine !== loadRef.current) return;
       if (res.ok) {
         const rawPoints = await res.json();
+        if (mine !== loadRef.current) return;
         // Resolve every portable Work into this robot's actual joints before
         // it enters state or Server. Legacy generic files and compact native
         // joint files therefore share one explicit, testable loading path.
@@ -98,16 +107,20 @@ export function useTrajectoryLoading(input: UseTrajectoryLoadingInput) {
         const sendPoints = trajectorySender(sendRobotCommand, robot, { selectedWorkFile: fileName });
         await sendUnlessUnreachable(residuals, () => setSelectedWorkFile(robot.selectedWorkFile || ''), () => sendPoints(points), { raw: rawPoints as unknown[], target: robot, sendPoints });
       } else {
-        updateRobot(robot.id, { selectedWorkFile: fileName });
+        setSelectedWorkFile(robot.selectedWorkFile || '');
+        reportLoadFailure(fileName, robot.id, `HTTP ${res.status}`);
       }
     } catch (e) {
       console.error(e);
-      updateRobot(robot.id, { selectedWorkFile: fileName });
+      if (mine !== loadRef.current) return;
+      setSelectedWorkFile(robot.selectedWorkFile || '');
+      reportLoadFailure(fileName, robot.id, e);
     }
   };
 
   const loadExample = async (id: string) => {
     console.log("Loading example:", id);
+    loadRef.current += 1;
     setSelectedExample(id);
     const ex = examples.find(e => e.id === id);
     if (!ex) {
@@ -121,7 +134,8 @@ export function useTrajectoryLoading(input: UseTrajectoryLoadingInput) {
       await sendUnlessUnreachable(residuals, () => setSelectedExample(robot.selectedExample || ''), () => sendPoints(points), { raw: ex.points.map(withCartesian), target: robot, sendPoints });
     } catch (error) {
       console.error('Unable to prepare example trajectory', error);
-      updateRobot(robot.id, { selectedExample: id });
+      setSelectedExample(robot.selectedExample || '');
+      reportLoadFailure(ex.id, robot.id, error);
     }
   };
 
@@ -136,6 +150,7 @@ export function useTrajectoryLoading(input: UseTrajectoryLoadingInput) {
       await sendUnlessUnreachable(residuals, () => undefined, () => sendPoints(points), { raw: ex.points.map(withCartesian), target: targetRobot, sendPoints });
     } catch (error) {
       console.error('Unable to prepare combined robot example trajectory', error);
+      reportLoadFailure(ex.id, botId, error);
     }
   };
 

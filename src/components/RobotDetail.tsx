@@ -142,7 +142,7 @@ export function RobotDetail({ robot, viewportOnly = false, onNavigateToRobot }: 
   // Loading a saved Work or an example into a robot and uploading a Work file: hooks/useTrajectoryLoading.ts.
   const { handleUploadWorkFile, loadWorkFile, loadExample, loadExampleForRobot } = useTrajectoryLoading({
     robot, robots, worksPaths: settings.worksPaths, authToken, sendRobotCommand, updateRobot, sendUnlessUnreachable,
-    fetchWorks, setSelectedWorkFile, setSelectedExample, uploadWorkFileRef,
+    fetchWorks, setSelectedWorkFile, setSelectedExample, uploadWorkFileRef, reportCommandIssue,
   });
   const { handleAddPoint, handleXYZJog, handleJ1Jog, resetPose, handleResetXY, handleReset3D, handleXYAxisChange, toggleValve, togglePump } = useRobotCommands({ robot, jogStep, sendRobotCommand, updateRobot, reportCommandIssue, stopPlayback: handleStop });
   const handleHome = () => setPendingAction('home');
