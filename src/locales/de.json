@@ -166,6 +166,7 @@
     "network": "Der Server war nicht erreichbar - der Befehl {{command}} für Roboter {{robots}} wurde NICHT gesendet.",
     "warnings": "Der Befehl {{command}} für Roboter {{robots}} wurde mit Hinweisen angenommen: {{detail}}",
     "jog_jump": "Tippbewegung abgelehnt: Dieser Schritt würde Gelenk {{detail}} auf einmal bewegen. Es wurde nichts gesendet.",
+    "jog_unreachable": "Tippbewegung abgelehnt: Der Arm kann das Werkzeug nicht dorthin bringen (es bliebe {{detail}} mm entfernt). Es wurde nichts gesendet.",
     "estop_failed": "STOP NICHT BESTÄTIGT für Roboter {{robots}} ({{detail}}). STOP erneut drücken; schlägt es weiter fehl, den physischen Not-Halt der Maschine benutzen oder die Stromversorgung trennen.",
     "retry_estop": "STOP erneut versuchen",
     "dismiss": "Schließen",

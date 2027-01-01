@@ -323,6 +323,17 @@ describe('PLAY of the pad with combined robots', () => {
     expect(screen.queryByRole('dialog')).toBeNull();
   });
 
+  it('START continues a paused playback and leaves a running one alone', () => {
+    const alone = { ...robot, recordedPoints: [point], combinedWith: [] } as RobotState;
+    const paused = pressStart([{ ...alone, playbackState: { isPlaying: true, isPaused: true, activeStep: 3, speed: 100 } } as RobotState]);
+    expect(paused.sendRobotCommand).toHaveBeenCalledTimes(1);
+    expect(paused.sendRobotCommand).toHaveBeenCalledWith(robot.id, 'pause', { paused: false }, expect.any(Function));
+    cleanup();
+    disarmGamepad();
+    const running = pressStart([{ ...alone, playbackState: { isPlaying: true, activeStep: 3, speed: 100 } } as RobotState]);
+    expect(running.sendRobotCommand).not.toHaveBeenCalled();
+  });
+
   it('plays a robot that is alone at once', () => {
     const { sendRobotCommand } = pressStart([{ ...robot, recordedPoints: [point], combinedWith: [] } as RobotState]);
     expect(screen.queryByRole('dialog')).toBeNull();

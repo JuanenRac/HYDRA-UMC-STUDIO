@@ -139,8 +139,8 @@ describe('scaling a trajectory to the reach of the model', () => {
     const model = 'UR3e (6-DOF)';
     const seed = { j1: 0, j2: -90, j3: 90, j4: 0, j5: 90, j6: 0 };
     const pose = jointsToCartesianForModel(model, seed);
-    // The pose the arm can take, pushed 1.8 times further from the base: out of reach as drawn.
-    const raw = [{ x: pose.x * 1.8, y: pose.y * 1.8, z: pose.z * 1.8 }, { x: pose.x * 1.7, y: pose.y * 1.7, z: pose.z * 1.7 }];
+    // The pose the arm can take, pushed well over twice as far from the base: out of reach as drawn.
+    const raw = [{ x: pose.x * 2.6, y: pose.y * 2.6, z: pose.z * 2.6 }, { x: pose.x * 2.4, y: pose.y * 2.4, z: pose.z * 2.4 }];
     const measure = (points: Array<{ x: number; y: number; z: number }>) => points.map((p) => {
       const joints = resolveTargetJoints(model, p.x, p.y, p.z, pose.a, pose.b, pose.c, seed);
       return positionResidualMm(p, jointsToCartesianForModel(model, joints) as Position);

@@ -13,6 +13,7 @@ import { useRobotCommandSender } from '../src/hooks/useRobotCommandSender';
 import { useRobotCommands as robotCommands } from '../src/hooks/useRobotCommands';
 import { postRobotCommand, STOP_RETRY_DELAY_MS, STOP_TIMEOUT_MS } from '../src/lib/robotCommandPost';
 import { jointsToCartesianForModel } from '../src/examples/robotKinematicsDispatch';
+import { resetStudioPrefs, setStudioPrefs } from '../src/lib/studioPrefs';
 import { resetAccessStores, setRobotMode } from '../src/lib/accessStore';
 import { defaultControllers, type HydraController, type RobotState } from '../src/store';
 
@@ -83,6 +84,19 @@ describe('sending a robot command', () => {
     expect(h.reportCommandIssue).toHaveBeenCalledWith(expect.objectContaining({ code: 'sim_blocked' }));
   });
 
+  it('sends only STOP when this window only listens', async () => {
+    const fetchMock = answer(200, { success: true });
+    vi.stubGlobal('fetch', fetchMock);
+    setStudioPrefs({ listenOnly: true });
+    const h = sender();
+    await act(async () => { await h.api().sendRobotCommand(1, 'play'); });
+    expect(fetchMock).not.toHaveBeenCalled();
+    expect(h.reportCommandIssue).toHaveBeenCalledWith(expect.objectContaining({ code: 'listen_only' }));
+    await act(async () => { await h.api().sendRobotCommand(1, 'stop'); });
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+    resetStudioPrefs();
+  });
+
   it('sends nothing for a jog beyond the limit', async () => {
     const fetchMock = answer(200);
     vi.stubGlobal('fetch', fetchMock);
@@ -137,8 +151,30 @@ describe('the Cartesian jog', () => {
     }
   });
 
+  it('says where the tool ends up, so the server does not keep adding steps to an old position', () => {
+    const start = jointsToCartesianForModel(MODEL, joints);
+    const { send } = jog(1, 1);
+    expect(send.mock.calls[0][2].position.x).toBeCloseTo(start.x + 1, 6);
+    expect(send.mock.calls[0][2].position.y).toBeCloseTo(start.y, 6);
+  });
+
+  it('sends nothing and says so when the arm cannot put the tool there', () => {
+    const { send, report } = jog(1, 5000);
+    expect(send).not.toHaveBeenCalled();
+    expect(report).toHaveBeenCalledWith(expect.objectContaining({ code: 'jog_unreachable' }));
+  });
+
+  it('caps the turn of the base like any other jog', () => {
+    const send = vi.fn();
+    const report = vi.fn();
+    const api = robotCommands({ robot: { ...robot, joints }, jogStep: 100, sendRobotCommand: send, updateRobot: vi.fn(), reportCommandIssue: report, stopPlayback: vi.fn() });
+    api.handleJ1Jog(1);
+    expect(send).not.toHaveBeenCalled();
+    expect(report).toHaveBeenCalledWith(expect.objectContaining({ code: 'jog_jump' }));
+  });
+
   it('sends nothing and says so when the step would swing a joint a long way', () => {
-    const { send, report } = jog(1, 200);
+    const { send, report } = jog(-1, 120);
     expect(send).not.toHaveBeenCalled();
     expect(report).toHaveBeenCalledWith(expect.objectContaining({ code: 'jog_jump', robotIds: [1] }));
   });

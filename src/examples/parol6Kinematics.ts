@@ -31,6 +31,7 @@
 
 import { Matrix4, Euler, Vector3 } from 'three';
 import type { KinematicsPoint } from './utils';
+import { createChainKinematics } from './chainIk';
 
 const DEG = Math.PI / 180;
 
@@ -82,65 +83,6 @@ function fkPosition(jointsDeg: number[]): Vector3 {
   return out;
 }
 
-// Radius (horizontal-plane distance) and height for a given (j2,j3), holding j1/j4/j5/j6 at 0 -
-// j1 only rotates this R/height pair around the vertical axis, confirmed numerically, so solving
-// position reduces to this 2-parameter (j2,j3) problem exactly like the shared formula's own
-// 2-link solve, just against Parol6's real (non-planar-obvious) geometry instead of a clean 2-link one.
-function radiusHeight(j2: number, j3: number): [number, number] {
-  const p = fkPosition([0, j2, j3, 0, 0, 0]);
-  return [Math.sqrt(p.x * p.x + p.z * p.z), p.y];
-}
-
-function clamp(v: number, lo: number, hi: number): number {
-  return Math.max(lo, Math.min(hi, v));
-}
-
-// Newton-Raphson on the 2-parameter (j2,j3) -> (radius,height) system, multi-seeded (Parol6's
-// real chain isn't a clean single-valued 2-link arm the way the shared formula's model is, so a
-// single seed can converge to a degenerate/out-of-range solution for some targets) and clamped
-// to the real joint limits as a last resort for a target outside the reachable workspace, rather
-// than let the solver run away to a huge, meaningless angle for an unreachable point.
-function solveJ2J3(targetRadius: number, targetHeight: number): { j2: number; j3: number } {
-  const seeds: [number, number][] = [[-30, 30], [0, 0], [30, -30], [-50, 60], [50, -60]];
-  let best = { j2: 0, j3: 0, err: Infinity };
-
-  for (const [g2, g3] of seeds) {
-    let j2 = g2, j3 = g3;
-    let lastErr = Infinity;
-    const h = 0.01;
-    for (let iter = 0; iter < 80; iter++) {
-      const [R, Y] = radiusHeight(j2, j3);
-      const fR = R - targetRadius, fY = Y - targetHeight;
-      const err = Math.hypot(fR, fY);
-      if (err < 1e-7) break;
-      if (err > lastErr * 1.5 && iter > 5) break;
-      lastErr = err;
-
-      const [R2, Y2] = radiusHeight(j2 + h, j3);
-      const [R3, Y3] = radiusHeight(j2, j3 + h);
-      const dRdj2 = (R2 - R) / h, dYdj2 = (Y2 - Y) / h;
-      const dRdj3 = (R3 - R) / h, dYdj3 = (Y3 - Y) / h;
-      const det = dRdj2 * dYdj3 - dRdj3 * dYdj2;
-      if (Math.abs(det) < 1e-9) break;
-
-      const maxStep = 15; // degrees per iteration, keeps a bad Jacobian from producing a huge jump
-      const dj2 = clamp((fR * dYdj3 - fY * dRdj3) / det, -maxStep, maxStep);
-      const dj3 = clamp((fY * dRdj2 - fR * dYdj2) / det, -maxStep, maxStep);
-      j2 -= dj2;
-      j3 -= dj3;
-    }
-    const [R, Y] = radiusHeight(j2, j3);
-    const err = Math.hypot(R - targetRadius, Y - targetHeight);
-    if (err < best.err) best = { j2, j3, err };
-    if (best.err < 1e-6) break;
-  }
-
-  return {
-    j2: clamp(best.j2, PAROL6_JOINT_LIMITS_DEG.j2[0], PAROL6_JOINT_LIMITS_DEG.j2[1]),
-    j3: clamp(best.j3, PAROL6_JOINT_LIMITS_DEG.j3[0], PAROL6_JOINT_LIMITS_DEG.j3[1]),
-  };
-}
-
 // z=0 in the app's own shared Cartesian convention maps to this many mm above Parol6's own
 // neutral (j2=j3=0) pose height, chosen so the app's usual small z values (examples mostly use
 // 0-20mm) and default 200mm-ish radius sit comfortably mid-workspace for this robot's real,
@@ -151,36 +93,11 @@ function solveJ2J3(targetRadius: number, targetHeight: number): { j2: number; j3
 // to already match the app's default example radius closely, which is why it was picked again.
 const Z_OFFSET_MM = 334;
 
-export function parol6JointsToCartesian(pt: KinematicsPoint): { x: number; y: number; z: number; a: number; b: number; c: number } {
-  const j = [pt.j1 || 0, pt.j2 || 0, pt.j3 || 0, 0, 0, 0];
-  const p = fkPosition(j);
-  const radius = Math.sqrt(p.x * p.x + p.z * p.z) * 1000;
-  const j1Rad = (pt.j1 || 0) * DEG;
-  return {
-    x: radius * Math.cos(j1Rad),
-    y: radius * Math.sin(j1Rad),
-    z: p.y * 1000 - Z_OFFSET_MM,
-    a: pt.j4 || 0,
-    b: pt.j5 || 0,
-    c: pt.j6 || 0,
-  };
-}
-
-export function parol6CartesianToJoints(x: number, y: number, z: number, a: number, b: number, c: number): KinematicsPoint {
-  const j1 = Math.atan2(y, x) * (180 / Math.PI);
-  const targetRadius = Math.sqrt(x * x + y * y) / 1000;
-  const targetHeight = (z + Z_OFFSET_MM) / 1000;
-  const { j2, j3 } = solveJ2J3(targetRadius, targetHeight);
-  return {
-    j1: clamp(j1, PAROL6_JOINT_LIMITS_DEG.j1[0], PAROL6_JOINT_LIMITS_DEG.j1[1]),
-    j2,
-    j3,
-    j4: clamp(a || 0, PAROL6_JOINT_LIMITS_DEG.j4[0], PAROL6_JOINT_LIMITS_DEG.j4[1]),
-    j5: clamp(b || 0, PAROL6_JOINT_LIMITS_DEG.j5[0], PAROL6_JOINT_LIMITS_DEG.j5[1]),
-    j6: clamp(c || 0, PAROL6_JOINT_LIMITS_DEG.j6[0], PAROL6_JOINT_LIMITS_DEG.j6[1]),
-  };
-}
-
 // Sensible, reachable default pose used when a Parol6 robot is reset/homed - analogous to the
 // generic j1:0,j2:-45,j3:45 reset pose (see RobotDetail.tsx), but within Parol6's real limits.
 export const PAROL6_HOME_POSE: KinematicsPoint = { j1: 0, j2: -25, j3: 20, j4: 0, j5: 0, j6: 0 };
+
+const engine = createChainKinematics((j1, j2, j3) => fkPosition([j1, j2, j3, 0, 0, 0]), Z_OFFSET_MM, PAROL6_JOINT_LIMITS_DEG, PAROL6_HOME_POSE);
+
+export const parol6JointsToCartesian = engine.jointsToCartesian;
+export const parol6CartesianToJoints = engine.cartesianToJoints;

@@ -13,7 +13,8 @@
 //   4. a single step that swings any joint a long way is not sent (guardJogStep).
 // The server checks the limits again; Sim is only known to this window (the server has no such mode). A stop is never refused.
 // =============================================================================
-import { excessiveJogStep } from '../examples/jogSafety';
+import { excessiveJogStep, JOG_REACH_TOLERANCE_MM } from '../examples/jogSafety';
+import { positionResidualMm, type Position } from './reachCheck';
 import type { CommandIssue } from './commandResult';
 import { blockedBySim, type ModeState } from './liveSim';
 import { checkJog, type SafetyLimitsConfig } from './safetyLimits';
@@ -67,6 +68,17 @@ export function guardCommand(request: GuardRequest): GuardVerdict {
 }
 
 type Joints = Parameters<typeof excessiveJogStep>[0];
+
+/** Whether a Cartesian jog may be sent: the solved joints have to put the tool where it was asked. */
+export function guardJogReach(step: { robotId: number; asked: Position; reached: Position }): GuardVerdict {
+  const miss = positionResidualMm(step.asked, step.reached);
+  if (miss <= JOG_REACH_TOLERANCE_MM) return PASS;
+  return {
+    ok: false,
+    issue: { code: 'jog_unreachable', command: 'jog', robotIds: [step.robotId], detail: miss.toFixed(0) },
+    serverCode: 'jog-limit',
+  };
+}
 
 /** Whether a step from `from` to `to` joints may be sent: not when it swings any joint more than the largest allowed step. */
 export function guardJogStep(step: { robotId: number; from: Joints; to: Joints }): GuardVerdict {

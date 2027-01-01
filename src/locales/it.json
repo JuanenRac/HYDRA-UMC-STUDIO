@@ -166,6 +166,7 @@
     "network": "Il server non è raggiungibile - il comando {{command}} per il robot {{robots}} NON è stato inviato.",
     "warnings": "Il comando {{command}} del robot {{robots}} è stato accettato con osservazioni: {{detail}}",
     "jog_jump": "Movimento rifiutato: quel passo sposterebbe il giunto {{detail}} in un colpo solo. Non è stato inviato nulla.",
+    "jog_unreachable": "Movimento rifiutato: il braccio non può portare l'utensile lì (resterebbe a {{detail}} mm). Non è stato inviato nulla.",
     "estop_failed": "STOP NON CONFERMATO per il robot {{robots}} ({{detail}}). Premi di nuovo STOP; se continua a fallire, usa l'arresto di emergenza fisico della macchina o togli l'alimentazione.",
     "retry_estop": "Riprova STOP",
     "dismiss": "Chiudi",

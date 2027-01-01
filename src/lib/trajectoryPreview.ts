@@ -201,7 +201,7 @@ export function movePointToPosition(model: RobotState['model'] | undefined, poin
   if (![target.x, target.y, target.z].every(finite)) return { point: null, code: 'invalid', missMm: 0 };
   const current = jointsToCartesianForModel(model, point);
   const own = { j1: point.j1, j2: point.j2, j3: point.j3, j4: point.j4, j5: point.j5, j6: point.j6 };
-  const solved = resolveTargetJoints(model, target.x, target.y, target.z, current.a, current.b, current.c, own, { j1: point.j1 });
+  const solved = resolveTargetJoints(model, target.x, target.y, target.z, current.a, current.b, current.c, own, own);
   // A model without kinematics of its own gets the joints it was handed back, so no position can be turned into joints.
   if (solved === own) return { point: null, code: 'no_kinematics', missMm: 0 };
   const joints = { ...point, j1: solved.j1, j2: solved.j2, j3: solved.j3, j4: solved.j4, j5: solved.j5, j6: solved.j6 };

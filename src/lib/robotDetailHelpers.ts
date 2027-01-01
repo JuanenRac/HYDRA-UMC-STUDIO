@@ -83,6 +83,9 @@ export function normalizeTrajectoryForRobot(rawPoints: unknown, targetRobot: Pic
     throw new Error('A trajectory must contain at least one point');
   }
 
+  // Each portable point is solved starting from the posture of the one before it (the first from where the arm is),
+  // so a Work does not swing the base or the arm round between two points that are close.
+  let previous: Partial<RobotState['joints']> = targetRobot.joints;
   return rawPoints.map((rawPoint, index) => {
     if (Array.isArray(rawPoint)) {
       if (rawPoint.length < 3 || !rawPoint.slice(0, 3).every((value) => typeof value === 'number' && Number.isFinite(value))) {
@@ -93,6 +96,7 @@ export function normalizeTrajectoryForRobot(rawPoints: unknown, targetRobot: Pic
         j1: rawPoint[0], j2: rawPoint[1], j3: rawPoint[2],
         j4: targetRobot.joints.j4 ?? 0, j5: targetRobot.joints.j5 ?? 0, j6: targetRobot.joints.j6 ?? 0,
       };
+      previous = joints;
       return {
         motionType: 'model-joints',
         ...joints,
@@ -115,6 +119,7 @@ export function normalizeTrajectoryForRobot(rawPoints: unknown, targetRobot: Pic
         j1: source.j1 as number, j2: source.j2 as number, j3: source.j3 as number,
         j4: source.j4 as number, j5: source.j5 as number, j6: source.j6 as number,
       };
+      previous = joints;
       const { motionType: _motionType, ...metadata } = source;
       return {
         ...metadata,
@@ -144,7 +149,9 @@ export function normalizeTrajectoryForRobot(rawPoints: unknown, targetRobot: Pic
       cartesian.x, cartesian.y, cartesian.z,
       cartesian.a ?? 0, cartesian.b ?? 0, cartesian.c ?? 0,
       fallback,
+      previous,
     );
+    previous = joints;
     // How far the closest pose the arm can take is from the pose the Work asks for.
     const achieved = jointsToCartesianForModel(targetRobot.model, joints as any) as { x: number; y: number; z: number };
     residuals?.push(positionResidualMm({ x: cartesian.x, y: cartesian.y, z: cartesian.z }, achieved));

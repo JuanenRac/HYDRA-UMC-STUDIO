@@ -18,7 +18,7 @@ import { UR10CLASSIC_CHAIN, UR10CLASSIC_DH, ur10ClassicJointsToCartesian } from 
 import type { UrClassicChain } from '../src/examples/urClassicKinematics';
 import type { KinematicsPoint } from '../src/examples/utils';
 
-// the first three joints at three poses: x, y, z in mm, the same numbers as SUITE's verify_batch6_kinematics.py
+// the first three joints at three poses (y is minus the z of the drawn scene): x, y, z in mm, the same numbers as SUITE's verify_batch6_kinematics.py
 const POSES: KinematicsPoint[] = [
   { j1: 0, j2: 0, j3: 0, j4: 0, j5: 0, j6: 0 },
   { j1: 30, j2: -40, j3: 25, j4: 0, j5: 0, j6: 0 },
@@ -32,9 +32,9 @@ const MODELS = [
     dh: UR3CLASSIC_DH,
     forward: ur3ClassicJointsToCartesian,
     reference: [
-      [456.90000000000003, -112.34999999999997, 0],
-      [302.98358938083527, -304.65826237597304, 214.71659319446582],
-      [324.19157028928794, 336.81627112658344, -45.00607575341835],
+      [456.90000000000003, 112.34999999999997, 0],
+      [302.98358938083527, 304.65826237597304, 214.71659319446582],
+      [324.19157028928794, -336.81627112658344, -45.00607575341835],
     ],
   },
   {
@@ -43,9 +43,9 @@ const MODELS = [
     dh: UR5CLASSIC_DH,
     forward: ur5ClassicJointsToCartesian,
     reference: [
-      [817.25, -109.14999999999998, 0],
-      [576.7146652231306, -459.0019309762745, 377.93162509998274],
-      [495.57467530768383, 640.0605165773575, -75.80711704616138],
+      [817.25, 109.14999999999998, 0],
+      [576.7146652231306, 459.0019309762745, 377.93162509998274],
+      [495.57467530768383, -640.0605165773575, -75.80711704616138],
     ],
   },
   {
@@ -54,9 +54,9 @@ const MODELS = [
     dh: UR10CLASSIC_DH,
     forward: ur10ClassicJointsToCartesian,
     reference: [
-      [1184.3, -163.94099999999995, 0],
-      [828.7105624409988, -667.7590272680294, 545.4505385386893],
-      [721.3712982847879, 921.5697397511759, -108.17973266003773],
+      [1184.3, 163.94099999999995, 0],
+      [828.7105624409988, 667.7590272680294, 545.4505385386893],
+      [721.3712982847879, -921.5697397511759, -108.17973266003773],
     ],
   },
 ] as const;

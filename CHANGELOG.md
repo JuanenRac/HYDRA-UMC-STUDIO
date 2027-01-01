@@ -9,11 +9,17 @@
 
 ### Fixed
 
+- **A jog no longer stores a false arm position.** Every 6-axis model is solved against the real chain of its 3D model: the position, the inverse kinematics and the drawing agree, including the sign of Y (and of X on the UR arms). From HOME, a small XYZ jog moves the tool that way instead of swinging the arm.
+- **Points and Works start from the posture the robot is in,** so a loaded or recorded path does not jump to another posture between one point and the next.
+- **A jog the arm cannot reach is refused** with its own message, in the eight languages, instead of sending the closest posture as if it were the asked one.
+- **A turn of the base sends where the tool ends up,** and stays inside the step limit; START on the gamepad continues a paused play and does not restart a running one.
+- **Adding a safety row that raises a limit asks for confirmation** like raising an existing one.
 - **The STOP of one robot no longer waits without limit:** it has three seconds and one repeat, then the screen says it was not delivered; until the server answers, the button stays STOP and PLAY is not accepted. PAUSE has the same limit.
 - **A Work or example that cannot be loaded keeps the previous choice** and says so on screen, so PLAY does not run other points than the name shown; when two are chosen one after the other, only the last one is loaded.
 
 ### Changed
 
+- **Check Works recorded before this version for the arms whose Y (or X) sign changed:** their Cartesian points now mean the side the 3D model shows. Try them at low speed with the robot clear.
 - **PLAY of the gamepad asks first with combined robots:** START and START ALL show a confirmation that names every robot that will move. It is confirmed on screen, not with the pad, and STOP or disarming forgets it.
 
 ## [0.8.3.3] - Safer movement controls and global stop release from the top bar

@@ -57,19 +57,21 @@ describe('createUrKinematics - inverse kinematics', () => {
     expect(recart.z).toBeCloseTo(cart.z, 1);
   });
 
-  it('j1 is solved directly via atan2 and clamped to the model limits', () => {
-    const solved = ur5e.cartesianToJoints(100, 100, 0, 0, 0, 0);
-    expect(solved.j1).toBeCloseTo(45, 5);
+  it('turns the base so that the tool, with its sideways offset, ends on the target', () => {
+    const solved = ur5e.cartesianToJoints(300, 300, -250, 0, 0, 0);
+    const at = ur5e.jointsToCartesian(solved);
+    expect(at.x).toBeCloseTo(300, 1);
+    expect(at.y).toBeCloseTo(300, 1);
   });
 
-  it('a/b/c are clamped to j4/j5/j6 limits rather than passed through unbounded', () => {
+  it('a/b/c stay inside the j4/j5/j6 limits, taking the same angle a turn away when there is one', () => {
     // UR5e's own j4 limit is [-360, 360] - a value inside it must survive unclamped.
     const solved = ur5e.cartesianToJoints(200, 0, 0, 200, 0, 0);
     expect(solved.j4).toBe(200);
     // j3/j6 are limited to [-180, 180] on this model (continuous-but-clamped
     // convention, see ur5eKinematics.ts's own comment) - a value outside
-    // that must be clamped, not passed through.
+    // that takes the equivalent angle inside it, not a value past the limit.
     const clamped = ur5e.cartesianToJoints(200, 0, 0, 0, 0, 999);
-    expect(clamped.j6).toBe(180);
+    expect(clamped.j6).toBeCloseTo(-81, 9);
   });
 });
