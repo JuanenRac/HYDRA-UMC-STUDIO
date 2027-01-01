@@ -90,16 +90,16 @@ export default function Dashboard() {
   // rule's own text carves out, not the "derive local state" case it's
   // meant to catch. Reading window.location/mutating the DOM during
   // render instead would be the actual anti-pattern here.
+  // The address is read once: reading it again on every change of theme or language took the person back to that robot.
   useEffect(() => {
-    const params = new URLSearchParams(window.location.search);
-    const robotIdParam = params.get('robotId');
-    if (robotIdParam) {
-      const id = parseInt(robotIdParam);
-      console.log(`[Industrial] Identified Remote Target: Robot A${id}`);
+    const id = Number(new URLSearchParams(window.location.search).get('robotId'));
+    if (Number.isInteger(id) && id > 0) {
       setSelectedRobotId(id); // eslint-disable-line -- real external (URL) sync, not derived state
       setActiveTab('robot');
     }
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
+  useEffect(() => {
     document.body.dataset.theme = settings.theme;
     if (settings.language && i18n.language !== settings.language) {
       void setLanguage(settings.language);

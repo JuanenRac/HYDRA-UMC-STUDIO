@@ -11,7 +11,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { RefreshCw, DownloadCloud } from 'lucide-react';
-import studioPackage from '../../../package.json';
+import { STUDIO_VERSION } from '../../lib/studioVersion';
 import { failureKey, panelCall, type PanelFailure } from '../../lib/panelApi';
 import { SelfUpdatePanel } from './SelfUpdatePanel';
 import { FleetUpdatePanel } from './FleetUpdatePanel';
@@ -21,7 +21,7 @@ import { AppUpdatesPanel } from './AppUpdatesPanel';
 import { UpdateSwitchesCard } from './UpdateSwitchesCard';
 import { parseInstalled, parseServerInfo, uptimeText, versionedCount, type InstalledProject, type ServerInfo } from '../../lib/updatesView';
 
-export const STUDIO_VERSION = studioPackage.version;
+export { STUDIO_VERSION };
 
 export function UpdatesTab() {
   const { t } = useTranslation();

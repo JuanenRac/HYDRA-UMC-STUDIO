@@ -11,17 +11,12 @@ import { useTranslation } from 'react-i18next';
 import { Info, Mail, LogOut } from 'lucide-react';
 import { serverClient } from '../lib/serverClient';
 import HydraIcon from '../assets/HYDRA_UMC_ICON.svg';
-import studioPackage from '../../package.json';
+import { STUDIO_VERSION } from '../lib/studioVersion';
 import { useSession } from '../storeContexts';
 
 const AUTHOR_NAME = 'JuanenRac (Electro Hobby 3D)';
 const AUTHOR_EMAIL = 'electrohobby3d@gmail.com';
 const LICENSE_NAME = 'GNU General Public License v3.0 (GPL-3.0)';
-// This dashboard's own real, build-time version (package.json's own
-// "version" field, bumped by bump_manifest_version.py the same way every
-// other repo in this ecosystem is) - independent of appVersion below,
-// which is HYDRA-UMC-SERVER's own version, not this app's.
-const STUDIO_VERSION = studioPackage.version;
 
 export function About({ onClose }: { onClose: () => void }) {
   const { t } = useTranslation();

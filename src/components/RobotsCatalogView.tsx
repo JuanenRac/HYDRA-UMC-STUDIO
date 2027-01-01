@@ -119,28 +119,28 @@ export function RobotsCatalogView() {
             {filtered.map(model => {
               const enabled = isEnabled(model);
               return (
-                <button title={t('tips.rc_pick')}
+                <div
                   key={model}
-                  onClick={() => setSelected(model)}
                   className={cn(
-                    'flex items-center justify-between gap-3 px-4 py-3 rounded-xl text-left transition-all border',
+                    'flex items-center justify-between gap-3 px-4 py-3 rounded-xl transition-all border',
                     selected === model ? 'bg-sky-500/10 border-sky-500/30' : 'border-slate-800 hover:bg-slate-800/60',
                     !enabled && 'opacity-50',
                   )}
                 >
-                  <div className="min-w-0">
+                  <button title={t('tips.rc_pick')} type="button" onClick={() => setSelected(model)} className="min-w-0 flex-1 text-left">
                     <div className="text-sm font-bold text-slate-200 truncate">{model}</div>
                     <div className="text-[10px] uppercase tracking-wider text-slate-500">{ROBOT_MANUFACTURERS[model]} · {robotModelDof(model)}-DOF</div>
-                  </div>
-                  <span title={t('tips.rc_enable')}
-                    role="button"
-                    onClick={e => { e.stopPropagation(); toggleEnabled(model); }}
+                  </button>
+                  <button title={t('tips.rc_enable')}
+                    type="button"
+                    aria-pressed={enabled}
+                    onClick={() => toggleEnabled(model)}
                     className={cn('shrink-0 flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider px-2 py-1 rounded-lg border', enabled ? 'text-emerald-400 border-emerald-500/40 hover:bg-emerald-500/10' : 'text-slate-500 border-slate-700 hover:bg-slate-800')}
                   >
                     {enabled ? <CheckCircle2 size={12} /> : <XCircle size={12} />}
                     {enabled ? t('robotsCatalog.enabled', 'Enabled') : t('robotsCatalog.disabled', 'Disabled')}
-                  </span>
-                </button>
+                  </button>
+                </div>
               );
             })}
             {filtered.length === 0 && (

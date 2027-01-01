@@ -87,14 +87,19 @@ export function EcosystemTelemetry() {
       if (sourceId) filters.sourceId = sourceId;
       if (kind) filters.kind = kind;
       if (field) filters.field = field;
-      if (start) filters.start = start;
-      if (end) filters.end = end;
+      // a quick range is the window that ends now, not the one of the moment it was chosen
+      const quick = RANGE_PRESETS.find(p => p.key === preset);
+      const now = Date.now();
+      const from = quick ? String(now - quick.ms) : start;
+      const to = quick ? String(now) : end;
+      if (from) filters.start = from;
+      if (to) filters.end = to;
       const client = makeTokenClient(authToken);
       let answer: { status: number; data: unknown };
       if (mode === 'query') {
         answer = await settle(() => client.getTelemetryQuery({ query: filters }));
       } else {
-        if (!kind || !field || !start || !end) {
+        if (!kind || !field || !from || !to) {
           setError(t('ecosystem.telemetry_aggregate_missing_fields'));
           setLoading(false);
           return;

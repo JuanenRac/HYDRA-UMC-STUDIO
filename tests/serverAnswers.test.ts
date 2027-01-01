@@ -78,13 +78,16 @@ describe('the routes whose bodies carry real values', () => {
   it('reads the list of clients that have connected', () => {
     const body = routes['GET /api/connections/clients']['200'];
     expect(parseClients(body.minimal)).toEqual([]);
-    expect(parseClients(body.full).length).toBeGreaterThanOrEqual(0);
+    // the sample has a placeholder where the kit wants a 16 digit id: with a real one the sampled fields are read
+    const [sample] = (body.full as { clients: object[] }).clients;
+    expect(parseClients({ clients: [{ ...sample, id: '0123456789abcdef' }] })).toHaveLength(1);
   });
 
   it('reads the list of connection events', () => {
     const body = routes['GET /api/connections/events']['200'];
     expect(parseEvents(body.minimal)).toEqual([]);
-    expect(parseEvents(body.full).length).toBeGreaterThanOrEqual(0);
+    const [sample] = (body.full as { events: object[] }).events;
+    expect(parseEvents({ events: [{ ...sample, id: 1, client_id: '0123456789abcdef' }] })).toHaveLength(1);
   });
 
   it('reads an empty health report as nothing rather than as a healthy server', () => {

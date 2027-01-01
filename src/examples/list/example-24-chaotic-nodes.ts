@@ -7,17 +7,24 @@
 import type { KinematicsExample } from '../utils';
 import { cartesianToJoints } from '../utils';
 
+// A fixed seed: the points look scattered and are the same on every load, so what was looked at in simulation is what runs.
+let seed = 24;
+const scattered = () => {
+  seed = (seed * 16807) % 2147483647;
+  return seed / 2147483647;
+};
+
 /** Stores the Example configuration or state data. */
 const example: KinematicsExample = {
   id: 'example-24-chaotic-nodes',
   name: 'Chaotic Nodes',
   points: Array.from({ length: 20 }, () => cartesianToJoints(
-      200 - 40 + Math.random() * 80,
-      -40 + Math.random() * 80,
-      100 + Math.random() * 50,
-      -45 + Math.random() * 90,
-      -45 + Math.random() * 90,
-      -180 + Math.random() * 360
+      200 - 40 + scattered() * 80,
+      -40 + scattered() * 80,
+      100 + scattered() * 50,
+      -45 + scattered() * 90,
+      -45 + scattered() * 90,
+      -180 + scattered() * 360
   ))
 };
 

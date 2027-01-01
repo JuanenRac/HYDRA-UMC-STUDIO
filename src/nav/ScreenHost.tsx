@@ -11,6 +11,7 @@ import { OverviewView } from '../views/OverviewView';
 import type { NextStepsState } from '../lib/useNextSteps';
 import type { GuideId } from '../lib/guides';
 import { Config } from '../components/Config';
+import { useTranslation } from 'react-i18next';
 import { useFleet } from '../storeContexts';
 
 // Stable module-level references for the `tiers` prop passed to Flasher/Tester below -
@@ -101,11 +102,23 @@ type Props = {
 };
 
 export function ScreenHost({ view, selectedRobotId, hideUI, onNavigateToRobot, nextSteps, onGo, onGuide }: Props) {
+  const { t } = useTranslation();
   const { robots } = useFleet();
   if (view === 'overview') return hideUI ? null : <OverviewView nextSteps={nextSteps} onGo={onGo} onGuide={onGuide} />;
   if (view === 'robot') {
     const robot = robots.find(r => r.id === selectedRobotId);
-    return robot ? <RobotDetail key={robot.id} robot={robot} viewportOnly={hideUI} onNavigateToRobot={onNavigateToRobot} /> : null;
+    if (robot) return <RobotDetail key={robot.id} robot={robot} viewportOnly={hideUI} onNavigateToRobot={onNavigateToRobot} />;
+    // removed by somebody else, or not part of this controller: said, and nothing passes to another robot on its own
+    return (
+      <div role="alert" data-testid="robot-gone" className="p-6 flex flex-col items-start gap-3 text-sm text-slate-300">
+        <p>{t('robot_detail.gone')}</p>
+        <div className="flex flex-wrap gap-2">
+          {robots.map(r => (
+            <button key={r.id} title={r.name} onClick={() => onNavigateToRobot(r.id)} className="px-3 py-1.5 rounded-lg border border-slate-700 bg-slate-900 hover:bg-slate-800 text-sky-400 text-xs font-bold">{r.name}</button>
+          ))}
+        </div>
+      </div>
+    );
   }
   return Object.prototype.hasOwnProperty.call(PANELS, view) ? PANELS[view as keyof typeof PANELS]() : null;
 }

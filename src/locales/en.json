@@ -197,7 +197,8 @@
     "admin_required": "Only an administrator can enable robot {{robots}}. {{detail}}",
     "global_stop_latched": "A global stop is latched: the {{command}} command was not applied. An administrator releases it from the top bar.",
     "work_save_failed": "The file {{command}} was NOT stored for robot {{robots}} ({{detail}}).",
-    "work_exists": "A Work named {{command}} already exists for robot {{robots}}: nothing was uploaded. Rename the file, or save over it from the robot."
+    "work_exists": "A Work named {{command}} already exists for robot {{robots}}: nothing was uploaded. Rename the file, or save over it from the robot.",
+    "play_already": "PLAY was not sent: the robot is already running or paused."
   },
   "motion_source": {
     "offline": "Offline",
@@ -587,7 +588,8 @@
     "edit_done": "Position solved: the tool misses it by {{miss}} mm. Press Save to keep it.",
     "edit_unreachable": "That position is out of reach of this model: the closest the tool gets is {{miss}} mm away and the limit is {{tolerance}} mm.",
     "edit_invalid": "Type three numbers in millimetres.",
-    "edit_no_model": "This model has no kinematics here, so a position cannot be turned into joints."
+    "edit_no_model": "This model has no kinematics here, so a position cannot be turned into joints.",
+    "gone": "This robot is no longer on this controller. No command goes to another robot until you choose one."
   },
   "cameras": {
     "title": "Octal Vision Matrix",
@@ -609,7 +611,8 @@
     "connecting": "CONNECTING...",
     "no_signal": "NO SIGNAL",
     "source_usb": "USB",
-    "source_ip": "IP"
+    "source_ip": "IP",
+    "photo_failed": "The photo was not saved."
   },
   "cameraMedia": {
     "menu_label": "Camera Media",
@@ -761,7 +764,8 @@
     "vertical": "Vertical",
     "x_axis": "X Axis",
     "y_axis": "Y Axis",
-    "ssr_confirm": "The solid-state relay switches 230 V mains power to the heated bed. Switch it on?"
+    "ssr_confirm": "The solid-state relay switches 230 V mains power to the heated bed. Switch it on?",
+    "atc_invalid_file": "That file is not a valid tool changer configuration. Nothing was changed."
   },
   "help": {
     "title": "Help",
@@ -4126,7 +4130,6 @@
     "bu_file": "Update bundle (.tar) downloaded to this computer.",
     "ct_remove": "Removes this controller from the list.",
     "ct_add": "Adds a new controller board to fill in.",
-    "ct_canmode": "CAN bus protocol: classic CAN 2.0 or the faster CAN FD.",
     "ct_datarate": "Speed of the data phase of CAN FD; all nodes on the bus must match.",
     "ct_name": "Name you use to recognise this controller.",
     "ct_ip": "Network address where this controller answers.",
