@@ -84,14 +84,18 @@ export function useRobotCommandSender({
     // function's own interface-level comment for the full reasoning.
     let snapshots: Record<number, RobotState> = {};
     let myGeneration: Record<number, number> = {};
+    let changes: Record<number, Partial<RobotState>> = {};
+    // The controller the order goes to: the rollback is made there, even if another one is on screen by then.
+    const controllerId = activeControllerIdRef.current;
 
     if (localMutate) {
       setControllers(prev => {
         const next = prev.map((c) => {
-          if (c.id !== activeControllerIdRef.current) return c;
+          if (c.id !== controllerId) return c;
           const result = applyRobotCommandMutation(c.robots, ids, localMutate, commandGenerationRef.current);
           snapshots = { ...snapshots, ...result.snapshots };
           myGeneration = { ...myGeneration, ...result.myGeneration };
+          changes = { ...changes, ...result.changes };
           return { ...c, robots: result.robots };
         });
         // Same echo-guard flag as applyRobotDelta() above - an optimistic
@@ -124,8 +128,8 @@ export function useRobotCommandSender({
       if (localMutate) {
         setControllers(prev => {
           const next = prev.map((c) => {
-            if (c.id !== activeControllerIdRef.current) return c;
-            const robots = rollbackRobotCommand(c.robots, snapshots, myGeneration, commandGenerationRef.current);
+            if (c.id !== controllerId) return c;
+            const robots = rollbackRobotCommand(c.robots, snapshots, myGeneration, commandGenerationRef.current, changes);
             return { ...c, robots };
           });
           // Same echo-guard flag as the optimistic mutate above - the
@@ -136,7 +140,7 @@ export function useRobotCommandSender({
         });
       }
       // The robot changed since this window read it (412): read it again so the screen shows what it is now, then say so.
-      if (result.code === 'revision_changed') void refreshRobotFromServer(id);
+      if (result.code === 'revision_changed' || result.code === 'network') void refreshRobotFromServer(id);
       // And say it: a command that did not reach the robot is never silent (a STOP above all).
       reportCommandIssue({ code: result.code ?? 'rejected', command, robotIds: ids, detail: result.detail });
     } else if (result.warnings.length > 0) {

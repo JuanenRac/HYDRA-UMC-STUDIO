@@ -22,11 +22,13 @@ import { CommandIssueBanner } from './CommandIssueBanner';
 import HydraIcon from '../assets/HYDRA_UMC_ICON.svg';
 import { useCommandFeedback, useSession } from '../storeContexts';
 import { PasswordInput } from './PasswordInput';
+import { clearStopUnconfirmed, stopUnconfirmed } from '../lib/stopFlag';
 
 export function AuthGate({ children }: { children: React.ReactNode }) {
   const { t } = useTranslation();
   const { authToken, login, loginError, loginNeedsCode } = useSession();
   const { reportCommandIssue } = useCommandFeedback();
+  const [stopPending, setStopPending] = useState(stopUnconfirmed);
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
   const [totpCode, setTotpCode] = useState('');
@@ -80,6 +82,12 @@ export function AuthGate({ children }: { children: React.ReactNode }) {
           <h1 className="text-lg font-bold text-slate-100">{t('auth.title')}</h1>
           <p className="text-xs text-slate-500 leading-relaxed">{t('auth.subtitle')}</p>
         </div>
+        {stopPending && (
+          <div role="alert" data-testid="stop-unconfirmed" className="w-full text-xs font-bold text-rose-300 bg-rose-500/10 border border-rose-500/40 rounded-lg px-3 py-2 space-y-2">
+            <p>{t('auth.stop_unconfirmed')}</p>
+            <button type="button" title={t('command_issue.dismiss')} onClick={() => { clearStopUnconfirmed(); setStopPending(false); }} className="underline text-rose-200">{t('command_issue.dismiss')}</button>
+          </div>
+        )}
 
         <div className="w-full space-y-3">
           <div className="flex items-center gap-2 bg-slate-950 border border-slate-800 rounded-xl px-3 py-2.5 focus-within:border-sky-400 transition-all">

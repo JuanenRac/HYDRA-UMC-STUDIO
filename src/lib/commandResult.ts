@@ -21,6 +21,7 @@ export type CommandFailureCode =
   | 'claim_other_controller'  // 409 other-controller: this account holds it from another window or device
   | 'claim_controller_required' // 409 or 400 controller-id-required: the reservation names a controller and this request sent none
   | 'jog_not_armed'  // 403 jog-not-armed: the jog has to be armed first
+  | 'global_stop_latched' // 423 global-stop-latched: a global stop is latched; an administrator releases it from the top bar
   | 'robot_disabled' // 423 robot-disabled: the robot is in safe mode; only STOP, disable and enable work on it
   | 'server_read_only' // 423 server-read-only: the whole server is in read-only mode; only STOP and the safe-mode disable go through
   | 'enable_not_allowed' // 403 enable-not-allowed: the server option that lets a client enable a robot is off
@@ -56,6 +57,7 @@ export function failureCodeFor(status: number, serverCode: string | null): Comma
   if (serverCode === 'controller-id-required') return 'claim_controller_required';
   if (serverCode === 'jog-not-armed') return 'jog_not_armed';
   if (serverCode === 'server-read-only') return 'server_read_only';
+  if (serverCode === 'global-stop-latched') return 'global_stop_latched';
   if (serverCode === 'robot-disabled' || status === 423) return 'robot_disabled';
   if (serverCode === 'enable-not-allowed') return 'enable_not_allowed';
   if (serverCode === 'admin-required') return 'admin_required';
@@ -107,7 +109,7 @@ export function networkFailure(detail?: string): CommandResult {
 export interface CommandIssue {
   id: number;
   /** Which sentence to show: a failure code, or one of the client-side codes. */
-  code: CommandFailureCode | 'jog_jump' | 'jog_unreachable' | 'estop_failed' | 'warnings' | 'power_failed' | 'import_invalid' | 'load_failed' | 'sim_blocked' | 'listen_only' | 'jog_limit' | 'temperature_limit' | 'jog_server_limit' | 'settings_admin_only';
+  code: CommandFailureCode | 'jog_jump' | 'jog_unreachable' | 'estop_failed' | 'warnings' | 'power_failed' | 'import_invalid' | 'load_failed' | 'work_save_failed' | 'work_exists' | 'sim_blocked' | 'listen_only' | 'jog_limit' | 'temperature_limit' | 'jog_server_limit' | 'settings_admin_only';
   command: string;
   /** Robots the issue is about. */
   robotIds: number[];
@@ -118,7 +120,7 @@ export interface CommandIssue {
 export function summarizeBulk(results: { robotId: number; result: CommandResult }[]): { failed: number[]; code: CommandFailureCode | null; detail: string | null } {
   const failed = results.filter((r) => !r.result.ok);
   if (failed.length === 0) return { failed: [], code: null, detail: null };
-  const order: CommandFailureCode[] = ['network', 'session_expired', 'session_renewed', 'forbidden', 'server_read_only', 'enable_not_allowed', 'admin_required', 'robot_disabled', 'jog_not_armed', 'revision_changed', 'stale_sequence', 'home_rejected', 'server', 'claim_other_account', 'claim_other_controller', 'claim_controller_required', 'claimed', 'not_found', 'rejected'];
+  const order: CommandFailureCode[] = ['network', 'session_expired', 'session_renewed', 'forbidden', 'global_stop_latched', 'server_read_only', 'enable_not_allowed', 'admin_required', 'robot_disabled', 'jog_not_armed', 'revision_changed', 'stale_sequence', 'home_rejected', 'server', 'claim_other_account', 'claim_other_controller', 'claim_controller_required', 'claimed', 'not_found', 'rejected'];
   const present = new Set(failed.map((r) => r.result.code));
   const code = order.find((c) => present.has(c)) ?? 'rejected';
   const detail = failed.find((r) => r.result.code === code)?.result.detail ?? null;

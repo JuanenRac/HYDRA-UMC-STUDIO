@@ -10,16 +10,19 @@
 import { useEffect } from 'react';
 import { wsUrl } from '../lib/apiBase';
 import { routeSocketFrame, WS_AUTH_REJECTED, WS_RECONNECT_MS, type SocketHandlers } from '../lib/settingsSocket';
+import { resetStopStateFeed } from '../lib/stopStateFeed';
 
 export interface SettingsSocketOptions extends SocketHandlers {
   authToken: string | null;
   setServerReachable: (reachable: boolean) => void;
   attemptTokenRefresh: () => Promise<boolean>;
+  /** True when the last failed renewal was refused by the server (not a network cut). */
+  sessionRefused?: () => boolean;
   logout: () => void;
 }
 
 export function useSettingsSocket(o: SettingsSocketOptions): void {
-  const { authToken, applyRobotDelta, applyServerData, publishClaims, publishStopState, setCanotaProgress, setServerReachable, attemptTokenRefresh, logout } = o;
+  const { authToken, applyRobotDelta, applyServerData, publishClaims, publishStopState, setCanotaProgress, setServerReachable, attemptTokenRefresh, sessionRefused, logout } = o;
   useEffect(() => {
     let cancelled = false;
     let ws: WebSocket | null = null;
@@ -42,12 +45,17 @@ export function useSettingsSocket(o: SettingsSocketOptions): void {
           if (ws === socket) ws = null;
           // A dropped socket is live evidence the server connection is no longer confirmed.
           setServerReachable(false);
+          // What was known about a latched stop is from before the cut: it is not shown as current.
+          resetStopStateFeed();
           if (cancelled) return;
           // An auth-rejected connection is never retried with the same token: renew the session silently first and sign
           // out only if that fails too.
           if (ev.code === WS_AUTH_REJECTED) {
             attemptTokenRefresh().then((recovered) => {
-              if (!recovered) logout();
+              if (recovered) return;
+              // Only a refusal signs out: after a network cut the screen, and its STOP, stay and the socket is tried again.
+              if (!sessionRefused || sessionRefused()) logout();
+              else if (!cancelled) reconnectTimer = setTimeout(openWs, WS_RECONNECT_MS);
             });
             return;
           }
@@ -67,5 +75,5 @@ export function useSettingsSocket(o: SettingsSocketOptions): void {
       if (reconnectTimer) clearTimeout(reconnectTimer);
       ws?.close();
     };
-  }, [applyServerData, applyRobotDelta, publishClaims, publishStopState, setCanotaProgress, setServerReachable, authToken, attemptTokenRefresh, logout]);
+  }, [applyServerData, applyRobotDelta, publishClaims, publishStopState, setCanotaProgress, setServerReachable, authToken, attemptTokenRefresh, sessionRefused, logout]);
 }

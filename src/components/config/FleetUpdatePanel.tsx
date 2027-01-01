@@ -14,6 +14,7 @@ import { HardDrive, RefreshCw, Download, RotateCcw, Undo2 } from 'lucide-react';
 import { failureKey as panelFailureKey, type PanelFailure } from '../../lib/panelApi';
 import { useStudioPrefs } from '../../lib/studioPrefs';
 import { UpdateProofFields, useUpdateProof } from './UpdateProof';
+import { RunningRobotsWarning, useRunningRobots } from '../../hooks/useRunningRobots';
 import {
   SERVER_NEEDS_MB, applyFleet, confirmationOf, diskLowForServer, errorKey, followFleet, planFleet, readFleet, reasonKey, refusalKey, resumable, resumeFleet, rollbackFleet, runActive,
   stepProgress, summary, updatable, type FleetRow, type FleetStatus,
@@ -25,6 +26,7 @@ const RELOAD_AFTER_MS = 5000;
 export interface FleetUpdatePanelTimes { pollMs?: number; silenceMs?: number; reloadMs?: number }
 
 export function FleetUpdatePanel({ pollMs, silenceMs, reloadMs }: FleetUpdatePanelTimes = {}) {
+  const blocked = useRunningRobots();
   const { t } = useTranslation();
   const prefs = useStudioPrefs();
   const [status, setStatus] = useState<FleetStatus | null>(null);
@@ -191,6 +193,7 @@ export function FleetUpdatePanel({ pollMs, silenceMs, reloadMs }: FleetUpdatePan
         <div role="alertdialog" aria-label={t(confirming.kind === 'rollback' ? 'fleet.confirm_rollback_title' : 'fleet.confirm_title')} data-testid="fleet-confirm" className="border border-amber-500/40 rounded-xl p-4 space-y-3 bg-slate-950">
           <p className="text-xs text-slate-200">{confirming.kind === 'rollback' ? t('fleet.confirm_rollback_body', { names: confirming.names.join(', ') }) : confirming.kind === 'resume' ? t('fleet.confirm_resume_body', { names: confirming.names.join(', ') }) : t('fleet.confirm_body', { count: confirming.names.length, names: confirming.names.join(', ') })}</p>
           {confirming.names.includes('server') && <p className="text-[10px] text-slate-500" data-testid="fleet-confirm-server">{t('fleet.confirm_server')}</p>}
+          <RunningRobotsWarning names={blocked} />
           {needsCode && (
             <label className="block text-[10px] text-slate-400">{t('fleet.code_label')}
               <input title={t('tips.tp_code')} type="text" inputMode="numeric" autoComplete="one-time-code" maxLength={6} value={code} data-testid="fleet-code" onChange={(event) => setCode(event.target.value.replace(/[^0-9]/g, ''))} className="mt-1 block w-32 rounded border border-slate-700 bg-slate-900 px-2 py-1 font-mono text-sm text-slate-200" />
@@ -198,7 +201,7 @@ export function FleetUpdatePanel({ pollMs, silenceMs, reloadMs }: FleetUpdatePan
           )}
           <UpdateProofFields needs={proof.needs} proof={proof.proof} onChange={proof.setProof} prefix="fleet" />
           <div className="flex gap-3">
-            <button title={t('tips.fl_confirm')} type="button" data-testid="fleet-confirm-yes" disabled={(needsCode && code.length !== 6) || !proof.ready} onClick={() => void start(confirming.kind, confirming.names)} className="px-3 py-1 rounded bg-sky-600 text-white text-xs disabled:opacity-40">{confirming.kind === 'rollback' ? t('fleet.go_back') : confirming.kind === 'resume' ? t('fleet.resume') : t('fleet.confirm_yes')}</button>
+            <button title={t('tips.fl_confirm')} type="button" data-testid="fleet-confirm-yes" disabled={(needsCode && code.length !== 6) || !proof.ready || blocked.length > 0} onClick={() => void start(confirming.kind, confirming.names)} className="px-3 py-1 rounded bg-sky-600 text-white text-xs disabled:opacity-40">{confirming.kind === 'rollback' ? t('fleet.go_back') : confirming.kind === 'resume' ? t('fleet.resume') : t('fleet.confirm_yes')}</button>
             <button title={t('tips.mt_no')} type="button" data-testid="fleet-confirm-no" onClick={() => setConfirming(null)} className="px-3 py-1 rounded border border-slate-700 text-slate-300 text-xs">{t('fleet.confirm_no')}</button>
           </div>
         </div>

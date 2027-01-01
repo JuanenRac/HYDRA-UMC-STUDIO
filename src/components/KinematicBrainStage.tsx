@@ -26,7 +26,7 @@ import { useSafetyState } from '../lib/accessStore';
 import { useState } from 'react';
 import { ConfirmDialog } from './ConfirmDialog';
 import { useTranslation } from 'react-i18next';
-import { Crosshair, ArrowUp, ArrowDown, ArrowLeft, ArrowRight, Thermometer, RotateCw, RotateCcw, Wind, Fan, Droplets, GitBranch, AlertCircle, CheckCircle2 } from 'lucide-react';
+import { Crosshair, ArrowUp, ArrowDown, ArrowLeft, ArrowRight, Thermometer, RotateCw, RotateCcw, Wind, Fan, Droplets, GitBranch } from 'lucide-react';
 import { type KinematicBrainStage as KinematicBrainStageState } from '../store';
 import { clsx, type ClassValue } from 'clsx';
 import { twMerge } from 'tailwind-merge';
@@ -82,7 +82,8 @@ export function KinematicBrainStage() {
     if (!stage) return;
     const n = stage.atcRevolver.toolCount;
     const next = ((stage.atcRevolver.targetIndex + direction) % n + n) % n;
-    patch({ atcRevolver: { ...stage.atcRevolver, targetIndex: next, currentIndex: next, homed: true } });
+    // Only the setting is saved: nothing was homed and nothing says the turret moved there.
+    patch({ atcRevolver: { ...stage.atcRevolver, targetIndex: next, currentIndex: next } });
   }
 
   const endstopEntries: { key: keyof KinematicBrainStageState['endstops']; label: string }[] = [
@@ -118,6 +119,7 @@ export function KinematicBrainStage() {
       </div>
 
       <div className="flex-1 overflow-y-auto custom-scrollbar p-6 relative z-10 space-y-6">
+        <p role="note" data-testid="settings-only" className="text-xs text-amber-400 bg-amber-500/10 border border-amber-500/30 rounded-lg px-3 py-2">{t('kbstage.settings_only')}</p>
         {/* XY Table + Z jog */}
         <div className="bg-slate-950 border border-slate-800 rounded-xl p-4 space-y-4">
           <div className="flex items-center justify-between">
@@ -182,11 +184,11 @@ export function KinematicBrainStage() {
             </h3>
             <div className="flex items-center justify-between text-xs text-slate-400">
               <span>{t('kbstage.therm1', 'Thermistor 1')}</span>
-              <span className="font-mono text-slate-200">{stage.heatedBed.currentTemp1.toFixed(1)}°C</span>
+              <span className="font-mono text-slate-400">{t('common.no_reading')}</span>
             </div>
             <div className="flex items-center justify-between text-xs text-slate-400">
               <span>{t('kbstage.therm2', 'Thermistor 2')}</span>
-              <span className="font-mono text-slate-200">{stage.heatedBed.currentTemp2.toFixed(1)}°C</span>
+              <span className="font-mono text-slate-400">{t('common.no_reading')}</span>
             </div>
             <div className="flex items-center gap-3">
               <label className="text-[11px] text-slate-400 shrink-0">{t('kbstage.target_temp', 'Target °C')}</label>
@@ -223,13 +225,7 @@ export function KinematicBrainStage() {
               <span>{t('kbstage.tool_count', 'Tool slots')}</span>
               <input title={t('tips.kb_tool_count')} type="number" min="2" max="16" aria-label={t('kbstage.tool_count', 'Tool slots')} className="w-16 bg-slate-900 border border-slate-700 rounded px-2 py-1 text-xs text-slate-200 text-center focus:outline-none focus:border-violet-500"
                 value={stage.atcRevolver.toolCount}
-                onChange={e => patch({ atcRevolver: { ...stage.atcRevolver, toolCount: clampNum(Number(e.target.value), 2, 16) } })} />
-            </div>
-            <div className="flex items-center gap-1.5 text-[10px]">
-              {stage.atcRevolver.homed ? <CheckCircle2 size={12} className="text-emerald-400" /> : <AlertCircle size={12} className="text-amber-400" />}
-              <span className={stage.atcRevolver.homed ? 'text-emerald-400' : 'text-amber-400'}>
-                {stage.atcRevolver.homed ? t('kbstage.homed', 'Homed') : t('kbstage.not_homed', 'Not homed')}
-              </span>
+                onChange={e => { const toolCount = clampNum(Number(e.target.value), 2, 16); patch({ atcRevolver: { ...stage.atcRevolver, toolCount, currentIndex: Math.min(stage.atcRevolver.currentIndex, toolCount - 1), targetIndex: Math.min(stage.atcRevolver.targetIndex, toolCount - 1) } }); }} />
             </div>
           </div>
         </div>

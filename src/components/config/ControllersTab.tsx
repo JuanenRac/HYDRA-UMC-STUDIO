@@ -10,11 +10,14 @@ import { Plus, Trash2 } from 'lucide-react';
 import { createDefaultRobots, createDefaultCameras } from '../../store';
 import { useFleet, useServerStatus } from '../../storeContexts';
 import { cn } from '../robotDetail/shared';
+import { useState } from 'react';
+import { ConfirmDialog } from '../ConfirmDialog';
 
 export function ControllersTab() {
   const { t } = useTranslation();
   const { serverReachable } = useServerStatus();
   const { controllers, activeController, activeControllerId, updateController, addController, removeController } = useFleet();
+  const [askRemove, setAskRemove] = useState<{ id: (typeof controllers)[number]['id']; name: string } | null>(null);
   return (
       <div className="space-y-6 animate-in fade-in duration-300">
         <h3 className="text-xs font-black text-slate-400 uppercase tracking-[0.2em]">{t('config.controller_management')}</h3>
@@ -41,7 +44,7 @@ export function ControllersTab() {
                       <span className="px-2 py-1 rounded text-[10px] font-black uppercase bg-slate-700/40 text-slate-400" title={t('config.not_active_connection')}>{t('config.unverified')}</span>
                     )}
                   </td>
-                  <td className="px-4 py-3 text-right"><button title={t('tips.ct_remove')} aria-label={t('tips.ct_remove')} onClick={() => removeController(c.id)} className="text-slate-600 hover:text-rose-500 transition-colors"><Trash2 size={16}/></button></td>
+                  <td className="px-4 py-3 text-right"><button title={t('tips.ct_remove')} aria-label={t('tips.ct_remove')} onClick={() => setAskRemove({ id: c.id, name: c.name })} className="text-slate-600 hover:text-rose-500 transition-colors"><Trash2 size={16}/></button></td>
                 </tr>
                 );
               })}
@@ -62,6 +65,12 @@ export function ControllersTab() {
              ))}
            </select></div>
         </div>
+        <ConfirmDialog
+          open={askRemove !== null}
+          message={t('confirm.remove_controller', { name: askRemove?.name ?? '' })}
+          onConfirm={() => { const target = askRemove; setAskRemove(null); if (target) removeController(target.id); }}
+          onCancel={() => setAskRemove(null)}
+        />
       </div>
   );
 }

@@ -101,7 +101,10 @@
     "update": "更新",
     "up_to_date": "最新です",
     "system_default": "システムの既定値",
-    "select_a_robot": "ロボットを選択してください"
+    "select_a_robot": "ロボットを選択してください",
+    "no_reading": "読み取り値なし",
+    "not_applied": "サーバーは応答しましたが、変更は適用されませんでした。表示される値を確認してください。",
+    "robots_running": "動作中のロボットがあります: {{names}}。先に停止してください。サーバーが止まると画面の STOP はどこにも届きません。"
   },
   "nodeHealth": {
     "title": "コントローラーボード",
@@ -163,7 +166,7 @@
     "claimed": "ロボット {{robots}} は別のオペレーターが占有しているため、{{command}} コマンドは拒否されました。{{detail}}",
     "rejected": "サーバーはロボット {{robots}} への {{command}} コマンドを拒否しました。{{detail}}",
     "server": "ロボット {{robots}} の {{command}} コマンドの処理中にサーバーでエラーが発生しました。",
-    "network": "サーバーに接続できません。ロボット {{robots}} への {{command}} コマンドは送信されていません。",
+    "network": "サーバーから応答がありません。ロボット {{robots}} への {{command}} コマンドが届いたかどうかは不明です。繰り返す前にロボットを確認してください。",
     "warnings": "ロボット {{robots}} の {{command}} コマンドは注意付きで受け付けられました: {{detail}}",
     "jog_jump": "ジョグを拒否しました。このステップでは関節 {{detail}} が一度に動いてしまいます。何も送信していません。",
     "jog_unreachable": "ジョグを拒否しました。アームはツールをその位置まで動かせません（{{detail}} mm 手前になります）。何も送信していません。",
@@ -180,7 +183,7 @@
     "jog_not_armed": "ロボット {{robots}} のジョグがアームされていないため、{{command}} コマンドは適用されませんでした。先にジョグをアームしてください。{{detail}}",
     "arm_jog": "ジョグをアームする",
     "sim_blocked": "ロボット {{robots}} は Sim モードのため、{{command}} コマンドは送信されませんでした。実機を動かしたり変更したりするには Live に切り替えてください。",
-    "listen_only": "リッスン専用がオンです。コマンド {{command}} は送信されませんでした。送信されるのは STOP とセーフモードの無効化だけです。設定の環境設定でオフにできます。",
+    "listen_only": "リッスン専用がオンです。コマンド {{command}} は送信されませんでした。送信されるのは STOP とロボットを無効化してセーフモードにする命令だけです。設定の環境設定でオフにできます。",
     "settings_admin_only": "設定 {{detail}} を変更できるのは管理者のみです。変更されていません。テーマ、言語、パネルの配置は自分で変更できます。",
     "jog_limit": "ジョグを拒否しました。ステップがこのモデルにサーバーが設定した上限 {{detail}} を超えています。何も送信されていません。",
     "temperature_limit": "サーバーがベッドの目標温度({{detail}} °C)をこのモデルの上限まで下げました。",
@@ -189,14 +192,18 @@
     "stale_sequence": "このウィンドウのより新しい動作コマンドがすでにロボット {{robots}} に届いていたため、順序が前後して届いた {{command}} コマンドは適用されませんでした。必要であればもう一度実行してください。",
     "home_rejected": "サーバーがロボット {{robots}} のホーム復帰を拒否しました。{{command}} コマンドは適用されず、ロボットは動いていません。指定の姿勢がこの機種のホーム姿勢ではないか、関節が可動範囲を超えます。{{detail}}",
     "robot_disabled": "ロボット {{robots}} はセーフモード(無効)のため、{{command}} コマンドは適用されませんでした。管理者が再び有効にするまで STOP だけが使えます。{{detail}}",
-    "server_read_only": "サーバーは読み取り専用モードです。{{command}} コマンドは送信されませんでした。STOP とセーフモードの解除だけが通ります。管理者はサーバー管理画面で解除できます。",
+    "server_read_only": "サーバーは読み取り専用モードです。{{command}} コマンドは送信されませんでした。STOP とロボットを無効化してセーフモードにする命令だけが通ります。管理者はサーバー管理画面で解除できます。",
     "enable_not_allowed": "このサーバーはクライアントからロボットを有効にすることを許可していません(オプションがオフです)。管理者はサーバー管理画面でオンにできます。{{detail}}",
-    "admin_required": "ロボット {{robots}} を有効にできるのは管理者だけです。{{detail}}"
+    "admin_required": "ロボット {{robots}} を有効にできるのは管理者だけです。{{detail}}",
+    "global_stop_latched": "グローバル停止がラッチされています。{{command}} コマンドは適用されませんでした。管理者が上部のバーから解除します。",
+    "work_save_failed": "ファイル {{command}} はロボット {{robots}} 用に保存されませんでした（{{detail}}）。",
+    "work_exists": "ロボット {{robots}} には {{command}} という名前の作業がすでにあります。何もアップロードされていません。ファイル名を変えるか、ロボットから保存して上書きしてください。"
   },
   "motion_source": {
     "offline": "オフライン",
     "simulated": "シミュレーション - 実機は動きません",
-    "live": "ライブ"
+    "live": "ライブ",
+    "unconfirmed": "未確認: 機械が動く可能性があります"
   },
   "dashboard": {
     "theme": "テーマ",
@@ -518,7 +525,7 @@
     "start": "開始",
     "start_all": "すべて開始",
     "repeat": "リピート",
-    "stop_all": "すべて停止",
+    "stop_all": "グループ停止",
     "virtual_environment": "仮想環境",
     "step_upper": "ステップ",
     "steps": "ステップ数：",
@@ -920,7 +927,8 @@
       "installed_unknown_allowed": "インストール済みのバージョンが不明です。イメージは比較されず、ダウングレードの選択がオンなので書き込みを続けます。",
       "preflight_fram_erase_unsupported": "F-RAM の消去は提供されていません。サーバーまたはブリッジでオフになっています (またはバージョンを読み取っていません)。チェックを外してください。",
       "preflight_fram_erase_wrong_tier": "F-RAM は運動学ブレインにあります。他のターゲットでは消去のチェックを外してください。",
-      "fram_after_flash": "書き込み後に F-RAM を消去しています..."
+      "fram_after_flash": "書き込み後に F-RAM を消去しています...",
+      "preflight_patch_unknown": "ボードはバージョンの最初の 2 つの数字 (x.y.x) しか返さず、イメージと一致します。ダウングレードの可能性があります。続けるにはダウングレードの選択にチェックしてください。"
     },
     "progress": {
       "connecting": "接続中…",
@@ -1052,7 +1060,8 @@
     "atc_next": "次のツールスロット",
     "fan_n": "ファン {{n}}：{{state}}",
     "pump_n": "ポンプ {{n}}：{{state}}",
-    "valve_n": "バルブ {{n}}：{{state}}"
+    "valve_n": "バルブ {{n}}：{{state}}",
+    "settings_only": "これらの操作は設定を保存するだけです。機械にはコマンドは届かず、機械の状態もここには表示されません。"
   },
   "ecosystem": {
     "menu_section": "エコシステム",
@@ -1332,10 +1341,10 @@
     "menu_safety": "安全上限",
     "menu_audit": "監査記録",
     "admin_security_readonly_title": "サーバーの読み取り専用モード",
-    "admin_security_readonly_label": "サーバー全体を読み取り専用にする：STOP とセーフモードの解除を除き、どのアプリからも何も変更できません（既定ではオフ）",
+    "admin_security_readonly_label": "サーバー全体を読み取り専用にする：STOP とロボットを無効化してセーフモードにする命令を除き、どのアプリからも何も変更できません（既定ではオフ）",
     "admin_security_readonly_help": "読み取り、サインイン、STOP は常に使えます。変更のリスクなしにセルを見せるときに使います。管理者はここで解除します。",
     "admin_security_readonly_save": "読み取り専用の設定を保存",
-    "admin_security_readonly_confirm": "サーバー全体の読み取り専用モードを変更しますか？有効な間は、STOP とセーフモードの解除以外、どのアプリも何も変更できません。",
+    "admin_security_readonly_confirm": "サーバー全体の読み取り専用モードを変更しますか？有効な間は、STOP とロボットを無効化してセーフモードにする命令以外、どのアプリも何も変更できません。",
     "admin_security_tls_off_confirm": "TLS をオフにしますか?以後、セッショントークンとパスワードはアプリとサーバーの間で暗号化されずに送られます。",
     "admin_security_trusted_off_confirm": "家庭内ネットワークと VPN への制限を解除しますか?どのアドレスからでもサーバーに到達できる人が管理を試みられるようになります。",
     "admin_security_readonly_warning": "サーバーは読み取り専用になりました。",
@@ -1602,7 +1611,42 @@
     "admin_security_fram_confirm": "F-RAM の消去を提供しますか？ 管理者は Flasher から運動学ブレインの F-RAM 全体にゼロを書き込めるようになります。",
     "admin_security_estop_watch_label": "非常停止の監視間隔 (ms)",
     "admin_security_estop_watch_help": "空欄または 0: オフ。それ以外は 500〜60000。サーバーはこの間隔で SPI ブリッジから物理的な非常停止を読み取り、アプリに 1 つの停止状態を表示します。変更はサーバーの再起動後に反映されます。",
-    "admin_security_estop_watch_invalid": "0 (オフ) または 500〜60000 の整数を指定してください。"
+    "admin_security_estop_watch_invalid": "0 (オフ) または 500〜60000 の整数を指定してください。",
+    "admin_security_lower_confirm": "これは保護を下げます。失われるもの:",
+    "admin_security_lower_publish": "グローバル停止はシステムの他の部分へ通知されなくなります。",
+    "admin_security_lower_latch": "グローバル停止は管理者が解除するまで保持されなくなります。",
+    "admin_security_lower_watch": "非常停止の監視が無効になります。",
+    "admin_security_lower_signing": "グローバル停止に署名が付かなくなります。",
+    "admin_security_lower_asymmetric": "Ed25519 署名のないファームウェアが再び受け付けられます。",
+    "admin_security_lower_relay": "停止はジョブディスパッチャーへ中継されなくなります。",
+    "admin_security_lower_silent": "応答しないロボットが停止済みと見なされることがあります。",
+    "admin_security_unknown_warning": "サーバーの警告: {{code}}",
+    "admin_security_w_atc_reset": "ツールチェンジャーをネットワークからリセットできます。",
+    "admin_security_w_recordings": "カメラ録画に上限がありません。ディスクがいっぱいになる可能性があります。",
+    "admin_security_w_hef_reports": "検出モデルの報告を受け付けます。",
+    "admin_security_w_hef_file": "検出設定ファイルを書き込めませんでした。",
+    "admin_security_w_device_tokens": "端末が自分のアクセストークンを登録できます。",
+    "admin_security_w_discovery": "サーバーが自分のアドレスをネットワークに公開します。",
+    "admin_security_w_fram": "運動学コントローラーの F-RAM 消去が許可されています。",
+    "admin_security_w_not_latched": "グローバル停止は保持されません。",
+    "admin_security_w_latched": "グローバル停止は管理者が解除するまで保持されます。",
+    "admin_security_w_info_tickets": "短期チケットでサーバー情報を読めます。",
+    "admin_security_w_ingest": "サーバーは他のプログラムから送られるデータを受け付けます。",
+    "admin_security_w_live_activity": "ライブアクティビティの表示内容が増えます。",
+    "admin_security_w_maintenance": "アプリからのプログラムの導入と削除が有効です。",
+    "admin_security_w_manifest_flash": "マニフェストに載ったファームウェアの書き込みが有効です。",
+    "admin_security_w_home_assistant": "サーバーが Home Assistant に公開されます。",
+    "admin_security_w_operator_pin": "短い PIN でオペレーターがログインできます。",
+    "admin_security_w_presence_notify": "在席検知が通知を送ります。",
+    "admin_security_w_presence": "在席検知が有効です。",
+    "admin_security_w_push": "プッシュ通知はこのネットワークの外へ出ます。",
+    "admin_security_w_identity_on": "サーバーに専用のサービス ID が付きました。",
+    "admin_security_w_identity_off": "サーバーの専用サービス ID はなくなりました。",
+    "admin_security_w_update_check": "サーバーがインターネットで新しいバージョンを確認します。",
+    "admin_security_w_update_guard": "更新の保護が弱められました。",
+    "admin_security_w_ws_expiry": "期限切れのセッションでもライブ接続が切れません。",
+    "admin_security_w_ws_payload": "ライブ接続は任意の大きさのメッセージを受け付けます。",
+    "admin_security_w_published": "グローバル停止はシステムの他の部分へ通知されます。"
   },
   "auth": {
     "title": "HYDRA-UMC STUDIO アクセス",
@@ -1622,7 +1666,8 @@
     "confirm_restart": "このデバイスを今すぐ再起動しますか？",
     "server_admin": "サーバー管理",
     "totp_needed": "このアカウントは2段階目が必要です。コードを入力してください。",
-    "totp_code": "2段階コードまたはリカバリーコード"
+    "totp_code": "2段階コードまたはリカバリーコード",
+    "stop_unconfirmed": "STOP を送信しましたが確認されていません。ロボットはまだ動いている可能性があります。物理の非常停止ボタンを使ってください。"
   },
   "gamepad_config": {
     "title": "ゲームパッドコントローラー",
@@ -2491,9 +2536,9 @@
     "saved": "このブラウザに保存済み",
     "reset": "初期値に戻す",
     "listen_only": "リッスン専用",
-    "listen_only_hint": "ロボットとそのデータは表示しますが、コマンドは送信しません。操作部は何もしませんが、STOP とセーフモードの無効化は常に動作します。初期設定はオフで、このブラウザに保存されます。サーバーへの書き込み（サービス、カメラ、設定、ユーザー、ファイル）も行いません。",
+    "listen_only_hint": "ロボットとそのデータは表示しますが、コマンドは送信しません。操作部は何もしませんが、STOP とロボットを無効化してセーフモードにする命令は常に動作します。初期設定はオフで、このブラウザに保存されます。サーバーへの書き込み（サービス、カメラ、設定、ユーザー、ファイル）も行いません。",
     "listen_only_server": "このサーバーでは受信のみ（{{server}}）",
-    "listen_only_server_hint": "このブラウザーからこのサーバーへコマンドを送りません。ただし、STOPとセーフモードの解除は常に動作します。既定ではオフです。このブラウザーに、このサーバー分だけ保存されます。他のサーバーには影響しません。",
+    "listen_only_server_hint": "このブラウザーからこのサーバーへコマンドを送りません。ただし、STOPとロボットを無効化してセーフモードにする命令は常に動作します。既定ではオフです。このブラウザーに、このサーバー分だけ保存されます。他のサーバーには影響しません。",
     "motion_title": "バージョン2.0の動作リクエスト",
     "motion_v2": "プリセット付きで動作を送る",
     "motion_v2_hint": "初期状態はオフで、このブラウザに保存されます。サーバーが対応を通知すると、関節スライダー、単純なジョグ、アームのリセットはここで選んだプリセットを付けて送られ、サーバーが装置の上限に合わせて制限します。その他の動作と停止はこれまでどおりです。実機では未検証です。",
@@ -4241,5 +4286,21 @@
     "joy_xy": "押している間この方向へアームを動かし、離すと停止します。",
     "joy_up": "押している間アームを上げます(Z)。離すと停止します。",
     "joy_down": "押している間アームを下げます(Z)。離すと停止します。"
+  },
+  "confirm": {
+    "home_xy": "{{name}} の XY テーブルを原点復帰しますか？テーブルはゼロへ移動します。",
+    "xy_reset": "{{name}} の XY テーブルをリセットしますか？寸法は既定値に戻り、テーブルはゼロへ移動します。",
+    "remove_controller": "{{name}} を削除しますか？そのロボットとカメラの設定は消えます。",
+    "remove_atc": "{{name}} のツールチェンジャーを削除しますか？ツール一覧と位置は消えます。"
+  },
+  "work": {
+    "save_failed": "作業は保存されませんでした: {{reason}}",
+    "save_exists": "{{name}} はすでに存在します。置き換えるにはもう一度確定してください。"
+  },
+  "kinematics": {
+    "checked": "運動学確認済み",
+    "unchecked": "描画のみ",
+    "checked_hint": "このモデルの位置と軸の符号は実機で確認されています。",
+    "unchecked_hint": "実機で未確認です。符号と可動範囲は未確定です。アームを見ながらゆっくり動かしてください。"
   }
 }

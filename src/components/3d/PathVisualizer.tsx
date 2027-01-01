@@ -8,6 +8,7 @@ import React, { useMemo } from 'react';
 import { Line } from '@react-three/drei';
 import * as THREE from 'three';
 import type { RobotState } from '../../store';
+import { sceneOffsetFor } from '../../lib/sceneOffset';
 import { jointsToCartesianForModel } from '../../examples/robotKinematicsDispatch';
 
 // Points normally already carry their own Cartesian x/y/z (populated once, using the
@@ -25,6 +26,8 @@ import { jointsToCartesianForModel } from '../../examples/robotKinematicsDispatc
  */
 export default function PathVisualizer({ points, hasXYTable, model }: { points: RobotState['recordedPoints'], hasXYTable: boolean, model?: RobotState['model'] }) {
   const linePoints = useMemo(() => {
+    // The drawn arm stands where the scene places its base: the path follows it.
+    const [ox, oy, oz] = sceneOffsetFor(model);
     return points.map(pt => {
       const baseTx = hasXYTable ? ((pt.tx || 0) / 1000) : 0;
       const baseTy = hasXYTable ? ((pt.ty || 0) / 1000) : 0;
@@ -38,9 +41,9 @@ export default function PathVisualizer({ points, hasXYTable, model }: { points: 
       }
 
       return new THREE.Vector3(
-        baseTx + ((x || 0) / 1000),
-        ((z || 0) / 1000),
-        baseTy - ((y || 0) / 1000)
+        ox + baseTx + ((x || 0) / 1000),
+        oy + ((z || 0) / 1000),
+        oz + baseTy - ((y || 0) / 1000)
       );
     });
   }, [points, hasXYTable, model]);

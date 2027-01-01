@@ -189,14 +189,15 @@ export function HeatedBedConfig() {
                 </div>
               </div>
 
+              <p role="note" data-testid="settings-only" className="text-xs text-amber-400">{t('kbstage.settings_only')}</p>
               <div className="grid grid-cols-2 gap-4">
                 <div className="bg-slate-950 border border-slate-800 rounded p-3 flex flex-col items-center gap-1">
                   <div className="text-[10px] font-bold text-slate-500 uppercase">{t('modules.thermistor_1', 'Thermistor 1')}</div>
-                  <div className="text-lg font-mono text-orange-400">{moduleData?.currentTemp1?.toFixed(1) || '25.0'} °C</div>
+                  <div className="text-lg font-mono text-orange-400">{t('common.no_reading')}</div>
                 </div>
                 <div className="bg-slate-950 border border-slate-800 rounded p-3 flex flex-col items-center gap-1">
                   <div className="text-[10px] font-bold text-slate-500 uppercase">{t('modules.thermistor_2', 'Thermistor 2')}</div>
-                  <div className="text-lg font-mono text-orange-400">{moduleData?.currentTemp2?.toFixed(1) || '25.0'} °C</div>
+                  <div className="text-lg font-mono text-orange-400">{t('common.no_reading')}</div>
                 </div>
               </div>
             </div>

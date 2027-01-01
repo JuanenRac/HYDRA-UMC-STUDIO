@@ -7,6 +7,7 @@
 import { useRef, useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { motionSource } from '../motionSource';
+import { kinematicsChecked } from '../lib/robotModels';
 import { type RobotState } from '../store';
 import { cn } from './robotDetail/shared';
 import { ConfigPanel } from './robotDetail/ConfigPanel';
@@ -28,6 +29,7 @@ import { useCommandFeedback, useFleet, useSession, useSettingsStore } from '../s
 import { useWorkFiles } from '../hooks/useWorkFiles';
 import { SaveNameDialog } from './robotDetail/SaveNameDialog';
 import { buildGCode, gcodeFileName } from '../lib/gcodeExport';
+import { ConfirmDialog } from './ConfirmDialog';
 
 /**
  * Executes the  robot detail logic.
@@ -66,7 +68,7 @@ export function RobotDetail({ robot, viewportOnly = false, onNavigateToRobot }: 
   const [editingPointData, setEditingPointData] = useState<any>({});
 
   // The listing of this robot's WORKS folder, saving a trajectory to it and the G-code export live in hooks/useWorkFiles.ts and lib/gcodeExport.ts.
-  const { workFiles, fetchWorks, saveWorkFile: handleSaveWorkFile, nameToSave, setNameToSave, confirmSave, cancelSave } = useWorkFiles({
+  const { workFiles, fetchWorks, saveWorkFile: handleSaveWorkFile, nameToSave, setNameToSave, confirmSave, cancelSave, saveProblem } = useWorkFiles({
     robotId: robot.id,
     robotName: robot.name,
     worksPaths: settings.worksPaths,
@@ -78,6 +80,9 @@ export function RobotDetail({ robot, viewportOnly = false, onNavigateToRobot }: 
       updateRobot(robot.id, { selectedWorkFile: fileName });
     },
   });
+
+  const [askHomeXY, setAskHomeXY] = useState(false);
+  const requestHomeXY = () => setAskHomeXY(true);
 
   const handleExportGCode = () => {
     if (robot.recordedPoints.length === 0) return;
@@ -142,7 +147,7 @@ export function RobotDetail({ robot, viewportOnly = false, onNavigateToRobot }: 
   // Loading a saved Work or an example into a robot and uploading a Work file: hooks/useTrajectoryLoading.ts.
   const { handleUploadWorkFile, loadWorkFile, loadExample, loadExampleForRobot } = useTrajectoryLoading({
     robot, robots, worksPaths: settings.worksPaths, authToken, sendRobotCommand, updateRobot, sendUnlessUnreachable,
-    fetchWorks, setSelectedWorkFile, setSelectedExample, uploadWorkFileRef, reportCommandIssue,
+    fetchWorks, workFiles, setSelectedWorkFile, setSelectedExample, uploadWorkFileRef, reportCommandIssue,
   });
   const { handleAddPoint, handleXYZJog, handleJ1Jog, resetPose, handleResetXY, handleReset3D, handleXYAxisChange, toggleValve, togglePump } = useRobotCommands({ robot, jogStep, sendRobotCommand, updateRobot, reportCommandIssue, stopPlayback: handleStop });
   const handleHome = () => setPendingAction('home');
@@ -174,7 +179,13 @@ export function RobotDetail({ robot, viewportOnly = false, onNavigateToRobot }: 
 
   return (
     <div className="relative flex flex-col h-full bg-slate-950 text-slate-200">
-      <SaveNameDialog label={t('robot_detail.save_filename', 'Filename (without .json):')} name={nameToSave} onChange={setNameToSave} onConfirm={() => { void confirmSave(); }} onCancel={cancelSave} />
+      <ConfirmDialog
+        open={askHomeXY}
+        message={t('confirm.home_xy', { name: robot.name })}
+        onConfirm={() => { setAskHomeXY(false); handleResetXY(); }}
+        onCancel={() => setAskHomeXY(false)}
+      />
+      <SaveNameDialog label={t('robot_detail.save_filename', 'Filename (without .json):')} name={nameToSave} note={saveProblem ? t(`work.save_${saveProblem.kind}`, saveProblem) : undefined} onChange={setNameToSave} onConfirm={() => { void confirmSave(); }} onCancel={cancelSave} />
       <RobotDetailDialogs
         t={t} robotModel={robot.model} movingNames={isStartAll ? [robot.name, ...combinedBotsInfo.map(b => b.name)] : []} pendingAction={pendingAction} setPendingAction={setPendingAction} runPendingAction={runPendingAction}
         pendingPreview={pendingPreview} runPendingPreview={runPendingPreview} cancelPreview={cancelPreview}
@@ -192,7 +203,8 @@ export function RobotDetail({ robot, viewportOnly = false, onNavigateToRobot }: 
             <div className="flex items-center gap-2">
               <span className="text-xs px-2 py-1 bg-slate-800 text-slate-400 rounded-md uppercase font-bold tracking-wider">{robot.model}</span>
               <span className="text-xs px-2 py-1 bg-slate-800 text-slate-400 rounded-md uppercase font-bold tracking-wider">{robot.tool}</span>
-              <span data-testid="motion-source" className={cn("text-xs px-2 py-1 rounded-md uppercase font-bold tracking-wider", motionSource(robot) === 'live' ? "bg-emerald-950 text-emerald-400" : motionSource(robot) === 'simulated' ? "bg-amber-950 text-amber-400" : "bg-rose-950 text-rose-400")}>{t(`motion_source.${motionSource(robot)}`)}</span>
+              <span data-testid="motion-source" className={cn("text-xs px-2 py-1 rounded-md uppercase font-bold tracking-wider", motionSource(robot) === 'live' ? "bg-emerald-950 text-emerald-400" : motionSource(robot) === 'unconfirmed' ? "bg-amber-950 text-amber-400" : "bg-rose-950 text-rose-400")}>{t(`motion_source.${motionSource(robot)}`)}</span>
+              <span data-testid="kinematics-checked" title={t(`kinematics.${kinematicsChecked(robot.model) ? 'checked' : 'unchecked'}_hint`)} className={cn("text-xs px-2 py-1 rounded-md uppercase font-bold tracking-wider", kinematicsChecked(robot.model) ? "bg-emerald-950 text-emerald-400" : "bg-amber-950 text-amber-400")}>{t(`kinematics.${kinematicsChecked(robot.model) ? 'checked' : 'unchecked'}`)}</span>
             </div>
           </div>
         </div>
@@ -287,7 +299,7 @@ export function RobotDetail({ robot, viewportOnly = false, onNavigateToRobot }: 
             {viewportOnly && (
               <ViewportActionOverlay
                 t={t} robot={robot} isStartAll={isStartAll} handleEmergencyStop={handleEmergencyStop} handlePlay={requestPlay} handleStop={handleStop} stopHeld={stopHeld}
-                handleHome={handleHome} handleResetXY={handleResetXY} handleReset={handleReset} handleReset3D={handleReset3D} handleAddPoint={handleAddPoint}
+                handleHome={handleHome} handleResetXY={requestHomeXY} handleReset={handleReset} handleReset3D={handleReset3D} handleAddPoint={handleAddPoint}
                 setPendingAction={setPendingAction} sendRobotCommand={sendRobotCommand} updateRobot={updateRobot}
               />
             )}
@@ -299,7 +311,7 @@ export function RobotDetail({ robot, viewportOnly = false, onNavigateToRobot }: 
           {!viewportOnly && (
             <ActionRow
               t={t} robot={robot} isStartAll={isStartAll} isAndroidApp={isAndroidApp} fileInputRef={fileInputRef} loadKinematics={loadKinematics}
-              handleEmergencyStop={handleEmergencyStop} handlePlay={requestPlay} handleStop={handleStop} stopHeld={stopHeld} handleHome={handleHome} handleResetXY={handleResetXY}
+              handleEmergencyStop={handleEmergencyStop} handlePlay={requestPlay} handleStop={handleStop} stopHeld={stopHeld} handleHome={handleHome} handleResetXY={requestHomeXY}
               handleReset={handleReset} handleReset3D={handleReset3D} handleAddPoint={handleAddPoint} setPendingAction={setPendingAction}
               sendRobotCommand={sendRobotCommand} updateRobot={updateRobot}
             />

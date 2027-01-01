@@ -13,6 +13,7 @@ import { Shared3DEnvironment } from './3d/Shared3DEnvironment';
 import { useFleet } from '../storeContexts';
 import { downloadJson } from '../lib/sceneFiles';
 import { configFileName, jogTarget, xyTableResetLayout, xyTableWithSize } from '../lib/moduleConfigs';
+import { ConfirmDialog } from './ConfirmDialog';
 
 /**
  * Executes the  x y table visualizer logic. 
@@ -69,6 +70,7 @@ export function XYTableConfig() {
   const { robots, updateRobot, sendRobotCommand } = useFleet();
   const [selectedRobotId, setSelectedRobotId] = useState<number>(robots[0]?.id || 1);
   const [jogStep, setJogStep] = useState<number>(10);
+  const [askReset, setAskReset] = useState(false);
 
   let selectedRobot = robots.find(r => r.id === selectedRobotId);
   // Real "adjust state during render" (React's own recommended replacement
@@ -137,7 +139,7 @@ export function XYTableConfig() {
         </h2>
         <div className="flex items-center gap-2">
           {selectedRobot.hasXYTable && (
-            <button title={t('modules.tip_xy_reset')} onClick={handleReset} className="px-3 py-2 bg-slate-800 hover:bg-slate-700 rounded text-slate-200 text-sm flex items-center gap-2 transition-colors">
+            <button title={t('modules.tip_xy_reset')} onClick={() => setAskReset(true)} className="px-3 py-2 bg-slate-800 hover:bg-slate-700 rounded text-slate-200 text-sm flex items-center gap-2 transition-colors">
               <RotateCcw size={16} /> {t('modules.reset', 'Reset')}
             </button>
           )}
@@ -284,6 +286,12 @@ export function XYTableConfig() {
           </div>
         </div>
       )}
+      <ConfirmDialog
+        open={askReset}
+        message={t('confirm.xy_reset', { name: selectedRobot?.name ?? '' })}
+        onConfirm={() => { setAskReset(false); handleReset(); }}
+        onCancel={() => setAskReset(false)}
+      />
     </div>
   );
 }

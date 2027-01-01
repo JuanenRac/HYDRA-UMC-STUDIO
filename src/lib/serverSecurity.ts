@@ -975,9 +975,138 @@ export function mavlinkChangeNeedsConfirmation(current: { signing: boolean; sign
   return (current.signing && !signingNext) || (signingNext && next.signingAllowUnsigned && !current.signingAllowUnsigned);
 }
 
+/** The text of each warning code a PUT answer can carry. */
+export const SECURITY_WARNING_TEXTS: Readonly<Record<string, string>> = {
+  info_auth_off: 'ecosystem.admin_security_info_off_warning',
+  ble_commands_unencrypted: 'ecosystem.admin_security_ble_unencrypted_warning',
+  mqtt_commands_on: 'ecosystem.admin_security_mqtt_commands_warning',
+  voice_heard_text_on: 'ecosystem.admin_security_voice_heard_warning',
+  voice_confidence_off: 'ecosystem.admin_security_voice_confidence_warning',
+  robot_enable_allowed: 'ecosystem.admin_security_robots_warning',
+  server_read_only_on: 'ecosystem.admin_security_readonly_warning',
+  connection_address_recorded: 'ecosystem.admin_security_connections_warning',
+  health_open: 'ecosystem.admin_security_health_warning',
+  jwt_eddsa_on: 'ecosystem.admin_security_auth_eddsa_warning',
+  jwt_hs256_refused: 'ecosystem.admin_security_auth_hs256_refused_warning',
+  bridge_gateway_on: 'ecosystem.admin_security_bridge_gateway_warning',
+  trusted_networks_on: 'ecosystem.admin_security_trusted_networks_warning',
+  camera_open: 'ecosystem.admin_security_exposure_camera_warning',
+  ws_query_token_allowed: 'ecosystem.admin_security_exposure_ws_warning',
+  log_redaction_off: 'ecosystem.admin_security_exposure_log_warning',
+  camera_credentials_in_arguments: 'ecosystem.admin_security_install_camera_warning',
+  new_install_tls_off: 'ecosystem.admin_security_install_tls_warning',
+  rate_limits_loose: 'ecosystem.admin_security_rl_loose_warning',
+  rate_limits_off: 'ecosystem.admin_security_rl_off_warning',
+  global_stop_key_stored: 'ecosystem.admin_security_stopsign_warn_key',
+  global_stop_signed: 'ecosystem.admin_security_stopsign_warn_on',
+  global_stop_unsigned: 'ecosystem.admin_security_stopsign_warn_off',
+  mavlink_unsigned_allowed: 'ecosystem.admin_security_mavlink_unsigned_warning',
+  mavlink_signing_off: 'ecosystem.admin_security_mavlink_off_warning',
+  job_stop_relay_on: 'ecosystem.admin_security_jd_warning_relay',
+  job_stop_silent_server_state: 'ecosystem.admin_security_jd_warning_silent',
+  replan_unconfirmed_allowed: 'ecosystem.admin_security_jd_warning_replan',
+  orchestrator_stop_retry_off: 'ecosystem.admin_security_orch_warning',
+  job_executor_on: 'ecosystem.admin_security_jd_warning_exec',
+  job_executor_live: 'ecosystem.admin_security_jd_warning_exec_live',
+  atc_reset_on: 'ecosystem.admin_security_w_atc_reset',
+  camera_recordings_unlimited: 'ecosystem.admin_security_w_recordings',
+  detection_hef_reports_on: 'ecosystem.admin_security_w_hef_reports',
+  detection_hef_settings_file_not_written: 'ecosystem.admin_security_w_hef_file',
+  device_tokens_on: 'ecosystem.admin_security_w_device_tokens',
+  discovery_address_on: 'ecosystem.admin_security_w_discovery',
+  fram_erase_on: 'ecosystem.admin_security_w_fram',
+  global_stop_not_latched: 'ecosystem.admin_security_w_not_latched',
+  global_stop_latched: 'ecosystem.admin_security_w_latched',
+  info_tickets_on: 'ecosystem.admin_security_w_info_tickets',
+  ingest_on: 'ecosystem.admin_security_w_ingest',
+  live_activity_exposure_raised: 'ecosystem.admin_security_w_live_activity',
+  maintenance_on: 'ecosystem.admin_security_w_maintenance',
+  manifest_flash_on: 'ecosystem.admin_security_w_manifest_flash',
+  mqtt_home_assistant_on: 'ecosystem.admin_security_w_home_assistant',
+  operator_pin_on: 'ecosystem.admin_security_w_operator_pin',
+  presence_action_notify: 'ecosystem.admin_security_w_presence_notify',
+  presence_on: 'ecosystem.admin_security_w_presence',
+  push_enabled: 'ecosystem.admin_security_w_push',
+  service_identity_on: 'ecosystem.admin_security_w_identity_on',
+  service_identity_off: 'ecosystem.admin_security_w_identity_off',
+  update_check_on: 'ecosystem.admin_security_w_update_check',
+  update_guard_weakened: 'ecosystem.admin_security_w_update_guard',
+  ws_expiry_not_enforced: 'ecosystem.admin_security_w_ws_expiry',
+  ws_payload_unlimited: 'ecosystem.admin_security_w_ws_payload',
+  bridge_uav_missionUploadEnabled: 'ecosystem.admin_bridges_warning',
+  bridge_amr_zoneUnknown: 'ecosystem.admin_bridges_warning',
+  bridge_droids_cutOnGlobalStop: 'ecosystem.admin_bridges_warning',
+  bridge_droids_confirmationRequired: 'ecosystem.admin_bridges_warning',
+  bridge_uav_envelopeRequired: 'ecosystem.admin_bridges_warning',
+  bridge_uav_confirmationRequired: 'ecosystem.admin_bridges_warning',
+  bridge_uav_chainInFlight: 'ecosystem.admin_bridges_warning',
+  bridge_uav_uploadGeofence: 'ecosystem.admin_bridges_warning',
+  global_stop_published: 'ecosystem.admin_security_w_published',
+};
+
+const hasText = (code: string): boolean => Object.prototype.hasOwnProperty.call(SECURITY_WARNING_TEXTS, code);
+
 /** The warnings of a PUT answer that the screen knows how to say. */
 export function knownWarnings(warnings: unknown): string[] {
   if (!Array.isArray(warnings)) return [];
-  const known = ['info_auth_off', 'ble_commands_unencrypted', 'mqtt_commands_on', 'voice_heard_text_on', 'voice_confidence_off', 'robot_enable_allowed', 'server_read_only_on', 'job_stop_silent_server_state', 'job_executor_on', 'job_executor_live', 'connection_address_recorded', 'health_open', 'bridge_gateway_on', 'trusted_networks_on', 'camera_open', 'ws_query_token_allowed', 'log_redaction_off', 'camera_credentials_in_arguments', 'new_install_tls_off', 'rate_limits_off', 'rate_limits_loose', 'bridge_uav_missionUploadEnabled', 'bridge_amr_zoneUnknown', 'bridge_droids_cutOnGlobalStop', 'bridge_droids_confirmationRequired', 'bridge_uav_envelopeRequired', 'bridge_uav_confirmationRequired', 'bridge_uav_chainInFlight', 'bridge_uav_uploadGeofence', 'global_stop_published', 'global_stop_signed', 'global_stop_unsigned', 'global_stop_key_stored', 'mavlink_unsigned_allowed', 'mavlink_signing_off', 'job_stop_relay_on', 'replan_unconfirmed_allowed', 'orchestrator_stop_retry_off', 'jwt_eddsa_on', 'jwt_hs256_refused'];
-  return warnings.filter((item): item is string => typeof item === 'string' && known.includes(item));
+  return warnings.filter((item): item is string => typeof item === 'string' && hasText(item));
+}
+
+/** Every warning of a PUT answer, each said once: none is dropped, and a code this screen does not know is shown as it came. */
+export function securityWarningLines(warnings: unknown): Array<{ key: string; code: string }> {
+  if (!Array.isArray(warnings)) return [];
+  const lines = new Map<string, { key: string; code: string }>();
+  for (const code of warnings) {
+    if (typeof code !== 'string' || code === '') continue;
+    const key = hasText(code) ? SECURITY_WARNING_TEXTS[code] : 'ecosystem.admin_security_unknown_warning';
+    lines.set(hasText(code) ? key : code, { key, code });
+  }
+  return [...lines.values()];
+}
+
+export type LoweredProtection = 'publish' | 'latch' | 'watch' | 'signing' | 'asymmetric' | 'relay' | 'silent';
+
+/** The protections a change takes away. Any of them is asked about before it is sent. */
+export function loweredProtections(current: SecurityState | null, patch: Record<string, unknown>): LoweredProtection[] {
+  if (!current) return [];
+  const lost: LoweredProtection[] = [];
+  const { safety, production, jobDispatcher } = patch as {
+    safety?: { publishGlobalStop?: boolean; latchGlobalStop?: boolean; estopWatchMs?: number; signGlobalStop?: boolean; globalStopKey?: string | null };
+    production?: { requireAsymmetricSignature?: boolean };
+    jobDispatcher?: { stopRelay?: { enabled?: boolean; silentRobot?: string } };
+  };
+  const now = current.safety;
+  if (safety && now) {
+    if (safety.publishGlobalStop === false && now.publishGlobalStop.value) lost.push('publish');
+    if (safety.latchGlobalStop === false && now.latchGlobalStop?.value) lost.push('latch');
+    if (safety.estopWatchMs === 0 && (now.estopWatchMs?.value ?? 0) > 0) lost.push('watch');
+    if ((safety.signGlobalStop === false || safety.globalStopKey === null) && now.globalStopSigning?.value) lost.push('signing');
+  }
+  if (production?.requireAsymmetricSignature === false && current.production?.requireAsymmetricSignature?.value) lost.push('asymmetric');
+  const relay = jobDispatcher?.stopRelay;
+  if (relay && current.jobDispatcher) {
+    if (relay.enabled === false && current.jobDispatcher.stopRelay.enabled.value) lost.push('relay');
+    if (relay.silentRobot === 'server-state' && current.jobDispatcher.stopRelay.silentRobot !== 'server-state') lost.push('silent');
+  }
+  return lost;
+}
+
+/** After a save, a form field takes the server's value only if nobody has changed it since the last one: what is being typed in another section stays. */
+export function keepEdits<T>(typed: T, before: T | undefined, next: T): T {
+  if (before === undefined) return next;
+  if (isPlainRecord(typed) && isPlainRecord(before) && isPlainRecord(next)) {
+    return Object.fromEntries(Object.keys(next).map(key => [key, keepEdits(typed[key], before[key], next[key])])) as T;
+  }
+  return Object.is(typed, before) ? next : typed;
+}
+
+const isPlainRecord = (value: unknown): value is Record<string, unknown> => typeof value === 'object' && value !== null && !Array.isArray(value);
+
+/** Some sections are answered 200 without being stored: what was asked is compared with what the server says it has now. */
+export function notApplied(patch: Record<string, unknown>, state: SecurityState | null): boolean {
+  const { production, orchestrator } = patch as { production?: { rdpLevel?: number; requireAsymmetricSignature?: boolean }; orchestrator?: { retryServer?: boolean } };
+  const differs = (asked: unknown, now: unknown) => asked !== undefined && asked !== now;
+  if (production && differs(production.rdpLevel, state?.production?.rdpLevel.value)) return true;
+  if (production && differs(production.requireAsymmetricSignature, state?.production?.requireAsymmetricSignature?.value)) return true;
+  return orchestrator !== undefined && differs(orchestrator.retryServer, state?.orchestrator?.retryServer.value);
 }

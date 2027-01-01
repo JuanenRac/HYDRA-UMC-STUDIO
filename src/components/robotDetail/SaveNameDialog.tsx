@@ -9,10 +9,12 @@ import { useTranslation } from 'react-i18next';
 import { useEffect, useRef } from 'react';
 import { ConfirmDialog } from '../ConfirmDialog';
 
-export function SaveNameDialog({ label, name, onChange, onConfirm, onCancel }: {
+export function SaveNameDialog({ label, name, note, onChange, onConfirm, onCancel }: {
   label: string;
   /** null while the dialog is closed. */
   name: string | null;
+  /** What went wrong, or what saving will replace. */
+  note?: string;
   onChange: (name: string) => void;
   onConfirm: () => void;
   onCancel: () => void;
@@ -27,10 +29,10 @@ export function SaveNameDialog({ label, name, onChange, onConfirm, onCancel }: {
       open={open}
       message={label}
       danger={false}
-      details={<input title={t('tips.sn_name')} ref={input} type="text" value={name ?? ''} aria-label={label} data-testid="save-name" autoComplete="off" spellCheck={false}
+      details={<><input title={t('tips.sn_name')} ref={input} type="text" value={name ?? ''} aria-label={label} data-testid="save-name" autoComplete="off" spellCheck={false}
         onChange={(e) => onChange(e.target.value)}
         onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); onConfirm(); } }}
-        className="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-sm font-mono text-slate-200" />}
+        className="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-sm font-mono text-slate-200" />{note && <p role="alert" data-testid="save-problem" className="text-xs text-amber-400">{note}</p>}</>}
       onConfirm={onConfirm}
       onCancel={onCancel}
     />

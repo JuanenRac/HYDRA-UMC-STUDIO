@@ -9,6 +9,7 @@
 import type { Dispatch, MutableRefObject, SetStateAction } from 'react';
 import { readSettings } from '../lib/serverClient';
 import { type CommandIssue } from '../lib/commandResult';
+import { clearStopUnconfirmed, markStopUnconfirmed } from '../lib/stopFlag';
 import { type StopAllReport, requestStopAllWithRetry, stopRobotByRobot } from '../lib/stopAll';
 import type { PostRobotCommand } from '../lib/robotCommandPost';
 import { rememberSettingsEtag } from './useSharedConfig';
@@ -42,6 +43,7 @@ export function useEmergencyStop({
   // nothing answers the "stop not confirmed" issue stays on screen until a later stop gets an answer.
   const emergencyStop = async (): Promise<void> => {
     setStopAllInFlight((n) => n + 1);
+    markStopUnconfirmed();
     try {
       let attempt = await requestStopAllWithRetry();
       if (attempt.kind === 'failed' && attempt.sessionExpired && (await attemptTokenRefresh())) {
@@ -63,6 +65,7 @@ export function useEmergencyStop({
         });
         return;
       }
+      clearStopUnconfirmed();
       setCommandIssue((current) => (current?.code === 'estop_failed' ? null : current));
       setStopAllReport(report);
       // The socket's per-robot deltas usually arrive first; the settings are read again to be sure.

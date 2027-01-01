@@ -16,6 +16,7 @@ import { OrbitControls } from '@react-three/drei';
 import Rack3DView from './3d/Rack3DView';
 import { useFleet } from '../storeContexts';
 import { defaultRackSystem, toggledSlots } from '../lib/moduleConfigs';
+import { NumberInput } from './NumberInput';
 
 /**
  * Executes the Cnm logic. 
@@ -159,7 +160,7 @@ export function RackConfigView() {
                 {['j1', 'j2', 'j3', 'j4', 'j5', 'j6'].map(f => (
                   <div key={f}>
                     <label className="block text-[9px] font-bold text-slate-500 uppercase">{f.toUpperCase()} (°)</label>
-                    <input title={t('tips.rk_pickpos')} type="number" value={(rack.basePickupPos as any)[f] || 0} onChange={(e) => handlePosUpdate(rackId, f, Number(e.target.value))} className="w-full bg-slate-950 border border-slate-800 rounded px-2 py-1 text-xs text-slate-300 font-mono focus:border-sky-500 outline-none" />
+                    <NumberInput title={t('tips.rk_pickpos')} value={(rack.basePickupPos as any)[f] || 0} onValue={(value) => handlePosUpdate(rackId, f, value)} className="w-full bg-slate-950 border border-slate-800 rounded px-2 py-1 text-xs text-slate-300 font-mono focus:border-sky-500 outline-none" />
                   </div>
                 ))}
               </div>
@@ -168,7 +169,7 @@ export function RackConfigView() {
                   {['tx', 'ty'].map(f => (
                     <div key={f}>
                       <label className="block text-[9px] font-bold text-amber-500/80 uppercase">Table {f.replace('t', '').toUpperCase()} (mm)</label>
-                      <input title={t('tips.rk_pickpos')} type="number" value={(rack.basePickupPos as any)[f] || 0} onChange={(e) => handlePosUpdate(rackId, f, Number(e.target.value))} className="w-full bg-slate-950 border border-slate-800 rounded px-2 py-1 text-xs text-slate-300 font-mono focus:border-amber-500 outline-none" />
+                      <NumberInput title={t('tips.rk_pickpos')} value={(rack.basePickupPos as any)[f] || 0} onValue={(value) => handlePosUpdate(rackId, f, value)} className="w-full bg-slate-950 border border-slate-800 rounded px-2 py-1 text-xs text-slate-300 font-mono focus:border-amber-500 outline-none" />
                     </div>
                   ))}
                 </div>

@@ -7,28 +7,19 @@ import { describe, expect, it } from 'vitest';
 import { lerpAngleDeg } from '../src/lib/angles';
 
 describe('lerpAngleDeg', () => {
-  it('takes the short way around a wrap boundary instead of the long way', () => {
-    // 350 -> 10 is a real 20deg step the short way, never 340deg the long way.
-    const result = lerpAngleDeg(350, 10, 1);
-    expect(result).toBeCloseTo(370, 5); // 350 + 20 = 370, equivalent to 10deg
+  // The drawing shows the sweep the arm will make: joint values are not angles on a circle.
+  it.each([[170, -90], [187, -97], [179, -179], [350, 10]])('goes from %s to %s through the values in between', (from, to) => {
+    expect(lerpAngleDeg(from, to, 0.5)).toBeCloseTo((from + to) / 2, 9);
+    expect(lerpAngleDeg(from, to, 1)).toBeCloseTo(to, 9);
   });
 
-  it('reaches the exact target at t=1 for a simple same-direction case', () => {
-    expect(lerpAngleDeg(0, 90, 1)).toBeCloseTo(90, 5);
+  it('settles on the target, so the view stops repainting', () => {
+    let at = 170;
+    for (let i = 0; i < 200; i++) at = lerpAngleDeg(at, -90, 0.13);
+    expect(Math.abs(at - -90)).toBeLessThan(0.01);
   });
 
   it('stays at the current value at t=0', () => {
     expect(lerpAngleDeg(45, 200, 0)).toBeCloseTo(45, 5);
-  });
-
-  it('interpolates proportionally for a partial step', () => {
-    expect(lerpAngleDeg(0, 100, 0.5)).toBeCloseTo(50, 5);
-  });
-
-  it('picks the shorter negative-direction path when that is genuinely shorter', () => {
-    // -170 -> 170 is only 20deg apart going through the wrap (the "long" way is 340deg).
-    const result = lerpAngleDeg(-170, 170, 1);
-    // Equivalent angle to -190 (i.e. 170deg), confirming it moved the short way.
-    expect(((result % 360) + 360) % 360).toBeCloseTo(170, 5);
   });
 });

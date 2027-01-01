@@ -22,7 +22,7 @@ export interface IngestState {
   appliesOnRestart: boolean;
 }
 
-export type IngestFailure = 'unsupported' | 'forbidden' | 'network' | 'http';
+export type IngestFailure = 'unsupported' | 'forbidden' | 'network' | 'http' | 'not_applied';
 export type IngestResult<T> = { ok: true; value: T } | { ok: false; failure: IngestFailure; status?: number; reason?: string };
 
 const object = (value: unknown): Record<string, unknown> => (value && typeof value === 'object' && !Array.isArray(value) ? (value as Record<string, unknown>) : {});
@@ -113,7 +113,10 @@ async function write(current: IngestState, change: IngestChange): Promise<Ingest
     const { status, data } = await settle(() => serverClient.putAdminServerConfig({ body }));
     const bad = failure(status, data);
     if (bad) return bad;
-    return read();
+    const after = await read();
+    // A 200 does not prove it was stored: what was asked is compared with what is there now.
+    const kept = after.ok && (Object.entries(body.ingest).some(([key, asked]) => key !== 'confirm' && (key === 'proposalKeysFile' ? after.value.proposalKeysFile.value : after.value.switches[key as IngestKey]?.value) !== asked));
+    return kept ? { ok: false, failure: 'not_applied' } : after;
   } catch {
     return { ok: false, failure: 'network' };
   }

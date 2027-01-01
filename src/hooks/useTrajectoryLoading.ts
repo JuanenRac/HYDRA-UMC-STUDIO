@@ -34,6 +34,8 @@ export interface UseTrajectoryLoadingInput {
   updateRobot: (id: number, changes: Partial<RobotState>) => void;
   sendUnlessUnreachable: ReachSender;
   fetchWorks: () => Promise<unknown>;
+  /** The files the folder already has: an upload never replaces one of them silently. */
+  workFiles?: string[];
   setSelectedWorkFile: (name: string) => void;
   setSelectedExample: (id: string) => void;
   uploadWorkFileRef: RefObject<HTMLInputElement | null>;
@@ -46,7 +48,7 @@ export function worksFolderFor(robot: Pick<RobotState, 'id' | 'name'>, worksPath
 }
 
 export function useTrajectoryLoading(input: UseTrajectoryLoadingInput) {
-  const { robot, robots, worksPaths, authToken, sendRobotCommand, updateRobot, sendUnlessUnreachable, fetchWorks, setSelectedWorkFile, setSelectedExample, uploadWorkFileRef, reportCommandIssue } = input;
+  const { robot, robots, worksPaths, authToken, sendRobotCommand, updateRobot, sendUnlessUnreachable, fetchWorks, workFiles, setSelectedWorkFile, setSelectedExample, uploadWorkFileRef, reportCommandIssue } = input;
   // Only the last Work or example chosen is loaded: an earlier one that answers later is dropped.
   const loadRef = useRef(0);
   const reportLoadFailure = (name: string, robotId: number, detail: unknown) =>
@@ -55,6 +57,13 @@ export function useTrajectoryLoading(input: UseTrajectoryLoadingInput) {
   const handleUploadWorkFile = (e: ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
+
+    const failed = (code: 'work_save_failed' | 'work_exists', detail: string) => reportCommandIssue({ code, command: file.name, robotIds: [robot.id], detail });
+    if (workFiles?.includes(file.name)) {
+      failed('work_exists', file.name);
+      if (uploadWorkFileRef.current) uploadWorkFileRef.current.value = '';
+      return;
+    }
 
     const reader = new FileReader();
     reader.onload = async (ev) => {
@@ -69,10 +78,10 @@ export function useTrajectoryLoading(input: UseTrajectoryLoadingInput) {
           await fetchWorks();
           void loadWorkFile(file.name);
         } else {
-          console.error('Failed to upload work file');
+          failed('work_save_failed', `HTTP ${status}`);
         }
       } catch (err) {
-        console.error('Error parsing or uploading file', err);
+        failed('work_save_failed', err instanceof Error ? err.message : String(err));
       }
     };
     reader.readAsText(file);
@@ -88,7 +97,7 @@ export function useTrajectoryLoading(input: UseTrajectoryLoadingInput) {
     }
     try {
       const folderPath = worksFolderFor(robot, worksPaths);
-      const res = await fetch(apiUrl(`/${folderPath}/${fileName}`));
+      const res = await fetch(apiUrl(`/${folderPath}/${encodeURIComponent(fileName)}`));
       if (mine !== loadRef.current) return;
       if (res.ok) {
         const rawPoints = await res.json();

@@ -101,7 +101,10 @@
     "update": "Actualizar",
     "up_to_date": "Al día",
     "system_default": "Predeterminado del sistema",
-    "select_a_robot": "Selecciona un robot"
+    "select_a_robot": "Selecciona un robot",
+    "no_reading": "Sin lectura",
+    "not_applied": "El servidor contestó pero no aplicó el cambio. Compruebe el valor que muestra.",
+    "robots_running": "Hay robots en marcha: {{names}}. Párelos antes: con el servidor caído, el STOP de la pantalla no llega a nadie."
   },
   "nodeHealth": {
     "title": "Placas controladoras",
@@ -163,7 +166,7 @@
     "claimed": "El robot {{robots}} está reservado por otro operador: se rechazó el comando {{command}}. {{detail}}",
     "rejected": "El servidor rechazó el comando {{command}} para el robot {{robots}}. {{detail}}",
     "server": "El servidor falló al tratar el comando {{command}} del robot {{robots}}.",
-    "network": "No se pudo contactar con el servidor: el comando {{command}} para el robot {{robots}} NO se envió.",
+    "network": "El servidor no contestó: no se sabe si la orden {{command}} para el robot {{robots}} llegó. Mire el robot antes de repetirla.",
     "warnings": "El comando {{command}} del robot {{robots}} se aceptó con observaciones: {{detail}}",
     "jog_jump": "Movimiento rechazado: ese paso movería la articulación {{detail}} de golpe. No se envió nada.",
     "jog_unreachable": "Movimiento rechazado: el brazo no puede llevar la herramienta ahí (quedaría a {{detail}} mm). No se envió nada.",
@@ -180,7 +183,7 @@
     "jog_not_armed": "El jog del robot {{robots}} no está armado: no se aplicó el comando {{command}}. Arma primero el jog. {{detail}}",
     "arm_jog": "Armar el jog",
     "sim_blocked": "El robot {{robots}} está en modo Sim: no se envió el comando {{command}}. Cámbialo a Live para mover o cambiar el robot real.",
-    "listen_only": "Solo escucha está activado: el comando {{command}} no se envió. Solo salen STOP y la desactivación del modo seguro. Desactívelo en Configuración, Preferencias.",
+    "listen_only": "Solo escucha está activado: el comando {{command}} no se envió. Solo salen STOP y la orden que deja el robot desactivado en modo seguro. Desactívelo en Configuración, Preferencias.",
     "settings_admin_only": "Solo un administrador cambia el ajuste {{detail}}: no se cambió. El tema, el idioma y la disposición de los paneles sí puedes cambiarlos tú.",
     "jog_limit": "Jog rechazado: el paso supera el límite de {{detail}} que fija el servidor para este modelo. No se envió nada.",
     "temperature_limit": "El servidor redujo la temperatura objetivo de la cama ({{detail}} °C) al límite de este modelo.",
@@ -189,14 +192,18 @@
     "stale_sequence": "Un comando de movimiento más reciente de esta ventana ya había llegado al robot {{robots}}: el comando {{command}} NO se aplicó porque llegó fuera de orden. Repítelo si aún lo quieres.",
     "home_rejected": "El servidor se negó a llevar el robot {{robots}} a casa: el comando {{command}} NO se aplicó y el robot no se movió. La pose no es la pose de casa de su modelo, o una articulación saldría de su rango. {{detail}}",
     "robot_disabled": "El robot {{robots}} está en modo seguro (deshabilitado): no se aplicó el comando {{command}}. Solo funciona STOP hasta que un administrador lo habilite de nuevo. {{detail}}",
-    "server_read_only": "El servidor está en modo de solo lectura: la orden {{command}} no se envió. Solo pasan STOP y la desactivación del modo seguro. Un administrador puede desactivarlo en la pantalla de administración del servidor.",
+    "server_read_only": "El servidor está en modo de solo lectura: la orden {{command}} no se envió. Solo pasan STOP y la orden que deja el robot desactivado en modo seguro. Un administrador puede desactivarlo en la pantalla de administración del servidor.",
     "enable_not_allowed": "El servidor no permite habilitar un robot desde un cliente (la opción está desactivada). Un administrador puede activarla en la pantalla de administración del servidor. {{detail}}",
-    "admin_required": "Solo un administrador puede habilitar el robot {{robots}}. {{detail}}"
+    "admin_required": "Solo un administrador puede habilitar el robot {{robots}}. {{detail}}",
+    "global_stop_latched": "Hay una parada global enclavada: la orden {{command}} no se aplicó. Un administrador la libera desde la barra superior.",
+    "work_save_failed": "El fichero {{command}} NO se guardó para el robot {{robots}} ({{detail}}).",
+    "work_exists": "Ya existe un trabajo llamado {{command}} para el robot {{robots}}: no se subió nada. Cambie el nombre del fichero, o sobrescríbalo guardando desde el robot."
   },
   "motion_source": {
     "offline": "Sin conexión",
     "simulated": "Simulado - no mueve la máquina",
-    "live": "En vivo"
+    "live": "En vivo",
+    "unconfirmed": "Sin confirmar: puede mover la máquina"
   },
   "dashboard": {
     "theme": "Tema",
@@ -518,7 +525,7 @@
     "start": "INICIAR",
     "start_all": "INICIAR TODOS",
     "repeat": "Repetir",
-    "stop_all": "DETENER TODOS",
+    "stop_all": "PARAR GRUPO",
     "virtual_environment": "Entorno Virtual",
     "step_upper": "PASO",
     "steps": "Pasos:",
@@ -920,7 +927,8 @@
       "installed_unknown_allowed": "La versión instalada es desconocida: la imagen no se comparó con ella y el flasheo sigue porque la opción de bajar de versión está marcada.",
       "preflight_fram_erase_unsupported": "El borrado de la F-RAM no está ofrecido: el servidor o el puente lo tiene desactivado (o no se leyó la versión). Desmárcalo.",
       "preflight_fram_erase_wrong_tier": "La F-RAM está en el cerebro cinemático: desmarca el borrado para cualquier otro destino.",
-      "fram_after_flash": "Borrando la F-RAM tras el flasheo..."
+      "fram_after_flash": "Borrando la F-RAM tras el flasheo...",
+      "preflight_patch_unknown": "La placa solo dice los dos primeros números de su versión (x.y.x) y coinciden con la imagen: podría ser una bajada de versión. Marque la opción de bajar de versión para seguir."
     },
     "progress": {
       "connecting": "Conectando...",
@@ -1052,7 +1060,8 @@
     "atc_next": "Siguiente posición de herramienta",
     "fan_n": "Ventilador {{n}}: {{state}}",
     "pump_n": "Bomba {{n}}: {{state}}",
-    "valve_n": "Electroválvula {{n}}: {{state}}"
+    "valve_n": "Electroválvula {{n}}: {{state}}",
+    "settings_only": "Estos controles solo guardan ajustes: ninguna orden llega a la máquina y nada aquí muestra lo que está haciendo."
   },
   "ecosystem": {
     "menu_section": "Ecosistema",
@@ -1332,10 +1341,10 @@
     "menu_safety": "Límites de seguridad",
     "menu_audit": "Registro de auditoría",
     "admin_security_readonly_title": "Modo de solo lectura del servidor",
-    "admin_security_readonly_label": "Mantener todo el servidor en solo lectura: no se cambia nada desde ninguna aplicación, salvo STOP y la desactivación del modo seguro (desactivado por defecto)",
+    "admin_security_readonly_label": "Mantener todo el servidor en solo lectura: no se cambia nada desde ninguna aplicación, salvo STOP y la orden que deja el robot desactivado en modo seguro (desactivado por defecto)",
     "admin_security_readonly_help": "Leer, iniciar sesión y STOP siempre funcionan. Úsalo para mostrar la celda sin ningún riesgo de cambio; un administrador lo desactiva aquí.",
     "admin_security_readonly_save": "Guardar la opción de solo lectura",
-    "admin_security_readonly_confirm": "¿Cambiar el modo de solo lectura de todo el servidor? Mientras esté activo, ninguna aplicación puede cambiar nada salvo STOP y la desactivación del modo seguro.",
+    "admin_security_readonly_confirm": "¿Cambiar el modo de solo lectura de todo el servidor? Mientras esté activo, ninguna aplicación puede cambiar nada salvo STOP y la orden que deja el robot desactivado en modo seguro.",
     "admin_security_tls_off_confirm": "¿Apagar TLS? Desde ese momento el token de sesión y las contraseñas viajan sin cifrar entre las apps y el servidor.",
     "admin_security_trusted_off_confirm": "¿Quitar la restricción a la red de la casa y la VPN? Cualquiera que llegue al servidor desde cualquier dirección podría intentar administrarlo.",
     "admin_security_readonly_warning": "El servidor está ahora en solo lectura.",
@@ -1602,7 +1611,42 @@
     "admin_security_fram_confirm": "¿Ofrecer el borrado de la F-RAM? Un administrador podrá escribir ceros en toda la F-RAM del cerebro cinemático desde el Flasher.",
     "admin_security_estop_watch_label": "Vigilancia de la parada de emergencia cada (ms)",
     "admin_security_estop_watch_help": "Vacío o 0: desactivada. Si no, de 500 a 60000. El servidor lee la parada de emergencia física del puente SPI con ese intervalo y muestra un solo estado de parada en las apps. Un cambio se aplica al reiniciar el servidor.",
-    "admin_security_estop_watch_invalid": "Usa 0 (desactivada) o un número entero de 500 a 60000."
+    "admin_security_estop_watch_invalid": "Usa 0 (desactivada) o un número entero de 500 a 60000.",
+    "admin_security_lower_confirm": "Esto baja una protección. Se pierde:",
+    "admin_security_lower_publish": "La parada global deja de anunciarse al resto del sistema.",
+    "admin_security_lower_latch": "Una parada global deja de quedar enclavada hasta que un administrador la libere.",
+    "admin_security_lower_watch": "Se apaga la vigilancia de la parada de emergencia.",
+    "admin_security_lower_signing": "La parada global deja de ir firmada.",
+    "admin_security_lower_asymmetric": "Vuelve a aceptarse firmware sin firma Ed25519.",
+    "admin_security_lower_relay": "Las paradas dejan de reenviarse al despachador de trabajos.",
+    "admin_security_lower_silent": "Un robot que no contesta puede darse por parado.",
+    "admin_security_unknown_warning": "El servidor avisa: {{code}}",
+    "admin_security_w_atc_reset": "El cambiador de herramientas puede reiniciarse desde la red.",
+    "admin_security_w_recordings": "Las grabaciones de cámara no tienen límite: el disco puede llenarse.",
+    "admin_security_w_hef_reports": "Se aceptan los informes del modelo de detección.",
+    "admin_security_w_hef_file": "NO se pudo escribir el fichero de ajustes de detección.",
+    "admin_security_w_device_tokens": "Los dispositivos pueden registrar sus propios testigos de acceso.",
+    "admin_security_w_discovery": "El servidor anuncia su dirección en la red.",
+    "admin_security_w_fram": "Se permite borrar la F-RAM del cerebro cinemático.",
+    "admin_security_w_not_latched": "Una parada global no queda enclavada.",
+    "admin_security_w_latched": "Una parada global queda enclavada hasta que un administrador la libere.",
+    "admin_security_w_info_tickets": "Con permisos de corta duración se puede leer la información del servidor.",
+    "admin_security_w_ingest": "El servidor acepta datos que envían otros programas.",
+    "admin_security_w_live_activity": "Las notificaciones de actividad en vivo muestran más que antes.",
+    "admin_security_w_maintenance": "Instalar y quitar programas desde la aplicación está activado.",
+    "admin_security_w_manifest_flash": "Grabar firmware de un manifiesto está activado.",
+    "admin_security_w_home_assistant": "El servidor se publica en Home Assistant.",
+    "admin_security_w_operator_pin": "Un PIN corto deja entrar a un operario.",
+    "admin_security_w_presence_notify": "La detección de presencia envía avisos.",
+    "admin_security_w_presence": "La detección de presencia está activada.",
+    "admin_security_w_push": "Las notificaciones push salen de esta red.",
+    "admin_security_w_identity_on": "El servidor tiene ahora identidad de servicio propia.",
+    "admin_security_w_identity_off": "El servidor deja de tener identidad de servicio propia.",
+    "admin_security_w_update_check": "El servidor busca versiones nuevas en internet.",
+    "admin_security_w_update_guard": "Se ha debilitado una protección de las actualizaciones.",
+    "admin_security_w_ws_expiry": "Una sesión caducada conserva abierta la conexión en vivo.",
+    "admin_security_w_ws_payload": "La conexión en vivo acepta mensajes de cualquier tamaño.",
+    "admin_security_w_published": "La parada global se anuncia al resto del sistema."
   },
   "auth": {
     "title": "Acceso a HYDRA-UMC STUDIO",
@@ -1622,7 +1666,8 @@
     "confirm_restart": "¿Reiniciar este dispositivo ahora?",
     "server_admin": "Panel del Servidor",
     "totp_needed": "Esta cuenta pide un segundo paso. Escribe tu código.",
-    "totp_code": "Código de dos pasos o de recuperación"
+    "totp_code": "Código de dos pasos o de recuperación",
+    "stop_unconfirmed": "Se envió un STOP y NO se confirmó. Los robots pueden seguir en marcha: use la seta de emergencia física."
   },
   "gamepad_config": {
     "title": "Controlador de Mando",
@@ -2491,9 +2536,9 @@
     "saved": "Guardado en este navegador",
     "reset": "Restaurar valores por defecto",
     "listen_only": "Solo escucha",
-    "listen_only_hint": "Muestra los robots y sus datos pero no envía ningún comando: los controles no hacen nada, salvo STOP y la desactivación del modo seguro, que siempre funcionan. Desactivado por defecto; se guarda en este navegador. Tampoco se escribe nada en el servidor (servicios, cámaras, ajustes, usuarios, archivos).",
+    "listen_only_hint": "Muestra los robots y sus datos pero no envía ningún comando: los controles no hacen nada, salvo STOP y la orden que deja el robot desactivado en modo seguro, que siempre funcionan. Desactivado por defecto; se guarda en este navegador. Tampoco se escribe nada en el servidor (servicios, cámaras, ajustes, usuarios, archivos).",
     "listen_only_server": "Solo escucha para este servidor ({{server}})",
-    "listen_only_server_hint": "No envía ninguna orden a este servidor desde este navegador, salvo STOP y la desactivación del modo seguro, que siempre funcionan. Desactivado por defecto; se guarda en este navegador solo para este servidor. Los demás servidores no se ven afectados.",
+    "listen_only_server_hint": "No envía ninguna orden a este servidor desde este navegador, salvo STOP y la orden que deja el robot desactivado en modo seguro, que siempre funcionan. Desactivado por defecto; se guarda en este navegador solo para este servidor. Los demás servidores no se ven afectados.",
     "motion_title": "Peticiones de movimiento versión 2.0",
     "motion_v2": "Enviar los movimientos con preajustes",
     "motion_v2_hint": "Apagado de fábrica; se guarda en este navegador. Cuando el servidor lo anuncia, los deslizadores de las articulaciones, los jogs simples y el reinicio del brazo se envían con el preajuste elegido aquí, y el servidor los recorta a los límites de la máquina. Los demás movimientos y el STOP funcionan como siempre. Nunca probado en un robot real.",
@@ -4241,5 +4286,21 @@
     "joy_xy": "Mantén pulsado para mover el brazo en esta dirección; suelta para parar.",
     "joy_up": "Mantén pulsado para subir el brazo (Z); suelta para parar.",
     "joy_down": "Mantén pulsado para bajar el brazo (Z); suelta para parar."
+  },
+  "confirm": {
+    "home_xy": "¿Llevar a origen la mesa XY de {{name}}? La mesa se mueve a cero.",
+    "xy_reset": "¿Restablecer la mesa XY de {{name}}? Sus medidas vuelven a los valores por defecto y la mesa se mueve a cero.",
+    "remove_controller": "¿Quitar {{name}}? Se borran los ajustes de sus robots y cámaras.",
+    "remove_atc": "¿Quitar el cambiador de herramientas de {{name}}? Se borran su lista de herramientas y sus posiciones."
+  },
+  "work": {
+    "save_failed": "El trabajo NO se guardó: {{reason}}",
+    "save_exists": "{{name}} ya existe. Confirme otra vez para sustituirlo."
+  },
+  "kinematics": {
+    "checked": "Cinemática comprobada",
+    "unchecked": "Solo dibujo",
+    "checked_hint": "Las posiciones y los signos de este modelo se han probado en un brazo real.",
+    "unchecked_hint": "Sin probar en un brazo real: signos y límites sin confirmar. Mueva despacio y mire el brazo."
   }
 }

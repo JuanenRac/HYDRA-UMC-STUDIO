@@ -14,6 +14,7 @@ import { cn } from './shared';
 import { PointPositionFields } from './PointPositionFields';
 import { currentPlaybackStep, playbackProgressPercent } from '../../lib/playbackStep';
 import { pointKeyFor } from '../../lib/robotDetailHelpers';
+import { NumberInput } from '../NumberInput';
 
 interface PointsPanelProps {
   editingPointData: any;
@@ -95,11 +96,10 @@ export function PointsPanel(props: PointsPanelProps) {
                     {['j1', 'j2', 'j3', 'j4', 'j5', 'j6'].map((jKey) => (
                       <div key={jKey} className="flex flex-col gap-1">
                         <label className="text-[9px] text-slate-500 uppercase">{jKey}</label>
-                        <input title={t('tips.pt_joint')} 
-                          type="number"
+                        <NumberInput title={t('tips.pt_joint')}
                           className="bg-slate-950 border border-slate-800 rounded px-1 py-1.5 text-[10px] font-mono text-slate-200 outline-none w-full focus:border-sky-500 transition-colors"
                           value={editingPointData[jKey as keyof typeof editingPointData] ?? 0}
-                          onChange={(e) => setEditingPointData({ ...editingPointData, [jKey]: parseFloat(e.target.value) || 0 })}
+                          onValue={(value) => setEditingPointData({ ...editingPointData, [jKey]: value })}
                         />
                       </div>
                     ))}
@@ -109,27 +109,25 @@ export function PointsPanel(props: PointsPanelProps) {
                     <div className="grid grid-cols-6 gap-2">
                       <div className="flex flex-col gap-1 col-span-2">
                         <label className="text-[9px] text-slate-500 uppercase">TX</label>
-                        <input title={t('tips.pt_tx')} 
-                          type="number"
+                        <NumberInput title={t('tips.pt_tx')}
                           className="bg-slate-950 border border-slate-800 rounded px-1 py-1.5 text-[10px] font-mono text-slate-200 outline-none w-full focus:border-sky-500 transition-colors"
                           value={editingPointData.tx ?? 0}
-                          onChange={(e) => setEditingPointData({ ...editingPointData, tx: parseFloat(e.target.value) || 0 })}
+                          onValue={(value) => setEditingPointData({ ...editingPointData, tx: value })}
                         />
                       </div>
                       <div className="flex flex-col gap-1 col-span-2">
                         <label className="text-[9px] text-slate-500 uppercase">TY</label>
-                        <input title={t('tips.pt_ty')} 
-                          type="number"
+                        <NumberInput title={t('tips.pt_ty')}
                           className="bg-slate-950 border border-slate-800 rounded px-1 py-1.5 text-[10px] font-mono text-slate-200 outline-none w-full focus:border-sky-500 transition-colors"
                           value={editingPointData.ty ?? 0}
-                          onChange={(e) => setEditingPointData({ ...editingPointData, ty: parseFloat(e.target.value) || 0 })}
+                          onValue={(value) => setEditingPointData({ ...editingPointData, ty: value })}
                         />
                       </div>
                     </div>
                   )}
                   <div className="flex justify-end gap-2 mt-2 border-t border-slate-800/50 pt-2">
                     <button title={t('tips.pt_cancel')} onClick={() => setEditingPointKey(null)} className="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded text-xs transition-colors">
-                      Cancel
+                      {t('common.cancel')}
                     </button>
                     <button title={t('tips.pt_save')} onClick={() => {
                       const newPts = [...robot.recordedPoints];
