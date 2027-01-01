@@ -27,7 +27,7 @@ import { defaultHeatedBed, withModuleEnabled, withModuleField } from '../lib/mod
 export function HeatedBedConfig() {
   const { t } = useTranslation();
   const { robots, updateRobot } = useFleet();
-  const [selectedRobotId, setSelectedRobotId] = useState<number>(1);
+  const [selectedRobotId, setSelectedRobotId] = useState<number>(() => robots[0]?.id ?? 1);
   // Switching the heater on switches 230 V mains: it asks first. Off never asks.
   const [pendingSsr, setPendingSsr] = useState(false);
   const selectedRobot = robots.find(r => r.id === selectedRobotId);

@@ -20,7 +20,7 @@ import { useFleet } from '../storeContexts';
 export function Laser() {
   const { t } = useTranslation();
   const { robots, updateRobot } = useFleet();
-  const [selectedRobotId, setSelectedRobotId] = useState<number>(1);
+  const [selectedRobotId, setSelectedRobotId] = useState<number>(() => robots[0]?.id ?? 1);
   const [machineType, setMachineType] = useState<'juanenLaser'>('juanenLaser');
   
   const selectedRobot = robots.find(r => r.id === selectedRobotId);

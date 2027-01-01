@@ -39,16 +39,8 @@
 // swap or sign mismatch found there, so if J3/J4 still look wrong after
 // this centering fix it isn't a data transcription bug.
 //
-// Known, larger version of the trade-off already accepted for the other
-// robots' link-length differences: the shared
-// 2-link trajectory kinematics in examples/utils.ts / RobotDetail.tsx /
-// PathVisualizer.tsx has no idea this robot's joints don't map onto a
-// simple planar 2-link model the way the other rigs' simplified
-// convention does. Manual jogging (the sliders in RobotDetail.tsx) moves
-// this rig correctly and realistically; a RECORDED/PLAYED trajectory
-// (computed by that shared formula) will not drive this specific arm
-// along the Cartesian path it was actually computed for. Fixing that
-// requires parameterizing the shared formula per robot and is currently out of scope.
+// Points and Works use this arm's own chain (examples/parol6Kinematics.ts): what is recorded or played is solved
+// against the same joints that are drawn here.
 // =============================================================================
 
 import React, { useEffect, useMemo } from 'react';

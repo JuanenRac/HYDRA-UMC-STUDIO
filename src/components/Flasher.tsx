@@ -106,6 +106,7 @@ export function Flasher({ tiers = ALL_TIERS }: { tiers?: CanOtaTier[] } = {}) {
     setResetForTargetKey(currentTargetKey);
     setGhAssets(null);
     setGhLoading(false);
+    setFile(null);
     setFramSupported(null);
   }
   useEffect(() => { if (tier === 'urtcExpansion' && !expansionAvailable) setTier('urtcHead'); }, [robotId]); // eslint-disable-line
@@ -385,6 +386,7 @@ export function Flasher({ tiers = ALL_TIERS }: { tiers?: CanOtaTier[] } = {}) {
         <div className="bg-slate-950 border border-slate-800 rounded-xl p-4 space-y-3">
           <h3 className="text-xs font-bold text-slate-400 uppercase tracking-wider">{t('flasher.firmware_file', 'Firmware File')}</h3>
           <input title={t('tips.fw_file')} ref={fileInputRef} type="file" accept=".bin" onChange={handleFileChange} className="hidden" />
+          {isHardwareTransport && <p data-testid="local-file-note" className="text-[11px] text-amber-400">{t('flasher.local_file_simulated_only')}</p>}
           <div className="flex items-center gap-3 flex-wrap">
             <button title={t('flasher.tip_browse')} onClick={() => fileInputRef.current?.click()} className="flex items-center gap-2 px-4 py-2 bg-slate-800 hover:bg-slate-700 text-slate-200 rounded-lg text-sm font-semibold transition-colors">
               <Upload size={14} /> {t('flasher.browse', 'Browse .bin')}

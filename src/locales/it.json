@@ -978,7 +978,8 @@
       "unreachable": "il server o il bridge non ha risposto",
       "unknown": "risposta sconosciuta"
     },
-    "confirm_flash_erase": "Dopo il flashing verrà cancellata anche la F-RAM del cervello cinematico."
+    "confirm_flash_erase": "Dopo il flashing verrà cancellata anche la F-RAM del cervello cinematico.",
+    "local_file_simulated_only": "Un .bin locale funziona solo con il trasporto simulato: una scheda reale accetta le versioni pubblicate, che indicano per quale scheda sono."
   },
   "tester": {
     "title": "Tester",
