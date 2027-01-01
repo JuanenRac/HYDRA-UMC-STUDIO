@@ -22,6 +22,11 @@ vi.mock('@react-three/fiber', async () => {
   const geometry = new THREE.BoxGeometry(0.01, 0.01, 0.01);
   return { useLoader: () => geometry, useFrame: () => {}, useThree: () => ({}) };
 });
+vi.mock('@react-three/drei', async () => {
+  const { createElement } = await import('react');
+  const solid = ({ position, rotation, children }: Record<string, unknown>) => createElement('group', { position, rotation } as Record<string, unknown>, children as never);
+  return { Cylinder: solid, RoundedBox: solid };
+});
 vi.mock('../src/hooks/usePartColors', () => ({ usePartColors: () => ({}) }));
 vi.mock('../src/components/3d/Toolhead', async () => {
   const { createElement } = await import('react');
@@ -55,10 +60,15 @@ function localMatrix(props: Record<string, unknown>): THREE.Matrix4 {
   return new THREE.Matrix4().compose(vector(props.position, 0), turn, scale);
 }
 
-/** World position of the origin of the group that carries the toolhead mount: the last joint. */
-function drawnFlange(container: HTMLElement): THREE.Vector3 {
+// Groups between the one that carries the toolhead mount and the point the formula ends at: the gripper mesh placement of the two Interbotix arms,
+// and on the generic arm the wrist roll stage past the wrist axis.
+const PAST_THE_POINT: Partial<Record<RobotModel, number>> = { 'ViperX 300 (6-DOF)': 1, 'WidowX 250 (6-DOF)': 1, 'Generic (6-DOF)': 2 };
+
+/** World position of the origin of the drawn group the formula ends at: the last joint (the wrist axis on the generic arm). */
+function drawnFlange(container: HTMLElement, past: number): THREE.Vector3 {
   const marker = container.querySelector('[data-tool]');
-  const joint = marker?.parentElement?.parentElement;
+  let joint = marker?.parentElement?.parentElement;
+  for (let i = 0; i < past; i++) joint = joint?.parentElement;
   if (!joint) throw new Error('no toolhead in the drawing');
   const chain: Element[] = [];
   for (let element: Element | null = joint; element && element !== container; element = element.parentElement) chain.unshift(element);
@@ -75,7 +85,7 @@ function offsets(model: RobotModel, name: string): THREE.Vector3[] {
     const joints = { j1: 0, j2: 0, j3: 0, j4: 0, j5: 0, j6: 0 };
     (['j1', 'j2', 'j3'] as const).forEach((j, i) => { const [low, high] = jointLimitsFor(model, j); joints[j] = fraction[i] * Math.min(Math.abs(low), Math.abs(high), 180); });
     const { container } = render(createElement(Arm, { robot: { id: 1, model, joints, tool: 'none' } as unknown as RobotState }));
-    const drawn = drawnFlange(container);
+    const drawn = drawnFlange(container, PAST_THE_POINT[model] ?? 0);
     cleanup();
     const p = jointsToCartesianForModel(model, joints);
     // Robot millimetres to scene metres: x stays, z is up (scene y), y points to scene -z.
@@ -88,7 +98,6 @@ afterEach(cleanup);
 describe('the position on screen is the position of the drawn arm', () => {
   it.each(MODELS)('%s: the drawn last joint and the formula differ only by the place of the base', (model, name) => {
     const all = offsets(model, name);
-    console.log('OFFSET', model, JSON.stringify(all.map(o => o.toArray().map(v => Math.round(v * 10000) / 10000))));
     const declared = sceneOffsetFor(model);
     for (const offset of all) expect(offset.distanceTo(new THREE.Vector3(...declared)) * 1000).toBeLessThan(2);
   });
