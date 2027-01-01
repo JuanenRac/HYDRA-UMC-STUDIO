@@ -4130,7 +4130,6 @@
     "bu_file": "Pacchetto di aggiornamento (.tar) su questo computer.",
     "ct_remove": "Rimuove questo controller dall'elenco.",
     "ct_add": "Aggiunge un nuovo controller da compilare.",
-    "ct_canmode": "Protocollo del bus: CAN 2.0 classico o CAN FD, più veloce.",
     "ct_datarate": "Velocità della fase dati CAN FD; uguale su tutti i nodi.",
     "ct_name": "Nome per riconoscere questo controller.",
     "ct_ip": "Indirizzo di rete del controller.",

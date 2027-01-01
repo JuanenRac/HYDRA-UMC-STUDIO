@@ -4130,7 +4130,6 @@
     "bu_file": "Pacote de atualização (.tar) guardado neste computador.",
     "ct_remove": "Remove este controlador da lista.",
     "ct_add": "Adiciona uma nova placa controladora para preencher.",
-    "ct_canmode": "Protocolo do barramento: CAN 2.0 clássico ou CAN FD, mais rápido.",
     "ct_datarate": "Velocidade da fase de dados CAN FD; todos os nós têm de coincidir.",
     "ct_name": "Nome para reconhecer este controlador.",
     "ct_ip": "Endereço de rede onde o controlador responde.",

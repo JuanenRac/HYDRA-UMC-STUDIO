@@ -4130,7 +4130,6 @@
     "bu_file": "Lot de mise à jour (.tar) présent sur cet ordinateur.",
     "ct_remove": "Retire ce contrôleur de la liste.",
     "ct_add": "Ajoute une nouvelle carte contrôleur à renseigner.",
-    "ct_canmode": "Protocole du bus : CAN 2.0 classique ou CAN FD, plus rapide.",
     "ct_datarate": "Débit de la phase de données CAN FD ; identique sur tous les nœuds.",
     "ct_name": "Nom pour reconnaître ce contrôleur.",
     "ct_ip": "Adresse réseau de ce contrôleur.",

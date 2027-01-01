@@ -4130,7 +4130,6 @@
     "bu_file": "Update bundle (.tar) downloaded to this computer.",
     "ct_remove": "Removes this controller from the list.",
     "ct_add": "Adds a new controller board to fill in.",
-    "ct_canmode": "CAN bus protocol: classic CAN 2.0 or the faster CAN FD.",
     "ct_datarate": "Speed of the data phase of CAN FD; all nodes on the bus must match.",
     "ct_name": "Name you use to recognise this controller.",
     "ct_ip": "Network address where this controller answers.",

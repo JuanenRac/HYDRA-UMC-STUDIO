@@ -4130,7 +4130,6 @@
     "bu_file": "Auf diesem Rechner gespeichertes Update-Paket (.tar).",
     "ct_remove": "Entfernt diese Steuerung aus der Liste.",
     "ct_add": "Fügt eine neue Steuerplatine zum Ausfüllen hinzu.",
-    "ct_canmode": "Busprotokoll: klassisches CAN 2.0 oder das schnellere CAN FD.",
     "ct_datarate": "Datenphasen-Bitrate von CAN FD; alle Knoten müssen übereinstimmen.",
     "ct_name": "Name zur Wiedererkennung der Steuerung.",
     "ct_ip": "Netzwerkadresse der Steuerung.",
