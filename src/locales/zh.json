@@ -101,7 +101,10 @@
     "update": "更新",
     "up_to_date": "已是最新",
     "system_default": "跟随系统",
-    "select_a_robot": "请选择一个机器人"
+    "select_a_robot": "请选择一个机器人",
+    "no_reading": "无读数",
+    "not_applied": "服务器已应答但未应用更改。请检查它显示的值。",
+    "robots_running": "有机器人正在运行：{{names}}。请先停止：服务器关闭时屏幕上的 STOP 无法送达。"
   },
   "nodeHealth": {
     "title": "控制器板",
@@ -163,7 +166,7 @@
     "claimed": "机器人 {{robots}} 被另一位操作员占用——{{command}} 命令被拒绝。{{detail}}",
     "rejected": "服务器拒绝了发给机器人 {{robots}} 的 {{command}} 命令。{{detail}}",
     "server": "服务器在处理机器人 {{robots}} 的 {{command}} 命令时出错。",
-    "network": "无法连接服务器——发给机器人 {{robots}} 的 {{command}} 命令没有发出。",
+    "network": "服务器没有应答：无法得知发给机器人 {{robots}} 的 {{command}} 命令是否送达。重复之前请先查看机器人。",
     "warnings": "机器人 {{robots}} 的 {{command}} 命令已被接受，但有提示：{{detail}}",
     "jog_jump": "已拒绝点动：这一步会让关节 {{detail}} 一次性大幅转动。没有发送任何内容。",
     "jog_unreachable": "已拒绝点动：机械臂无法把工具移到该位置（会相差 {{detail}} mm）。没有发送任何内容。",
@@ -180,7 +183,7 @@
     "jog_not_armed": "机器人 {{robots}} 的点动尚未启用，{{command}} 命令未执行。请先启用点动。{{detail}}",
     "arm_jog": "启用点动",
     "sim_blocked": "机器人 {{robots}} 处于 Sim 模式，{{command}} 命令未发送。要移动或更改真实机器人，请切换到 Live。",
-    "listen_only": "仅监听已开启：命令 {{command}} 未发送。只有 STOP 和安全模式的关闭会发出。可在配置的偏好设置中关闭。",
+    "listen_only": "仅监听已开启：命令 {{command}} 未发送。只有 STOP 和让机器人停用并进入安全模式的指令会发出。可在配置的偏好设置中关闭。",
     "settings_admin_only": "只有管理员可以更改设置 {{detail}}，该设置未被更改。主题、语言和面板布局可由您自行更改。",
     "jog_limit": "点动被拒绝：步长超过服务器为此型号设定的上限 {{detail}}。未发送任何内容。",
     "temperature_limit": "服务器已将热床目标温度（{{detail}} °C）降至此型号的上限。",
@@ -189,14 +192,18 @@
     "stale_sequence": "此窗口较新的运动命令已先到达机器人 {{robots}},因此顺序错乱到达的 {{command}} 命令未被应用。如仍需要,请重新执行。",
     "home_rejected": "服务器拒绝让机器人 {{robots}} 回到原点：{{command}} 命令未被执行，机器人没有移动。该姿态不是此型号的原点姿态，或某个关节会超出其范围。{{detail}}",
     "robot_disabled": "机器人 {{robots}} 处于安全模式（已禁用），{{command}} 命令未执行。在管理员重新启用之前，只有 STOP 可用。{{detail}}",
-    "server_read_only": "服务器处于只读模式，{{command}} 命令未发送。只有 STOP 和安全模式的解除可以通过。管理员可在服务器管理界面中关闭它。",
+    "server_read_only": "服务器处于只读模式，{{command}} 命令未发送。只有 STOP 和让机器人停用并进入安全模式的指令可以通过。管理员可在服务器管理界面中关闭它。",
     "enable_not_allowed": "服务器不允许从客户端启用机器人（该选项已关闭）。管理员可以在服务器管理界面中打开它。{{detail}}",
-    "admin_required": "只有管理员才能启用机器人 {{robots}}。{{detail}}"
+    "admin_required": "只有管理员才能启用机器人 {{robots}}。{{detail}}",
+    "global_stop_latched": "全局停止已锁定：命令 {{command}} 未执行。管理员可在顶部栏解除。",
+    "work_save_failed": "文件 {{command}} 未能为机器人 {{robots}} 保存（{{detail}}）。",
+    "work_exists": "机器人 {{robots}} 已有名为 {{command}} 的作业：未上传任何内容。请改文件名，或从机器人保存以覆盖。"
   },
   "motion_source": {
     "offline": "离线",
     "simulated": "模拟 - 不会移动机器",
-    "live": "实时"
+    "live": "实时",
+    "unconfirmed": "未确认：机器可能会动"
   },
   "dashboard": {
     "theme": "主题",
@@ -518,7 +525,7 @@
     "start": "启动",
     "start_all": "全部启动",
     "repeat": "循环",
-    "stop_all": "全部停止",
+    "stop_all": "停止编组",
     "virtual_environment": "虚拟环境",
     "step_upper": "步进",
     "steps": "步骤数：",
@@ -920,7 +927,8 @@
       "installed_unknown_allowed": "已安装的版本未知：镜像未与之比较，由于已勾选降级选项，刷写将继续。",
       "preflight_fram_erase_unsupported": "未提供 F-RAM 擦除：服务器或桥已将其关闭（或尚未读取版本）。请取消勾选。",
       "preflight_fram_erase_wrong_tier": "F-RAM 位于运动学大脑：对其他任何目标请取消勾选擦除。",
-      "fram_after_flash": "刷写后正在擦除 F-RAM..."
+      "fram_after_flash": "刷写后正在擦除 F-RAM...",
+      "preflight_patch_unknown": "该板只报告版本号的前两位 (x.y.x)，且与镜像一致：可能是降级。勾选降级选项后方可继续。"
     },
     "progress": {
       "connecting": "连接中…",
@@ -1052,7 +1060,8 @@
     "atc_next": "下一个工具插槽",
     "fan_n": "风扇 {{n}}：{{state}}",
     "pump_n": "泵 {{n}}：{{state}}",
-    "valve_n": "阀门 {{n}}：{{state}}"
+    "valve_n": "阀门 {{n}}：{{state}}",
+    "settings_only": "这些控件只保存设置：不会向机器发送任何命令，这里也不显示机器的实际状态。"
   },
   "ecosystem": {
     "menu_section": "生态系统",
@@ -1332,10 +1341,10 @@
     "menu_safety": "安全限制",
     "menu_audit": "审计记录",
     "admin_security_readonly_title": "服务器只读模式",
-    "admin_security_readonly_label": "让整个服务器保持只读：除 STOP 和安全模式的解除外，任何应用都不能更改任何内容（默认关闭）",
+    "admin_security_readonly_label": "让整个服务器保持只读：除 STOP 和让机器人停用并进入安全模式的指令外，任何应用都不能更改任何内容（默认关闭）",
     "admin_security_readonly_help": "读取、登录和 STOP 始终可用。可用于在没有更改风险的情况下展示单元；管理员在此关闭。",
     "admin_security_readonly_save": "保存只读选项",
-    "admin_security_readonly_confirm": "更改整个服务器的只读模式？启用期间，除 STOP 和安全模式的解除外，任何应用都不能更改任何内容。",
+    "admin_security_readonly_confirm": "更改整个服务器的只读模式？启用期间，除 STOP 和让机器人停用并进入安全模式的指令外，任何应用都不能更改任何内容。",
     "admin_security_tls_off_confirm": "要关闭 TLS 吗?此后会话令牌和密码将在应用与服务器之间以明文传输。",
     "admin_security_trusted_off_confirm": "要取消仅限家庭网络和 VPN 的限制吗?任何能从任意地址访问服务器的人都可能尝试管理它。",
     "admin_security_readonly_warning": "服务器现在为只读。",
@@ -1602,7 +1611,42 @@
     "admin_security_fram_confirm": "要提供 F-RAM 擦除吗？管理员将能在 Flasher 中向运动学大脑的整个 F-RAM 写入零。",
     "admin_security_estop_watch_label": "急停监视间隔 (ms)",
     "admin_security_estop_watch_help": "留空或 0：关闭。否则为 500 到 60000。服务器按此间隔从 SPI 桥读取物理急停，并在各应用中显示统一的停止状态。更改在服务器重启后生效。",
-    "admin_security_estop_watch_invalid": "请使用 0（关闭）或 500 到 60000 之间的整数。"
+    "admin_security_estop_watch_invalid": "请使用 0（关闭）或 500 到 60000 之间的整数。",
+    "admin_security_lower_confirm": "此操作会降低保护。将失去：",
+    "admin_security_lower_publish": "全局停止不再通知系统其他部分。",
+    "admin_security_lower_latch": "全局停止不再保持锁定直到管理员解除。",
+    "admin_security_lower_watch": "急停监视将关闭。",
+    "admin_security_lower_signing": "全局停止不再签名。",
+    "admin_security_lower_asymmetric": "重新接受没有 Ed25519 签名的固件。",
+    "admin_security_lower_relay": "停止不再转发给作业调度器。",
+    "admin_security_lower_silent": "不应答的机器人可能被视为已停止。",
+    "admin_security_unknown_warning": "服务器警告：{{code}}",
+    "admin_security_w_atc_reset": "可从网络复位换刀装置。",
+    "admin_security_w_recordings": "摄像头录像无上限：磁盘可能被占满。",
+    "admin_security_w_hef_reports": "接受检测模型的报告。",
+    "admin_security_w_hef_file": "无法写入检测设置文件。",
+    "admin_security_w_device_tokens": "设备可以注册自己的访问令牌。",
+    "admin_security_w_discovery": "服务器在网络上公布其地址。",
+    "admin_security_w_fram": "允许擦除运动控制器的 F-RAM。",
+    "admin_security_w_not_latched": "全局停止不会保持锁定。",
+    "admin_security_w_latched": "全局停止保持锁定直到管理员解除。",
+    "admin_security_w_info_tickets": "短期票据可读取服务器信息。",
+    "admin_security_w_ingest": "服务器接受其他程序发来的数据。",
+    "admin_security_w_live_activity": "实时活动通知显示的内容比以前更多。",
+    "admin_security_w_maintenance": "已启用从应用安装和删除程序。",
+    "admin_security_w_manifest_flash": "已启用按清单写入固件。",
+    "admin_security_w_home_assistant": "服务器向 Home Assistant 发布自身。",
+    "admin_security_w_operator_pin": "操作员可用短 PIN 登录。",
+    "admin_security_w_presence_notify": "存在检测会发送通知。",
+    "admin_security_w_presence": "存在检测已开启。",
+    "admin_security_w_push": "推送通知会离开本网络。",
+    "admin_security_w_identity_on": "服务器现在拥有自己的服务身份。",
+    "admin_security_w_identity_off": "服务器不再拥有自己的服务身份。",
+    "admin_security_w_update_check": "服务器会在互联网上查找新版本。",
+    "admin_security_w_update_guard": "更新的某项保护已被削弱。",
+    "admin_security_w_ws_expiry": "过期会话仍保持实时连接。",
+    "admin_security_w_ws_payload": "实时连接接受任意大小的消息。",
+    "admin_security_w_published": "全局停止会通知系统其他部分。"
   },
   "auth": {
     "title": "HYDRA-UMC STUDIO 访问",
@@ -1622,7 +1666,8 @@
     "confirm_restart": "现在重启此设备吗？",
     "server_admin": "服务器管理",
     "totp_needed": "此账户需要第二步验证。请输入验证码。",
-    "totp_code": "两步验证码或恢复码"
+    "totp_code": "两步验证码或恢复码",
+    "stop_unconfirmed": "已发送 STOP 但未得到确认。机器人可能仍在运动：请使用实体急停按钮。"
   },
   "gamepad_config": {
     "title": "手柄控制器",
@@ -2491,9 +2536,9 @@
     "saved": "已保存在此浏览器",
     "reset": "恢复默认值",
     "listen_only": "仅监听",
-    "listen_only_hint": "显示机器人及其数据，但不发送任何命令：控件不起作用，只有 STOP 和安全模式的关闭始终有效。默认关闭，保存在此浏览器中。也不会向服务器写入任何内容（服务、摄像头、设置、用户、文件）。",
+    "listen_only_hint": "显示机器人及其数据，但不发送任何命令：控件不起作用，只有 STOP 和让机器人停用并进入安全模式的指令始终有效。默认关闭，保存在此浏览器中。也不会向服务器写入任何内容（服务、摄像头、设置、用户、文件）。",
     "listen_only_server": "此服务器仅监听（{{server}}）",
-    "listen_only_server_hint": "此浏览器不会向该服务器发送任何命令，但 STOP 和安全模式的解除始终有效。默认关闭；仅为该服务器保存在此浏览器中。其他服务器不受影响。",
+    "listen_only_server_hint": "此浏览器不会向该服务器发送任何命令，但 STOP 和让机器人停用并进入安全模式的指令始终有效。默认关闭；仅为该服务器保存在此浏览器中。其他服务器不受影响。",
     "motion_title": "2.0版运动请求",
     "motion_v2": "使用预设发送运动指令",
     "motion_v2_hint": "默认关闭，保存在此浏览器中。当服务器声明支持时，关节滑块、简单点动和机械臂复位会带上此处选择的预设发送，服务器按机器限值进行限制。其他运动和急停照常工作。从未在真实机器人上测试。",
@@ -4241,5 +4286,21 @@
     "joy_xy": "按住使机械臂沿此方向移动，松开即停。",
     "joy_up": "按住使机械臂上升 (Z)，松开即停。",
     "joy_down": "按住使机械臂下降 (Z)，松开即停。"
+  },
+  "confirm": {
+    "home_xy": "将 {{name}} 的 XY 工作台回零？工作台会移动到零点。",
+    "xy_reset": "重置 {{name}} 的 XY 工作台？尺寸恢复默认值，工作台移动到零点。",
+    "remove_controller": "移除 {{name}}？其机器人和摄像头设置将被删除。",
+    "remove_atc": "移除 {{name}} 的换刀装置？其刀具列表和位置将被删除。"
+  },
+  "work": {
+    "save_failed": "作业未保存：{{reason}}",
+    "save_exists": "{{name}} 已存在。再次确认即可覆盖。"
+  },
+  "kinematics": {
+    "checked": "运动学已验证",
+    "unchecked": "仅图示",
+    "checked_hint": "该型号的位置和关节方向已在真实机械臂上试验过。",
+    "unchecked_hint": "未在真实机械臂上试验：方向和限位未经确认。请缓慢移动并观察机械臂。"
   }
 }

@@ -5,10 +5,25 @@
 - Repository structure: the number of automated tests shown in the tree and in the picture is the current one (2212).
 ### Added
 
+- A global stop left unconfirmed when the session ends is said on the sign-in screen, with the advice to use the physical emergency stop.
+- Each robot says whether its kinematics have been checked on a real arm or are only a drawing.
+- Restarting, updating and installing are refused while a robot is playing a path, and the screen names the robots.
 - **A warning when the points file of a robot is damaged or cannot be read,** naming the robots, so an empty list of points is not taken for one that was never recorded (with a server that reports it).
 
 ### Fixed
 
+- The path drawn in the 3D view follows the drawn arm, and the shoulder of the generic arm stands at the height its positions are computed with.
+- A latched global stop has its own message; STOP and STOP ALL mapped to the gamepad work without the window focus or a reservation.
+- Negative and decimal values can be typed in points, tool changer and rack positions.
+- Removing a controller or the tool changer, homing the XY table and resetting its layout ask first.
+- Two renewals of the session no longer spend the same token, and a network cut no longer signs you out.
+- Saving or uploading a Work says when it failed and never replaces a file without asking.
+- No temperature is invented for the heated bed, and the screens that only save settings say so.
+- Server Admin keeps what is being typed in other sections, lists every warning, asks before a protection is lowered, and says when the server did not apply a change.
+- A lost answer says that it is not known whether the order arrived; the group stop is named as such; the camera images come back after a failed renewal.
+- A robot with no proof of a connected controller is shown as unconfirmed, never as unable to move.
+- A board version with unknown third number is shown as x.y.x and is not taken as an upgrade; a downloaded firmware without checksums is refused.
+- An angle is drawn going straight to its target, not the other way round across 180 degrees.
 - **A jog no longer stores a false arm position.** Every 6-axis model is solved against the real chain of its 3D model: the position, the inverse kinematics and the drawing agree, including the sign of Y (and of X on the UR arms). From HOME, a small XYZ jog moves the tool that way instead of swinging the arm.
 - **Points and Works start from the posture the robot is in,** so a loaded or recorded path does not jump to another posture between one point and the next.
 - **A jog the arm cannot reach is refused** with its own message, in the eight languages, instead of sending the closest posture as if it were the asked one.

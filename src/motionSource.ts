@@ -8,7 +8,7 @@
 // depends on the link. Keeping the two apart lets the UI say "simulated"
 // instead of implying the real robot moved.
 
-export type MotionSource = 'offline' | 'simulated' | 'live';
+export type MotionSource = 'offline' | 'unconfirmed' | 'live';
 
 export interface MotionLinkState {
   online: boolean;
@@ -17,13 +17,13 @@ export interface MotionLinkState {
 
 /**
  * - offline: the robot is not reachable, the pose is only the last one drawn.
- * - simulated: the server is up but no tool controller is connected, so no
- *   real motion can happen; the pose is visual only.
+ * - unconfirmed: the server is up but nothing proves whether a controller is
+ *   connected. It is never said that the machine cannot move: it may.
  * - live: a controller is connected and can carry out the motion.
  */
 export function motionSource(robot: MotionLinkState): MotionSource {
   if (!robot.online) return 'offline';
-  return robot.urtcConnected ? 'live' : 'simulated';
+  return robot.urtcConnected ? 'live' : 'unconfirmed';
 }
 
 /** Actions that move real hardware are only offered on a live link. */

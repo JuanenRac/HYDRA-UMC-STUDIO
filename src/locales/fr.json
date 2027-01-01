@@ -101,7 +101,10 @@
     "update": "Mettre à jour",
     "up_to_date": "À jour",
     "system_default": "Par défaut du système",
-    "select_a_robot": "Sélectionnez un robot"
+    "select_a_robot": "Sélectionnez un robot",
+    "no_reading": "Aucune mesure",
+    "not_applied": "Le serveur a répondu mais n'a pas appliqué le changement. Vérifiez la valeur affichée.",
+    "robots_running": "Des robots sont en marche : {{names}}. Arrêtez-les d'abord : sans serveur, le STOP à l'écran n'atteint personne."
   },
   "nodeHealth": {
     "title": "Cartes contrôleurs",
@@ -163,7 +166,7 @@
     "claimed": "Le robot {{robots}} est réservé par un autre opérateur - la commande {{command}} a été refusée. {{detail}}",
     "rejected": "Le serveur a refusé la commande {{command}} pour le robot {{robots}}. {{detail}}",
     "server": "Le serveur a échoué en traitant la commande {{command}} du robot {{robots}}.",
-    "network": "Le serveur est injoignable - la commande {{command}} pour le robot {{robots}} n'a PAS été envoyée.",
+    "network": "Le serveur n'a pas répondu : on ne sait pas si la commande {{command}} pour le robot {{robots}} est arrivée. Regardez le robot avant de la répéter.",
     "warnings": "La commande {{command}} du robot {{robots}} a été acceptée avec des remarques : {{detail}}",
     "jog_jump": "Déplacement refusé : ce pas ferait bouger l'articulation {{detail}} d'un seul coup. Rien n'a été envoyé.",
     "jog_unreachable": "Déplacement refusé : le bras ne peut pas amener l'outil à cet endroit (il resterait à {{detail}} mm). Rien n'a été envoyé.",
@@ -180,7 +183,7 @@
     "jog_not_armed": "Le jog du robot {{robots}} n'est pas armé - la commande {{command}} n'a pas été appliquée. Armez d'abord le jog. {{detail}}",
     "arm_jog": "Armer le jog",
     "sim_blocked": "Le robot {{robots}} est en mode Sim - la commande {{command}} n'a pas été envoyée. Passez-le en Live pour déplacer ou modifier le robot réel.",
-    "listen_only": "L'écoute seule est activée : la commande {{command}} n'a pas été envoyée. Seuls STOP et la désactivation du mode sûr partent. Désactivez-la dans Configuration, Préférences.",
+    "listen_only": "L'écoute seule est activée : la commande {{command}} n'a pas été envoyée. Seuls STOP et l'ordre qui met le robot hors service en mode sûr partent. Désactivez-la dans Configuration, Préférences.",
     "settings_admin_only": "Seul un administrateur modifie le réglage {{detail}} : il n'a pas été modifié. Le thème, la langue et la disposition des panneaux restent à vous.",
     "jog_limit": "Jog refusé : le pas dépasse la limite de {{detail}} fixée par le serveur pour ce modèle. Rien n'a été envoyé.",
     "temperature_limit": "Le serveur a abaissé la consigne du plateau chauffant ({{detail}} °C) à la limite de ce modèle.",
@@ -189,14 +192,18 @@
     "stale_sequence": "Une commande de mouvement plus récente de cette fenêtre avait déjà atteint le robot {{robots}} - la commande {{command}} n'a PAS été appliquée car elle est arrivée dans le désordre. Répétez-la si vous la voulez encore.",
     "home_rejected": "Le serveur a refusé de ramener le robot {{robots}} à l'origine - la commande {{command}} n'a PAS été appliquée et le robot n'a pas bougé : la pose n'est pas la pose d'origine de son modèle, ou une articulation sortirait de sa plage. {{detail}}",
     "robot_disabled": "Le robot {{robots}} est en mode sécurisé (désactivé) - la commande {{command}} n'a pas été appliquée. Seul STOP fonctionne tant qu'un administrateur ne le réactive pas. {{detail}}",
-    "server_read_only": "Le serveur est en lecture seule : la commande {{command}} n'a pas été envoyée. Seuls STOP et la désactivation du mode sûr passent. Un administrateur peut le désactiver dans l'écran d'administration du serveur.",
+    "server_read_only": "Le serveur est en lecture seule : la commande {{command}} n'a pas été envoyée. Seuls STOP et l'ordre qui met le robot hors service en mode sûr passent. Un administrateur peut le désactiver dans l'écran d'administration du serveur.",
     "enable_not_allowed": "Le serveur n'autorise pas l'activation d'un robot depuis un client (l'option est désactivée). Un administrateur peut l'activer dans l'écran d'administration du serveur. {{detail}}",
-    "admin_required": "Seul un administrateur peut activer le robot {{robots}}. {{detail}}"
+    "admin_required": "Seul un administrateur peut activer le robot {{robots}}. {{detail}}",
+    "global_stop_latched": "Un arrêt global est verrouillé : la commande {{command}} n'a pas été appliquée. Un administrateur le libère depuis la barre supérieure.",
+    "work_save_failed": "Le fichier {{command}} n'a PAS été enregistré pour le robot {{robots}} ({{detail}}).",
+    "work_exists": "Un travail nommé {{command}} existe déjà pour le robot {{robots}} : rien n'a été envoyé. Renommez le fichier, ou remplacez-le en enregistrant depuis le robot."
   },
   "motion_source": {
     "offline": "Hors ligne",
     "simulated": "Simulé - ne déplace pas la machine",
-    "live": "En direct"
+    "live": "En direct",
+    "unconfirmed": "Non confirmé : la machine peut bouger"
   },
   "dashboard": {
     "theme": "Thème",
@@ -518,7 +525,7 @@
     "start": "DÉMARRER",
     "start_all": "DÉMARRER TOUT",
     "repeat": "Répéter",
-    "stop_all": "ARRÊTER TOUT",
+    "stop_all": "ARRÊTER LE GROUPE",
     "virtual_environment": "Environnement Virtuel",
     "step_upper": "ÉTAPE",
     "steps": "Étapes :",
@@ -920,7 +927,8 @@
       "installed_unknown_allowed": "La version installée est inconnue : l'image n'a pas été comparée et le flashage continue parce que l'option de retour en arrière est cochée.",
       "preflight_fram_erase_unsupported": "L'effacement de la F-RAM n'est pas proposé : le serveur ou le pont l'a désactivé (ou la version n'a pas été lue). Décochez-le.",
       "preflight_fram_erase_wrong_tier": "La F-RAM est sur le cerveau cinématique : décochez l'effacement pour toute autre cible.",
-      "fram_after_flash": "Effacement de la F-RAM après le flashage..."
+      "fram_after_flash": "Effacement de la F-RAM après le flashage...",
+      "preflight_patch_unknown": "La carte n'indique que les deux premiers numéros de sa version (x.y.x) et ils correspondent à l'image : ce pourrait être un retour en arrière. Cochez l'option de rétrogradation pour continuer."
     },
     "progress": {
       "connecting": "Connexion...",
@@ -1052,7 +1060,8 @@
     "atc_next": "Emplacement d'outil suivant",
     "fan_n": "Ventilateur {{n}} : {{state}}",
     "pump_n": "Pompe {{n}} : {{state}}",
-    "valve_n": "Électrovanne {{n}} : {{state}}"
+    "valve_n": "Électrovanne {{n}} : {{state}}",
+    "settings_only": "Ces commandes ne font qu'enregistrer des réglages : aucune commande n'atteint la machine et rien ici ne montre ce qu'elle fait."
   },
   "ecosystem": {
     "menu_section": "Écosystème",
@@ -1332,10 +1341,10 @@
     "menu_safety": "Limites de sécurité",
     "menu_audit": "Journal d'audit",
     "admin_security_readonly_title": "Mode lecture seule du serveur",
-    "admin_security_readonly_label": "Garder tout le serveur en lecture seule : aucune application ne change rien, sauf STOP et la désactivation du mode sûr (désactivé par défaut)",
+    "admin_security_readonly_label": "Garder tout le serveur en lecture seule : aucune application ne change rien, sauf STOP et l'ordre qui met le robot hors service en mode sûr (désactivé par défaut)",
     "admin_security_readonly_help": "La lecture, la connexion et STOP fonctionnent toujours. Utile pour montrer la cellule sans risque de modification ; un administrateur le désactive ici.",
     "admin_security_readonly_save": "Enregistrer l'option lecture seule",
-    "admin_security_readonly_confirm": "Changer le mode lecture seule de tout le serveur ? Tant qu'il est actif, aucune application ne peut rien changer sauf STOP et la désactivation du mode sûr.",
+    "admin_security_readonly_confirm": "Changer le mode lecture seule de tout le serveur ? Tant qu'il est actif, aucune application ne peut rien changer sauf STOP et l'ordre qui met le robot hors service en mode sûr.",
     "admin_security_tls_off_confirm": "Désactiver TLS ? À partir de là, le jeton de session et les mots de passe circulent en clair entre les applications et le serveur.",
     "admin_security_trusted_off_confirm": "Supprimer la restriction au réseau de la maison et au VPN ? Quiconque atteint le serveur depuis n'importe quelle adresse pourrait alors tenter de l'administrer.",
     "admin_security_readonly_warning": "Le serveur est maintenant en lecture seule.",
@@ -1602,7 +1611,42 @@
     "admin_security_fram_confirm": "Proposer l'effacement de la F-RAM ? Un administrateur pourra écrire des zéros sur toute la F-RAM du cerveau cinématique depuis le Flasher.",
     "admin_security_estop_watch_label": "Surveillance de l'arrêt d'urgence toutes les (ms)",
     "admin_security_estop_watch_help": "Vide ou 0 : désactivée. Sinon de 500 à 60000. Le serveur lit l'arrêt d'urgence physique depuis le pont SPI à cet intervalle et affiche un seul état d'arrêt dans les apps. Un changement s'applique au redémarrage du serveur.",
-    "admin_security_estop_watch_invalid": "Utilisez 0 (désactivée) ou un nombre entier de 500 à 60000."
+    "admin_security_estop_watch_invalid": "Utilisez 0 (désactivée) ou un nombre entier de 500 à 60000.",
+    "admin_security_lower_confirm": "Ceci abaisse une protection. Ce qui est perdu :",
+    "admin_security_lower_publish": "L'arrêt global n'est plus annoncé au reste du système.",
+    "admin_security_lower_latch": "Un arrêt global ne reste plus verrouillé jusqu'à sa libération par un administrateur.",
+    "admin_security_lower_watch": "La surveillance de l'arrêt d'urgence est coupée.",
+    "admin_security_lower_signing": "L'arrêt global n'est plus signé.",
+    "admin_security_lower_asymmetric": "Un micrologiciel sans signature Ed25519 est de nouveau accepté.",
+    "admin_security_lower_relay": "Les arrêts ne sont plus relayés au répartiteur de travaux.",
+    "admin_security_lower_silent": "Un robot qui ne répond pas peut être considéré comme arrêté.",
+    "admin_security_unknown_warning": "Le serveur avertit : {{code}}",
+    "admin_security_w_atc_reset": "Le changeur d'outils peut être réinitialisé depuis le réseau.",
+    "admin_security_w_recordings": "Les enregistrements des caméras sont sans limite : le disque peut se remplir.",
+    "admin_security_w_hef_reports": "Les rapports du modèle de détection sont acceptés.",
+    "admin_security_w_hef_file": "Le fichier des réglages de détection n'a PAS pu être écrit.",
+    "admin_security_w_device_tokens": "Les appareils peuvent enregistrer leurs propres jetons d'accès.",
+    "admin_security_w_discovery": "Le serveur annonce son adresse sur le réseau.",
+    "admin_security_w_fram": "L'effacement de la F-RAM du cerveau cinématique est autorisé.",
+    "admin_security_w_not_latched": "Un arrêt global ne reste pas verrouillé.",
+    "admin_security_w_latched": "Un arrêt global reste verrouillé jusqu'à sa libération par un administrateur.",
+    "admin_security_w_info_tickets": "Des tickets temporaires peuvent lire les informations du serveur.",
+    "admin_security_w_ingest": "Le serveur accepte des données envoyées par d'autres programmes.",
+    "admin_security_w_live_activity": "Les activités en direct montrent plus qu'avant.",
+    "admin_security_w_maintenance": "L'installation et le retrait de programmes depuis l'application sont activés.",
+    "admin_security_w_manifest_flash": "La programmation d'un micrologiciel listé dans un manifeste est activée.",
+    "admin_security_w_home_assistant": "Le serveur se publie dans Home Assistant.",
+    "admin_security_w_operator_pin": "Un code PIN court donne accès à un opérateur.",
+    "admin_security_w_presence_notify": "La détection de présence envoie des notifications.",
+    "admin_security_w_presence": "La détection de présence est activée.",
+    "admin_security_w_push": "Les notifications push sortent de ce réseau.",
+    "admin_security_w_identity_on": "Le serveur a maintenant sa propre identité de service.",
+    "admin_security_w_identity_off": "Le serveur n'a plus sa propre identité de service.",
+    "admin_security_w_update_check": "Le serveur cherche de nouvelles versions sur internet.",
+    "admin_security_w_update_guard": "Une protection des mises à jour a été affaiblie.",
+    "admin_security_w_ws_expiry": "Une session expirée garde sa connexion en direct.",
+    "admin_security_w_ws_payload": "La connexion en direct accepte des messages de toute taille.",
+    "admin_security_w_published": "L'arrêt global est annoncé au reste du système."
   },
   "auth": {
     "title": "Accès HYDRA-UMC STUDIO",
@@ -1622,7 +1666,8 @@
     "confirm_restart": "Redémarrer cet appareil maintenant ?",
     "server_admin": "Administration du Serveur",
     "totp_needed": "Ce compte demande une deuxième étape. Saisissez votre code.",
-    "totp_code": "Code en deux étapes ou code de récupération"
+    "totp_code": "Code en deux étapes ou code de récupération",
+    "stop_unconfirmed": "Un STOP a été envoyé et n'a PAS été confirmé. Les robots bougent peut-être encore : utilisez l'arrêt d'urgence physique."
   },
   "gamepad_config": {
     "title": "Contrôleur de Manette",
@@ -2491,9 +2536,9 @@
     "saved": "Enregistré dans ce navigateur",
     "reset": "Rétablir les valeurs par défaut",
     "listen_only": "Écoute seule",
-    "listen_only_hint": "Affiche les robots et leurs données mais n'envoie aucune commande : les commandes ne font rien, sauf STOP et la désactivation du mode sûr, qui fonctionnent toujours. Désactivée par défaut ; conservée dans ce navigateur. Rien n'est non plus écrit sur le serveur (services, caméras, réglages, utilisateurs, fichiers).",
+    "listen_only_hint": "Affiche les robots et leurs données mais n'envoie aucune commande : les commandes ne font rien, sauf STOP et l'ordre qui met le robot hors service en mode sûr, qui fonctionnent toujours. Désactivée par défaut ; conservée dans ce navigateur. Rien n'est non plus écrit sur le serveur (services, caméras, réglages, utilisateurs, fichiers).",
     "listen_only_server": "Écoute seule pour ce serveur ({{server}})",
-    "listen_only_server_hint": "N'envoie aucune commande à ce serveur depuis ce navigateur, sauf STOP et la désactivation du mode sûr, qui fonctionnent toujours. Désactivé par défaut ; conservé dans ce navigateur pour ce serveur seulement. Les autres serveurs ne sont pas concernés.",
+    "listen_only_server_hint": "N'envoie aucune commande à ce serveur depuis ce navigateur, sauf STOP et l'ordre qui met le robot hors service en mode sûr, qui fonctionnent toujours. Désactivé par défaut ; conservé dans ce navigateur pour ce serveur seulement. Les autres serveurs ne sont pas concernés.",
     "motion_title": "Requêtes de mouvement version 2.0",
     "motion_v2": "Envoyer les mouvements avec des préréglages",
     "motion_v2_hint": "Désactivé par défaut ; gardé dans ce navigateur. Quand le serveur l'annonce, les curseurs des articulations, les jogs simples et la réinitialisation du bras sont envoyés avec le préréglage choisi ici, et le serveur les limite à ceux de la machine. Les autres mouvements et STOP fonctionnent comme toujours. Jamais essayé sur un vrai robot.",
@@ -4241,5 +4286,21 @@
     "joy_xy": "Maintenez pour déplacer le bras dans ce sens ; relâchez pour arrêter.",
     "joy_up": "Maintenez pour monter le bras (Z) ; relâchez pour arrêter.",
     "joy_down": "Maintenez pour descendre le bras (Z) ; relâchez pour arrêter."
+  },
+  "confirm": {
+    "home_xy": "Ramener à l'origine la table XY de {{name}} ? La table va à zéro.",
+    "xy_reset": "Réinitialiser la table XY de {{name}} ? Ses dimensions reviennent aux valeurs par défaut et la table va à zéro.",
+    "remove_controller": "Retirer {{name}} ? Les réglages de ses robots et caméras sont supprimés.",
+    "remove_atc": "Retirer le changeur d'outils de {{name}} ? Sa liste d'outils et ses positions sont supprimées."
+  },
+  "work": {
+    "save_failed": "Le travail n'a PAS été enregistré : {{reason}}",
+    "save_exists": "{{name}} existe déjà. Confirmez à nouveau pour le remplacer."
+  },
+  "kinematics": {
+    "checked": "Cinématique vérifiée",
+    "unchecked": "Dessin seulement",
+    "checked_hint": "Les positions et les signes de ce modèle ont été essayés sur un bras réel.",
+    "unchecked_hint": "Non essayé sur un bras réel : signes et limites non confirmés. Bougez lentement en regardant le bras."
   }
 }

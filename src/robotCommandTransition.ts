@@ -20,6 +20,8 @@ export interface RobotCommandMutation {
   snapshots: Record<number, RobotState>;
   /** The generation number this command bumped each affected robot to. */
   myGeneration: Record<number, number>;
+  /** What the command wrote on each robot: only that is undone. */
+  changes: Record<number, Partial<RobotState>>;
 }
 
 /**
@@ -38,13 +40,15 @@ export function applyRobotCommandMutation(
 ): RobotCommandMutation {
   const snapshots: Record<number, RobotState> = {};
   const myGeneration: Record<number, number> = {};
+  const changes: Record<number, Partial<RobotState>> = {};
   const next = robots.map((r) => {
     if (!ids.includes(r.id)) return r;
     snapshots[r.id] = r;
     myGeneration[r.id] = generationCounters[r.id] = (generationCounters[r.id] || 0) + 1;
-    return { ...r, ...localMutate(r) };
+    changes[r.id] = localMutate(r);
+    return { ...r, ...changes[r.id] };
   });
-  return { robots: next, snapshots, myGeneration };
+  return { robots: next, snapshots, myGeneration, changes };
 }
 
 /**
@@ -59,10 +63,18 @@ export function rollbackRobotCommand(
   snapshots: Record<number, RobotState>,
   myGeneration: Record<number, number>,
   generationCounters: Record<number, number>,
+  changes?: Record<number, Partial<RobotState>>,
 ): RobotState[] {
   return robots.map((r) => {
     if (!(r.id in snapshots)) return r;
     if (generationCounters[r.id] !== myGeneration[r.id]) return r;
-    return snapshots[r.id];
+    const wrote = changes?.[r.id];
+    if (!wrote) return snapshots[r.id];
+    // The server may have said something newer since (a STOP from another screen): a field it replaced is left as it is.
+    const restored: Record<string, unknown> = { ...r };
+    for (const key of Object.keys(wrote) as Array<keyof RobotState>) {
+      if (Object.is(r[key], wrote[key])) restored[key] = snapshots[r.id][key];
+    }
+    return restored as unknown as RobotState;
   });
 }

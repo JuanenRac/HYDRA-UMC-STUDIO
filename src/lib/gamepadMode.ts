@@ -99,6 +99,11 @@ export function isStopAction(action: string | undefined): boolean {
   return action === 'E-STOP' || action === 'E-STOP ALL';
 }
 
+/** STOP and STOP ALL of one robot or controller: pressed once, but never held back for a reservation or the focus. */
+export function isHaltAction(action: string | undefined): boolean {
+  return action === 'STOP' || action === 'STOP ALL';
+}
+
 /** The actions that choose a robot (they do not move anything). */
 export function isRobotSelection(action: string): boolean {
   return /^select_robot_\d+$/.test(action) || action === 'NEXT_ROBOT' || action === 'PREV_ROBOT';
@@ -158,10 +163,19 @@ export function createGamepadModeEngine(config: GamepadModeConfig): GamepadModeE
   let previous = new Set<string>();
   let hadPad = false;
   let stopHeld = false;
+  let haltHeld = new Set<string>();
   // After arming, after a pad came back and after the tab got its focus back, nothing moves until every input has been let go once.
   let awaitNeutral = true;
 
-  const reset = () => { previous = new Set(); hadPad = false; stopHeld = false; awaitNeutral = true; limiter.reset(); };
+  const reset = () => { previous = new Set(); haltHeld = new Set(); hadPad = false; stopHeld = false; awaitNeutral = true; limiter.reset(); };
+
+  // The STOP and STOP ALL inputs pushed now that were not pushed in the frame before.
+  const newHalts = (inputs: Map<string, number>, mapping: Record<string, string>): GamepadModeEvent[] => {
+    const now = [...inputs.keys()].filter((id) => isHaltAction(mapping[id]));
+    const fresh = now.filter((id) => !haltHeld.has(id));
+    haltHeld = new Set(now);
+    return fresh.map((input) => ({ type: 'press', input, action: mapping[input] }));
+  };
 
   return {
     reset,
@@ -170,7 +184,7 @@ export function createGamepadModeEngine(config: GamepadModeConfig): GamepadModeE
 
       if (!frame.pad) {
         const events: GamepadModeEvent[] = hadPad && config.stopOnDisconnect ? [{ type: 'lost' }] : [];
-        previous = new Set(); stopHeld = false; awaitNeutral = true; limiter.reset(); hadPad = false;
+        previous = new Set(); haltHeld = new Set(); stopHeld = false; awaitNeutral = true; limiter.reset(); hadPad = false;
         return { events, status: 'no-pad' };
       }
       hadPad = true;
@@ -182,9 +196,10 @@ export function createGamepadModeEngine(config: GamepadModeConfig): GamepadModeE
         const pressedNow = stopWhileAway !== undefined && !stopHeld;
         stopHeld = stopWhileAway !== undefined;
         previous = new Set(); awaitNeutral = true; limiter.reset();
+        const halts = newHalts(readInputs(frame.pad, config.deadzone), frame.mapping);
         return pressedNow
           ? { events: [{ type: 'stop', input: stopWhileAway }], status: 'unfocused' }
-          : { events: [], status: 'unfocused' };
+          : { events: halts, status: 'unfocused' };
       }
 
       const inputs = readInputs(frame.pad, config.deadzone);
@@ -201,14 +216,15 @@ export function createGamepadModeEngine(config: GamepadModeConfig): GamepadModeE
           : { events: [], status: 'stopped' };
       }
       stopHeld = false;
+      const halts = newHalts(inputs, frame.mapping);
 
       if (awaitNeutral) {
         if (inputs.size === 0) awaitNeutral = false;
         previous = new Set(inputs.keys());
-        return { events: [], status: 'blocked' };
+        return { events: halts, status: 'blocked' };
       }
 
-      const events: GamepadModeEvent[] = [];
+      const events: GamepadModeEvent[] = [...halts];
       const heldNow = new Map<string, { input: string; push: number }>();
       for (const [input, push] of inputs) {
         const action = frame.mapping[input];
@@ -217,7 +233,7 @@ export function createGamepadModeEngine(config: GamepadModeConfig): GamepadModeE
 
       for (const [input] of inputs) {
         const action = frame.mapping[input];
-        if (!action || previous.has(input) || isHeldAction(action) || isStopAction(action)) continue;
+        if (!action || previous.has(input) || isHeldAction(action) || isStopAction(action) || isHaltAction(action)) continue;
         // A robot can always be chosen; everything else that acts (START, STOP, ADD POINT...) needs the right to move.
         if (isRobotSelection(action) || frame.canMove) events.push({ type: 'press', input, action });
       }

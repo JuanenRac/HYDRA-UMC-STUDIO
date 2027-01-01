@@ -15,6 +15,8 @@ import { Settings, Grid3X3, CircleDashed, MapPin, ChevronDown, ChevronUp, Save, 
 import { clsx, type ClassValue } from 'clsx';
 import { twMerge } from 'tailwind-merge';
 import { useFleet } from '../storeContexts';
+import { ConfirmDialog } from './ConfirmDialog';
+import { NumberInput } from './NumberInput';
 
 /**
  * Executes the Cnm logic. 
@@ -32,6 +34,7 @@ export function ATCToolsConfig() {
   const { t } = useTranslation();
   const { robots, updateRobot } = useFleet();
   const [selectedRobotId, setSelectedRobotId] = useState<number>(robots[0]?.id || 1);
+  const [askRemove, setAskRemove] = useState(false);
   const [editingSlot, setEditingSlot] = useState<number | 'revolver' | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
@@ -144,7 +147,7 @@ export function ATCToolsConfig() {
           {['j1', 'j2', 'j3', 'j4', 'j5', 'j6'].map(f => (
             <div key={f}>
               <label className="block text-[9px] font-bold text-slate-500 uppercase">{f.toUpperCase()} (°)</label>
-              <input title={t('modules.tip_atc_joint')} type="number" value={(pos as any)[f] || 0} onChange={(e) => handlePosUpdate(slot, f, Number(e.target.value))} className="w-full bg-slate-950 border border-slate-800 rounded px-2 py-1 text-xs text-slate-300 font-mono focus:border-sky-500 outline-none" />
+              <NumberInput title={t('modules.tip_atc_joint')} value={(pos as any)[f] || 0} onValue={(value) => handlePosUpdate(slot, f, value)} className="w-full bg-slate-950 border border-slate-800 rounded px-2 py-1 text-xs text-slate-300 font-mono focus:border-sky-500 outline-none" />
             </div>
           ))}
         </div>
@@ -153,7 +156,7 @@ export function ATCToolsConfig() {
             {['tx', 'ty'].map(f => (
               <div key={f}>
                 <label className="block text-[9px] font-bold text-amber-500/80 uppercase">Table {f.replace('t', '').toUpperCase()} (mm)</label>
-                <input title={t('modules.tip_atc_table')} type="number" value={(pos as any)[f] || 0} onChange={(e) => handlePosUpdate(slot, f, Number(e.target.value))} className="w-full bg-slate-950 border border-slate-800 rounded px-2 py-1 text-xs text-slate-300 font-mono focus:border-amber-500 outline-none" />
+                <NumberInput title={t('modules.tip_atc_table')} value={(pos as any)[f] || 0} onValue={(value) => handlePosUpdate(slot, f, value)} className="w-full bg-slate-950 border border-slate-800 rounded px-2 py-1 text-xs text-slate-300 font-mono focus:border-amber-500 outline-none" />
               </div>
             ))}
           </div>
@@ -187,7 +190,7 @@ export function ATCToolsConfig() {
           </button>
           <button title={t('modules.tip_atc_save')} onClick={saveConfig} className="flex items-center gap-2 px-3 py-1.5 bg-sky-500/10 hover:bg-sky-500/20 text-sky-400 text-xs font-semibold rounded-lg transition-colors border border-sky-500/30">
             <Save size={14} />{t('modules.save_config', 'Save Config')}</button>
-          <button title={t('modules.tip_atc_remove')} onClick={disableATC} className="flex items-center gap-2 px-3 py-1.5 text-rose-400 text-xs font-semibold hover:text-rose-300 ml-2">
+          <button title={t('modules.tip_atc_remove')} onClick={() => setAskRemove(true)} className="flex items-center gap-2 px-3 py-1.5 text-rose-400 text-xs font-semibold hover:text-rose-300 ml-2">
             {t('modules.remove_module', 'Remove ATC')}
           </button>
         </div>
@@ -305,6 +308,12 @@ export function ATCToolsConfig() {
            <ATCGraphics config={atcConfig} />
         </div>
       </div>
+      <ConfirmDialog
+        open={askRemove}
+        message={t('confirm.remove_atc', { name: selectedRobot.name })}
+        onConfirm={() => { setAskRemove(false); disableATC(); }}
+        onCancel={() => setAskRemove(false)}
+      />
     </div>
   );
 }

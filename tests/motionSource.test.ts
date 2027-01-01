@@ -13,8 +13,8 @@ describe('motionSource', () => {
     expect(motionSource({ online: false, urtcConnected: true })).toBe('offline');
   });
 
-  it('is simulated when online without a connected controller', () => {
-    expect(motionSource({ online: true, urtcConnected: false })).toBe('simulated');
+  it('never claims the machine cannot move: online without proof of a controller is unconfirmed', () => {
+    expect(motionSource({ online: true, urtcConnected: false })).toBe('unconfirmed');
   });
 
   it('is live only with both the link and the controller', () => {

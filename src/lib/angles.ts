@@ -4,11 +4,8 @@
 // GPL-3.0 - see LICENSE
 // =============================================================================
 
-// Shortest-path angle interpolation in degrees - a naive linear lerp
-// between e.g. 350deg and 10deg would visibly spin the joint the LONG
-// way around (340deg of travel) instead of the real 20deg it should
-// take.
+// A joint does not take the short way round: an arm with a travel of -97 to 187 degrees goes from 170 to -90 back
+// through 0, so the drawing moves straight from one value to the other.
 export function lerpAngleDeg(current: number, target: number, t: number): number {
-    const diff = (((target - current + 180) % 360) + 360) % 360 - 180;
-    return current + diff * t;
+    return current + (target - current) * t;
 }

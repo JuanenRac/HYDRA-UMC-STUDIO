@@ -16,6 +16,7 @@ import { useStudioPrefs } from '../../lib/studioPrefs';
 import { UpdateProofFields, useUpdateProof } from './UpdateProof';
 import { ManifestFlashSwitch } from './ManifestFlashSwitch';
 import { OperatorPinCard } from './OperatorPinCard';
+import { RunningRobotsWarning, useRunningRobots } from '../../hooks/useRunningRobots';
 import {
   KEEP_DEFAULT, KEEP_MAX, KEEP_MIN, clampKeep, eventKey, lastEvent, parseMaintenanceStatus, runMaintenance, validPackage,
   type MaintenanceComponent, type MaintenanceRequest, type MaintenanceResult,
@@ -24,6 +25,7 @@ import {
 type Done = { action: MaintenanceRequest['action']; subject: string };
 
 export function MaintenancePanel() {
+  const blocked = useRunningRobots();
   const { t } = useTranslation();
   const prefs = useStudioPrefs();
   const [programs, setPrograms] = useState<MaintenanceComponent[] | null>(null);
@@ -164,9 +166,10 @@ export function MaintenancePanel() {
         <div role="alertdialog" aria-label={t('maint.confirm_title')} data-testid="maint-confirm" className="border border-amber-500/40 rounded-xl p-4 space-y-3 bg-slate-950">
           <p className="text-xs text-slate-200">{describe(pending)}</p>
           <p className="text-[10px] text-slate-500">{t('maint.confirm_note')}</p>
+          {pending.action !== 'prune' && <RunningRobotsWarning names={blocked} />}
           <UpdateProofFields needs={proof.needs} proof={proof.proof} onChange={proof.setProof} prefix="maint" />
           <div className="flex gap-3">
-            <button title={t('tips.mt_yes')} type="button" data-testid="maint-confirm-yes" disabled={!proof.ready || running} onClick={() => void confirm()} className="px-3 py-1 rounded bg-sky-600 text-white text-xs disabled:opacity-40">{t('maint.confirm_yes')}</button>
+            <button title={t('tips.mt_yes')} type="button" data-testid="maint-confirm-yes" disabled={!proof.ready || running || (pending.action !== 'prune' && blocked.length > 0)} onClick={() => void confirm()} className="px-3 py-1 rounded bg-sky-600 text-white text-xs disabled:opacity-40">{t('maint.confirm_yes')}</button>
             <button title={t('tips.mt_no')} type="button" data-testid="maint-confirm-no" onClick={() => setPending(null)} className="px-3 py-1 rounded border border-slate-700 text-slate-300 text-xs">{t('maint.confirm_no')}</button>
           </div>
         </div>

@@ -107,7 +107,7 @@ describe('hardwareQueryVersion', () => {
     const fetchMock = vi.fn(async () => ({ ok: true, json: async () => ({ online: true, firmware_major: 0, firmware_minor: 2, hardware_id: 0x47343031 }) }));
     vi.stubGlobal('fetch', fetchMock);
     const result = await hardwareQueryVersion(target('urtcHead', 3), 'tok');
-    expect(result).toEqual({ online: true, firmwareVersion: '0.2.0', hardwareId: '0x47343031', framEraseSupported: false });
+    expect(result).toEqual({ online: true, firmwareVersion: '0.2.x', hardwareId: '0x47343031', framEraseSupported: false });
     const [url, init] = fetchMock.mock.calls[0] as unknown as [string, { headers: Record<string, string> }];
     expect(url).toBe('/api/hardware/canota/version?tier=2&slot=3&relay=1');
     expect(init.headers).toEqual({ Authorization: 'Bearer tok' });

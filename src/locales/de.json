@@ -101,7 +101,10 @@
     "update": "Aktualisieren",
     "up_to_date": "Aktuell",
     "system_default": "Systemstandard",
-    "select_a_robot": "Roboter auswählen"
+    "select_a_robot": "Roboter auswählen",
+    "no_reading": "Kein Messwert",
+    "not_applied": "Der Server hat geantwortet, die Änderung aber nicht übernommen. Prüfen Sie den angezeigten Wert.",
+    "robots_running": "Roboter laufen: {{names}}. Halten Sie sie zuerst an: Ohne Server erreicht STOP am Bildschirm niemanden."
   },
   "nodeHealth": {
     "title": "Controllerplatinen",
@@ -163,7 +166,7 @@
     "claimed": "Roboter {{robots}} ist von einem anderen Bediener belegt - der Befehl {{command}} wurde abgelehnt. {{detail}}",
     "rejected": "Der Server hat den Befehl {{command}} für Roboter {{robots}} abgelehnt. {{detail}}",
     "server": "Der Server ist bei der Verarbeitung des Befehls {{command}} für Roboter {{robots}} ausgefallen.",
-    "network": "Der Server war nicht erreichbar - der Befehl {{command}} für Roboter {{robots}} wurde NICHT gesendet.",
+    "network": "Keine Antwort vom Server: Es ist nicht bekannt, ob der Befehl {{command}} für Roboter {{robots}} angekommen ist. Prüfen Sie den Roboter, bevor Sie ihn wiederholen.",
     "warnings": "Der Befehl {{command}} für Roboter {{robots}} wurde mit Hinweisen angenommen: {{detail}}",
     "jog_jump": "Tippbewegung abgelehnt: Dieser Schritt würde Gelenk {{detail}} auf einmal bewegen. Es wurde nichts gesendet.",
     "jog_unreachable": "Tippbewegung abgelehnt: Der Arm kann das Werkzeug nicht dorthin bringen (es bliebe {{detail}} mm entfernt). Es wurde nichts gesendet.",
@@ -180,7 +183,7 @@
     "jog_not_armed": "Der Jog von Roboter {{robots}} ist nicht scharfgeschaltet - der Befehl {{command}} wurde nicht ausgeführt. Schalten Sie den Jog zuerst scharf. {{detail}}",
     "arm_jog": "Jog scharfschalten",
     "sim_blocked": "Roboter {{robots}} ist im Sim-Modus - der Befehl {{command}} wurde nicht gesendet. Wechseln Sie auf Live, um den echten Roboter zu bewegen oder zu ändern.",
-    "listen_only": "Nur Zuhören ist aktiv - der Befehl {{command}} wurde nicht gesendet. Nur STOP und das Abschalten des abgesicherten Modus werden gesendet. In Konfiguration, Einstellungen ausschalten.",
+    "listen_only": "Nur Zuhören ist aktiv - der Befehl {{command}} wurde nicht gesendet. Nur STOP und der Befehl, der den Roboter im sicheren Modus deaktiviert werden gesendet. In Konfiguration, Einstellungen ausschalten.",
     "settings_admin_only": "Nur ein Administrator ändert die Einstellung {{detail}} - sie wurde nicht geändert. Design, Sprache und Anordnung der Panels können Sie selbst ändern.",
     "jog_limit": "Jog abgelehnt: Der Schritt überschreitet das vom Server für dieses Modell festgelegte Limit von {{detail}}. Es wurde nichts gesendet.",
     "temperature_limit": "Der Server hat die Betttemperatur ({{detail}} °C) auf das Limit dieses Modells gesenkt.",
@@ -189,14 +192,18 @@
     "stale_sequence": "Ein neuerer Bewegungsbefehl dieses Fensters hat Roboter {{robots}} bereits erreicht - der Befehl {{command}} wurde NICHT angewendet, weil er außer der Reihe eintraf. Wiederholen Sie ihn, wenn Sie ihn noch möchten.",
     "home_rejected": "Der Server hat sich geweigert, Roboter {{robots}} in die Grundstellung zu fahren - der Befehl {{command}} wurde NICHT angewendet und der Roboter hat sich nicht bewegt: Die Stellung ist nicht die Grundstellung seines Modells, oder ein Gelenk würde seinen Bereich verlassen. {{detail}}",
     "robot_disabled": "Roboter {{robots}} ist im sicheren Modus (deaktiviert) - der Befehl {{command}} wurde nicht ausgeführt. Nur STOP funktioniert, bis ein Administrator ihn wieder aktiviert. {{detail}}",
-    "server_read_only": "Der Server ist im Nur-Lese-Modus – der Befehl {{command}} wurde nicht gesendet. Nur STOP und das Abschalten des sicheren Modus gehen durch. Ein Administrator kann ihn in der Serververwaltung ausschalten.",
+    "server_read_only": "Der Server ist im Nur-Lese-Modus – der Befehl {{command}} wurde nicht gesendet. Nur STOP und der Befehl, der den Roboter im sicheren Modus deaktiviert gehen durch. Ein Administrator kann ihn in der Serververwaltung ausschalten.",
     "enable_not_allowed": "Der Server erlaubt es nicht, einen Roboter von einem Client aus zu aktivieren (die Option ist aus). Ein Administrator kann sie im Server-Admin-Bildschirm einschalten. {{detail}}",
-    "admin_required": "Nur ein Administrator kann Roboter {{robots}} aktivieren. {{detail}}"
+    "admin_required": "Nur ein Administrator kann Roboter {{robots}} aktivieren. {{detail}}",
+    "global_stop_latched": "Ein globaler Stopp ist verriegelt: Der Befehl {{command}} wurde nicht ausgeführt. Ein Administrator gibt ihn in der oberen Leiste frei.",
+    "work_save_failed": "Die Datei {{command}} wurde für Roboter {{robots}} NICHT gespeichert ({{detail}}).",
+    "work_exists": "Für Roboter {{robots}} gibt es bereits eine Arbeit {{command}}: Es wurde nichts hochgeladen. Benennen Sie die Datei um oder überschreiben Sie sie beim Speichern vom Roboter."
   },
   "motion_source": {
     "offline": "Offline",
     "simulated": "Simuliert - bewegt die Maschine nicht",
-    "live": "Live"
+    "live": "Live",
+    "unconfirmed": "Unbestätigt – kann die Maschine bewegen"
   },
   "dashboard": {
     "theme": "Thema",
@@ -518,7 +525,7 @@
     "start": "STARTEN",
     "start_all": "ALLE STARTEN",
     "repeat": "Wiederholen",
-    "stop_all": "ALLE STOPPEN",
+    "stop_all": "GRUPPE STOPPEN",
     "virtual_environment": "Virtuelle Umgebung",
     "step_upper": "SCHRITT",
     "steps": "Schritte:",
@@ -920,7 +927,8 @@
       "installed_unknown_allowed": "Die installierte Version ist unbekannt: Das Image wurde nicht damit verglichen, und das Flashen läuft weiter, weil die Downgrade-Option gesetzt ist.",
       "preflight_fram_erase_unsupported": "Das Löschen des F-RAM wird nicht angeboten: Server oder Bridge hat es ausgeschaltet (oder die Version wurde nicht gelesen). Haken entfernen.",
       "preflight_fram_erase_wrong_tier": "Der F-RAM sitzt im kinematischen Gehirn: bei jedem anderen Ziel den Haken zum Löschen entfernen.",
-      "fram_after_flash": "Lösche den F-RAM nach dem Flashen..."
+      "fram_after_flash": "Lösche den F-RAM nach dem Flashen...",
+      "preflight_patch_unknown": "Die Platine meldet nur die ersten zwei Zahlen ihrer Version (x.y.x) und sie stimmen mit dem Abbild überein: Es könnte ein Downgrade sein. Zum Fortfahren die Downgrade-Option ankreuzen."
     },
     "progress": {
       "connecting": "Verbinde...",
@@ -1052,7 +1060,8 @@
     "atc_next": "Nächster Werkzeugplatz",
     "fan_n": "Lüfter {{n}}: {{state}}",
     "pump_n": "Pumpe {{n}}: {{state}}",
-    "valve_n": "Ventil {{n}}: {{state}}"
+    "valve_n": "Ventil {{n}}: {{state}}",
+    "settings_only": "Diese Bedienelemente speichern nur Einstellungen: Kein Befehl erreicht die Maschine und nichts zeigt hier, was sie tut."
   },
   "ecosystem": {
     "menu_section": "Ökosystem",
@@ -1332,10 +1341,10 @@
     "menu_safety": "Sicherheitsgrenzen",
     "menu_audit": "Audit-Protokoll",
     "admin_security_readonly_title": "Nur-Lese-Modus des Servers",
-    "admin_security_readonly_label": "Den ganzen Server schreibgeschützt halten: Keine App ändert etwas, außer STOP und dem Abschalten des sicheren Modus (standardmäßig aus)",
+    "admin_security_readonly_label": "Den ganzen Server schreibgeschützt halten: Keine App ändert etwas, außer STOP und dem Befehl, der den Roboter im sicheren Modus deaktiviert (standardmäßig aus)",
     "admin_security_readonly_help": "Lesen, Anmelden und STOP funktionieren immer. Damit lässt sich die Zelle ohne Änderungsrisiko vorführen; ein Administrator schaltet ihn hier wieder aus.",
     "admin_security_readonly_save": "Option Nur-Lesen speichern",
-    "admin_security_readonly_confirm": "Den Nur-Lese-Modus des ganzen Servers ändern? Solange er aktiv ist, kann keine App etwas ändern außer STOP und dem Abschalten des sicheren Modus.",
+    "admin_security_readonly_confirm": "Den Nur-Lese-Modus des ganzen Servers ändern? Solange er aktiv ist, kann keine App etwas ändern außer STOP und dem Befehl, der den Roboter im sicheren Modus deaktiviert.",
     "admin_security_tls_off_confirm": "TLS ausschalten? Ab dann werden Sitzungstoken und Passwörter unverschlüsselt zwischen den Apps und dem Server übertragen.",
     "admin_security_trusted_off_confirm": "Die Beschränkung auf das Hausnetz und das VPN aufheben? Dann könnte jeder, der den Server von irgendeiner Adresse erreicht, versuchen, ihn zu verwalten.",
     "admin_security_readonly_warning": "Der Server ist jetzt schreibgeschützt.",
@@ -1602,7 +1611,42 @@
     "admin_security_fram_confirm": "Das Löschen des F-RAM anbieten? Ein Administrator kann dann im Flasher Nullen über den gesamten F-RAM des kinematischen Gehirns schreiben.",
     "admin_security_estop_watch_label": "Not-Halt-Überwachung alle (ms)",
     "admin_security_estop_watch_help": "Leer oder 0: aus. Sonst 500 bis 60000. Der Server liest den physischen Not-Halt in diesem Abstand von der SPI-Bridge und zeigt in den Apps einen einzigen Haltzustand. Eine Änderung gilt nach dem Neustart des Servers.",
-    "admin_security_estop_watch_invalid": "0 (aus) oder eine ganze Zahl von 500 bis 60000 verwenden."
+    "admin_security_estop_watch_invalid": "0 (aus) oder eine ganze Zahl von 500 bis 60000 verwenden.",
+    "admin_security_lower_confirm": "Dies senkt einen Schutz. Verloren geht:",
+    "admin_security_lower_publish": "Der globale Stopp wird dem übrigen System nicht mehr gemeldet.",
+    "admin_security_lower_latch": "Ein globaler Stopp bleibt nicht mehr verriegelt, bis ein Administrator ihn freigibt.",
+    "admin_security_lower_watch": "Die Überwachung des Not-Aus wird abgeschaltet.",
+    "admin_security_lower_signing": "Der globale Stopp wird nicht mehr signiert.",
+    "admin_security_lower_asymmetric": "Firmware ohne Ed25519-Signatur wird wieder akzeptiert.",
+    "admin_security_lower_relay": "Stopps werden nicht mehr an den Auftragsverteiler weitergegeben.",
+    "admin_security_lower_silent": "Ein Roboter, der nicht antwortet, kann als angehalten gelten.",
+    "admin_security_unknown_warning": "Der Server warnt: {{code}}",
+    "admin_security_w_atc_reset": "Der Werkzeugwechsler kann über das Netz zurückgesetzt werden.",
+    "admin_security_w_recordings": "Kameraaufnahmen sind unbegrenzt: Die Platte kann voll werden.",
+    "admin_security_w_hef_reports": "Berichte des Erkennungsmodells werden angenommen.",
+    "admin_security_w_hef_file": "Die Datei der Erkennungseinstellungen konnte NICHT geschrieben werden.",
+    "admin_security_w_device_tokens": "Geräte können eigene Zugriffstokens registrieren.",
+    "admin_security_w_discovery": "Der Server gibt seine Adresse im Netz bekannt.",
+    "admin_security_w_fram": "Das Löschen des F-RAM des Kinematikrechners ist erlaubt.",
+    "admin_security_w_not_latched": "Ein globaler Stopp bleibt nicht verriegelt.",
+    "admin_security_w_latched": "Ein globaler Stopp bleibt verriegelt, bis ein Administrator ihn freigibt.",
+    "admin_security_w_info_tickets": "Kurzlebige Tickets können die Serverinformationen lesen.",
+    "admin_security_w_ingest": "Der Server nimmt Daten anderer Programme an.",
+    "admin_security_w_live_activity": "Live-Aktivitäten zeigen mehr als vorher.",
+    "admin_security_w_maintenance": "Das Installieren und Entfernen von Programmen aus der App ist eingeschaltet.",
+    "admin_security_w_manifest_flash": "Das Flashen von Firmware aus einem Manifest ist eingeschaltet.",
+    "admin_security_w_home_assistant": "Der Server meldet sich bei Home Assistant an.",
+    "admin_security_w_operator_pin": "Eine kurze PIN lässt einen Bediener ein.",
+    "admin_security_w_presence_notify": "Die Anwesenheitserkennung sendet Benachrichtigungen.",
+    "admin_security_w_presence": "Die Anwesenheitserkennung ist eingeschaltet.",
+    "admin_security_w_push": "Push-Benachrichtigungen verlassen dieses Netz.",
+    "admin_security_w_identity_on": "Der Server hat nun eine eigene Dienstidentität.",
+    "admin_security_w_identity_off": "Der Server hat keine eigene Dienstidentität mehr.",
+    "admin_security_w_update_check": "Der Server sucht im Internet nach neuen Versionen.",
+    "admin_security_w_update_guard": "Ein Schutz der Aktualisierungen wurde geschwächt.",
+    "admin_security_w_ws_expiry": "Eine abgelaufene Sitzung behält ihre Live-Verbindung.",
+    "admin_security_w_ws_payload": "Die Live-Verbindung nimmt Nachrichten beliebiger Größe an.",
+    "admin_security_w_published": "Der globale Stopp wird dem übrigen System gemeldet."
   },
   "auth": {
     "title": "HYDRA-UMC STUDIO Zugang",
@@ -1622,7 +1666,8 @@
     "confirm_restart": "Dieses Gerät jetzt neu starten?",
     "server_admin": "Server-Verwaltung",
     "totp_needed": "Dieses Konto verlangt einen zweiten Schritt. Geben Sie Ihren Code ein.",
-    "totp_code": "Code für zwei Schritte oder Wiederherstellungscode"
+    "totp_code": "Code für zwei Schritte oder Wiederherstellungscode",
+    "stop_unconfirmed": "Ein STOP wurde gesendet und NICHT bestätigt. Die Roboter bewegen sich vielleicht noch: Benutzen Sie den physischen Not-Aus."
   },
   "gamepad_config": {
     "title": "Gamepad-Controller",
@@ -2491,9 +2536,9 @@
     "saved": "In diesem Browser gespeichert",
     "reset": "Standardwerte wiederherstellen",
     "listen_only": "Nur Zuhören",
-    "listen_only_hint": "Zeigt die Roboter und ihre Daten, sendet aber keinen Befehl: die Bedienelemente tun nichts, außer STOP und dem Abschalten des abgesicherten Modus, die immer funktionieren. Standardmäßig aus; wird in diesem Browser gespeichert. Auch auf den Server wird nichts geschrieben (Dienste, Kameras, Einstellungen, Benutzer, Dateien).",
+    "listen_only_hint": "Zeigt die Roboter und ihre Daten, sendet aber keinen Befehl: die Bedienelemente tun nichts, außer STOP und dem Befehl, der den Roboter im sicheren Modus deaktiviert, die immer funktionieren. Standardmäßig aus; wird in diesem Browser gespeichert. Auch auf den Server wird nichts geschrieben (Dienste, Kameras, Einstellungen, Benutzer, Dateien).",
     "listen_only_server": "Nur zuhören für diesen Server ({{server}})",
-    "listen_only_server_hint": "Sendet von diesem Browser aus keinen Befehl an diesen Server, außer STOP und das Abschalten des sicheren Modus, die immer funktionieren. Standardmäßig aus; wird nur für diesen Server in diesem Browser gespeichert. Andere Server sind nicht betroffen.",
+    "listen_only_server_hint": "Sendet von diesem Browser aus keinen Befehl an diesen Server, außer STOP und der Befehl, der den Roboter im sicheren Modus deaktiviert, die immer funktionieren. Standardmäßig aus; wird nur für diesen Server in diesem Browser gespeichert. Andere Server sind nicht betroffen.",
     "motion_title": "Bewegungsanfragen der Version 2.0",
     "motion_v2": "Bewegungen mit Voreinstellungen senden",
     "motion_v2_hint": "Ab Werk aus; wird in diesem Browser gespeichert. Wenn der Server es anbietet, werden Gelenkregler, einfache Jogs und das Zurücksetzen des Arms mit der hier gewählten Voreinstellung gesendet, und der Server begrenzt sie auf die Grenzen der Maschine. Andere Bewegungen und STOP funktionieren wie immer. Nie an einem echten Roboter erprobt.",
@@ -4241,5 +4286,21 @@
     "joy_xy": "Gedrückt halten: Arm fährt in diese Richtung; loslassen stoppt.",
     "joy_up": "Gedrückt halten: Arm hebt sich (Z); loslassen stoppt.",
     "joy_down": "Gedrückt halten: Arm senkt sich (Z); loslassen stoppt."
+  },
+  "confirm": {
+    "home_xy": "XY-Tisch von {{name}} referenzieren? Der Tisch fährt auf null.",
+    "xy_reset": "XY-Tisch von {{name}} zurücksetzen? Die Maße gehen auf die Vorgaben zurück und der Tisch fährt auf null.",
+    "remove_controller": "{{name}} entfernen? Die Einstellungen seiner Roboter und Kameras werden gelöscht.",
+    "remove_atc": "Werkzeugwechsler von {{name}} entfernen? Werkzeugliste und Positionen werden gelöscht."
+  },
+  "work": {
+    "save_failed": "Die Arbeit wurde NICHT gespeichert: {{reason}}",
+    "save_exists": "{{name}} existiert bereits. Zum Ersetzen erneut bestätigen."
+  },
+  "kinematics": {
+    "checked": "Kinematik geprüft",
+    "unchecked": "Nur Zeichnung",
+    "checked_hint": "Positionen und Achsvorzeichen dieses Modells wurden an einem echten Arm erprobt.",
+    "unchecked_hint": "Nicht an einem echten Arm erprobt: Vorzeichen und Grenzen sind unbestätigt. Langsam bewegen und den Arm beobachten."
   }
 }

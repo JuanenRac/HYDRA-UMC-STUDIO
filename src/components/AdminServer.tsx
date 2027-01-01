@@ -18,11 +18,12 @@
 // form with nothing else to look at on what's meant to be the server's
 // own admin overview.
 // =============================================================================
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useRef, type Dispatch, type SetStateAction } from 'react';
 import { useTranslation } from 'react-i18next';
 import { AlertTriangle, Power, Save, Server as ServerIcon, Settings } from 'lucide-react';
 import { ServerHttpError, serverClient, settle } from '../lib/serverClient';
 import { ConfirmDialog } from './ConfirmDialog';
+import { RunningRobotsWarning, useRunningRobots } from '../hooks/useRunningRobots';
 import { OrchestratorStopRetry } from './OrchestratorStopRetry';
 import { TotpPanel } from './TotpPanel';
 import { ConnectorHubGatePanel } from './ConnectorHubGatePanel';
@@ -38,7 +39,7 @@ import { DetectionHefPanel } from './DetectionHefPanel';
 import { LiveActivityPanel } from './LiveActivityPanel';
 import { WatchNoticePanel } from './WatchNoticePanel';
 import { DeveloperNodeStatusPanel } from './DeveloperNodeStatusPanel';
-import { bridgeOptionId, bridgesPatch, bridgesChangeNeedsConfirmation, type BridgeValue, type BridgesPatchBody, RATE_LIMIT_KEYS, rateLimitsPatch, rateLimitsChangeNeedsConfirmation, rateLimitTextsValid, type RateLimitKey, type RateLimitsPatchBody, bleChangeNeedsConfirmation, blePatch, infoAuthChangeNeedsConfirmation, isLocked, knownWarnings, parseSecurityState, tlsPatch, tlsChangeNeedsConfirmation, trustedNetworksChangeNeedsConfirmation, mqttPatch, mqttChangeNeedsConfirmation, voicePatch, voiceChangeNeedsConfirmation, robotsPatch, robotsChangeNeedsConfirmation, readOnlyPatch, readOnlyChangeNeedsConfirmation, connectionsPatch, connectionsChangeNeedsConfirmation, productionPatch, asymmetricSignaturePatch, productionChangeNeedsConfirmation, healthPatch, bridgeGatewayPatch, trustedNetworksPatch, ecosystemHealthPatch, nodeHealthPatch, twinRelayPatch, rulPatch, exposurePatch, exposureChangeNeedsConfirmation, installPatch, installChangeNeedsConfirmation, healthChangeNeedsConfirmation, authPatch, authChangeNeedsConfirmation, JWT_ALGORITHMS, type JwtAlgorithm, safetyPatch, stopSigningPatch, removeStopKeyPatch, validStopKey, type StopSigningPatchBody, framEraseChangeNeedsConfirmation, parseEstopWatchText, mavlinkPatch, mavlinkChangeNeedsConfirmation, type VoicePatchBody, type ExposureValues, type ExposurePatchBody, type InstallValues, type InstallPatchBody, type MavlinkPatchBody, type BleMode, type MqttMode, type SecurityState, jobDispatcherPatch, jobDispatcherChangeNeedsConfirmation, jobExecutorGoesLive, parseRobotMapText, robotMapToText, type JobDispatcherPatchBody, SILENT_ROBOT_CHOICES, type SilentRobot } from '../lib/serverSecurity';
+import { bridgeOptionId, bridgesPatch, bridgesChangeNeedsConfirmation, type BridgeValue, type BridgesPatchBody, RATE_LIMIT_KEYS, rateLimitsPatch, rateLimitsChangeNeedsConfirmation, rateLimitTextsValid, type RateLimitKey, type RateLimitsPatchBody, bleChangeNeedsConfirmation, blePatch, infoAuthChangeNeedsConfirmation, isLocked, keepEdits, notApplied, loweredProtections, securityWarningLines, type LoweredProtection, parseSecurityState, tlsPatch, tlsChangeNeedsConfirmation, trustedNetworksChangeNeedsConfirmation, mqttPatch, mqttChangeNeedsConfirmation, voicePatch, voiceChangeNeedsConfirmation, robotsPatch, robotsChangeNeedsConfirmation, readOnlyPatch, readOnlyChangeNeedsConfirmation, connectionsPatch, connectionsChangeNeedsConfirmation, productionPatch, asymmetricSignaturePatch, productionChangeNeedsConfirmation, healthPatch, bridgeGatewayPatch, trustedNetworksPatch, ecosystemHealthPatch, nodeHealthPatch, twinRelayPatch, rulPatch, exposurePatch, exposureChangeNeedsConfirmation, installPatch, installChangeNeedsConfirmation, healthChangeNeedsConfirmation, authPatch, authChangeNeedsConfirmation, JWT_ALGORITHMS, type JwtAlgorithm, safetyPatch, stopSigningPatch, removeStopKeyPatch, validStopKey, type StopSigningPatchBody, framEraseChangeNeedsConfirmation, parseEstopWatchText, mavlinkPatch, mavlinkChangeNeedsConfirmation, type VoicePatchBody, type ExposureValues, type ExposurePatchBody, type InstallValues, type InstallPatchBody, type MavlinkPatchBody, type BleMode, type MqttMode, type SecurityState, jobDispatcherPatch, jobDispatcherChangeNeedsConfirmation, jobExecutorGoesLive, parseRobotMapText, robotMapToText, type JobDispatcherPatchBody, SILENT_ROBOT_CHOICES, type SilentRobot } from '../lib/serverSecurity';
 import { useSession } from '../storeContexts';
 import { PasswordInput } from './PasswordInput';
 
@@ -91,6 +92,7 @@ export function AdminServer() {
   const [notice, setNotice] = useState('');
   const [error, setError] = useState('');
   const [confirmRestart, setConfirmRestart] = useState(false);
+  const running = useRunningRobots();
   const [info, setInfo] = useState<HydraInfo | null>(null);
   const [security, setSecurity] = useState<SecurityState | null>(null);
   const [confirmInfoOff, setConfirmInfoOff] = useState(false);
@@ -137,6 +139,7 @@ export function AdminServer() {
   const [signStop, setSignStop] = useState(false);
   const [stopKeyText, setStopKeyText] = useState('');
   const [pendingFram, setPendingFram] = useState(false);
+  const [pendingLower, setPendingLower] = useState<{ patch: Record<string, unknown>; lost: LoweredProtection[] } | null>(null);
   const [estopWatchText, setEstopWatchText] = useState('');
   const [jdRelay, setJdRelay] = useState(false);
   const [jdMapText, setJdMapText] = useState('');
@@ -166,63 +169,61 @@ export function AdminServer() {
     return typeof text === 'string' && text !== '' ? text : undefined;
   };
 
+  const applied = useRef<SecurityState | null>(null);
   const applySecurity = (state: SecurityState | null) => {
+    const prev = applied.current;
+    applied.current = state;
     setSecurity(state);
-    if (state) {
-      setTlsEnabled(state.tls.enabled);
-      setTlsCert(state.tls.certPath);
-      setTlsKey(state.tls.keyPath);
-      if (state.voice) {
-        setVoiceHeard(state.voice.includeHeardText.value);
-        setVoiceConfidence(String(state.voice.minConfidence.value));
-      }
-      if (state.robots) setRobotsAllowEnable(state.robots.allowEnable.value);
-      if (state.robots?.readOnly) setReadOnlyOn(state.robots.readOnly.value);
-      if (state.connections) setConnectionsRecordAddress(state.connections.recordAddress.value);
-      if (state.production) { setProductionRdp(state.production.rdpLevel.value === 1); setRequireAsymmetric(state.production.requireAsymmetricSignature?.value ?? false); }
-      if (state.auth) { setAuthAlgorithm(state.auth.jwtAlgorithm.value); setAuthAcceptHs256(state.auth.acceptHs256.value); }
-      if (state.health) setHealthOpen(state.health.open.value);
-      if (state.ecosystemHealth) setEcosystemHealthOn(state.ecosystemHealth.enabled.value);
-      if (state.nodeHealth) setNodeHealthOn(state.nodeHealth.enabled.value);
-      if (state.twinRelay) setTwinRelayOn(state.twinRelay.enabled.value);
-      if (state.bridgeGateway) setBridgeGatewayOn(state.bridgeGateway.enabled.value);
-      if (state.trustedNetworks) setTrustedNetworksOn(state.trustedNetworks.enabled.value);
-      if (state.rul) setRulOn(state.rul.enabled.value);
-      if (state.safety) {
-        setSafetyPublish(state.safety.publishGlobalStop.value);
-        setFramErase(state.safety.framErase?.value ?? false);
-        setLatchStop(state.safety.latchGlobalStop?.value ?? false);
-        setSignStop(state.safety.globalStopSigning?.value ?? false);
-        setEstopWatchText(state.safety.estopWatchMs ? String(state.safety.estopWatchMs.value) : '');
-      }
-      if (state.jobDispatcher) {
-        setJdRelay(state.jobDispatcher.stopRelay.enabled.value);
-        setJdMapText(robotMapToText(state.jobDispatcher.stopRelay.robotMap));
-        setJdSilent(state.jobDispatcher.stopRelay.silentRobot ?? 'withhold');
-        setJdAllow(state.jobDispatcher.replan.allowUnconfirmed.value);
-        setJdExecEnabled(state.jobDispatcher.executor?.enabled.value ?? false);
-        setJdExecLive(state.jobDispatcher.executor?.live.value ?? false);
-        setJdTimeout(String(state.jobDispatcher.replan.stopAckTimeoutSeconds.value));
-      }
-      if (state.exposure) setExposure({ cameraOpen: state.exposure.cameraOpen.value, wsQueryToken: state.exposure.wsQueryToken.value, logRedaction: state.exposure.logRedaction.value, voiceSignature: state.exposure.voiceSignature.value });
-      if (state.rateLimits) {
-        setRlEnabled(state.rateLimits.enabled.value);
-        setRlTexts(Object.fromEntries(RATE_LIMIT_KEYS.map(key => [key, String(state.rateLimits!.numbers[key].value)])) as Record<RateLimitKey, string>);
-      }
-      if (state.bridges) setBridgeValues(Object.fromEntries(state.bridges.options.map(o => [bridgeOptionId(o), o.value])));
-      if (state.install) setInstall({ cameraCredentialsViaEnv: state.install.cameraCredentialsViaEnv.value, newInstallTls: state.install.newInstallTls.value });
-      if (state.mavlink) {
-        setMavlinkKey(state.mavlink.signingKeyFile.value);
-        setMavlinkUnsigned(state.mavlink.signingAllowUnsigned.value);
-      }
-      if (state.mqtt) {
-        setMqttMode(state.mqtt.mode.value);
-        setMqttUrl(state.mqtt.url);
-        setMqttPrefix(state.mqtt.prefix);
-        setMqttUser(state.mqtt.username);
-        setMqttCommandUser(state.mqtt.commandUser);
-      }
-    }
+    if (!state) return;
+    const sync = <T,>(set: Dispatch<SetStateAction<T>>, read: (s: SecurityState) => T | undefined) => {
+      const next = read(state);
+      if (next === undefined) return;
+      const before = prev ? read(prev) : undefined;
+      set(typed => keepEdits(typed, before, next));
+    };
+    sync(setTlsEnabled, s => s.tls.enabled);
+    sync(setTlsCert, s => s.tls.certPath);
+    sync(setTlsKey, s => s.tls.keyPath);
+    sync(setVoiceHeard, s => s.voice?.includeHeardText.value);
+    sync(setVoiceConfidence, s => s.voice ? String(s.voice.minConfidence.value) : undefined);
+    sync(setRobotsAllowEnable, s => s.robots?.allowEnable.value);
+    sync(setReadOnlyOn, s => s.robots?.readOnly?.value);
+    sync(setConnectionsRecordAddress, s => s.connections?.recordAddress.value);
+    sync(setProductionRdp, s => s.production ? s.production.rdpLevel.value === 1 : undefined);
+    sync(setRequireAsymmetric, s => s.production ? s.production.requireAsymmetricSignature?.value ?? false : undefined);
+    sync(setAuthAlgorithm, s => s.auth?.jwtAlgorithm.value);
+    sync(setAuthAcceptHs256, s => s.auth?.acceptHs256.value);
+    sync(setHealthOpen, s => s.health?.open.value);
+    sync(setEcosystemHealthOn, s => s.ecosystemHealth?.enabled.value);
+    sync(setNodeHealthOn, s => s.nodeHealth?.enabled.value);
+    sync(setTwinRelayOn, s => s.twinRelay?.enabled.value);
+    sync(setBridgeGatewayOn, s => s.bridgeGateway?.enabled.value);
+    sync(setTrustedNetworksOn, s => s.trustedNetworks?.enabled.value);
+    sync(setRulOn, s => s.rul?.enabled.value);
+    sync(setSafetyPublish, s => s.safety?.publishGlobalStop.value);
+    sync(setFramErase, s => s.safety ? s.safety.framErase?.value ?? false : undefined);
+    sync(setLatchStop, s => s.safety ? s.safety.latchGlobalStop?.value ?? false : undefined);
+    sync(setSignStop, s => s.safety ? s.safety.globalStopSigning?.value ?? false : undefined);
+    sync(setEstopWatchText, s => s.safety ? (s.safety.estopWatchMs ? String(s.safety.estopWatchMs.value) : '') : undefined);
+    sync(setJdRelay, s => s.jobDispatcher?.stopRelay.enabled.value);
+    sync(setJdMapText, s => s.jobDispatcher ? robotMapToText(s.jobDispatcher.stopRelay.robotMap) : undefined);
+    sync(setJdSilent, s => s.jobDispatcher ? s.jobDispatcher.stopRelay.silentRobot ?? 'withhold' : undefined);
+    sync(setJdAllow, s => s.jobDispatcher?.replan.allowUnconfirmed.value);
+    sync(setJdExecEnabled, s => s.jobDispatcher ? s.jobDispatcher.executor?.enabled.value ?? false : undefined);
+    sync(setJdExecLive, s => s.jobDispatcher ? s.jobDispatcher.executor?.live.value ?? false : undefined);
+    sync(setJdTimeout, s => s.jobDispatcher ? String(s.jobDispatcher.replan.stopAckTimeoutSeconds.value) : undefined);
+    sync(setExposure, s => s.exposure ? { cameraOpen: s.exposure.cameraOpen.value, wsQueryToken: s.exposure.wsQueryToken.value, logRedaction: s.exposure.logRedaction.value, voiceSignature: s.exposure.voiceSignature.value } : undefined);
+    sync(setRlEnabled, s => s.rateLimits?.enabled.value);
+    sync(setRlTexts, s => s.rateLimits ? Object.fromEntries(RATE_LIMIT_KEYS.map(key => [key, String(s.rateLimits!.numbers[key].value)])) as Record<RateLimitKey, string> : undefined);
+    sync(setBridgeValues, s => s.bridges ? Object.fromEntries(s.bridges.options.map(o => [bridgeOptionId(o), o.value])) : undefined);
+    sync(setInstall, s => s.install ? { cameraCredentialsViaEnv: s.install.cameraCredentialsViaEnv.value, newInstallTls: s.install.newInstallTls.value } : undefined);
+    sync(setMavlinkKey, s => s.mavlink?.signingKeyFile.value);
+    sync(setMavlinkUnsigned, s => s.mavlink?.signingAllowUnsigned.value);
+    sync(setMqttMode, s => s.mqtt?.mode.value);
+    sync(setMqttUrl, s => s.mqtt?.url);
+    sync(setMqttPrefix, s => s.mqtt?.prefix);
+    sync(setMqttUser, s => s.mqtt?.username);
+    sync(setMqttCommandUser, s => s.mqtt?.commandUser);
   };
 
   // Sends one part of the access options and shows what the server answered (or why it refused).
@@ -251,46 +252,19 @@ export function AdminServer() {
     void saveSecurity(body);
   };
 
-  const saveSecurity = async (patch: Record<string, unknown>) => {
+  const saveSecurity = async (patch: Record<string, unknown>, confirmed = false) => {
+    const lost = confirmed ? [] : loweredProtections(security, patch);
+    if (lost.length > 0) { setPendingLower({ patch, lost }); return; }
     setSaving(true); setError(''); setNotice(''); setWarning('');
     try {
       const { status, data: answer } = await settle(() => serverClient.putAdminServerConfig({ body: patch as ServerConfigPatch }));
       const data = (answer ?? {}) as ConfigAnswer;
       if (status >= 300) { setError(data.error || `HTTP ${status}`); return; }
-      applySecurity(parseSecurityState(data));
-      if (knownWarnings(data.warnings).includes('info_auth_off')) setWarning(t('ecosystem.admin_security_info_off_warning'));
-      if (knownWarnings(data.warnings).includes('ble_commands_unencrypted')) setWarning(t('ecosystem.admin_security_ble_unencrypted_warning'));
-      if (knownWarnings(data.warnings).includes('mqtt_commands_on')) setWarning(t('ecosystem.admin_security_mqtt_commands_warning'));
-      if (knownWarnings(data.warnings).includes('voice_heard_text_on')) setWarning(t('ecosystem.admin_security_voice_heard_warning'));
-      if (knownWarnings(data.warnings).includes('voice_confidence_off')) setWarning(t('ecosystem.admin_security_voice_confidence_warning'));
-      if (knownWarnings(data.warnings).includes('robot_enable_allowed')) setWarning(t('ecosystem.admin_security_robots_warning'));
-      if (knownWarnings(data.warnings).includes('server_read_only_on')) setWarning(t('ecosystem.admin_security_readonly_warning'));
-      if (knownWarnings(data.warnings).includes('connection_address_recorded')) setWarning(t('ecosystem.admin_security_connections_warning'));
-      if (knownWarnings(data.warnings).includes('health_open')) setWarning(t('ecosystem.admin_security_health_warning'));
-      if (knownWarnings(data.warnings).includes('jwt_eddsa_on')) setWarning(t('ecosystem.admin_security_auth_eddsa_warning'));
-      if (knownWarnings(data.warnings).includes('jwt_hs256_refused')) setWarning(t('ecosystem.admin_security_auth_hs256_refused_warning'));
-      if (knownWarnings(data.warnings).includes('bridge_gateway_on')) setWarning(t('ecosystem.admin_security_bridge_gateway_warning'));
-      if (knownWarnings(data.warnings).includes('trusted_networks_on')) setWarning(t('ecosystem.admin_security_trusted_networks_warning'));
-      if (knownWarnings(data.warnings).includes('camera_open')) setWarning(t('ecosystem.admin_security_exposure_camera_warning'));
-      if (knownWarnings(data.warnings).includes('ws_query_token_allowed')) setWarning(t('ecosystem.admin_security_exposure_ws_warning'));
-      if (knownWarnings(data.warnings).includes('log_redaction_off')) setWarning(t('ecosystem.admin_security_exposure_log_warning'));
-      if (knownWarnings(data.warnings).includes('camera_credentials_in_arguments')) setWarning(t('ecosystem.admin_security_install_camera_warning'));
-      if (knownWarnings(data.warnings).includes('new_install_tls_off')) setWarning(t('ecosystem.admin_security_install_tls_warning'));
-      if (knownWarnings(data.warnings).some(w => w.startsWith('bridge_'))) setWarning(t('ecosystem.admin_bridges_warning'));
-      if (knownWarnings(data.warnings).includes('rate_limits_loose')) setWarning(t('ecosystem.admin_security_rl_loose_warning'));
-      if (knownWarnings(data.warnings).includes('rate_limits_off')) setWarning(t('ecosystem.admin_security_rl_off_warning'));
-      if (knownWarnings(data.warnings).includes('global_stop_key_stored')) setWarning(t('ecosystem.admin_security_stopsign_warn_key'));
-      if (knownWarnings(data.warnings).includes('global_stop_signed')) setWarning(t('ecosystem.admin_security_stopsign_warn_on'));
-      if (knownWarnings(data.warnings).includes('global_stop_unsigned')) setWarning(t('ecosystem.admin_security_stopsign_warn_off'));
-      if (knownWarnings(data.warnings).includes('mavlink_unsigned_allowed')) setWarning(t('ecosystem.admin_security_mavlink_unsigned_warning'));
-      if (knownWarnings(data.warnings).includes('mavlink_signing_off')) setWarning(t('ecosystem.admin_security_mavlink_off_warning'));
-      if (knownWarnings(data.warnings).includes('job_stop_relay_on')) setWarning(t('ecosystem.admin_security_jd_warning_relay'));
-      if (knownWarnings(data.warnings).includes('job_stop_silent_server_state')) setWarning(t('ecosystem.admin_security_jd_warning_silent'));
-      if (knownWarnings(data.warnings).includes('replan_unconfirmed_allowed')) setWarning(t('ecosystem.admin_security_jd_warning_replan'));
-      if (knownWarnings(data.warnings).includes('orchestrator_stop_retry_off')) setWarning(t('ecosystem.admin_security_orch_warning'));
-      if (knownWarnings(data.warnings).includes('job_executor_on')) setWarning(t('ecosystem.admin_security_jd_warning_exec'));
-      if (knownWarnings(data.warnings).includes('job_executor_live')) setWarning(t('ecosystem.admin_security_jd_warning_exec_live'));
-      setNotice(t('common.saved'));
+      const after = parseSecurityState(data);
+      applySecurity(after);
+      setWarning(securityWarningLines(data.warnings).map(line => t(line.key, { code: line.code })).join('\n'));
+      if (notApplied(patch, after)) setError(t('common.not_applied'));
+      else setNotice(t('common.saved'));
     } catch {
       setError(t('ecosystem.admin_server_load_error'));
     } finally {
@@ -523,6 +497,7 @@ export function AdminServer() {
 
   const restartNow = async () => {
     setConfirmRestart(false);
+    if (running.length > 0) return;
     try {
       await serverClient.postAdminRestart();
       setNotice(t('ecosystem.admin_server_restart_requested'));
@@ -599,7 +574,7 @@ export function AdminServer() {
       {security && (
         <div className="bg-slate-950 p-5 rounded-2xl border border-slate-800 space-y-4 shadow-xl">
           <h4 className="text-[10px] font-black text-slate-500 uppercase tracking-widest">{t('ecosystem.admin_security_title')}</h4>
-          {warning && <p className="text-xs text-amber-400 bg-amber-500/10 border border-amber-500/30 rounded-lg px-3 py-2">{warning}</p>}
+          {warning && <p className="text-xs text-amber-400 bg-amber-500/10 border border-amber-500/30 rounded-lg px-3 py-2 whitespace-pre-line">{warning}</p>}
 
           <div className="space-y-1">
             <label className="text-xs font-bold text-slate-200" htmlFor="admin-security-ai">{t('ecosystem.admin_security_ai_label')}</label>
@@ -1606,6 +1581,14 @@ export function AdminServer() {
       />
 
       <ConfirmDialog
+        open={pendingLower !== null}
+        message={t('ecosystem.admin_security_lower_confirm')}
+        details={<ul className="list-disc pl-5 text-sm text-amber-300">{pendingLower?.lost.map(id => <li key={id}>{t(`ecosystem.admin_security_lower_${id}`)}</li>)}</ul>}
+        onConfirm={() => { const next = pendingLower; setPendingLower(null); if (next) void saveSecurity(next.patch, true); }}
+        onCancel={() => setPendingLower(null)}
+      />
+
+      <ConfirmDialog
         open={pendingFram}
         message={t('ecosystem.admin_security_fram_confirm')}
         onConfirm={() => { setPendingFram(false); const body = stopOptionsBody(); if (body) void saveSecurity(body); }}
@@ -1654,6 +1637,8 @@ export function AdminServer() {
       <ConfirmDialog
         open={confirmRestart}
         message={t('ecosystem.admin_server_restart_confirm')}
+        details={<RunningRobotsWarning names={running} />}
+        hideConfirm={running.length > 0}
         onConfirm={restartNow}
         onCancel={() => setConfirmRestart(false)}
       />

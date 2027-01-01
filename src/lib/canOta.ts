@@ -398,7 +398,7 @@ export function isOlderVersion(a: { major: number; minor: number; patch: number 
 /** Why a flash over the real bus must not start, or null when it may. The hardware path sends the version and the hardware id of the image and the
  * installed version is compared first: an image without a hardware id (a local file) or without a version is refused instead of being sent as 0, an
  * older image needs the explicit downgrade choice, and the F-RAM erase is refused because the bridge has no command for it (the simulation alone honours it). */
-export type FlashRefusal = 'no_hardware_id' | 'no_version' | 'installed_unknown' | 'downgrade_blocked' | 'fram_erase_unsupported' | 'fram_erase_wrong_tier';
+export type FlashRefusal = 'no_hardware_id' | 'no_version' | 'installed_unknown' | 'patch_unknown' | 'downgrade_blocked' | 'fram_erase_unsupported' | 'fram_erase_wrong_tier';
 export function flashPreflight(input: { hardwareId?: string; versionTag?: string; installedVersion?: string; allowDowngrade: boolean; eraseFram: boolean; framEraseSupported?: boolean; tier?: CanOtaTier }): FlashRefusal | null {
   const id = input.hardwareId ? Number(input.hardwareId) : 0;
   if (!Number.isFinite(id) || id <= 0) return 'no_hardware_id';
@@ -412,6 +412,8 @@ export function flashPreflight(input: { hardwareId?: string; versionTag?: string
   const installed = parseVersion(input.installedVersion);
   if (!installed && !input.allowDowngrade) return 'installed_unknown';
   if (installed && isOlderVersion(image, installed) && !input.allowDowngrade) return 'downgrade_blocked';
+  // 0.2.x on the board: an image of the same 0.2 may be older than what is there.
+  if (installed && !input.allowDowngrade && /\.x$/.test(input.installedVersion ?? '') && image.major === installed.major && image.minor === installed.minor) return 'patch_unknown';
   return null;
 }
 
@@ -683,7 +685,7 @@ export function resolveHardwareTarget(target: CanOtaTarget): HardwareTargetResol
 }
 
 /** What the answers of the bridge routes are read for (each field is checked where it is used). */
-interface BridgeAnswer { online?: boolean; firmware_major?: number; firmware_minor?: number; hardware_id?: number; capabilities?: { fram_erase?: unknown }; code?: string; status?: unknown; ok?: unknown; value?: unknown }
+interface BridgeAnswer { online?: boolean; firmware_major?: number; firmware_minor?: number; firmware_patch?: number; hardware_id?: number; capabilities?: { fram_erase?: unknown }; code?: string; status?: unknown; ok?: unknown; value?: unknown }
 
 /** Real GET /api/hardware/canota/version - same VersionQueryResult shape
  * mockQueryVersion returns, so Flasher.tsx/Tester.tsx don't need a
@@ -700,7 +702,8 @@ export async function hardwareQueryVersion(target: CanOtaTarget, authToken: stri
     if (!body.online) return { online: false };
     return {
       online: true,
-      firmwareVersion: `${body.firmware_major}.${body.firmware_minor}.0`,
+      // The CAN bridge gives two numbers only: the third is said as unknown, never as 0.
+      firmwareVersion: `${body.firmware_major}.${body.firmware_minor}.${typeof body.firmware_patch === 'number' ? body.firmware_patch : 'x'}`,
       hardwareId: `0x${Number(body.hardware_id || 0).toString(16).toUpperCase().padStart(8, '0')}`,
       framEraseSupported: body.capabilities?.fram_erase === true,
     };
@@ -808,6 +811,10 @@ export async function hardwareStartFlash(
  * gives one, the SHA-256 (not the file the project published). Throws with the reason; returns when both agree.
  */
 export function verifyDownloadedFirmware(bytes: Uint8Array, asset: Pick<GithubFirmwareAsset, 'crc32' | 'sha256' | 'size'>): void {
+  if (!asset.crc32 && !asset.sha256) throw new Error('The manifest gives no CRC32 and no SHA-256 for this image - it cannot be checked, not flashing it.');
+  if (typeof asset.size === 'number' && asset.size > 0 && bytes.length !== asset.size) {
+    throw new Error(`Size mismatch after download: manifest says ${asset.size} bytes, got ${bytes.length} - not flashing this.`);
+  }
   if (asset.crc32) {
     const actual = `0x${crc32(bytes).toString(16).toUpperCase().padStart(8, '0')}`;
     if (actual.toUpperCase() !== asset.crc32.toUpperCase()) {

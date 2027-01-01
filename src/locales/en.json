@@ -101,7 +101,10 @@
     "update": "Update",
     "up_to_date": "Up to date",
     "system_default": "System default",
-    "select_a_robot": "Select a robot"
+    "select_a_robot": "Select a robot",
+    "no_reading": "No reading",
+    "not_applied": "The server answered but did not apply the change. Check the value it shows.",
+    "robots_running": "Robots are running: {{names}}. Stop them first: with the server down, STOP on the screen reaches nobody."
   },
   "nodeHealth": {
     "title": "Controller boards",
@@ -163,7 +166,7 @@
     "claimed": "Robot {{robots}} is held by another operator - the {{command}} command was refused. {{detail}}",
     "rejected": "The server refused the {{command}} command for robot {{robots}}. {{detail}}",
     "server": "The server failed while handling the {{command}} command for robot {{robots}}.",
-    "network": "The server could not be reached - the {{command}} command for robot {{robots}} was NOT sent.",
+    "network": "No answer from the server: it is not known whether the {{command}} command for robot {{robots}} arrived. Check the robot before repeating it.",
     "warnings": "The {{command}} command for robot {{robots}} was accepted with remarks: {{detail}}",
     "jog_jump": "Jog refused: that step would move joint {{detail}} in one go. Nothing was sent.",
     "jog_unreachable": "Jog refused: the arm cannot put the tool there (it would stay {{detail}} mm away). Nothing was sent.",
@@ -180,7 +183,7 @@
     "jog_not_armed": "The jog of robot {{robots}} is not armed - the {{command}} command was not applied. Arm the jog first. {{detail}}",
     "arm_jog": "Arm the jog",
     "sim_blocked": "Robot {{robots}} is in Sim mode - the {{command}} command was not sent. Switch it to Live to move or change the real robot.",
-    "listen_only": "Listen only is on - the {{command}} command was not sent. Only STOP and the safe-mode disable go out. Switch it off in Configuration, Preferences.",
+    "listen_only": "Listen only is on - the {{command}} command was not sent. Only STOP and the order that disables the robot into safe mode go out. Switch it off in Configuration, Preferences.",
     "settings_admin_only": "Only an administrator changes the setting {{detail}} - it was not changed. The theme, the language and the layout of the panels are yours to change.",
     "jog_limit": "Jog refused: the step is above the limit of {{detail}} set by the server for this model. Nothing was sent.",
     "temperature_limit": "The server lowered the bed target ({{detail}} °C) to the limit of this model.",
@@ -189,14 +192,18 @@
     "stale_sequence": "A newer motion command of this window had already reached robot {{robots}} - the {{command}} command was NOT applied because it arrived out of order. Repeat it if you still want it.",
     "home_rejected": "The server refused to send robot {{robots}} home - the {{command}} command was NOT applied and the robot did not move: the pose is not the home pose of its model, or a joint would leave its range. {{detail}}",
     "robot_disabled": "Robot {{robots}} is in safe mode (disabled) - the {{command}} command was not applied. Only STOP works on it until an administrator enables it again. {{detail}}",
-    "server_read_only": "The server is in read-only mode - the {{command}} command was not sent. Only STOP and the safe-mode disable go through. An administrator can switch it off in the Server Admin screen.",
+    "server_read_only": "The server is in read-only mode - the {{command}} command was not sent. Only STOP and the order that disables the robot into safe mode go through. An administrator can switch it off in the Server Admin screen.",
     "enable_not_allowed": "The server does not allow enabling a robot from a client (the option is off). An administrator can turn it on in the Server Admin screen. {{detail}}",
-    "admin_required": "Only an administrator can enable robot {{robots}}. {{detail}}"
+    "admin_required": "Only an administrator can enable robot {{robots}}. {{detail}}",
+    "global_stop_latched": "A global stop is latched: the {{command}} command was not applied. An administrator releases it from the top bar.",
+    "work_save_failed": "The file {{command}} was NOT stored for robot {{robots}} ({{detail}}).",
+    "work_exists": "A Work named {{command}} already exists for robot {{robots}}: nothing was uploaded. Rename the file, or save over it from the robot."
   },
   "motion_source": {
     "offline": "Offline",
     "simulated": "Simulated - not moving the machine",
-    "live": "Live"
+    "live": "Live",
+    "unconfirmed": "Unconfirmed - it may move the machine"
   },
   "dashboard": {
     "theme": "Theme",
@@ -518,7 +525,7 @@
     "start": "START",
     "start_all": "START ALL",
     "repeat": "Repeat",
-    "stop_all": "STOP ALL",
+    "stop_all": "STOP GROUP",
     "virtual_environment": "Virtual Environment",
     "step_upper": "STEP",
     "steps": "Steps:",
@@ -920,7 +927,8 @@
       "installed_unknown_allowed": "The installed version is unknown: the image was not compared with it and the flash goes on because the downgrade choice is ticked.",
       "preflight_fram_erase_unsupported": "Erasing the F-RAM is not offered: the server or the bridge has it switched off (or the version was not read). Untick it.",
       "preflight_fram_erase_wrong_tier": "The F-RAM is on the kinematic brain: untick the erase for any other target.",
-      "fram_after_flash": "Erasing the F-RAM after the flash..."
+      "fram_after_flash": "Erasing the F-RAM after the flash...",
+      "preflight_patch_unknown": "The board only reports the first two numbers of its version (x.y.x) and they match the image: it could be a downgrade. Tick the downgrade choice to go on."
     },
     "progress": {
       "connecting": "Connecting...",
@@ -1052,7 +1060,8 @@
     "atc_next": "Next tool slot",
     "fan_n": "Fan {{n}}: {{state}}",
     "pump_n": "Pump {{n}}: {{state}}",
-    "valve_n": "Valve {{n}}: {{state}}"
+    "valve_n": "Valve {{n}}: {{state}}",
+    "settings_only": "These controls only save settings: no command reaches the machine, and nothing here shows what it is doing."
   },
   "ecosystem": {
     "menu_section": "Ecosystem",
@@ -1332,10 +1341,10 @@
     "menu_safety": "Safety limits",
     "menu_audit": "Audit record",
     "admin_security_readonly_title": "Read-only mode of the server",
-    "admin_security_readonly_label": "Keep the whole server read-only: nothing is changed from any app, except STOP and the safe-mode disable (off by default)",
+    "admin_security_readonly_label": "Keep the whole server read-only: nothing is changed from any app, except STOP and the order that disables the robot into safe mode (off by default)",
     "admin_security_readonly_help": "Reading, signing in and STOP always work. Use it to show the cell without any risk of a change; an administrator switches it off here.",
     "admin_security_readonly_save": "Save read-only option",
-    "admin_security_readonly_confirm": "Change the read-only mode of the whole server? While it is on, no app can change anything except STOP and the safe-mode disable.",
+    "admin_security_readonly_confirm": "Change the read-only mode of the whole server? While it is on, no app can change anything except STOP and the order that disables the robot into safe mode.",
     "admin_security_tls_off_confirm": "Switch TLS off? From then on the session token and the passwords travel in the clear between the apps and the server.",
     "admin_security_trusted_off_confirm": "Switch off the restriction to the house network and the VPN? Anyone who can reach the server from any address could then try to administer it.",
     "admin_security_readonly_warning": "The server is now read-only.",
@@ -1602,7 +1611,42 @@
     "admin_security_fram_confirm": "Offer the F-RAM erase? An administrator will be able to write zeros over the whole F-RAM of the kinematic brain from the Flasher.",
     "admin_security_estop_watch_label": "Emergency stop watch every (ms)",
     "admin_security_estop_watch_help": "Empty or 0: off. Otherwise 500 to 60000. The server reads the physical emergency stop from the SPI bridge at that interval and shows one stop state in the apps. A change applies when the server restarts.",
-    "admin_security_estop_watch_invalid": "Use 0 (off) or a whole number from 500 to 60000."
+    "admin_security_estop_watch_invalid": "Use 0 (off) or a whole number from 500 to 60000.",
+    "admin_security_lower_confirm": "This lowers a protection. What is lost:",
+    "admin_security_lower_publish": "The global stop is no longer announced to the rest of the system.",
+    "admin_security_lower_latch": "A global stop no longer stays latched until an administrator releases it.",
+    "admin_security_lower_watch": "The watch over the emergency stop is switched off.",
+    "admin_security_lower_signing": "The global stop is no longer signed.",
+    "admin_security_lower_asymmetric": "Firmware without an Ed25519 signature is accepted again.",
+    "admin_security_lower_relay": "Stops are no longer relayed to the job dispatcher.",
+    "admin_security_lower_silent": "A robot that does not answer may be taken as stopped.",
+    "admin_security_unknown_warning": "The server warns: {{code}}",
+    "admin_security_w_atc_reset": "The tool changer can be reset from the network.",
+    "admin_security_w_recordings": "Camera recordings have no size limit: the disk can fill up.",
+    "admin_security_w_hef_reports": "Reports of the detection model are accepted.",
+    "admin_security_w_hef_file": "The detection settings file could NOT be written.",
+    "admin_security_w_device_tokens": "Devices can register their own access tokens.",
+    "admin_security_w_discovery": "The server announces its address on the network.",
+    "admin_security_w_fram": "Erasing the F-RAM of the kinematic brain is allowed.",
+    "admin_security_w_not_latched": "A global stop does not stay latched.",
+    "admin_security_w_latched": "A global stop stays latched until an administrator releases it.",
+    "admin_security_w_info_tickets": "Short-lived tickets can read the server information.",
+    "admin_security_w_ingest": "The server accepts data sent in by other programs.",
+    "admin_security_w_live_activity": "Live activity notifications show more than before.",
+    "admin_security_w_maintenance": "Installing and removing programs from the app is on.",
+    "admin_security_w_manifest_flash": "Flashing firmware listed in a manifest is on.",
+    "admin_security_w_home_assistant": "The server publishes itself to Home Assistant.",
+    "admin_security_w_operator_pin": "A short PIN lets an operator in.",
+    "admin_security_w_presence_notify": "Presence detection sends notifications.",
+    "admin_security_w_presence": "Presence detection is on.",
+    "admin_security_w_push": "Push notifications leave this network.",
+    "admin_security_w_identity_on": "The server now has its own service identity.",
+    "admin_security_w_identity_off": "The server no longer has its own service identity.",
+    "admin_security_w_update_check": "The server looks for new versions on the internet.",
+    "admin_security_w_update_guard": "A protection of updates has been weakened.",
+    "admin_security_w_ws_expiry": "An expired session keeps its live connection open.",
+    "admin_security_w_ws_payload": "The live connection accepts messages of any size.",
+    "admin_security_w_published": "The global stop is announced to the rest of the system."
   },
   "auth": {
     "title": "HYDRA-UMC STUDIO Access",
@@ -1622,7 +1666,8 @@
     "confirm_restart": "Restart this device now?",
     "server_admin": "Server Admin",
     "totp_needed": "This account asks for a second step. Enter your code.",
-    "totp_code": "Two-step code or recovery code"
+    "totp_code": "Two-step code or recovery code",
+    "stop_unconfirmed": "A STOP was sent and was NOT confirmed. The robots may still be moving: use the physical emergency stop."
   },
   "gamepad_config": {
     "title": "Gamepad Controller",
@@ -2491,9 +2536,9 @@
     "saved": "Saved in this browser",
     "reset": "Restore defaults",
     "listen_only": "Listen only",
-    "listen_only_hint": "Shows the robots and their data but sends no command: the controls do nothing, except STOP and the safe-mode disable, which always work. Off by default; kept in this browser. Nothing is written to the server either (services, cameras, settings, users, files).",
+    "listen_only_hint": "Shows the robots and their data but sends no command: the controls do nothing, except STOP and the order that disables the robot into safe mode, which always work. Off by default; kept in this browser. Nothing is written to the server either (services, cameras, settings, users, files).",
     "listen_only_server": "Listen only for this server ({{server}})",
-    "listen_only_server_hint": "Sends no command to this server from this browser, except STOP and the safe-mode disable, which always work. Off by default; kept in this browser for this server only. Other servers are not affected.",
+    "listen_only_server_hint": "Sends no command to this server from this browser, except STOP and the order that disables the robot into safe mode, which always work. Off by default; kept in this browser for this server only. Other servers are not affected.",
     "motion_title": "Motion requests of version 2.0",
     "motion_v2": "Send the moves with presets",
     "motion_v2_hint": "Off by default; kept in this browser. When the server announces it, the joint sliders, plain jogs and the reset of the arm are sent with the preset chosen here, and the server clips them to the limits of the machine. Other moves and STOP work as always. Never tried on a real robot.",
@@ -4241,5 +4286,21 @@
     "joy_xy": "Hold to keep jogging the arm in this direction; release to stop.",
     "joy_up": "Hold to raise the arm (Z up); release to stop.",
     "joy_down": "Hold to lower the arm (Z down); release to stop."
+  },
+  "confirm": {
+    "home_xy": "Home the XY table of {{name}}? The table moves to zero.",
+    "xy_reset": "Reset the XY table of {{name}}? Its layout goes back to the defaults and the table moves to zero.",
+    "remove_controller": "Remove {{name}}? Its robot and camera settings are deleted.",
+    "remove_atc": "Remove the tool changer of {{name}}? Its tool list and positions are deleted."
+  },
+  "work": {
+    "save_failed": "The Work was NOT saved: {{reason}}",
+    "save_exists": "{{name}} already exists. Confirm again to replace it."
+  },
+  "kinematics": {
+    "checked": "Kinematics checked",
+    "unchecked": "Drawing only",
+    "checked_hint": "Positions and joint signs of this model have been tried on a real arm.",
+    "unchecked_hint": "Not tried on a real arm: signs and joint limits are unconfirmed. Move slowly and watch the arm."
   }
 }

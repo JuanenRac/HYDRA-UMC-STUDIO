@@ -14,6 +14,7 @@ import { useStudioPrefs } from '../../lib/studioPrefs';
 import { bundleRefusalKey, followBundle, installBundle, megabytes, readBundle, uploadBundle, type BundleStatus } from '../../lib/updateBundle';
 import { PasswordInput } from '../PasswordInput';
 import { UpdateProofFields, useUpdateProof } from './UpdateProof';
+import { RunningRobotsWarning, useRunningRobots } from '../../hooks/useRunningRobots';
 
 const RELOAD_AFTER_MS = 5000;
 
@@ -21,6 +22,7 @@ const RELOAD_AFTER_MS = 5000;
 export interface BundleUpdatePanelTimes { pollMs?: number; silenceMs?: number; reloadMs?: number }
 
 export function BundleUpdatePanel({ pollMs, silenceMs, reloadMs }: BundleUpdatePanelTimes = {}) {
+  const blocked = useRunningRobots();
   const { t } = useTranslation();
   const prefs = useStudioPrefs();
   const [status, setStatus] = useState<BundleStatus | null>(null);
@@ -180,6 +182,7 @@ export function BundleUpdatePanel({ pollMs, silenceMs, reloadMs }: BundleUpdateP
         <div role="alertdialog" aria-label={t('bundle.install')} data-testid="bundle-confirm" className="border border-amber-500/40 rounded-xl p-4 space-y-3 bg-slate-950">
           <p className="text-xs text-slate-200">{t('bundle.confirm_body', { names: todo.map((row) => `${row.name} ${row.installed ?? '-'} -> ${row.latest}`).join(', ') })}</p>
           {todo.some((row) => row.name === 'server') && <p className="text-[10px] text-slate-500">{t('fleet.confirm_server')}</p>}
+          <RunningRobotsWarning names={blocked} />
           {downgrade && (
             <>
               <p className="text-xs text-amber-400">{t('bundle.downgrade_warning')}</p>
@@ -195,7 +198,7 @@ export function BundleUpdatePanel({ pollMs, silenceMs, reloadMs }: BundleUpdateP
           )}
           <UpdateProofFields needs={proof.needs} proof={proof.proof} onChange={proof.setProof} prefix="bundle" />
           <div className="flex gap-3">
-            <button title={t('tips.bu_confirm')} type="button" data-testid="bundle-confirm-yes" disabled={(needsCode && code.length !== 6) || (downgrade && !password) || !proof.ready} onClick={() => void install()} className="px-3 py-1 rounded bg-sky-600 text-white text-xs disabled:opacity-40">{t('bundle.install')}</button>
+            <button title={t('tips.bu_confirm')} type="button" data-testid="bundle-confirm-yes" disabled={(needsCode && code.length !== 6) || (downgrade && !password) || !proof.ready || blocked.length > 0} onClick={() => void install()} className="px-3 py-1 rounded bg-sky-600 text-white text-xs disabled:opacity-40">{t('bundle.install')}</button>
             <button title={t('tips.mt_no')} type="button" data-testid="bundle-confirm-no" onClick={() => { setConfirming(false); forget(); }} className="px-3 py-1 rounded border border-slate-700 text-slate-300 text-xs">{t('fleet.confirm_no')}</button>
           </div>
         </div>

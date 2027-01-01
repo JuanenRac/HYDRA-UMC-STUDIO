@@ -25,6 +25,9 @@ export function useWorkFiles({ robotId, robotName, worksPaths, authToken, record
   const [workFiles, setWorkFiles] = useState<string[]>([]);
   // The name being asked for; null while no save is asked. Not window.prompt(): a native dialog freezes the page, STOP included.
   const [nameToSave, setNameToSave] = useState<string | null>(null);
+  // Why the dialog is still open: the server did not keep the file, or a file of that name exists and saving again replaces it.
+  const [saveProblem, setSaveProblem] = useState<{ kind: 'failed'; reason: string } | { kind: 'exists'; name: string } | null>(null);
+  const saving = useRef(false);
   // Guards against an out-of-order response: fetchWorks() is called both from
   // the effect below (whenever worksFolderPath changes) and manually after
   // save/upload - nothing stopped an OLDER in-flight request from resolving
@@ -65,33 +68,40 @@ export function useWorkFiles({ robotId, robotName, worksPaths, authToken, record
 
   const saveWorkFile = () => {
     if (recordedPoints.length === 0) return;
+    setSaveProblem(null);
     setNameToSave(selectedWorkFile ? selectedWorkFile.replace('.json', '') : 'trayectoria_1');
   };
-  const cancelSave = () => setNameToSave(null);
+  const cancelSave = () => { setSaveProblem(null); setNameToSave(null); };
 
   const confirmSave = async () => {
     let fileName = nameToSave;
-    setNameToSave(null);
-    if (!fileName || recordedPoints.length === 0) return;
+    if (!fileName || recordedPoints.length === 0) { cancelSave(); return; }
     if (!fileName.endsWith('.json')) fileName += '.json';
-    
+    if (saving.current) return;
+    // Replacing a file asks first: the same name confirmed twice.
+    if (workFiles.includes(fileName) && !(saveProblem?.kind === 'exists' && saveProblem.name === fileName)) { setSaveProblem({ kind: 'exists', name: fileName }); return; }
+    saving.current = true;
     try {
       const folderPath = worksPaths?.[robotId] || `WORKS/${robotName.replace(/\s+/g, '')}`;
       // Server now requires a bearer token on this route (see server.ts's
       // own comment on POST /api/upload-work) - without this header every
       // save silently 401s for a logged-in user.
-      const { status } = await settle(() => makeTokenClient(authToken).postUploadWork({ body: { folderPath, fileName, content: recordedPoints } }));
+      const { status, data } = await settle(() => makeTokenClient(authToken).postUploadWork({ body: { folderPath, fileName, content: recordedPoints } }));
       if (status < 300) {
+        cancelSave();
         await fetchWorks();
         onSaved(fileName);
       } else {
-        console.error('Failed to save work file');
+        const text = (data as { error?: unknown } | null)?.error;
+        setSaveProblem({ kind: 'failed', reason: typeof text === 'string' && text !== '' ? text : `HTTP ${status}` });
       }
     } catch (err) {
-      console.error('Error saving file', err);
+      setSaveProblem({ kind: 'failed', reason: err instanceof Error ? err.message : String(err) });
+    } finally {
+      saving.current = false;
     }
   };
 
 
-  return { workFiles, fetchWorks, saveWorkFile, nameToSave, setNameToSave, confirmSave, cancelSave, worksFolderPath };
+  return { workFiles, fetchWorks, saveWorkFile, nameToSave, setNameToSave, confirmSave, cancelSave, saveProblem, worksFolderPath };
 }

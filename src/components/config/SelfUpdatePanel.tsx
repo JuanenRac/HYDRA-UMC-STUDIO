@@ -14,6 +14,7 @@ import { RefreshCw, ShieldCheck, Undo2, Download } from 'lucide-react';
 import { failureKey as panelFailureKey, panelCall, type PanelFailure } from '../../lib/panelApi';
 import { setStudioPrefs, useStudioPrefs } from '../../lib/studioPrefs';
 import { UpdateProofFields, useUpdateProof } from './UpdateProof';
+import { RunningRobotsWarning, useRunningRobots } from '../../hooks/useRunningRobots';
 import {
   PROGRESS_STEPS, failureKey, followJob, jobRunning, parseSelfUpdateStatus, progressIndex, readJob, startSelfUpdate,
   type FollowEnd, type SelfUpdateComponent, type SelfUpdateItem, type SelfUpdateJob, type SelfUpdateStatus,
@@ -23,6 +24,7 @@ type Pending = { action: 'apply' | 'rollback'; item: SelfUpdateItem };
 const RELOAD_AFTER_MS = 4000;
 
 export function SelfUpdatePanel() {
+  const blocked = useRunningRobots();
   const { t } = useTranslation();
   const prefs = useStudioPrefs();
   const [status, setStatus] = useState<SelfUpdateStatus | null>(null);
@@ -163,9 +165,10 @@ export function SelfUpdatePanel() {
         <div role="alertdialog" aria-label={t('selfupdate.confirm_title')} data-testid="selfupdate-confirm" className="border border-amber-500/40 rounded-xl p-4 space-y-3 bg-slate-950">
           <p className="text-xs text-slate-200">{t(pending.action === 'apply' ? 'selfupdate.confirm_apply' : 'selfupdate.confirm_rollback', { program: label(pending.item.id), versions: versionLine(pending.item, pending.action) })}</p>
           <p className="text-[10px] text-slate-500">{t('selfupdate.confirm_note')}</p>
+          <RunningRobotsWarning names={blocked} />
           <UpdateProofFields needs={proof.needs} proof={proof.proof} onChange={proof.setProof} prefix="selfupdate" />
           <div className="flex gap-3">
-            <button title={t('tips.su_yes')} type="button" data-testid="selfupdate-confirm-yes" disabled={!proof.ready} onClick={() => void confirm()} className="px-3 py-1 rounded bg-sky-600 text-white text-xs disabled:opacity-40">{t('selfupdate.confirm_yes')}</button>
+            <button title={t('tips.su_yes')} type="button" data-testid="selfupdate-confirm-yes" disabled={!proof.ready || blocked.length > 0} onClick={() => void confirm()} className="px-3 py-1 rounded bg-sky-600 text-white text-xs disabled:opacity-40">{t('selfupdate.confirm_yes')}</button>
             <button title={t('tips.mt_no')} type="button" data-testid="selfupdate-confirm-no" onClick={() => setPending(null)} className="px-3 py-1 rounded border border-slate-700 text-slate-300 text-xs">{t('selfupdate.confirm_no')}</button>
           </div>
         </div>

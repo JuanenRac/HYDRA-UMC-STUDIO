@@ -48,7 +48,7 @@ export const HydraProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   } = useCommandIssues();
 
   // The session (token, sign-in, silent renewal, sign-out) lives in hooks/useAuthSession.ts.
-  const { authToken, setAuthToken, loginError, loginNeedsCode, accountRef, role, login, attemptTokenRefresh, logout } = useAuthSession();
+  const { authToken, setAuthToken, loginError, loginNeedsCode, accountRef, role, login, attemptTokenRefresh, sessionRefused, logout } = useAuthSession();
   const isAdmin = role === 'admin';
   const localOnly = settingsLocalOnly(role, operatorEdited);
 
@@ -68,7 +68,7 @@ export const HydraProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   // (hooks/useSettingsSocket.ts). Without a token the socket is not opened at all.
   useSettingsSocket({
     authToken, applyRobotDelta, applyServerData, publishClaims: publishClaimsEvent, publishStopState: publishStopStateEvent, setCanotaProgress, setServerReachable,
-    attemptTokenRefresh, logout,
+    attemptTokenRefresh, sessionRefused, logout,
   });
 
   // The deferred save of the tree (500 ms after a local edit): hooks/useDeferredSettingsSave.ts.

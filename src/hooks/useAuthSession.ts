@@ -18,6 +18,12 @@ import { settingsSaveAllowed } from '../lib/settingsSave';
 import { usernameFromToken } from '../lib/settingsScope';
 import { decodeJwtRole } from '../store';
 
+/** One renewal at a time across the tabs of the browser, where it offers a lock. */
+function withRefreshLock<T>(run: () => Promise<T>): Promise<T> {
+  const locks = typeof navigator === 'undefined' ? undefined : navigator.locks;
+  return locks ? locks.request('hydra-session-refresh', run) as Promise<T> : run();
+}
+
 export function useAuthSession() {
   // Session token - lazy-initialized synchronously (not in a useEffect) so the
   // very first render already knows whether we're authenticated, avoiding a
@@ -86,9 +92,15 @@ export function useAuthSession() {
   // rotates both tokens, failure (revoked account, expired refresh token,
   // or the server simply predating this feature) means a real re-login is
   // the only correct next step, same as before this fix existed.
+  // Whether the last failed renewal was the server saying no. A network cut is not that: it must never sign the person out.
+  const refusedRef = useRef(false);
   const renew = useCallback(async (): Promise<boolean> => {
-    const refreshToken = readRefreshToken();
-    if (!refreshToken) return false;
+    refusedRef.current = false;
+    const before = readRefreshToken();
+    if (!before) { refusedRef.current = true; return false; }
+    return withRefreshLock(async () => {
+    // Another tab may have renewed while this one waited: the token is read again inside the lock, never the one already spent.
+    const refreshToken = readRefreshToken() ?? before;
     try {
       const res = await fetch(apiUrl('/api/refresh'), {
         method: 'POST',
@@ -96,7 +108,10 @@ export function useAuthSession() {
         body: JSON.stringify({ refreshToken }),
       });
       const data = await res.json().catch(() => ({}));
-      if (!res.ok || !data.token) return false;
+      if (!res.ok || !data.token) {
+        refusedRef.current = res.status === 401 || res.status === 403;
+        return false;
+      }
       replaceToken(data.token, typeof data.refreshToken === 'string' ? data.refreshToken : undefined);
       // Updating authToken re-runs the WS-reconnect effect below (it's in
       // that effect's own dependency array) with the fresh token - no
@@ -106,7 +121,9 @@ export function useAuthSession() {
     } catch {
       return false;
     }
+    });
   }, []);
+  const sessionRefused = useCallback(() => refusedRef.current, []);
 
   // Several callers can find the session expired at the same moment. The server rotates the refresh token, so
   // a second request with the old one would be refused and sign the person out: they all share one renewal.
@@ -145,5 +162,5 @@ export function useAuthSession() {
     window.location.reload();
   }, []);
 
-  return { authToken, setAuthToken, loginError, loginNeedsCode, accountRef, role, login, attemptTokenRefresh, logout };
+  return { authToken, setAuthToken, loginError, loginNeedsCode, accountRef, role, login, attemptTokenRefresh, sessionRefused, logout };
 }

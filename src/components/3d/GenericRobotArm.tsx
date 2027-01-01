@@ -36,10 +36,11 @@ export default function GenericRobotArm({ robot }: { robot: RobotState }) {
     <group ref={group} position={[0, 0, 0]}>
       {/* Base Pedestal */}
       <Cylinder args={[0.07, 0.09, 0.04]} position={[0, 0.02, 0]} material-color={colorSecondary} castShadow receiveShadow {...rubberProps} />
-      <Cylinder args={[0.065, 0.07, 0.13]} position={[0, 0.105, 0]} material-color={colorSecondary} castShadow receiveShadow {...matProps} />
+      <Cylinder args={[0.065, 0.07, 0.035]} position={[0, 0.0575, 0]} material-color={colorSecondary} castShadow receiveShadow {...matProps} />
       
       {/* Joint 1 (Z-axis rotation, mapped to Y in ThreeJS) */}
-      <group position={[0, 0.17, 0]} rotation={[0, j1, 0]}>
+      {/* The shoulder axis (J2) stands at 0.075 + 0.12 = 0.195 m, the height the positions are computed with. */}
+      <group position={[0, 0.075, 0]} rotation={[0, j1, 0]}>
         {/* Shoulder Base Swivel */}
         <Cylinder args={[0.065, 0.065, 0.04]} position={[0, 0.02, 0]} material-color={colorPrimary} castShadow receiveShadow {...matProps} />
         

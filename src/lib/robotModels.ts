@@ -81,3 +81,8 @@ export function isModelSelectable(model: RobotModel, currentModel: RobotModel, e
   if (model === currentModel) return true;
   return enabledRobotModels?.[model] !== false;
 }
+
+/** The models whose drawing and positions have been checked by moving a real arm. The others are only a drawing: their signs and limits are unconfirmed. */
+export function kinematicsChecked(model: string): boolean {
+  return model === 'Parol6 (6-DOF)';
+}

@@ -86,7 +86,7 @@ const SessionContext = createContext<SessionStore | null>(null);
 const FeedbackContext = createContext<FeedbackStore | null>(null);
 const StatusContext = createContext<StatusStore | null>(null);
 const SettingsContext = createContext<SettingsStore | null>(null);
-const FleetContext = createContext<FleetStore | null>(null);
+export const FleetContext = createContext<FleetStore | null>(null);
 
 /**
  * Provides the whole value (useHydraStore) and its five domains. `value` may be partial in a test: a domain then holds

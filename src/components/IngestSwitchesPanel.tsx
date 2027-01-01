@@ -20,6 +20,7 @@ const FAILURE_KEY: Record<IngestFailure, string> = {
   forbidden: 'ingestSwitches.forbidden',
   network: 'ingestSwitches.load_error',
   http: 'ingestSwitches.load_error',
+  not_applied: 'common.not_applied',
 };
 
 const emptyWanted = (): Record<IngestKey, boolean> => Object.fromEntries(INGEST_KEYS.map(key => [key, false])) as Record<IngestKey, boolean>;
