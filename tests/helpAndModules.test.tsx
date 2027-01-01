@@ -11,8 +11,7 @@ import { readFileSync } from 'node:fs';
 import { cleanup, render, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import '../src/i18n';
-import { CNC } from '../src/components/CNC';
-import { Laser } from '../src/components/Laser';
+import { RackConfigView } from '../src/components/RackConfigView';
 import { defaultControllers } from '../src/store';
 import { HydraStoreProviders } from '../src/storeContexts';
 import en from '../src/locales/en.json';
@@ -21,6 +20,7 @@ import reviewed from './fixtures/safety-texts-reviewed.json';
 vi.mock('@react-three/fiber', () => ({ Canvas: () => null, useFrame: () => {}, useLoader: () => null, useThree: () => ({}) }));
 vi.mock('@react-three/drei', () => ({ OrbitControls: () => null, Grid: () => null, Box: () => null, Cylinder: () => null }));
 vi.mock('../src/components/3d/Shared3DEnvironment', () => ({ Shared3DEnvironment: () => null }));
+vi.mock('../src/components/3d/Rack3DView', () => ({ default: () => null }));
 
 afterEach(cleanup);
 
@@ -53,9 +53,9 @@ describe('the safety texts', () => {
 });
 
 describe('a controller whose first robot is not number 1', () => {
-  it.each([['CNC', CNC], ['Laser', Laser]])('%s shows its screen', (_name, Screen) => {
+  it('the rack screen shows it', () => {
     const robot = { ...defaultControllers[0].robots[0], id: 9, name: 'Nine' };
-    const { container } = render(<HydraStoreProviders value={{ robots: [robot], updateRobot: vi.fn() } as never}><Screen /></HydraStoreProviders>);
+    const { container } = render(<HydraStoreProviders value={{ robots: [robot], updateRobot: vi.fn() } as never}><RackConfigView /></HydraStoreProviders>);
     expect(container.firstChild).not.toBeNull();
     expect(screen.getAllByText(/Nine/).length).toBeGreaterThan(0);
   });
