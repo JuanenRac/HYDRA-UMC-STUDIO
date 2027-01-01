@@ -575,19 +575,19 @@
             "de": "Echte Vitest-Suite",
             "fr": "Vraie suite Vitest",
             "it": "Vera suite Vitest",
-            "ja": "実際の Vitest スイート(610 件の",
-            "zh": "真实的 Vitest 套件(610 个测试)",
+            "ja": "実際の Vitest スイート",
+            "zh": "真实的 Vitest 套件",
             "pt": "Suite Vitest real"
           },
           "tree_desc": {
-            "en": "Real Vitest suite (610 tests) - src/examples/ FK/IK math only, no React/DOM",
-            "es": "Suite real de Vitest (610 pruebas) - solo la matematica FK/IK de src/examples/, sin React/DOM",
-            "de": "Echte Vitest-Suite (610 Tests) - nur die FK/IK-Mathematik aus src/examples/, ohne React/DOM",
-            "fr": "Vraie suite Vitest (610 tests) - uniquement les maths FK/IK de src/examples/, sans React/DOM",
-            "it": "Vera suite Vitest (610 test) - solo la matematica FK/IK di src/examples/, senza React/DOM",
-            "ja": "実際の Vitest スイート(610 件のテスト)—— src/examples/ の FK/IK 数学のみ、React/DOM は不使用",
-            "zh": "真实的 Vitest 套件(610 个测试)——只测 src/examples/ 的 FK/IK 数学逻辑,不涉及 React/DOM",
-            "pt": "Suite Vitest real - matemática FK/IK de src/examples/, o assistente, as traduções, sem React/DOM"
+            "en": "Real Vitest suite (2212 tests) - kinematics, server clients, screens and translations",
+            "es": "Suite real de Vitest (2212 pruebas) - cinemática, clientes del servidor, pantallas y traducciones",
+            "de": "Echte Vitest-Suite (2212 Tests) - Kinematik, Server-Clients, Bildschirme und Übersetzungen",
+            "fr": "Vraie suite Vitest (2212 tests) - cinématique, clients du serveur, écrans et traductions",
+            "it": "Vera suite Vitest (2212 test) - cinematica, client del server, schermate e traduzioni",
+            "ja": "実際の Vitest スイート（2212 件のテスト）—— 運動学、サーバークライアント、画面、翻訳",
+            "zh": "真实的 Vitest 套件（2212 个测试）——运动学、服务器客户端、界面和翻译",
+            "pt": "Suite Vitest real (2212 testes) - cinemática, clientes do servidor, ecrãs e traduções"
           }
         },
         {

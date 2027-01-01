@@ -414,7 +414,7 @@ HYDRA-UMC-STUDIO/
 ├── docs/                            真空テーブル・ヒートベッド・ラック・機械モデルのガイド
 ├── public/                          3D モデル：ロボット、ラック、ヒートベッド、真空テーブル、機械（STL と OpenSCAD）
 ├── images/                          README のバナーとスクリーンショット
-├── tests/                           実際の Vitest スイート(610 件のテスト)—— src/examples/ の FK/IK 数学のみ、React/DOM は不使用
+├── tests/                           実際の Vitest スイート（2212 件のテスト）—— 運動学、サーバークライアント、画面、翻訳
 ├── tools/                           プロジェクトのツールと CI の検査
 ├── scripts/                         bump-version.mjs (明示的なバージョン更新) と csp.ts (ビルドされたページの Content-Security-Policy)
 ├── .github/                         CI ワークフローと Issue テンプレート

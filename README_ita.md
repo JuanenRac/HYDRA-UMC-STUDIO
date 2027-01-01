@@ -415,7 +415,7 @@ HYDRA-UMC-STUDIO/
 ├── docs/                            guida ai modelli di tavolo a vuoto, piano riscaldato, rack e macchine
 ├── public/                          modelli 3D: robot, rack, piani riscaldati, tavoli a vuoto, macchine (STL e OpenSCAD)
 ├── images/                          Banner e schermate del README
-├── tests/                           Vera suite Vitest (610 test) - solo la matematica FK/IK di src/examples/, senza React/DOM
+├── tests/                           Vera suite Vitest (2212 test) - cinematica, client del server, schermate e traduzioni
 ├── tools/                           strumenti del progetto e controlli della CI
 ├── scripts/                         bump-version.mjs (incremento di versione esplicito) e csp.ts (la Content-Security-Policy della pagina compilata)
 ├── .github/                         workflow di CI e modelli di segnalazione

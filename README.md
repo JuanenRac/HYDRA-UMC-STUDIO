@@ -415,7 +415,7 @@ HYDRA-UMC-STUDIO/
 ├── docs/                            guides of the vacuum table, heated bed, rack and machine models
 ├── public/                          3D models: robots, racks, heated beds, vacuum tables, machines (STL and OpenSCAD)
 ├── images/                          README banner and screenshots
-├── tests/                           Real Vitest suite (610 tests) - src/examples/ FK/IK math only, no React/DOM
+├── tests/                           Real Vitest suite (2212 tests) - kinematics, server clients, screens and translations
 ├── tools/                           project tools and CI checks
 ├── scripts/                         bump-version.mjs (explicit version bump) and csp.ts (the Content-Security-Policy of the built page)
 ├── .github/                         CI workflow and issue templates
