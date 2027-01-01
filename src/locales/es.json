@@ -978,7 +978,8 @@
       "unreachable": "el servidor o el puente no respondió",
       "unknown": "respuesta desconocida"
     },
-    "confirm_flash_erase": "Tras el flasheo también se borrará la F-RAM del cerebro cinemático."
+    "confirm_flash_erase": "Tras el flasheo también se borrará la F-RAM del cerebro cinemático.",
+    "local_file_simulated_only": "Un .bin local solo sirve con el transporte simulado: una placa real admite versiones publicadas, que dicen para qué placa son."
   },
   "tester": {
     "title": "Tester",
@@ -3227,13 +3228,13 @@
         ]
       },
       "safety_stop": {
-        "title": "Seguridad y PARO",
+        "title": "Seguridad y STOP",
         "basic": [
-          "El botón de PARO está siempre en la barra superior, sobre cualquier ventana. Un clic detiene todos los robots. Ctrl+Mayús+Espacio hace lo mismo.",
+          "El botón de STOP está siempre en la barra superior, sobre cualquier ventana. Un clic detiene todos los robots. Ctrl+Mayús+Espacio hace lo mismo.",
           "Studio nunca inicia un movimiento por sí solo. El asistente y las guías solo explican: no mueven nada."
         ],
         "technical": [
-          "El PARO global pide al servidor que detenga todos los robots. Cómo se detiene cada máquina lo deciden el servidor y el controlador, y el PARO no sustituye a la parada de emergencia física de la máquina."
+          "El STOP global pide al servidor que detenga todos los robots. Cómo se detiene cada máquina lo deciden el servidor y el controlador, y el STOP no sustituye a la parada de emergencia física de la máquina."
         ]
       },
       "when_it_fails": {
@@ -3289,7 +3290,7 @@
   "helpMarks": {
     "menu": "La entrada de esta pantalla en el menú",
     "stage": "El área de la pantalla",
-    "stop": "El botón de PARO, siempre a la vista"
+    "stop": "El botón de STOP, siempre a la vista"
   },
   "helpScreens": {
     "robots": {
@@ -3565,7 +3566,7 @@
     "robot": {
       "basic": [
         "Cada robot tiene una vista 3D en vivo y un mando y un deslizador por cada articulación (J1 a J6). Arrastra cualquiera de los dos para mover esa articulación; la vista 3D la sigue al instante.",
-        "HOME lleva el robot a una pose de referencia segura y alcanzable. PARO, en la barra superior, detiene todos los robots sin confirmación."
+        "HOME lleva el robot a una pose de referencia segura y alcanzable. STOP, en la barra superior, detiene todos los robots sin confirmación."
       ],
       "medium": [
         "El selector de Herramienta asigna una herramienta URTC, como un soldador, un dosificador, un destornillador o una pinza, al extremo del robot, y el modelo 3D la muestra en la punta.",

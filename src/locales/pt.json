@@ -978,7 +978,8 @@
       "unreachable": "o servidor ou a ponte não respondeu",
       "unknown": "resposta desconhecida"
     },
-    "confirm_flash_erase": "Depois do flash, a F-RAM do cérebro cinemático também será apagada."
+    "confirm_flash_erase": "Depois do flash, a F-RAM do cérebro cinemático também será apagada.",
+    "local_file_simulated_only": "Um .bin local só funciona com o transporte simulado: uma placa real aceita versões publicadas, que indicam a que placa se destinam."
   },
   "tester": {
     "title": "Tester",
@@ -3227,13 +3228,13 @@
         ]
       },
       "safety_stop": {
-        "title": "Segurança e PARAGEM",
+        "title": "Segurança e STOP",
         "basic": [
-          "O botão de PARAGEM está sempre na barra superior, sobre qualquer janela. Um clique pára todos os robôs. Ctrl+Maiús+Espaço faz o mesmo.",
+          "O botão de STOP está sempre na barra superior, sobre qualquer janela. Um clique pára todos os robôs. Ctrl+Maiús+Espaço faz o mesmo.",
           "O Studio nunca inicia um movimento por si. O assistente e os guias só explicam: não movem nada."
         ],
         "technical": [
-          "A PARAGEM global pede ao servidor que pare todos os robôs. Como cada máquina pára é decidido pelo servidor e pelo controlador, e a PARAGEM não substitui a paragem de emergência física da máquina."
+          "O STOP global pede ao servidor que pare todos os robôs. Como cada máquina pára é decidido pelo servidor e pelo controlador, e o STOP não substitui a paragem de emergência física da máquina."
         ]
       },
       "when_it_fails": {
@@ -3289,7 +3290,7 @@
   "helpMarks": {
     "menu": "A entrada deste ecrã no menu",
     "stage": "A zona do ecrã",
-    "stop": "O botão de PARAGEM, sempre à vista"
+    "stop": "O botão de STOP, sempre à vista"
   },
   "helpScreens": {
     "robots": {
@@ -3565,7 +3566,7 @@
     "robot": {
       "basic": [
         "Cada robô tem uma vista 3D em direto e um botão e um cursor para cada articulação (J1 a J6). Arraste qualquer um para mover essa articulação; a vista 3D acompanha de imediato.",
-        "HOME leva o robô para uma pose de referência segura e alcançável. PARAGEM, na barra superior, pára todos os robôs sem confirmação."
+        "HOME leva o robô para uma pose de referência segura e alcançável. STOP, na barra superior, pára todos os robôs sem confirmação."
       ],
       "medium": [
         "O seletor de ferramenta atribui uma ferramenta URTC, como um ferro de soldar, um doseador, uma chave de parafusos ou uma pinça, à extremidade do robô, e o modelo 3D mostra-a na ponta.",

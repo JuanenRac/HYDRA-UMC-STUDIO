@@ -978,7 +978,8 @@
       "unreachable": "le serveur ou le pont n'a pas répondu",
       "unknown": "réponse inconnue"
     },
-    "confirm_flash_erase": "La F-RAM du cerveau cinématique sera aussi effacée après le flashage."
+    "confirm_flash_erase": "La F-RAM du cerveau cinématique sera aussi effacée après le flashage.",
+    "local_file_simulated_only": "Un .bin local ne fonctionne qu'avec le transport simulé : une carte réelle accepte les versions publiées, qui indiquent leur carte de destination."
   },
   "tester": {
     "title": "Tester",
@@ -2001,7 +2002,7 @@
     "only_mine": "Seulement les miennes",
     "auto_refresh": "Relire automatiquement",
     "auto_refresh_hint": "Relit le registre toutes les {{seconds}} secondes tant que cet écran est ouvert.",
-    "type_stop_all_release": "ARRÊT global levé",
+    "type_stop_all_release": "STOP global levé",
     "type_robot_enable": "Robot activé",
     "type_robot_disable": "Robot désactivé",
     "type_bridge_command": "Commande à un pont",
@@ -3227,13 +3228,13 @@
         ]
       },
       "safety_stop": {
-        "title": "Sécurité et ARRÊT",
+        "title": "Sécurité et STOP",
         "basic": [
-          "Le bouton ARRÊT est toujours dans la barre du haut, au-dessus de toutes les fenêtres. Un clic arrête tous les robots. Ctrl+Maj+Espace fait la même chose.",
+          "Le bouton STOP est toujours dans la barre du haut, au-dessus de toutes les fenêtres. Un clic arrête tous les robots. Ctrl+Maj+Espace fait la même chose.",
           "Studio ne lance jamais un mouvement de lui-même. L'assistant et les guides ne font qu'expliquer : ils ne déplacent rien."
         ],
         "technical": [
-          "L'ARRÊT global demande au serveur d'arrêter tous les robots. La manière dont chaque machine s'arrête est décidée par le serveur et le contrôleur, et l'ARRÊT ne remplace pas l'arrêt d'urgence physique de la machine."
+          "Le STOP global demande au serveur d'arrêter tous les robots. La manière dont chaque machine s'arrête est décidée par le serveur et le contrôleur, et le STOP ne remplace pas l'arrêt d'urgence physique de la machine."
         ]
       },
       "when_it_fails": {
@@ -3289,7 +3290,7 @@
   "helpMarks": {
     "menu": "L'entrée de cet écran dans le menu",
     "stage": "La zone de l'écran",
-    "stop": "Le bouton ARRÊT, toujours visible"
+    "stop": "Le bouton STOP, toujours visible"
   },
   "helpScreens": {
     "robots": {
@@ -3565,7 +3566,7 @@
     "robot": {
       "basic": [
         "Chaque robot a une vue 3D en direct, un bouton rotatif et un curseur pour chaque axe (J1 à J6). Faites glisser l'un ou l'autre pour déplacer cet axe ; la vue 3D suit aussitôt.",
-        "HOME envoie le robot dans une pose de référence sûre et atteignable. ARRÊT, dans la barre du haut, arrête tous les robots sans confirmation."
+        "HOME envoie le robot dans une pose de référence sûre et atteignable. STOP, dans la barre du haut, arrête tous les robots sans confirmation."
       ],
       "medium": [
         "Le sélecteur d'outil affecte à l'extrémité du robot un outil URTC, comme un fer à souder, un doseur, un tournevis ou une pince, et le modèle 3D l'affiche au bout.",
@@ -3576,7 +3577,7 @@
         "Parol6, Faze4, AR3 et AR4 sont modélisés avec leur maillage réel et la chaîne d'axes de leur fabricant, et respectent les limites d'axes que le robot définit. Le modèle Générique est un bras simplifié à deux segments sans limites fixes."
       ],
       "technical": [
-        "Chaque commande part vers le serveur en POST /api/robot/<id>/command. La réservation du robot est POST /api/robot/<id>/claim et sa libération POST /api/robot/<id>/release, et l'ARRÊT global est POST /api/stop-all. C'est le serveur qui décide : il vérifie les limites de sécurité et écrit le journal d'audit, l'écran ne fait que demander."
+        "Chaque commande part vers le serveur en POST /api/robot/<id>/command. La réservation du robot est POST /api/robot/<id>/claim et sa libération POST /api/robot/<id>/release, et le STOP global est POST /api/stop-all. C'est le serveur qui décide : il vérifie les limites de sécurité et écrit le journal d'audit, l'écran ne fait que demander."
       ]
     },
     "cameras": {

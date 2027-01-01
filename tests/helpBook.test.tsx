@@ -103,7 +103,7 @@ describe('the levels', () => {
 describe('the search', () => {
   it('ignores accents and case and needs every word', () => {
     expect(fold('Seguridad y PARO ÁÉÍ')).toBe('seguridad y paro aei');
-    const found = searchBook(readOf('es'), titleOfIn('es'), 'SEGURIDAD paro');
+    const found = searchBook(readOf('es'), titleOfIn('es'), 'SEGURIDAD stop');
     expect(found.map((chapter) => chapter.id)).toContain('safety_stop');
     expect(searchBook(readOf('es'), titleOfIn('es'), 'seguridad zzzqqq')).toEqual([]);
   });

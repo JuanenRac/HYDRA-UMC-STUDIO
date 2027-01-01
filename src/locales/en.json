@@ -978,7 +978,8 @@
       "unreachable": "the server or the bridge did not answer",
       "unknown": "unknown answer"
     },
-    "confirm_flash_erase": "The F-RAM of the kinematic brain will also be erased after the flash."
+    "confirm_flash_erase": "The F-RAM of the kinematic brain will also be erased after the flash.",
+    "local_file_simulated_only": "A local .bin only works with the simulated transport: a real board takes published releases, which say which board they are for."
   },
   "tester": {
     "title": "Tester",

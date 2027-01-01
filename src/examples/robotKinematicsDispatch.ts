@@ -98,9 +98,9 @@ export function jointsToCartesianForModel(model: RobotModel | undefined, pt: Kin
   };
 }
 
-// Parol6/AR4/the real UR/xArm/Lite6/Gen3Lite/Gen2/PiPER rigs have real,
-// narrower per-joint limits (from their own URDF/config) than the generic
-// +/-180 range every other model uses. RobotDetail.tsx and GamepadController.tsx's own per-joint jog clamp with this one
+// Parol6, AR4, the UR e-Series, xArm6, Lite 6, Gen3 Lite and PiPER have narrower
+// per-joint limits taken from their own URDF or configuration; the models without
+// confirmed limits (Gen2 among them) keep the generic +/-180. RobotDetail.tsx and GamepadController.tsx's own per-joint jog clamp with this one
 // function (a single source of truth, like jointsToCartesianForModel above). The ranges are in src/data/kinematicData.json, the one
 // file HYDRA-UMC-SUITE reads as well (tests/kinematicData.test.ts checks it against the constants of each model).
 export function jointLimitsFor(model: RobotModel, j: 'j1' | 'j2' | 'j3' | 'j4' | 'j5' | 'j6'): [number, number] {

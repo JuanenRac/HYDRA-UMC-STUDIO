@@ -1,0 +1,21 @@
+{
+  "command_issue.arm_jog": "86c0a8cd89a6",
+  "command_issue.estop_failed": "bfcf166dd725",
+  "command_issue.global_stop_latched": "e5d68406d050",
+  "command_issue.jog_not_armed": "b2990c8917bb",
+  "command_issue.listen_only": "bd477cfed097",
+  "command_issue.play_already": "23180ba8899e",
+  "command_issue.retry_estop": "67814cefbdc9",
+  "confirm.home_xy": "dd6f4c2d427f",
+  "confirm.remove_atc": "67c071ee3353",
+  "confirm.remove_controller": "f87baf61fa57",
+  "confirm.xy_reset": "19aa8187028a",
+  "prefs.listen_only_banner": "f1724d41896a",
+  "robot_detail.confirm_delete_points": "5a239d08a3e9",
+  "robot_detail.confirm_home": "a5153007dec2",
+  "robot_detail.confirm_model": "464a92b33336",
+  "robot_detail.confirm_moves": "fd3e8094a0ab",
+  "robot_detail.confirm_play": "abb5bc7c5f30",
+  "robot_detail.confirm_reset": "4c77b49fcb9c",
+  "robot_detail.confirm_tool": "8f29c6723685"
+}

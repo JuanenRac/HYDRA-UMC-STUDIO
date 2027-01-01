@@ -21,7 +21,7 @@ export function PickAndPlace() {
   const { t } = useTranslation();
   const { settings, updateSettings } = useSettingsStore();
   const { robots, updateRobot } = useFleet();
-  const [selectedRobotId, setSelectedRobotId] = useState<number>(1);
+  const [selectedRobotId, setSelectedRobotId] = useState<number>(() => robots[0]?.id ?? 1);
   const [machineType, setMachineType] = useState<'juanenPnP' | 'lumenPnP'>('juanenPnP');
 
   // Resizable split between Module Settings and the 3D viewer - default

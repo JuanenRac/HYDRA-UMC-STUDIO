@@ -24,7 +24,7 @@ import { defaultVacuumTable, withModuleEnabled, withModuleField } from '../lib/m
 export function VacuumTableConfig() {
   const { t } = useTranslation();
   const { robots, updateRobot } = useFleet();
-  const [selectedRobotId, setSelectedRobotId] = useState<number>(1);
+  const [selectedRobotId, setSelectedRobotId] = useState<number>(() => robots[0]?.id ?? 1);
   const selectedRobot = robots.find(r => r.id === selectedRobotId);
 
   if (!selectedRobot) return null;

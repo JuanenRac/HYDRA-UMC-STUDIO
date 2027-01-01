@@ -37,6 +37,9 @@
 - The download of the 3D meshes stops only when nothing arrives, not after a fixed total time.
 - The CAN transport description in German, French and Italian names both groups of boards, and the droid emergency stop in Chinese no longer uses the word for the robot arms.
 - A passing build no longer closes the failure notice of the other build.
+- The help writes the STOP button as it reads, and the gamepad guide names the reservation and the arming.
+- The module screens start on the first robot of the controller, whatever its number.
+- The flasher says that a local file only works with the simulated transport, and forgets it when the board changes.
 - **A jog no longer stores a false arm position.** Every 6-axis model is solved against the real chain of its 3D model: the position, the inverse kinematics and the drawing agree, including the sign of Y (and of X on the UR arms). From HOME, a small XYZ jog moves the tool that way instead of swinging the arm.
 - **Points and Works start from the posture the robot is in,** so a loaded or recorded path does not jump to another posture between one point and the next.
 - **A jog the arm cannot reach is refused** with its own message, in the eight languages, instead of sending the closest posture as if it were the asked one.

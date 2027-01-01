@@ -130,7 +130,7 @@
     "flag_setup_failed_safe_state": "Initialisierung fehlgeschlagen, sicherer Zustand"
   },
   "stop_all": {
-    "release": "STOPP aufheben",
+    "release": "STOP aufheben",
     "release_confirm": "Den globalen Stopp aufheben? Die Roboter nehmen wieder Befehle an. Nichts bewegt sich von selbst.",
     "release_failed": "Der Stopp konnte NICHT aufgehoben werden.",
     "sent_no_reply": "STOP gesendet, noch keine Antwort",
@@ -978,7 +978,8 @@
       "unreachable": "Server oder Bridge antwortete nicht",
       "unknown": "unbekannte Antwort"
     },
-    "confirm_flash_erase": "Nach dem Flashen wird auch der F-RAM des kinematischen Gehirns gelöscht."
+    "confirm_flash_erase": "Nach dem Flashen wird auch der F-RAM des kinematischen Gehirns gelöscht.",
+    "local_file_simulated_only": "Eine lokale .bin-Datei funktioniert nur mit dem simulierten Transport: Eine echte Platine nimmt veröffentlichte Versionen an, die angeben, für welche Platine sie sind."
   },
   "tester": {
     "title": "Tester",
@@ -2001,7 +2002,7 @@
     "only_mine": "Nur meine",
     "auto_refresh": "Selbst neu lesen",
     "auto_refresh_hint": "Liest das Protokoll alle {{seconds}} Sekunden neu, solange dieser Bildschirm offen ist.",
-    "type_stop_all_release": "Globaler STOPP aufgehoben",
+    "type_stop_all_release": "Globaler STOP aufgehoben",
     "type_robot_enable": "Roboter freigegeben",
     "type_robot_disable": "Roboter gesperrt",
     "type_bridge_command": "Befehl an eine Bridge",
@@ -2510,7 +2511,7 @@
     "welcome_4_b": "Die Konfiguration des Servers, die Benutzer, die Sicherheit und Ihre persönlichen Einstellungen.",
     "welcome_5_t": "Hilfe",
     "welcome_5_b": "Die Schritt-für-Schritt-Anleitungen, die Erklärung jeder Ansicht und der Assistent. Auch die Touren starten hier.",
-    "welcome_6_t": "STOPP",
+    "welcome_6_t": "STOP",
     "welcome_6_b": "Die Stopp-Taste ist immer im Blick: Ein Klick hält jeden Roboter an. Strg+Umschalt+Leertaste tut dasselbe.",
     "overview_0_t": "Übersicht",
     "overview_0_b": "Klicken Sie hier, um jederzeit zur Übersicht zurückzukehren.",
@@ -3227,13 +3228,13 @@
         ]
       },
       "safety_stop": {
-        "title": "Sicherheit und STOPP",
+        "title": "Sicherheit und STOP",
         "basic": [
-          "Die STOPP-Schaltfläche ist immer in der oberen Leiste, über jedem Fenster. Ein Klick hält alle Roboter an. Strg+Umschalt+Leertaste tut dasselbe.",
+          "Die STOP-Schaltfläche ist immer in der oberen Leiste, über jedem Fenster. Ein Klick hält alle Roboter an. Strg+Umschalt+Leertaste tut dasselbe.",
           "Studio startet nie von selbst eine Bewegung. Der Assistent und die Anleitungen erklären nur: Sie bewegen nichts."
         ],
         "technical": [
-          "Das globale STOPP bittet den Server, alle Roboter anzuhalten. Wie jede Maschine anhält, entscheiden Server und Steuerung, und STOPP ersetzt nicht den physischen Not-Halt der Maschine."
+          "Das globale STOP bittet den Server, alle Roboter anzuhalten. Wie jede Maschine anhält, entscheiden Server und Steuerung, und STOP ersetzt nicht den physischen Not-Halt der Maschine."
         ]
       },
       "when_it_fails": {
@@ -3289,7 +3290,7 @@
   "helpMarks": {
     "menu": "Der Eintrag dieser Ansicht im Menü",
     "stage": "Der Bereich der Ansicht",
-    "stop": "Die STOPP-Schaltfläche, immer sichtbar"
+    "stop": "Die STOP-Schaltfläche, immer sichtbar"
   },
   "helpScreens": {
     "robots": {
@@ -3565,7 +3566,7 @@
     "robot": {
       "basic": [
         "Jeder Roboter hat eine 3D-Live-Ansicht sowie einen Drehregler und einen Schieberegler für jedes Gelenk (J1 bis J6). Zieh an einem von beiden, um das Gelenk zu bewegen; die 3D-Ansicht folgt sofort.",
-        "HOME fährt den Roboter in eine sichere, erreichbare Referenzstellung. STOPP in der oberen Leiste hält alle Roboter ohne Rückfrage an."
+        "HOME fährt den Roboter in eine sichere, erreichbare Referenzstellung. STOP in der oberen Leiste hält alle Roboter ohne Rückfrage an."
       ],
       "medium": [
         "Die Werkzeugauswahl weist dem Ende des Roboters ein URTC-Werkzeug zu, etwa einen Lötkolben, einen Dispenser, einen Schrauber oder einen Greifer, und das 3D-Modell zeigt es an der Werkzeugspitze.",
@@ -3576,7 +3577,7 @@
         "Parol6, Faze4, AR3 und AR4 sind mit ihrem echten Mesh und der Gelenkkette ihres Herstellers modelliert und beachten die Gelenkgrenzen, die der Roboter definiert. Das Generic-Modell ist ein vereinfachter Arm mit zwei Gliedern ohne feste Grenzen."
       ],
       "technical": [
-        "Jeder Befehl geht als POST /api/robot/<id>/command an den Server. Die Reservierung des Roboters ist POST /api/robot/<id>/claim, ihre Freigabe POST /api/robot/<id>/release, und der globale STOPP ist POST /api/stop-all. Der Server entscheidet: Er prüft die Sicherheitsgrenzen und schreibt das Audit-Protokoll, die Anzeige fragt nur an."
+        "Jeder Befehl geht als POST /api/robot/<id>/command an den Server. Die Reservierung des Roboters ist POST /api/robot/<id>/claim, ihre Freigabe POST /api/robot/<id>/release, und der globale STOP ist POST /api/stop-all. Der Server entscheidet: Er prüft die Sicherheitsgrenzen und schreibt das Audit-Protokoll, die Anzeige fragt nur an."
       ]
     },
     "cameras": {
@@ -3792,7 +3793,7 @@
     "srv_mqtt_save": "Speichert die Broker-Einstellungen oben; das Aktivieren von Befehlen verlangt eine Bestätigung.",
     "srv_voice_save": "Speichert beide Sprachoptionen; sie gelten ab der nächsten Äußerung. Ein Stopp wird nie zurückgehalten.",
     "srv_robots_save": "Speichert, ob Administratoren einen Roboter von einem Client aus dem sicheren Modus holen dürfen.",
-    "srv_readonly_save": "Wendet den Nur-Lese-Modus auf den ganzen Server an; STOPP und Deaktivieren funktionieren weiter.",
+    "srv_readonly_save": "Wendet den Nur-Lese-Modus auf den ganzen Server an; STOP und Deaktivieren funktionieren weiter.",
     "srv_conn_save": "Speichert, ob der Verbindungsverlauf Adresse und Client-Kennung behält (personenbezogene Daten).",
     "srv_prod_save": "Hält die Wahl des Ausleseschutzes für Produktions-Flashes fest; noch wendet ihn kein Werkzeug an.",
     "srv_asym_save": "Speichert, ob ein Flash ohne Ed25519-Signatur des Abbilds abgelehnt wird.",
@@ -3830,7 +3831,7 @@
     "srv_voice_heard": "Sprachantworten wiederholen das Verstandene und enthalten so personenbezogene Daten.",
     "srv_voice_conf": "Mindestsicherheit der Spracherkennung (0 bis 1), damit eine Anfrage Bewegung auslösen darf; 0 schaltet ab.",
     "srv_robots_enable": "Erlaubt Administratoren, einen Roboter im sicheren Modus vom Client aus wieder zu aktivieren.",
-    "srv_readonly": "Friert den Server ein: keine App kann etwas ändern außer STOPP und Deaktivieren.",
+    "srv_readonly": "Friert den Server ein: keine App kann etwas ändern außer STOP und Deaktivieren.",
     "srv_conn_record": "Ergänzt den Verbindungsverlauf um Netzwerkadresse und Programmname jedes Clients.",
     "srv_prod_rdp": "Wählt Schutzstufe 1: Der Chip lässt sich über den Debug-Port erst nach Komplettlöschen wieder lesen.",
     "srv_asym_required": "Der Server lehnt Flashvorgänge mit Abbildern ohne Ed25519-Signatur ab.",
