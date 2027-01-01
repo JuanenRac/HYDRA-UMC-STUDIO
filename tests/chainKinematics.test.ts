@@ -116,3 +116,41 @@ describe('targets the arm cannot reach, and angles a turn away', () => {
     expect(solved.j2).toBeLessThanOrEqual(90);
   });
 });
+
+// Where the tool is at HOME, in mm, model by model: two models swapped in the dispatch, or a changed measure, show here.
+const HOME_TOOL: Readonly<Record<string, readonly [number, number, number]>> = {
+  'Parol6 (6-DOF)': [119.237, 0.001, -1.66],
+  'Faze4 (6-DOF)': [76.373, -332.056, -18.533],
+  'AR3 (6-DOF)': [-7.044, 94.511, 0.406],
+  'AR4 (6-DOF)': [0.001, -520.13, 180.592],
+  'UR3e (6-DOF)': [-85.35, -223.15, 0],
+  'UR5e (6-DOF)': [-99.7, -232.9, 0],
+  'UR10e (6-DOF)': [-119.85, -290.7, 0],
+  'UR16e (6-DOF)': [-119.85, -290.7, 0],
+  'UR20 (6-DOF)': [-159.3, -355.3, 0],
+  'xArm6 (6-DOF)': [207, -0.001, 0],
+  'Lite 6 (6-DOF)': [86.999, -0.001, 0],
+  'e.DO (6-DOF)': [69.888, -0.004, 0],
+  'Gen3 Lite (6-DOF)': [57, -10.001, 0],
+  'M-710iC (6-DOF)': [1341, 0, 0],
+  'SO-ARM100 (5-DOF)': [0, -146.63, 0],
+  'Gen2 (6-DOF)': [0, -9.8, 0],
+  'PiPER (6-DOF)': [56.142, 0, 0],
+  'Z1 (6-DOF)': [72.908, 0, 71.053],
+  'ViperX 300 (6-DOF)': [429.294, 0, 0],
+  'WidowX 250 (6-DOF)': [364.75, 0, 0],
+  'Koch v1.1 (5-DOF)': [-148.28, -1.253, 0],
+  'UR3 (6-DOF)': [85.35, 112.35, 542.25],
+  'UR5 (6-DOF)': [94.65, 109.15, 911.9],
+  'UR10 (6-DOF)': [115.7, 163.941, 1300],
+};
+
+describe('the position at HOME of every model', () => {
+  it('is its own, not the one of a sibling model', () => {
+    for (const model of MODELS) {
+      const at = jointsToCartesianForModel(model, homePoseFor(model) as never);
+      const [x, y, z] = HOME_TOOL[model];
+      expect(Math.hypot(at.x - x, at.y - y, at.z - z), model).toBeLessThan(0.01);
+    }
+  });
+});
