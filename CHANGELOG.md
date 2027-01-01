@@ -19,6 +19,7 @@
 
 ### Changed
 
+- The tests check the HOME position of every 6-axis model against its own reference.
 - **Check Works recorded before this version for the arms whose Y (or X) sign changed:** their Cartesian points now mean the side the 3D model shows. Try them at low speed with the robot clear.
 - **PLAY of the gamepad asks first with combined robots:** START and START ALL show a confirmation that names every robot that will move. It is confirmed on screen, not with the pad, and STOP or disarming forgets it.
 
