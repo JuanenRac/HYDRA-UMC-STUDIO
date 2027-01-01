@@ -197,7 +197,8 @@
     "admin_required": "Só um administrador pode ativar o robô {{robots}}. {{detail}}",
     "global_stop_latched": "Há uma paragem global encravada: a ordem {{command}} não foi aplicada. Um administrador liberta-a na barra superior.",
     "work_save_failed": "O ficheiro {{command}} NÃO foi guardado para o robô {{robots}} ({{detail}}).",
-    "work_exists": "Já existe um trabalho {{command}} para o robô {{robots}}: nada foi enviado. Mude o nome do ficheiro, ou substitua-o guardando a partir do robô."
+    "work_exists": "Já existe um trabalho {{command}} para o robô {{robots}}: nada foi enviado. Mude o nome do ficheiro, ou substitua-o guardando a partir do robô.",
+    "play_already": "O PLAY não foi enviado: o robô já está em marcha ou em pausa."
   },
   "motion_source": {
     "offline": "Offline",
@@ -587,7 +588,8 @@
     "edit_done": "Posição resolvida: a ferramenta falha-a por {{miss}} mm. Prima Guardar para a manter.",
     "edit_unreachable": "Essa posição está fora do alcance deste modelo: o mais perto que a ferramenta chega é a {{miss}} mm e o limite é {{tolerance}} mm.",
     "edit_invalid": "Escreva três números em milímetros.",
-    "edit_no_model": "Este modelo não tem cinemática aqui, por isso uma posição não pode ser convertida em articulações."
+    "edit_no_model": "Este modelo não tem cinemática aqui, por isso uma posição não pode ser convertida em articulações.",
+    "gone": "Este robô já não está neste controlador. Nenhuma ordem vai para outro robô até escolher um."
   },
   "cameras": {
     "title": "Matriz de visão octal",
@@ -609,7 +611,8 @@
     "connecting": "A LIGAR...",
     "no_signal": "SEM SINAL",
     "source_usb": "USB",
-    "source_ip": "IP"
+    "source_ip": "IP",
+    "photo_failed": "A fotografia não foi guardada."
   },
   "cameraMedia": {
     "menu_label": "Multimédia das câmaras",
@@ -761,7 +764,8 @@
     "vertical": "Vertical",
     "x_axis": "Eixo X",
     "y_axis": "Eixo Y",
-    "ssr_confirm": "O relé de estado sólido liga a rede de 230 V à mesa aquecida. Ligá-lo?"
+    "ssr_confirm": "O relé de estado sólido liga a rede de 230 V à mesa aquecida. Ligá-lo?",
+    "atc_invalid_file": "Esse ficheiro não é uma configuração válida do trocador de ferramentas. Nada foi alterado."
   },
   "help": {
     "title": "Ajuda",

@@ -197,7 +197,8 @@
     "admin_required": "Solo un administrador puede habilitar el robot {{robots}}. {{detail}}",
     "global_stop_latched": "Hay una parada global enclavada: la orden {{command}} no se aplicó. Un administrador la libera desde la barra superior.",
     "work_save_failed": "El fichero {{command}} NO se guardó para el robot {{robots}} ({{detail}}).",
-    "work_exists": "Ya existe un trabajo llamado {{command}} para el robot {{robots}}: no se subió nada. Cambie el nombre del fichero, o sobrescríbalo guardando desde el robot."
+    "work_exists": "Ya existe un trabajo llamado {{command}} para el robot {{robots}}: no se subió nada. Cambie el nombre del fichero, o sobrescríbalo guardando desde el robot.",
+    "play_already": "No se ha enviado PLAY: el robot ya está en marcha o en pausa."
   },
   "motion_source": {
     "offline": "Sin conexión",
@@ -587,7 +588,8 @@
     "edit_done": "Posición resuelta: la herramienta queda a {{miss}} mm. Pulsa Guardar para conservarla.",
     "edit_unreachable": "Esa posición está fuera del alcance de este modelo: lo más cerca que llega la herramienta es a {{miss}} mm y el límite es {{tolerance}} mm.",
     "edit_invalid": "Escribe tres números en milímetros.",
-    "edit_no_model": "Este modelo no tiene cinemática aquí, así que una posición no se puede convertir en articulaciones."
+    "edit_no_model": "Este modelo no tiene cinemática aquí, así que una posición no se puede convertir en articulaciones.",
+    "gone": "Este robot ya no está en este controlador. Ninguna orden va a otro robot hasta que elijas uno."
   },
   "cameras": {
     "title": "Matriz de Visión Octal",
@@ -609,7 +611,8 @@
     "connecting": "CONECTANDO...",
     "no_signal": "SIN SEÑAL",
     "source_usb": "USB",
-    "source_ip": "IP"
+    "source_ip": "IP",
+    "photo_failed": "La foto no se ha guardado."
   },
   "cameraMedia": {
     "menu_label": "Medios de Cámaras",
@@ -761,7 +764,8 @@
     "vertical": "Vertical",
     "x_axis": "Eje X",
     "y_axis": "Eje Y",
-    "ssr_confirm": "El relé de estado sólido conecta la red de 230 V a la cama caliente. ¿Encenderlo?"
+    "ssr_confirm": "El relé de estado sólido conecta la red de 230 V a la cama caliente. ¿Encenderlo?",
+    "atc_invalid_file": "Ese fichero no es una configuración válida del cambiador de herramientas. No se ha cambiado nada."
   },
   "help": {
     "title": "Ayuda",

@@ -109,7 +109,7 @@ export function networkFailure(detail?: string): CommandResult {
 export interface CommandIssue {
   id: number;
   /** Which sentence to show: a failure code, or one of the client-side codes. */
-  code: CommandFailureCode | 'jog_jump' | 'jog_unreachable' | 'estop_failed' | 'warnings' | 'power_failed' | 'import_invalid' | 'load_failed' | 'work_save_failed' | 'work_exists' | 'sim_blocked' | 'listen_only' | 'jog_limit' | 'temperature_limit' | 'jog_server_limit' | 'settings_admin_only';
+  code: CommandFailureCode | 'jog_jump' | 'jog_unreachable' | 'estop_failed' | 'warnings' | 'power_failed' | 'import_invalid' | 'load_failed' | 'work_save_failed' | 'work_exists' | 'sim_blocked' | 'play_already' | 'listen_only' | 'jog_limit' | 'temperature_limit' | 'jog_server_limit' | 'settings_admin_only';
   command: string;
   /** Robots the issue is about. */
   robotIds: number[];

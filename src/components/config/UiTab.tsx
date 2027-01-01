@@ -31,7 +31,7 @@ export function UiTab() {
         <div className="space-y-4">
           <h3 className="text-xs font-black text-slate-400 uppercase tracking-[0.2em]">{t('config.visual_environment')}</h3>
           <select title={t('tips.ui_theme')} className="w-full bg-slate-950 border border-slate-800 rounded-xl p-4 text-sm text-slate-200 outline-none focus:border-sky-400" value={settings.theme} onChange={e => updateSettings({ theme: e.target.value })}>
-            <option value="HYDRA-UMC Studio Fasion">HYDRA-UMC Studio Fasion</option>
+            <option value="HYDRA-UMC Studio Fasion">HYDRA-UMC Studio Fashion</option>
             <option value="Dark Mode (Default)">Dark Mode (Default)</option>
             <option value="Matrix">Matrix Terminal</option>
             <option value="Cyberpunk">Cyberpunk Neon</option>

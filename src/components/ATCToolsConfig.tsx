@@ -35,6 +35,7 @@ export function ATCToolsConfig() {
   const { robots, updateRobot } = useFleet();
   const [selectedRobotId, setSelectedRobotId] = useState<number>(robots[0]?.id || 1);
   const [askRemove, setAskRemove] = useState(false);
+  const [badFile, setBadFile] = useState(false);
   const [editingSlot, setEditingSlot] = useState<number | 'revolver' | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
@@ -127,12 +128,14 @@ export function ATCToolsConfig() {
     if (!file) return;
     const reader = new FileReader();
     reader.onload = (event) => {
+      let loaded = null;
       try {
-        const loaded = parseAtcConfigText(event.target?.result as string);
-        if (loaded) updateAtcConfig(loaded);
+        loaded = parseAtcConfigText(event.target?.result as string);
       } catch {
-        console.error('Invalid ATC config file');
+        loaded = null;
       }
+      setBadFile(!loaded);
+      if (loaded) updateAtcConfig(loaded);
     };
     reader.readAsText(file);
     e.target.value = '';
@@ -195,6 +198,8 @@ export function ATCToolsConfig() {
           </button>
         </div>
       </div>
+
+      {badFile && <div role="alert" className="px-3 py-2 rounded-lg bg-rose-500/10 border border-rose-500/30 text-rose-400 text-xs">{t('modules.atc_invalid_file')}</div>}
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 flex-1 min-h-0">
         {/* Left Side: Config */}

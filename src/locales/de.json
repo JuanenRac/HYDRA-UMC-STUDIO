@@ -197,7 +197,8 @@
     "admin_required": "Nur ein Administrator kann Roboter {{robots}} aktivieren. {{detail}}",
     "global_stop_latched": "Ein globaler Stopp ist verriegelt: Der Befehl {{command}} wurde nicht ausgeführt. Ein Administrator gibt ihn in der oberen Leiste frei.",
     "work_save_failed": "Die Datei {{command}} wurde für Roboter {{robots}} NICHT gespeichert ({{detail}}).",
-    "work_exists": "Für Roboter {{robots}} gibt es bereits eine Arbeit {{command}}: Es wurde nichts hochgeladen. Benennen Sie die Datei um oder überschreiben Sie sie beim Speichern vom Roboter."
+    "work_exists": "Für Roboter {{robots}} gibt es bereits eine Arbeit {{command}}: Es wurde nichts hochgeladen. Benennen Sie die Datei um oder überschreiben Sie sie beim Speichern vom Roboter.",
+    "play_already": "PLAY wurde nicht gesendet: Der Roboter läuft bereits oder ist pausiert."
   },
   "motion_source": {
     "offline": "Offline",
@@ -328,7 +329,7 @@
     "factory_reset_upper": "WERKSEINSTELLUNG",
     "classic_can": "Klassisches CAN",
     "can_ota": "CAN-OTA",
-    "can_ota_desc": "Einstellungen für die Module Flasher/Tester (Platinen und Firmware > URTC): Firmware-Flashing und Diagnose über die Kette CM5 -> SPI -> STM32H745 -> FDCAN1 -> Robotersteuerplatine -> CAN -> URTC-Werkzeugkopf. Siehe docs/architecture.md in HYDRA-UMC für das vollständige Adressierungsschema.",
+    "can_ota_desc": "Einstellungen, die BEIDE Flasher/Tester-Paare gemeinsam nutzen: Platinen und Firmware > URTC (nur Werkzeugkopf + seine erweiterte Zusatzplatine) und Platinen und Firmware > HYDRA (nur Kinematic Brain + Robotersteuerplatine). Derselbe Transportweg für die gesamte Kette: CM5 -> SPI -> STM32H745 -> FDCAN1 -> Robotersteuerplatine -> CAN -> URTC-Werkzeugkopf -> I2C -> Zusatzplatine. Siehe docs/architecture.md, docs/CANBUS_STM32H745.TXT und docs/CANBUS_STM32G474.TXT von HYDRA-UMC.",
     "can_ota_transport": "Transport",
     "can_ota_transport_mock": "Simuliert (Mock) - keine Hardware nötig",
     "can_ota_transport_hardware": "Echte Hardware (SPI zum STM32H745)",
@@ -587,7 +588,8 @@
     "edit_done": "Position berechnet: Das Werkzeug verfehlt sie um {{miss}} mm. Zum Behalten auf Speichern drücken.",
     "edit_unreachable": "Diese Position liegt außerhalb der Reichweite dieses Modells: Das Werkzeug kommt höchstens bis auf {{miss}} mm heran, die Grenze liegt bei {{tolerance}} mm.",
     "edit_invalid": "Gib drei Zahlen in Millimetern ein.",
-    "edit_no_model": "Dieses Modell hat hier keine Kinematik, daher lässt sich eine Position nicht in Gelenkwinkel umrechnen."
+    "edit_no_model": "Dieses Modell hat hier keine Kinematik, daher lässt sich eine Position nicht in Gelenkwinkel umrechnen.",
+    "gone": "Dieser Roboter ist nicht mehr auf diesem Controller. Kein Befehl geht an einen anderen Roboter, bis Sie einen wählen."
   },
   "cameras": {
     "title": "Oktal Vision Matrix",
@@ -609,7 +611,8 @@
     "connecting": "VERBINDEN...",
     "no_signal": "KEIN SIGNAL",
     "source_usb": "USB",
-    "source_ip": "IP"
+    "source_ip": "IP",
+    "photo_failed": "Das Foto wurde nicht gespeichert."
   },
   "cameraMedia": {
     "menu_label": "Kamera-Medien",
@@ -761,7 +764,8 @@
     "vertical": "Vertikal",
     "x_axis": "X-Achse",
     "y_axis": "Y-Achse",
-    "ssr_confirm": "Das Halbleiterrelais schaltet die 230-V-Netzspannung zum Heizbett. Einschalten?"
+    "ssr_confirm": "Das Halbleiterrelais schaltet die 230-V-Netzspannung zum Heizbett. Einschalten?",
+    "atc_invalid_file": "Diese Datei ist keine gültige Werkzeugwechsler-Konfiguration. Nichts wurde geändert."
   },
   "help": {
     "title": "Hilfe",

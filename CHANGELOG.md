@@ -24,6 +24,19 @@
 - A robot with no proof of a connected controller is shown as unconfirmed, never as unable to move.
 - A board version with unknown third number is shown as x.y.x and is not taken as an upgrade; a downloaded firmware without checksums is refused.
 - An angle is drawn going straight to its target, not the other way round across 180 degrees.
+- A camera photo that was not saved says so, without the flash; the fixed hardware and frame rate labels of the camera screen are gone.
+- A quick telemetry range asks for the window that ends now.
+- An address with a robot number is read once, so changing theme or language no longer returns to that robot.
+- An invalid tool changer file says so.
+- The CAN mode selector that saved nothing is gone.
+- Turning a robot model on or off works with the keyboard.
+- About and Updates show the full version of the project manifest.
+- The Chaotic Nodes example has the same points on every load.
+- Accepting the path preview does not send PLAY when the robot is already running or paused.
+- A selected robot that is no longer on the controller is said, with the others to choose from.
+- The download of the 3D meshes stops only when nothing arrives, not after a fixed total time.
+- The CAN transport description in German, French and Italian names both groups of boards, and the droid emergency stop in Chinese no longer uses the word for the robot arms.
+- A passing build no longer closes the failure notice of the other build.
 - **A jog no longer stores a false arm position.** Every 6-axis model is solved against the real chain of its 3D model: the position, the inverse kinematics and the drawing agree, including the sign of Y (and of X on the UR arms). From HOME, a small XYZ jog moves the tool that way instead of swinging the arm.
 - **Points and Works start from the posture the robot is in,** so a loaded or recorded path does not jump to another posture between one point and the next.
 - **A jog the arm cannot reach is refused** with its own message, in the eight languages, instead of sending the closest posture as if it were the asked one.

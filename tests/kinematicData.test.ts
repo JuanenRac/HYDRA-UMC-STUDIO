@@ -84,6 +84,9 @@ const LIMIT_CONSTANTS: Array<[string, Record<string, [number, number]>]> = [
   ['PiPER (6-DOF)', PIPER_JOINT_LIMITS_DEG],
 ];
 
+const SDK_COPY = path.join(process.env.HYDRA_UMC_SDK_DIR || path.resolve(__dirname, '../../HYDRA-UMC-SDK'), 'contracts', 'kinematics.json');
+const SUITE_COPY = path.resolve(__dirname, '../../HYDRA-UMC-SUITE/assets/kinematic_data.json');
+
 describe('the shared table of joint ranges and home poses', () => {
   it('lists every robot model but the generic one, with six ranges that go up', () => {
     const expected = Object.keys(ROBOT_MANUFACTURERS).filter((m) => !m.startsWith('Generic')).sort();
@@ -107,16 +110,11 @@ describe('the shared table of joint ranges and home poses', () => {
     for (const [model, constant] of LIMIT_CONSTANTS) for (const joint of JOINTS) expect(models[model].limits[joint], `${model} ${joint}`).toEqual(constant[joint]);
   });
 
-  it('is the document of the SDK the continuous integration is pinned to, when that checkout is there', () => {
-    const sdk = process.env.HYDRA_UMC_SDK_DIR || path.resolve(__dirname, '../../HYDRA-UMC-SDK');
-    const file = path.join(sdk, 'contracts', 'kinematics.json');
-    if (!existsSync(file)) return;
-    expect(JSON.parse(readFileSync(file, 'utf8'))).toEqual(kinematicData);
+  it.skipIf(!existsSync(SDK_COPY))('is the document of the SDK the continuous integration is pinned to, when that checkout is there', () => {
+    expect(JSON.parse(readFileSync(SDK_COPY, 'utf8'))).toEqual(kinematicData);
   });
 
-  it('is the same file HYDRA-UMC-SUITE reads, when that repository is next to this one', () => {
-    const sibling = path.resolve(__dirname, '../../HYDRA-UMC-SUITE/assets/kinematic_data.json');
-    if (!existsSync(sibling)) return;
-    expect(JSON.parse(readFileSync(sibling, 'utf8'))).toEqual(kinematicData);
+  it.skipIf(!existsSync(SUITE_COPY))('is the same file HYDRA-UMC-SUITE reads, when that repository is next to this one', () => {
+    expect(JSON.parse(readFileSync(SUITE_COPY, 'utf8'))).toEqual(kinematicData);
   });
 });

@@ -110,7 +110,10 @@ export function RobotDetail({ robot, viewportOnly = false, onNavigateToRobot }: 
   const {
     handleStop, stopHeld, handlePlay, previewOn, changePreviewOn, pendingPreview, runPendingPreview, cancelPreview,
     playbackSpeed, playbackAcceleration, handleSpeedChange, handleAccelerationChange,
-  } = usePlayback({ robot, sendRobotCommand, updateRobot });
+  } = usePlayback({
+    robot, sendRobotCommand, updateRobot,
+    onPlayBlocked: () => reportCommandIssue({ code: 'play_already', command: 'play', robotIds: [robot.id], detail: null }),
+  });
 
   const { rightPanelWidth, beginResizeRightPanel, threeDHeight, beginResizeThreeD } = usePanelLayout(settings.uiLayout, updateSettings);
 

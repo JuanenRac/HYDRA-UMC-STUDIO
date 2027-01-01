@@ -89,13 +89,15 @@ export function CamerasView() {
   };
 
   const takePhoto = async (id: number) => {
-    setFlashId(id);
-    setTimeout(() => setFlashId(null), 150);
     try {
       await serverClient.postCameraByIdSnapshot({ path: { id } });
     } catch {
-      // The flash still plays even if the save failed - CameraMediaView's own empty state is the honest signal either way.
+      // no flash for a photo that was not saved: it is said instead
+      setRecordingError(t('cameras.photo_failed'));
+      return;
     }
+    setFlashId(id);
+    setTimeout(() => setFlashId(null), 150);
   };
 
   // Switching a camera on saves the intent (the server then starts its stream process), and the camera counts as
@@ -224,14 +226,6 @@ export function CamerasView() {
         <h2 className="text-lg font-semibold text-slate-100 flex items-center gap-2">
           <Video className="text-emerald-400" size={20} /> <span className="glow-text-emerald">{t('cameras.title', 'Octal Vision Matrix')}</span>
         </h2>
-        <div className="flex items-center gap-2 text-[11px] text-slate-400">
-          <div className="px-2 py-1 rounded bg-slate-900 border border-slate-800 font-mono">
-            Hailo-8 AI: 26 TOPS
-          </div>
-          <div className="px-2 py-1 rounded bg-slate-900 border border-slate-800 font-mono hidden sm:block">
-            USB3 Hubs: GL3523
-          </div>
-        </div>
       </div>
 
       {recordingError && (
@@ -455,7 +449,6 @@ export function CamerasView() {
                       )}
 
                       <div className="absolute bottom-2 right-2 flex items-center gap-1.5 transition-opacity">
-                        <span className="text-[9px] font-mono text-emerald-400/70">1080p 60fps</span>
                         {recordingIds.has(c.id) && (
                           <div className="flex items-center gap-1 text-[10px] text-rose-400 font-bold font-mono">
                             <span className="w-2 h-2 bg-rose-500 rounded-full animate-pulse shadow-[0_0_8px_rgba(244,63,94,0.8)]" /> {t('cameras.rec', 'REC')}

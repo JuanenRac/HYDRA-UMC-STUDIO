@@ -197,7 +197,8 @@
     "admin_required": "Solo un amministratore può abilitare il robot {{robots}}. {{detail}}",
     "global_stop_latched": "È attivo un arresto globale: il comando {{command}} non è stato applicato. Un amministratore lo sblocca dalla barra superiore.",
     "work_save_failed": "Il file {{command}} NON è stato salvato per il robot {{robots}} ({{detail}}).",
-    "work_exists": "Esiste già un lavoro {{command}} per il robot {{robots}}: non è stato caricato nulla. Rinomina il file, oppure sovrascrivilo salvando dal robot."
+    "work_exists": "Esiste già un lavoro {{command}} per il robot {{robots}}: non è stato caricato nulla. Rinomina il file, oppure sovrascrivilo salvando dal robot.",
+    "play_already": "PLAY non è stato inviato: il robot è già in funzione o in pausa."
   },
   "motion_source": {
     "offline": "Offline",
@@ -328,7 +329,7 @@
     "factory_reset_upper": "RIPRISTINO DI FABBRICA",
     "classic_can": "CAN Classico",
     "can_ota": "CAN-OTA",
-    "can_ota_desc": "Impostazioni per i moduli Flasher/Tester (Schede e firmware > URTC): flashing del firmware e diagnostica lungo la catena CM5 -> SPI -> STM32H745 -> FDCAN1 -> scheda controller robot -> CAN -> testa utensile URTC. Vedi docs/architecture.md in HYDRA-UMC per lo schema di indirizzamento completo.",
+    "can_ota_desc": "Impostazioni condivise da ENTRAMBE le coppie Flasher/Tester: Schede e firmware > URTC (solo testa utensile e la sua scheda di espansione avanzata) e Schede e firmware > HYDRA (solo Kinematic Brain e scheda controller del robot). Stesso trasporto per tutta la catena: CM5 -> SPI -> STM32H745 -> FDCAN1 -> scheda controller del robot -> CAN -> testa utensile URTC -> I2C -> scheda di espansione avanzata. Vedi docs/architecture.md, docs/CANBUS_STM32H745.TXT e docs/CANBUS_STM32G474.TXT di HYDRA-UMC.",
     "can_ota_transport": "Trasporto",
     "can_ota_transport_mock": "Simulato (mock) - nessun hardware necessario",
     "can_ota_transport_hardware": "Hardware reale (SPI verso lo STM32H745)",
@@ -587,7 +588,8 @@
     "edit_done": "Posizione risolta: l'utensile la manca di {{miss}} mm. Premi Salva per mantenerla.",
     "edit_unreachable": "Questa posizione è fuori portata per questo modello: l'utensile si avvicina al massimo a {{miss}} mm e il limite è {{tolerance}} mm.",
     "edit_invalid": "Digita tre numeri in millimetri.",
-    "edit_no_model": "Questo modello non ha cinematica qui, quindi una posizione non può essere convertita in giunti."
+    "edit_no_model": "Questo modello non ha cinematica qui, quindi una posizione non può essere convertita in giunti.",
+    "gone": "Questo robot non è più su questo controller. Nessun comando va a un altro robot finché non ne scegli uno."
   },
   "cameras": {
     "title": "Matrice di Visione Ottale",
@@ -609,7 +611,8 @@
     "connecting": "CONNESSIONE...",
     "no_signal": "NESSUN SEGNALE",
     "source_usb": "USB",
-    "source_ip": "IP"
+    "source_ip": "IP",
+    "photo_failed": "La foto non è stata salvata."
   },
   "cameraMedia": {
     "menu_label": "Media Telecamere",
@@ -761,7 +764,8 @@
     "vertical": "Verticale",
     "x_axis": "Asse X",
     "y_axis": "Asse Y",
-    "ssr_confirm": "Il relè a stato solido commuta la rete a 230 V verso il piatto riscaldato. Accenderlo?"
+    "ssr_confirm": "Il relè a stato solido commuta la rete a 230 V verso il piatto riscaldato. Accenderlo?",
+    "atc_invalid_file": "Il file non è una configurazione valida del cambio utensili. Non è stato modificato nulla."
   },
   "help": {
     "title": "Aiuto",

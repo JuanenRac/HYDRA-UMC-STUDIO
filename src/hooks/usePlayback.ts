@@ -16,6 +16,8 @@ import { currentPlaybackStep } from '../lib/playbackStep';
 import { withCartesian, browserStorage } from '../lib/robotDetailHelpers';
 
 export interface PlaybackOptions {
+  /** Called when an accepted preview is not played because the robot is no longer stopped. */
+  onPlayBlocked?: () => void;
   robot: RobotState;
   sendRobotCommand: (
     id: number,
@@ -65,7 +67,7 @@ export function usePauseHold(robotId: number) {
   return { held: heldRobot === robotId, isHeld: () => holdRef.current?.id === robotId, hold };
 }
 
-export function usePlayback({ robot, sendRobotCommand, updateRobot }: PlaybackOptions) {
+export function usePlayback({ robot, sendRobotCommand, updateRobot, onPlayBlocked }: PlaybackOptions) {
   // stop/play fire the atomic command (the server fans it out to combinedWith itself) with a matching optimistic
   // update covering self + combinedWith, mirroring what the server's own "stop"/"play" case does (isFinished reset
   // included) so the optimistic mutation and the real delta that follows agree.
@@ -95,8 +97,13 @@ export function usePlayback({ robot, sendRobotCommand, updateRobot }: PlaybackOp
     }
     startPlay();
   };
+  // The dialog may have stayed open while somebody else started or paused this robot: accepting it then would start the Work over.
   const runPendingPreview = () => {
     setPendingPreview(null);
+    if (robot.playbackState?.isPlaying || robot.playbackState?.isPaused) {
+      onPlayBlocked?.();
+      return;
+    }
     startPlay();
   };
   const cancelPreview = () => setPendingPreview(null);

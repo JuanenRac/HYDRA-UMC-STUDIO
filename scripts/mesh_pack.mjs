@@ -336,14 +336,27 @@ export async function downloadPackage(url, pack, dest, timeoutSeconds = 60) {
   const hash = createHash('sha256');
   let got = 0;
   let response;
+  // The limit is how long nothing may arrive: a slow line that keeps sending is not cut off half way.
+  const silence = new AbortController();
+  let timer;
+  const heard = () => {
+    clearTimeout(timer);
+    timer = setTimeout(() => silence.abort(new Error(`nothing received for ${timeoutSeconds} s (timeout_seconds in mesh_pack.config.json)`)), timeoutSeconds * 1000);
+  };
+  heard();
   try {
-    response = await fetch(url, { signal: AbortSignal.timeout(timeoutSeconds * 1000) });
+    response = await fetch(url, { signal: silence.signal });
   } catch (error) {
+    clearTimeout(timer);
     throw new MeshPackError('failed', { error: error instanceof Error ? error.message : String(error) });
   }
-  if (!response.ok || !response.body) throw new MeshPackError('failed', { error: `HTTP ${response.status}` });
+  if (!response.ok || !response.body) {
+    clearTimeout(timer);
+    throw new MeshPackError('failed', { error: `HTTP ${response.status}` });
+  }
   const counter = async function* (source) {
     for await (const chunk of source) {
+      heard();
       got += chunk.length;
       if (got > pack.size) throw new MeshPackError('package_bad', { reason: 'size' });
       hash.update(chunk);
@@ -351,10 +364,13 @@ export async function downloadPackage(url, pack, dest, timeoutSeconds = 60) {
     }
   };
   try {
-    await pipeline(Readable.fromWeb(response.body), counter, fs.createWriteStream(dest));
+    await pipeline(Readable.fromWeb(response.body), counter, fs.createWriteStream(dest), { signal: silence.signal });
   } catch (error) {
     if (error instanceof MeshPackError) throw error;
-    throw new MeshPackError('failed', { error: error instanceof Error ? error.message : String(error) });
+    const cause = silence.signal.aborted ? silence.signal.reason : error;
+    throw new MeshPackError('failed', { error: cause instanceof Error ? cause.message : String(cause) });
+  } finally {
+    clearTimeout(timer);
   }
   if (got !== pack.size) throw new MeshPackError('package_bad', { reason: 'size' });
   if (hash.digest('hex') !== pack.sha256) throw new MeshPackError('package_bad', { reason: 'sha256' });

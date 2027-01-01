@@ -56,10 +56,9 @@ describe('reading the ledger', () => {
     expect(evidenceLabel(LEDGER, entry, 'en').length).toBeGreaterThan(3);
   });
 
-  it('the copy that ships is the one of the documentation hub when its checkout is at hand', () => {
-    const dir = process.env.HYDRA_UMC_DOCS_DIR;
-    const file = dir ? join(dir, 'data', 'maturity_ledger.json') : '';
-    if (!file || !existsSync(file)) return;
+  const dir = process.env.HYDRA_UMC_DOCS_DIR;
+  const file = dir ? join(dir, 'data', 'maturity_ledger.json') : '';
+  it.skipIf(!file || !existsSync(file))('the copy that ships is the one of the documentation hub when its checkout is at hand', () => {
     expect(JSON.parse(readFileSync(file, 'utf8'))).toEqual(ledgerFile);
   });
 });

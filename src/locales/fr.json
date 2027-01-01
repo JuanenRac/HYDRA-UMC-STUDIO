@@ -197,7 +197,8 @@
     "admin_required": "Seul un administrateur peut activer le robot {{robots}}. {{detail}}",
     "global_stop_latched": "Un arrêt global est verrouillé : la commande {{command}} n'a pas été appliquée. Un administrateur le libère depuis la barre supérieure.",
     "work_save_failed": "Le fichier {{command}} n'a PAS été enregistré pour le robot {{robots}} ({{detail}}).",
-    "work_exists": "Un travail nommé {{command}} existe déjà pour le robot {{robots}} : rien n'a été envoyé. Renommez le fichier, ou remplacez-le en enregistrant depuis le robot."
+    "work_exists": "Un travail nommé {{command}} existe déjà pour le robot {{robots}} : rien n'a été envoyé. Renommez le fichier, ou remplacez-le en enregistrant depuis le robot.",
+    "play_already": "PLAY n'a pas été envoyé : le robot est déjà en marche ou en pause."
   },
   "motion_source": {
     "offline": "Hors ligne",
@@ -328,7 +329,7 @@
     "factory_reset_upper": "RÉINITIALISATION D'USINE",
     "classic_can": "CAN Classique",
     "can_ota": "CAN-OTA",
-    "can_ota_desc": "Paramètres des modules Flasher/Tester (Cartes et firmware > URTC) : flashage de firmware et diagnostic via la chaîne CM5 -> SPI -> STM32H745 -> FDCAN1 -> carte contrôleur de robot -> CAN -> tête d'outil URTC. Voir docs/architecture.md dans HYDRA-UMC pour le schéma d'adressage complet.",
+    "can_ota_desc": "Paramètres partagés par les DEUX paires Flasher/Tester : Cartes et firmware > URTC (tête d'outil et sa carte d'extension avancée uniquement) et Cartes et firmware > HYDRA (Kinematic Brain et carte contrôleur de robot uniquement). Même transport pour toute la chaîne : CM5 -> SPI -> STM32H745 -> FDCAN1 -> carte contrôleur de robot -> CAN -> tête d'outil URTC -> I2C -> carte d'extension avancée. Voir docs/architecture.md, docs/CANBUS_STM32H745.TXT et docs/CANBUS_STM32G474.TXT de HYDRA-UMC.",
     "can_ota_transport": "Transport",
     "can_ota_transport_mock": "Simulé (mock) - aucun matériel requis",
     "can_ota_transport_hardware": "Matériel réel (SPI vers le STM32H745)",
@@ -587,7 +588,8 @@
     "edit_done": "Position résolue : l'outil la manque de {{miss}} mm. Appuyez sur Enregistrer pour la conserver.",
     "edit_unreachable": "Cette position est hors de portée de ce modèle : l'outil s'en approche au mieux à {{miss}} mm et la limite est de {{tolerance}} mm.",
     "edit_invalid": "Saisissez trois nombres en millimètres.",
-    "edit_no_model": "Ce modèle n'a pas de cinématique ici : une position ne peut pas être convertie en articulations."
+    "edit_no_model": "Ce modèle n'a pas de cinématique ici : une position ne peut pas être convertie en articulations.",
+    "gone": "Ce robot n'est plus sur ce contrôleur. Aucun ordre n'est envoyé à un autre robot tant que vous n'en choisissez pas un."
   },
   "cameras": {
     "title": "Matrice de Vision Octale",
@@ -609,7 +611,8 @@
     "connecting": "CONNEXION...",
     "no_signal": "AUCUN SIGNAL",
     "source_usb": "USB",
-    "source_ip": "IP"
+    "source_ip": "IP",
+    "photo_failed": "La photo n'a pas été enregistrée."
   },
   "cameraMedia": {
     "menu_label": "Médias Caméra",
@@ -761,7 +764,8 @@
     "vertical": "Vertical",
     "x_axis": "Axe X",
     "y_axis": "Axe Y",
-    "ssr_confirm": "Le relais statique commute le secteur 230 V vers le plateau chauffant. L'allumer ?"
+    "ssr_confirm": "Le relais statique commute le secteur 230 V vers le plateau chauffant. L'allumer ?",
+    "atc_invalid_file": "Ce fichier n'est pas une configuration valide du changeur d'outils. Rien n'a été modifié."
   },
   "help": {
     "title": "Aide",
