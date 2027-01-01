@@ -10,10 +10,10 @@ import { useState, type InputHTMLAttributes } from 'react';
 
 type Props = Omit<InputHTMLAttributes<HTMLInputElement>, 'value' | 'onChange' | 'type'> & { value: number; onValue: (value: number) => void };
 
-export function NumberInput({ value, onValue, onBlur, ...rest }: Props) {
+export function NumberInput({ value, onValue, onBlur, title, ...rest }: Props) {
   const [typed, setTyped] = useState<string | null>(null);
   return (
-    <input {...rest} type="text" inputMode="decimal" value={typed ?? String(value)}
+    <input title={title} {...rest} type="text" inputMode="decimal" value={typed ?? String(value)}
       onChange={(e) => {
         const text = e.target.value.replace(',', '.');
         if (!/^-?\d*\.?\d*$/.test(text)) return;

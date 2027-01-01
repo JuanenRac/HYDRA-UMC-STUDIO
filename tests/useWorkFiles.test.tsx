@@ -66,6 +66,9 @@ describe('the save', () => {
     act(() => { result.current.saveWorkFile(); });
     expect(result.current.nameToSave).toBe('trayectoria_1');
     act(() => { result.current.setNameToSave('route_1'); });
+    // route_1.json is already there: the first confirmation only asks, the second replaces it
+    await act(async () => { await result.current.confirmSave(); });
+    expect(result.current.saveProblem).toEqual({ kind: 'exists', name: 'route_1.json' });
     await act(async () => { await result.current.confirmSave(); });
     expect(native).not.toHaveBeenCalled();
     const post = spy.mock.calls.find((c) => String(c[0]).includes('upload-work'))!;

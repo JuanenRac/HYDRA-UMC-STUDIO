@@ -47,6 +47,9 @@ describe('ATCToolsConfig', () => {
     fireEvent.change(screen.getByDisplayValue('2x2 Grid'), { target: { value: '3x3' } });
     expect(updateRobot).toHaveBeenLastCalledWith(robot.id, { atc: { type: 'vertical_panel', panelGrid: '3x3', revolverSlots: 8, tools: [] } });
     fireEvent.click(screen.getByRole('button', { name: /remove module/i }));
+    // asked first
+    expect(updateRobot).not.toHaveBeenLastCalledWith(robot.id, { atc: undefined });
+    fireEvent.click(screen.getByRole('button', { name: /confirm/i }));
     expect(updateRobot).toHaveBeenLastCalledWith(robot.id, { atc: undefined });
   });
 
@@ -82,6 +85,7 @@ describe('XYTableConfig', () => {
     cleanup();
     const { updateRobot, sendRobotCommand, robot } = mount(<XYTableConfig />, { hasXYTable: true, xyTable: table });
     fireEvent.click(screen.getByRole('button', { name: /reset/i }));
+    fireEvent.click(screen.getByRole('button', { name: /confirm/i }));
     expect(updateRobot).toHaveBeenCalledWith(robot.id, { xyTable: { pos: { x: 295, y: 50 }, tableSize: { width: 300, length: 300 }, worldPos: { x: 0, y: 0 }, worldRot: 0, renderScale: 1 } });
     expect(sendRobotCommand.mock.calls[0].slice(0, 3)).toEqual([robot.id, 'table', { x: 0, y: 0, mode: 'absolute' }]);
   });

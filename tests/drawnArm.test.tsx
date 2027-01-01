@@ -16,12 +16,17 @@ import { jointLimitsFor, jointsToCartesianForModel } from '../src/examples/robot
 import { sceneOffsetFor } from '../src/lib/sceneOffset';
 import type { RobotModel, RobotState } from '../src/store';
 
-vi.mock('@react-three/fiber', () => {
+// The factories are moved above the imports: what they need is imported inside them.
+vi.mock('@react-three/fiber', async () => {
+  const THREE = await import('three');
   const geometry = new THREE.BoxGeometry(0.01, 0.01, 0.01);
   return { useLoader: () => geometry, useFrame: () => {}, useThree: () => ({}) };
 });
 vi.mock('../src/hooks/usePartColors', () => ({ usePartColors: () => ({}) }));
-vi.mock('../src/components/3d/Toolhead', () => ({ default: () => createElement('i', { 'data-tool': '1' }) }));
+vi.mock('../src/components/3d/Toolhead', async () => {
+  const { createElement } = await import('react');
+  return { default: () => createElement('i', { 'data-tool': '1' }) };
+});
 
 const ARMS = import.meta.glob('../src/components/3d/*Arm.tsx', { eager: true }) as Record<string, { default?: ComponentType<{ robot: RobotState }> } & Record<string, unknown>>;
 
