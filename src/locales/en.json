@@ -166,6 +166,7 @@
     "network": "The server could not be reached - the {{command}} command for robot {{robots}} was NOT sent.",
     "warnings": "The {{command}} command for robot {{robots}} was accepted with remarks: {{detail}}",
     "jog_jump": "Jog refused: that step would move joint {{detail}} in one go. Nothing was sent.",
+    "jog_unreachable": "Jog refused: the arm cannot put the tool there (it would stay {{detail}} mm away). Nothing was sent.",
     "estop_failed": "STOP NOT CONFIRMED for robot(s) {{robots}} ({{detail}}). Click STOP again; if it keeps failing, use the machine's physical emergency stop or cut the power.",
     "retry_estop": "Try STOP again",
     "dismiss": "Dismiss",

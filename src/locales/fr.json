@@ -166,6 +166,7 @@
     "network": "Le serveur est injoignable - la commande {{command}} pour le robot {{robots}} n'a PAS été envoyée.",
     "warnings": "La commande {{command}} du robot {{robots}} a été acceptée avec des remarques : {{detail}}",
     "jog_jump": "Déplacement refusé : ce pas ferait bouger l'articulation {{detail}} d'un seul coup. Rien n'a été envoyé.",
+    "jog_unreachable": "Déplacement refusé : le bras ne peut pas amener l'outil à cet endroit (il resterait à {{detail}} mm). Rien n'a été envoyé.",
     "estop_failed": "STOP NON CONFIRMÉ pour le ou les robots {{robots}} ({{detail}}). Cliquez de nouveau sur STOP ; si cela échoue encore, utilisez l'arrêt d'urgence physique de la machine ou coupez l'alimentation.",
     "retry_estop": "Réessayer STOP",
     "dismiss": "Fermer",

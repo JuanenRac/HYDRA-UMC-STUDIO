@@ -39,6 +39,15 @@ describe('what lowers the protection', () => {
     expect(lowersProtection(formFromLimits(FALLBACK_LIMITS), { ...read })).toBe(false);
   });
 
+  it('does when a new row, or a field filled in, raises the limit that applied to a model', () => {
+    const above = String(Number(read.defaultMaxAmount) + 900);
+    const row = { model: 'parol6', maxAmount: above, maxAbsolute: '', bedMaxC: '' };
+    expect(lowersProtection(read, { ...read, rows: [...read.rows, row] })).toBe(true);
+    const empty = { ...read, rows: [{ ...row, maxAmount: '' }] };
+    expect(lowersProtection(empty, { ...empty, rows: [row] })).toBe(true);
+    expect(lowersProtection(read, { ...read, rows: [...read.rows, { ...row, maxAmount: '1' }] })).toBe(false);
+  });
+
   it('does when the jog no longer has to be armed or a reservation no longer names its controller', () => {
     expect(lowersProtection(read, { ...read, armRequired: false })).toBe(true);
     expect(lowersProtection(read, { ...read, requireControllerId: false })).toBe(true);

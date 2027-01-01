@@ -166,6 +166,7 @@
     "network": "无法连接服务器——发给机器人 {{robots}} 的 {{command}} 命令没有发出。",
     "warnings": "机器人 {{robots}} 的 {{command}} 命令已被接受，但有提示：{{detail}}",
     "jog_jump": "已拒绝点动：这一步会让关节 {{detail}} 一次性大幅转动。没有发送任何内容。",
+    "jog_unreachable": "已拒绝点动：机械臂无法把工具移到该位置（会相差 {{detail}} mm）。没有发送任何内容。",
     "estop_failed": "机器人 {{robots}} 的 STOP 未得到确认（{{detail}}）。请再点击一次 STOP；若仍失败，请使用机器的物理急停或切断电源。",
     "retry_estop": "再次尝试 STOP",
     "dismiss": "关闭",

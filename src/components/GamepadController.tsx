@@ -10,7 +10,7 @@ import { ConfirmDialog } from './ConfirmDialog';
 import { useTranslation } from 'react-i18next';
 import { AlertTriangle, X } from 'lucide-react';
 import { jointsToCartesianForModel, jointLimitsFor, resolveTargetJoints } from '../examples/robotKinematicsDispatch';
-import { guardJogStep } from '../lib/motionGuard';
+import { guardJogReach, guardJogStep } from '../lib/motionGuard';
 import { createInFlightCounter } from '../lib/inputThrottle';
 import { getSelectedRobotId, setSelectedRobotId } from '../lib/selectedRobot';
 import { claimsSnapshot } from '../lib/claimsFeed';
@@ -102,11 +102,24 @@ export function GamepadController() {
     engineRef.current = createGamepadModeEngine(config);
   }, [config]);
 
-  const sendPlay = (id: number) => sendTracked(id, 'play', undefined,
-    (r) => ({ playbackState: { ...(r.playbackState || {}), isPlaying: true, activeStep: 0, isPaused: false, paused: false, isFinished: false } }));
+  // START of the pad: a paused playback goes on from where it is, a running one is left alone, and only an idle robot
+  // plays from its first point.
+  const isPaused = (r?: RobotState) => !!(r?.playbackState?.isPlaying && ((r.playbackState as any).isPaused || (r.playbackState as any).paused));
+  const isRunning = (r: RobotState) => !!r.playbackState?.isPlaying && !isPaused(r);
+  const sendPlay = (id: number) => {
+    const now = activeControllerRef.current.robots.find((r) => r.id === id);
+    if (now && isRunning(now)) return;
+    if (isPaused(now)) {
+      sendTracked(id, 'pause', { paused: false }, (r) => ({ playbackState: { ...(r.playbackState || {}), isPaused: false, paused: false } as any }));
+      return;
+    }
+    sendTracked(id, 'play', undefined,
+      (r) => ({ playbackState: { ...(r.playbackState || {}), isPlaying: true, activeStep: 0, isPaused: false, paused: false, isFinished: false } }));
+  };
 
   // Plays at once when none of the robots is combined; otherwise asks first and names every robot that will move.
-  const requestPlay = (targets: RobotState[]) => {
+  const requestPlay = (asked: RobotState[]) => {
+    const targets = asked.filter((r) => !isRunning(r));
     if (targets.length === 0 || pendingPlayRef.current) return;
     if (!targets.some((r) => (r.combinedWith ?? []).length > 0)) {
       targets.forEach((r) => sendPlay(r.id));
@@ -166,7 +179,8 @@ export function GamepadController() {
         const y = cart.y + dy * step;
         const z = cart.z + dz * step;
         const newJoints = resolveTargetJoints(currentRobot.model, x, y, z, cart.a, cart.b, cart.c, currentRobot.joints, currentRobot.joints);
-        const verdict = guardJogStep({ robotId: currentRobot.id, from: currentRobot.joints, to: newJoints });
+        const reach = newJoints === currentRobot.joints ? null : guardJogReach({ robotId: currentRobot.id, asked: { x, y, z }, reached: jointsToCartesianForModel(currentRobot.model, newJoints) });
+        const verdict = reach && !reach.ok ? reach : guardJogStep({ robotId: currentRobot.id, from: currentRobot.joints, to: newJoints });
         if (!verdict.ok) {
           reportCommandIssueRef.current(verdict.issue);
           return;
@@ -180,7 +194,7 @@ export function GamepadController() {
           sendTracked(
             currentRobot.id,
             'jog',
-            { axis: a.axis, amount: a.amount, target: 'robot', joints: newJoints },
+            { axis: a.axis, amount: a.amount, target: 'robot', joints: newJoints, position: { x, y, z } },
             (r) => ({ pos: { ...r.pos, [a.axis]: a.value, a: cart.a, b: cart.b, c: cart.c }, joints: newJoints })
           );
         }
@@ -198,7 +212,7 @@ export function GamepadController() {
         sendTracked(
           currentRobot.id,
           'jog',
-          { axis: 'x', amount: 0, target: 'robot', joints: newJoints },
+          { axis: 'x', amount: 0, target: 'robot', joints: newJoints, position: { x: newCart.x, y: newCart.y, z: newCart.z } },
           () => ({
             pos: { ...currentRobot.pos, x: newCart.x, y: newCart.y, z: newCart.z, a: newCart.a, b: newCart.b, c: newCart.c },
             joints: newJoints,

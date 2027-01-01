@@ -50,7 +50,6 @@ import { ur3ClassicJointsToCartesian, ur3ClassicCartesianToJoints } from './ur3C
 import { ur5ClassicJointsToCartesian, ur5ClassicCartesianToJoints } from './ur5ClassicKinematics';
 import { ur10ClassicJointsToCartesian, ur10ClassicCartesianToJoints } from './ur10ClassicKinematics';
 import type { KinematicsPoint } from './utils';
-import { withContinuousBase } from './jogSafety';
 
 export function jointsToCartesianForModel(model: RobotModel | undefined, pt: KinematicsPoint): { x: number; y: number; z: number; a: number; b: number; c: number } {
   if (model === 'Parol6 (6-DOF)') return parol6JointsToCartesian(pt);
@@ -109,30 +108,21 @@ export function jointLimitsFor(model: RobotModel, j: 'j1' | 'j2' | 'j3' | 'j4' |
 }
 
 // Parol6Arm.tsx/Faze4Arm.tsx/AR3Arm.tsx/AR4Arm.tsx/... are each driven by
-// their own real URDF joint chain, not the shared 160mm/200mm planar
-// convention `genericJoints` was computed against - re-solve the resolved
-// Cartesian target (x,y,z,a,b,c, itself a robot-agnostic workspace point
-// regardless of which formula produced it) against that robot's own real
-// kinematics instead, so a jog/recorded/played trajectory moves it
-// sensibly. RobotDetail.tsx and GamepadController.tsx's own Cartesian XYZ jog share this one per-model inverse-kinematics
-// dispatch (a single source of truth, like jointsToCartesianForModel/jointLimitsFor above).
+// their own real joint chain, not the shared 160mm/200mm planar convention
+// `genericJoints` was computed against: the Cartesian target (x,y,z,a,b,c, a
+// workspace point) is solved again against that robot's own chain (chainIk.ts).
+// RobotDetail.tsx, GamepadController.tsx, playback, loading a Work and the
+// preview all share this one dispatch. `seed` is the posture the arm is in (or
+// the previous point of a Work): the solver starts there and moves the joints as
+// little as it can. A model without a chain of its own gets `genericJoints` back.
 export function resolveTargetJoints(
   model: RobotModel | undefined,
   x: number, y: number, z: number, a: number, b: number, c: number,
   genericJoints: { j1: number; j2: number; j3: number; j4: number; j5: number; j6: number },
-  seed?: { j1?: number },
+  seed?: Partial<{ j1: number; j2: number; j3: number }>,
 ) {
-  const raw = solveModelJoints(model, x, y, z, a, b, c, genericJoints);
-  // A solver may give a joint as the same angle a whole turn away (-333 for 27); the pose is the same, but the value is outside the travel of the joint.
-  const solved = raw === genericJoints || !model ? raw : withinTravel(raw, model);
-  // The solvers give the base joint as atan2(y, x), clipped to the limits: right next to the +-180 seam that is a
-  // jump of a whole turn for a robot whose base can turn further. Given the base's present angle, take the angle
-  // that points the same way inside the limits and is closest to it. See jogSafety.ts.
-  if (!model || seed?.j1 === undefined || solved === genericJoints) return solved;
-  return withContinuousBase(solved, { x, y }, seed.j1, jointLimitsFor(model, 'j1'));
+  return solveModelJoints(model, x, y, z, a, b, c, genericJoints, seed);
 }
-
-const TRAVEL_JOINTS = ['j1', 'j2', 'j3', 'j4', 'j5', 'j6'] as const;
 
 /** The angle a whole number of turns away from `value` that lies inside [lo, hi], or `value` itself when it is inside already or no such angle exists. */
 export function wrapIntoTravel(value: number, lo: number, hi: number): number {
@@ -141,44 +131,35 @@ export function wrapIntoTravel(value: number, lo: number, hi: number): number {
   return shifted >= lo && shifted <= hi ? shifted : value;
 }
 
-/** The joint set with every joint that left its travel by whole turns brought back inside, so the pose stays the same. */
-function withinTravel<T extends { j1: number; j2: number; j3: number; j4: number; j5: number; j6: number }>(joints: T, model: RobotModel): T {
-  const out = { ...joints };
-  for (const joint of TRAVEL_JOINTS) {
-    const [lo, hi] = jointLimitsFor(model, joint);
-    out[joint] = wrapIntoTravel(joints[joint], lo, hi);
-  }
-  return out;
-}
-
 function solveModelJoints(
   model: RobotModel | undefined,
   x: number, y: number, z: number, a: number, b: number, c: number,
-  genericJoints: { j1: number; j2: number; j3: number; j4: number; j5: number; j6: number }
+  genericJoints: { j1: number; j2: number; j3: number; j4: number; j5: number; j6: number },
+  seed?: Partial<{ j1: number; j2: number; j3: number }>,
 ) {
-  if (model === 'Parol6 (6-DOF)') return parol6CartesianToJoints(x, y, z, a, b, c);
-  if (model === 'AR4 (6-DOF)') return ar4CartesianToJoints(x, y, z, a, b, c);
-  if (model === 'Faze4 (6-DOF)') return faze4CartesianToJoints(x, y, z, a, b, c);
-  if (model === 'AR3 (6-DOF)') return ar3CartesianToJoints(x, y, z, a, b, c);
-  if (model === 'UR3e (6-DOF)') return ur3eCartesianToJoints(x, y, z, a, b, c);
-  if (model === 'UR5e (6-DOF)') return ur5eCartesianToJoints(x, y, z, a, b, c);
-  if (model === 'UR10e (6-DOF)') return ur10eCartesianToJoints(x, y, z, a, b, c);
-  if (model === 'UR16e (6-DOF)') return ur16eCartesianToJoints(x, y, z, a, b, c);
-  if (model === 'UR20 (6-DOF)') return ur20CartesianToJoints(x, y, z, a, b, c);
-  if (model === 'xArm6 (6-DOF)') return xarm6CartesianToJoints(x, y, z, a, b, c);
-  if (model === 'Lite 6 (6-DOF)') return lite6CartesianToJoints(x, y, z, a, b, c);
-  if (model === 'e.DO (6-DOF)') return edoCartesianToJoints(x, y, z, a, b, c);
-  if (model === 'Gen3 Lite (6-DOF)') return gen3LiteCartesianToJoints(x, y, z, a, b, c);
-  if (model === 'M-710iC (6-DOF)') return m710icCartesianToJoints(x, y, z, a, b, c);
-  if (model === 'SO-ARM100 (5-DOF)') return soArm100CartesianToJoints(x, y, z, a, b, c);
-  if (model === 'Gen2 (6-DOF)') return gen2CartesianToJoints(x, y, z, a, b, c);
-  if (model === 'PiPER (6-DOF)') return piperCartesianToJoints(x, y, z, a, b, c);
-  if (model === 'Z1 (6-DOF)') return z1CartesianToJoints(x, y, z, a, b, c);
-  if (model === 'ViperX 300 (6-DOF)') return vx300sCartesianToJoints(x, y, z, a, b, c);
-  if (model === 'WidowX 250 (6-DOF)') return wx250sCartesianToJoints(x, y, z, a, b, c);
-  if (model === 'Koch v1.1 (5-DOF)') return kochCartesianToJoints(x, y, z, a, b, c);
-  if (model === 'UR3 (6-DOF)') return ur3ClassicCartesianToJoints(x, y, z, a, b, c);
-  if (model === 'UR5 (6-DOF)') return ur5ClassicCartesianToJoints(x, y, z, a, b, c);
-  if (model === 'UR10 (6-DOF)') return ur10ClassicCartesianToJoints(x, y, z, a, b, c);
+  if (model === 'Parol6 (6-DOF)') return parol6CartesianToJoints(x, y, z, a, b, c, seed);
+  if (model === 'AR4 (6-DOF)') return ar4CartesianToJoints(x, y, z, a, b, c, seed);
+  if (model === 'Faze4 (6-DOF)') return faze4CartesianToJoints(x, y, z, a, b, c, seed);
+  if (model === 'AR3 (6-DOF)') return ar3CartesianToJoints(x, y, z, a, b, c, seed);
+  if (model === 'UR3e (6-DOF)') return ur3eCartesianToJoints(x, y, z, a, b, c, seed);
+  if (model === 'UR5e (6-DOF)') return ur5eCartesianToJoints(x, y, z, a, b, c, seed);
+  if (model === 'UR10e (6-DOF)') return ur10eCartesianToJoints(x, y, z, a, b, c, seed);
+  if (model === 'UR16e (6-DOF)') return ur16eCartesianToJoints(x, y, z, a, b, c, seed);
+  if (model === 'UR20 (6-DOF)') return ur20CartesianToJoints(x, y, z, a, b, c, seed);
+  if (model === 'xArm6 (6-DOF)') return xarm6CartesianToJoints(x, y, z, a, b, c, seed);
+  if (model === 'Lite 6 (6-DOF)') return lite6CartesianToJoints(x, y, z, a, b, c, seed);
+  if (model === 'e.DO (6-DOF)') return edoCartesianToJoints(x, y, z, a, b, c, seed);
+  if (model === 'Gen3 Lite (6-DOF)') return gen3LiteCartesianToJoints(x, y, z, a, b, c, seed);
+  if (model === 'M-710iC (6-DOF)') return m710icCartesianToJoints(x, y, z, a, b, c, seed);
+  if (model === 'SO-ARM100 (5-DOF)') return soArm100CartesianToJoints(x, y, z, a, b, c, seed);
+  if (model === 'Gen2 (6-DOF)') return gen2CartesianToJoints(x, y, z, a, b, c, seed);
+  if (model === 'PiPER (6-DOF)') return piperCartesianToJoints(x, y, z, a, b, c, seed);
+  if (model === 'Z1 (6-DOF)') return z1CartesianToJoints(x, y, z, a, b, c, seed);
+  if (model === 'ViperX 300 (6-DOF)') return vx300sCartesianToJoints(x, y, z, a, b, c, seed);
+  if (model === 'WidowX 250 (6-DOF)') return wx250sCartesianToJoints(x, y, z, a, b, c, seed);
+  if (model === 'Koch v1.1 (5-DOF)') return kochCartesianToJoints(x, y, z, a, b, c, seed);
+  if (model === 'UR3 (6-DOF)') return ur3ClassicCartesianToJoints(x, y, z, a, b, c, seed);
+  if (model === 'UR5 (6-DOF)') return ur5ClassicCartesianToJoints(x, y, z, a, b, c, seed);
+  if (model === 'UR10 (6-DOF)') return ur10ClassicCartesianToJoints(x, y, z, a, b, c, seed);
   return genericJoints;
 }

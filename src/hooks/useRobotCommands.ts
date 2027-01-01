@@ -8,7 +8,7 @@
 // it and broadcasts it to every client); the optimistic local change is rolled back by the store if the request fails.
 // =============================================================================
 import { jointsToCartesianForModel, jointLimitsFor, resolveTargetJoints } from '../examples/robotKinematicsDispatch';
-import { guardJogStep } from '../lib/motionGuard';
+import { guardJogReach, guardJogStep } from '../lib/motionGuard';
 import { tableParams } from '../lib/tableMove';
 import { homePoseFor } from '../lib/robotDetailHelpers';
 
@@ -84,7 +84,9 @@ export function useRobotCommands({ robot, jogStep, sendRobotCommand, updateRobot
     const newJoints = resolveTargetJoints(robot.model, x, y, z, cart.a, cart.b, cart.c, robot.joints, robot.joints);
     // A single step that would swing any joint a long way (an inverse-kinematics branch change, a target near the
     // edge of the workspace) is not sent: on a real robot that is a sweep through everything around it.
-    const verdict = guardJogStep({ robotId: robot.id, from: robot.joints, to: newJoints });
+    // A model without a chain of its own gets its joints back unsolved: there is nothing to check the tool against.
+    const reach = newJoints === robot.joints ? null : guardJogReach({ robotId: robot.id, asked: { x, y, z }, reached: jointsToCartesianForModel(robot.model, newJoints) });
+    const verdict = reach && !reach.ok ? reach : guardJogStep({ robotId: robot.id, from: robot.joints, to: newJoints });
     if (!verdict.ok) {
       reportCommandIssue(verdict.issue);
       return;
@@ -98,7 +100,8 @@ export function useRobotCommands({ robot, jogStep, sendRobotCommand, updateRobot
       sendRobotCommand(
         robot.id,
         'jog',
-        { axis: a.axis, amount: a.amount, target: 'robot', joints: newJoints },
+        // `position` is where the tool is with these joints, so the server does not keep adding steps to an old one.
+        { axis: a.axis, amount: a.amount, target: 'robot', joints: newJoints, position: { x, y, z } },
         (r) => ({ pos: { ...r.pos, [a.axis]: a.value, a: cart.a, b: cart.b, c: cart.c }, joints: newJoints })
       );
     }
@@ -122,6 +125,12 @@ export function useRobotCommands({ robot, jogStep, sendRobotCommand, updateRobot
     const newJ1 = Math.min(j1Max, Math.max(j1Min, robot.joints.j1 + direction * jogStep));
     if (newJ1 === robot.joints.j1) return; // already at a real limit - no-op, not a clamped-but-sent command
     const newJoints = { ...robot.joints, j1: newJ1 };
+    // The same cap as every other jog: a large jog step must not turn the base in one go.
+    const verdict = guardJogStep({ robotId: robot.id, from: robot.joints, to: newJoints });
+    if (!verdict.ok) {
+      reportCommandIssue(verdict.issue);
+      return;
+    }
     const newCart = jointsToCartesianForModel(robot.model, newJoints);
     sendRobotCommand(
       robot.id,
@@ -130,7 +139,7 @@ export function useRobotCommands({ robot, jogStep, sendRobotCommand, updateRobot
       // the actual desired state is the `joints` override right below,
       // same sanctioned mechanism handleXYZJog already uses (see
       // server.ts's own jog case comment on that override).
-      { axis: 'x', amount: 0, target: 'robot', joints: newJoints },
+      { axis: 'x', amount: 0, target: 'robot', joints: newJoints, position: { x: newCart.x, y: newCart.y, z: newCart.z } },
       () => ({ pos: { ...robot.pos, x: newCart.x, y: newCart.y, z: newCart.z, a: newCart.a, b: newCart.b, c: newCart.c }, joints: newJoints })
     );
   };

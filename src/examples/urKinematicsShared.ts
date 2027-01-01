@@ -23,6 +23,7 @@
 
 import { Matrix4, Euler, Vector3 } from 'three';
 import type { KinematicsPoint } from './utils';
+import { createChainKinematics, type ChainKinematics } from './chainIk';
 
 const DEG = Math.PI / 180;
 
@@ -64,66 +65,6 @@ function fkPosition(chain: UrChain, jointsDeg: number[]): Vector3 {
   return out;
 }
 
-function clamp(v: number, lo: number, hi: number): number {
-  return Math.max(lo, Math.min(hi, v));
-}
-
-// Radius/height for a given (j2,j3) holding j1/j4/j5/j6 at 0 - j1 only spins
-// this pair around the vertical axis (confirmed numerically, same as
-// Parol6's own equivalent comment), so position solves down to this
-// 2-parameter problem for any arm in this "shoulder+elbow, wrist for
-// orientation only" family, UR included.
-function radiusHeight(chain: UrChain, j2: number, j3: number): [number, number] {
-  const p = fkPosition(chain, [0, j2, j3, 0, 0, 0]);
-  return [Math.sqrt(p.x * p.x + p.z * p.z), p.y];
-}
-
-// Same multi-seeded Newton-Raphson as parol6Kinematics.ts's solveJ2J3 -
-// UR's shoulder_lift/elbow pair isn't guaranteed single-valued either (an
-// elbow-up/elbow-down ambiguity exists for many reachable targets), so
-// several seeds are tried and the best (lowest residual) kept, clamped to
-// the model's real limits as a last resort for unreachable targets.
-function solveJ2J3(chain: UrChain, limits: UrJointLimitsDeg, targetRadius: number, targetHeight: number): { j2: number; j3: number } {
-  const seeds: [number, number][] = [[-90, 90], [0, 0], [90, -90], [-45, 90], [45, -90], [-120, 120]];
-  let best = { j2: 0, j3: 0, err: Infinity };
-
-  for (const [g2, g3] of seeds) {
-    let j2 = g2, j3 = g3;
-    let lastErr = Infinity;
-    const h = 0.01;
-    for (let iter = 0; iter < 80; iter++) {
-      const [R, Y] = radiusHeight(chain, j2, j3);
-      const fR = R - targetRadius, fY = Y - targetHeight;
-      const err = Math.hypot(fR, fY);
-      if (err < 1e-7) break;
-      if (err > lastErr * 1.5 && iter > 5) break;
-      lastErr = err;
-
-      const [R2, Y2] = radiusHeight(chain, j2 + h, j3);
-      const [R3, Y3] = radiusHeight(chain, j2, j3 + h);
-      const dRdj2 = (R2 - R) / h, dYdj2 = (Y2 - Y) / h;
-      const dRdj3 = (R3 - R) / h, dYdj3 = (Y3 - Y) / h;
-      const det = dRdj2 * dYdj3 - dRdj3 * dYdj2;
-      if (Math.abs(det) < 1e-9) break;
-
-      const maxStep = 15;
-      const dj2 = clamp((fR * dYdj3 - fY * dRdj3) / det, -maxStep, maxStep);
-      const dj3 = clamp((fY * dRdj2 - fR * dYdj2) / det, -maxStep, maxStep);
-      j2 -= dj2;
-      j3 -= dj3;
-    }
-    const [R, Y] = radiusHeight(chain, j2, j3);
-    const err = Math.hypot(R - targetRadius, Y - targetHeight);
-    if (err < best.err) best = { j2, j3, err };
-    if (best.err < 1e-6) break;
-  }
-
-  return {
-    j2: clamp(best.j2, limits.j2[0], limits.j2[1]),
-    j3: clamp(best.j3, limits.j3[0], limits.j3[1]),
-  };
-}
-
 // z=0 in the app's own shared Cartesian convention is mapped to sit just
 // above this model's own home-pose height, same reasoning as Parol6's own
 // Z_OFFSET_MM (see that file's comment) - computed here from the actual
@@ -135,43 +76,9 @@ function computeZOffsetMm(chain: UrChain, homePose: KinematicsPoint): number {
   return p.y * 1000;
 }
 
-export interface UrKinematics {
-  jointsToCartesian(pt: KinematicsPoint): { x: number; y: number; z: number; a: number; b: number; c: number };
-  cartesianToJoints(x: number, y: number, z: number, a: number, b: number, c: number): KinematicsPoint;
-}
+export type UrKinematics = ChainKinematics;
 
 /** Builds a real FK/IK pair for one UR model from its own chain/limits/home pose. */
 export function createUrKinematics(chain: UrChain, limits: UrJointLimitsDeg, homePose: KinematicsPoint): UrKinematics {
-  const zOffsetMm = computeZOffsetMm(chain, homePose);
-
-  return {
-    jointsToCartesian(pt) {
-      const j = [pt.j1 || 0, pt.j2 || 0, pt.j3 || 0, 0, 0, 0];
-      const p = fkPosition(chain, j);
-      const radius = Math.sqrt(p.x * p.x + p.z * p.z) * 1000;
-      const j1Rad = (pt.j1 || 0) * DEG;
-      return {
-        x: radius * Math.cos(j1Rad),
-        y: radius * Math.sin(j1Rad),
-        z: p.y * 1000 - zOffsetMm,
-        a: pt.j4 || 0,
-        b: pt.j5 || 0,
-        c: pt.j6 || 0,
-      };
-    },
-    cartesianToJoints(x, y, z, a, b, c) {
-      const j1 = Math.atan2(y, x) * (180 / Math.PI);
-      const targetRadius = Math.sqrt(x * x + y * y) / 1000;
-      const targetHeight = (z + zOffsetMm) / 1000;
-      const { j2, j3 } = solveJ2J3(chain, limits, targetRadius, targetHeight);
-      return {
-        j1: clamp(j1, limits.j1[0], limits.j1[1]),
-        j2,
-        j3,
-        j4: clamp(a || 0, limits.j4[0], limits.j4[1]),
-        j5: clamp(b || 0, limits.j5[0], limits.j5[1]),
-        j6: clamp(c || 0, limits.j6[0], limits.j6[1]),
-      };
-    },
-  };
+  return createChainKinematics((j1, j2, j3) => fkPosition(chain, [j1, j2, j3, 0, 0, 0]), computeZOffsetMm(chain, homePose), limits, homePose);
 }

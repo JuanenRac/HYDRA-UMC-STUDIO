@@ -47,16 +47,11 @@ describe('parol6JointsToCartesian / parol6CartesianToJoints', () => {
     expect(solved.j1).toBeLessThanOrEqual(PAROL6_JOINT_LIMITS_DEG.j1[1]);
   });
 
-  it('a target requesting j1 outside the real limit is clamped, not passed through unbounded', () => {
-    // Math.atan2 can only ever return a raw angle in (-180, 180] here - so
-    // with j1's own real upper limit now 187.40 (wider than the owner's
-    // recalibrated real unit actually allows, see PAROL6_JOINT_LIMITS_DEG's
-    // own comment), a raw atan2 solve can never actually reach that upper
-    // bound to exercise its clamp - only the lower bound (-97.40) is still
-    // reachable this way. A point almost directly "behind" the robot on the
-    // negative-y side (atan2 close to -180deg) is outside that lower limit.
+  it('a target behind the base takes the turn of j1 that lies inside its travel', () => {
+    // atan2 gives about -179.4 degrees, outside the lower limit: the same direction a whole turn on (180.6) is inside.
     const solved = parol6CartesianToJoints(-100, -1, 0, 0, 0, 0);
-    expect(solved.j1).toBe(PAROL6_JOINT_LIMITS_DEG.j1[0]);
+    expect(solved.j1).toBeGreaterThanOrEqual(PAROL6_JOINT_LIMITS_DEG.j1[0]);
+    expect(solved.j1).toBeLessThanOrEqual(PAROL6_JOINT_LIMITS_DEG.j1[1]);
   });
 
   it('a raw atan2 solve can never exceed j1\'s own real upper limit, so it is never clamped there', () => {

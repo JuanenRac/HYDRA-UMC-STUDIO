@@ -358,12 +358,18 @@ export function lowersProtection(before: SafetyForm, after: SafetyForm): boolean
   if (raisedText(before.defaultMaxAmount, after.defaultMaxAmount)) return true;
   if (raisedText(before.defaultMaxAbsolute, after.defaultMaxAbsolute)) return true;
   if (raisedText(before.defaultBedMaxC, after.defaultBedMaxC)) return true;
-  for (const row of before.rows) {
-    const key = modelKey(row.model);
+  // Model by model, the limit that applied (its own, or the default when it has none) against the one that will apply:
+  // a new row, or an empty field filled in, can raise a limit as much as editing an old one.
+  const models = new Set([...before.rows, ...after.rows].map((r) => modelKey(r.model)));
+  const columns = [['maxAmount', 'defaultMaxAmount'], ['maxAbsolute', 'defaultMaxAbsolute'], ['bedMaxC', 'defaultBedMaxC']] as const;
+  for (const key of models) {
+    const was = before.rows.find((r) => modelKey(r.model) === key);
     const now = after.rows.find((r) => modelKey(r.model) === key);
-    const had = [row.maxAmount, row.maxAbsolute, row.bedMaxC].some((v) => v.trim() !== '');
-    if (!now) { if (had) return true; continue; }
-    if (raisedText(row.maxAmount, now.maxAmount) || raisedText(row.maxAbsolute, now.maxAbsolute) || raisedText(row.bedMaxC, now.bedMaxC)) return true;
+    for (const [column, fallback] of columns) {
+      const had = was?.[column].trim() || before[fallback];
+      const will = now?.[column].trim() || after[fallback];
+      if (raisedText(had, will)) return true;
+    }
   }
   return false;
 }

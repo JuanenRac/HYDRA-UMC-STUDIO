@@ -166,6 +166,7 @@
     "network": "Não foi possível contactar o servidor - o comando {{command}} para o robô {{robots}} NÃO foi enviado.",
     "warnings": "O comando {{command}} do robô {{robots}} foi aceite com observações: {{detail}}",
     "jog_jump": "Movimento recusado: esse passo moveria a articulação {{detail}} de uma só vez. Não foi enviado nada.",
+    "jog_unreachable": "Movimento recusado: o braço não consegue levar a ferramenta até lá (ficaria a {{detail}} mm). Não foi enviado nada.",
     "estop_failed": "STOP NÃO CONFIRMADO para o robô {{robots}} ({{detail}}). Clique outra vez em STOP; se continuar a falhar, use a paragem de emergência física da máquina ou corte a alimentação.",
     "retry_estop": "Tentar STOP de novo",
     "dismiss": "Fechar",
