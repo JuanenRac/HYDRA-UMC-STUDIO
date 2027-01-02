@@ -14,6 +14,8 @@
 // bare table - a numeric time series read as a shape, not just digits.
 // =============================================================================
 import { useMemo, useState } from 'react';
+import { downloadText, toCsv } from '../lib/csv';
+import { useStudioPrefs } from '../lib/studioPrefs';
 import { useTranslation } from 'react-i18next';
 import { LineChart as LineChartIcon, TableProperties, Play, Clock } from 'lucide-react';
 import {
@@ -71,6 +73,7 @@ export function EcosystemTelemetry() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
   const [notConfigured, setNotConfigured] = useState(false);
+  const { fileButtons } = useStudioPrefs();
 
   const applyPreset = (key: string, ms: number) => {
     setPreset(key);
@@ -208,6 +211,16 @@ export function EcosystemTelemetry() {
 
       {hasResult && chartData.length > 0 && stats && (
         <div className="space-y-4">
+          {fileButtons && (
+            <button title={t('tips.tm_csv')}
+              type="button"
+              data-testid="telemetry-csv"
+              onClick={() => downloadText('hydra_telemetry.csv', toCsv(['timestamp', 'value'], chartData.map((row) => [new Date(row.x).toISOString(), row.y])), 'text/csv')}
+              className="px-3 py-1.5 text-[10px] font-bold uppercase tracking-widest rounded-lg border border-slate-700 text-slate-300 hover:bg-slate-800"
+            >
+              {t('ecosystem.telemetry_csv')}
+            </button>
+          )}
           <div className="flex gap-3 flex-wrap">
             <StatCard label={t('ecosystem.telemetry_stat_min')} value={stats.min.toFixed(2)} />
             <StatCard label={t('ecosystem.telemetry_stat_max')} value={stats.max.toFixed(2)} />

@@ -43,10 +43,18 @@ export type StudioPrefs = {
   motionV2: boolean;
   /** The preset those requests name. The server clips it to the highest one the machine allows. */
   motionPreset: (typeof MOTION_PREF_PRESETS)[number];
+  /** Ask once before moving an arm of a model whose kinematics nobody has checked on a real arm (on by default). */
+  confirmUncheckedModels: boolean;
+  /** Ask the server for an answer every few seconds, so that a connection that hangs without closing is shown as lost (on by default). */
+  heartbeat: boolean;
+  /** The buttons that save and load files: the points of a robot, the scene, the server log and the telemetry table (off by default). */
+  fileButtons: boolean;
+  /** Dragging a robot over its table in the 3D view writes the new position (off by default: it does not move the machine). */
+  tableDrag: boolean;
 };
 
 export const STUDIO_PREFS_KEY = 'hydra_studio_prefs';
-export const STUDIO_DEFAULTS: StudioPrefs = { helpLevel: 'all', density: 'comfortable', reduceMotion: false, listenOnly: false, listenOnlyServers: [], selfUpdateApply: false, updateNotice: true, updateNoticeDismissed: '', classicMenu: false, motionV2: false, motionPreset: 'slow' };
+export const STUDIO_DEFAULTS: StudioPrefs = { helpLevel: 'all', density: 'comfortable', reduceMotion: false, listenOnly: false, listenOnlyServers: [], selfUpdateApply: false, updateNotice: true, updateNoticeDismissed: '', classicMenu: false, motionV2: false, motionPreset: 'slow', confirmUncheckedModels: true, heartbeat: true, fileButtons: false, tableDrag: false };
 
 let prefs: Prefs<StudioPrefs> | null = null;
 
@@ -55,7 +63,7 @@ function store(): Prefs<StudioPrefs> {
     storage: browserStorage('localStorage'),
     key: STUDIO_PREFS_KEY,
     defaults: STUDIO_DEFAULTS,
-    schema: { helpLevel: oneOf(...HELP_LEVELS), density: oneOf(...DENSITIES), reduceMotion: bool, listenOnly: bool, listenOnlyServers: originList, selfUpdateApply: bool, updateNotice: bool, updateNoticeDismissed: versionText, classicMenu: bool, motionV2: bool, motionPreset: oneOf(...MOTION_PREF_PRESETS) },
+    schema: { helpLevel: oneOf(...HELP_LEVELS), density: oneOf(...DENSITIES), reduceMotion: bool, listenOnly: bool, listenOnlyServers: originList, selfUpdateApply: bool, updateNotice: bool, updateNoticeDismissed: versionText, classicMenu: bool, motionV2: bool, motionPreset: oneOf(...MOTION_PREF_PRESETS), confirmUncheckedModels: bool, heartbeat: bool, fileButtons: bool, tableDrag: bool },
   });
   return prefs;
 }

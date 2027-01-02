@@ -8,6 +8,7 @@
 // =============================================================================
 import { useRef, useState, useEffect, useMemo } from 'react';
 import { motion, useDragControls } from 'motion/react';
+import { useTranslation } from 'react-i18next';
 import { Camera as CameraIcon, X } from 'lucide-react';
 import type { RobotState } from '../../store';
 import { apiUrl } from '../../lib/apiBase';
@@ -189,11 +190,7 @@ export const CameraPIP = ({ bot, initialX, initialY, label, t }: { bot: RobotSta
       </div>
       <div className="flex-1 bg-black relative flex items-center justify-center pointer-events-none">
          {isStreaming && camera ? (
-           <img
-             src={withTicket(apiUrl(`/api/camera/${camera.id}/stream`), mediaTicket)}
-             alt={`${label} camera`}
-             className="absolute inset-0 w-full h-full object-cover pointer-events-none"
-           />
+           <CameraStream src={withTicket(apiUrl(`/api/camera/${camera.id}/stream`), mediaTicket)} alt={`${label} camera`} />
          ) : (
            <>
              <div className="absolute inset-0 opacity-20 pointer-events-none" style={{ backgroundImage: 'linear-gradient(transparent 50%, rgba(0,0,0,0.5) 50%)', backgroundSize: '100% 4px' }} />
@@ -223,3 +220,19 @@ export const CameraPIP = ({ bot, initialX, initialY, label, t }: { bot: RobotSta
     </motion.div>
   );
 };
+
+/** The live picture; when it fails, a plain warning instead of a frozen or empty frame, and a button to try again. */
+export function CameraStream({ src, alt }: { src: string; alt: string }) {
+  const { t } = useTranslation();
+  const [lost, setLost] = useState<string | null>(null);
+  const [attempt, setAttempt] = useState(0);
+  if (lost !== src) {
+    return <img key={attempt} src={src} alt={alt} onError={() => setLost(src)} className="absolute inset-0 w-full h-full object-cover pointer-events-none" />;
+  }
+  return (
+    <div role="alert" className="absolute inset-0 flex flex-col items-center justify-center gap-1 bg-black text-[10px] text-amber-300 text-center p-2 pointer-events-auto">
+      <span>{t('robot_detail.camera_lost')}</span>
+      <button title={t('tips.cp_retry')} type="button" onClick={() => { setAttempt(attempt + 1); setLost(null); }} className="px-2 py-0.5 rounded border border-amber-500/50 font-bold uppercase">{t('common.retry')}</button>
+    </div>
+  );
+}

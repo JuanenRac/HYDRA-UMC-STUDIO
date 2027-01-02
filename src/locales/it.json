@@ -156,6 +156,8 @@
     "restored_after_restart": "Fermo dopo il riavvio del server: un amministratore deve rilasciarlo"
   },
   "command_issue": {
+    "model_unchecked": "Non inviato: la cinematica di {{detail}} non è stata verificata su un braccio reale ({{robots}}). Controlla lo spazio intorno prima di consentire.",
+    "allow_model": "Consenti questo braccio in questa finestra",
     "points_damaged": "Il file dei punti di {{robots}} è danneggiato: i punti registrati non sono mostrati. Il server ne ha conservato una copia e non vi scriverà sopra finché non si registrano nuovi punti.",
     "points_unreadable": "Il file dei punti di {{robots}} non si può leggere: ciò che si vede può non essere ciò che è salvato. Resta com'è finché non si registrano nuovi punti.",
     "session_renewed": "La sessione era scaduta ed è stata rinnovata: il comando {{command}} per il robot {{robots}} NON è stato inviato. Premilo di nuovo se lo vuoi ancora.",
@@ -207,6 +209,8 @@
     "unconfirmed": "Non confermato: la macchina può muoversi"
   },
   "dashboard": {
+    "manual_online": "Segnato in linea",
+    "manual_offline": "Segnato non in linea",
     "theme": "Tema",
     "language": "Lingua",
     "configure": "Configura",
@@ -492,6 +496,11 @@
     "point": "Punto {{index}}"
   },
   "robot_detail": {
+    "load_points": "Carica punti",
+    "vac_1": "Vuoto 1",
+    "vac_2": "Vuoto 2",
+    "gizmo_scale": "Scala: {{value}}x",
+    "camera_lost": "Nessuna immagine dalla telecamera",
     "confirm_moves": "Robot che si muoveranno: {{names}}.",
     "confirm_play": "Riprodurre ora i punti registrati?",
     "status": {
@@ -1069,6 +1078,8 @@
     "settings_only": "Questi controlli salvano solo impostazioni: nessun comando arriva alla macchina e nulla qui mostra cosa sta facendo."
   },
   "ecosystem": {
+    "logs_download": "Scarica",
+    "telemetry_csv": "Scarica CSV",
     "menu_section": "Ecosistema",
     "menu_clients": "App connesse",
     "menu_logs": "Log del server",
@@ -2523,8 +2534,19 @@
     "cameras_1_b": "Ogni immagine arriva in diretta da una telecamera di un robot."
   },
   "prefs": {
+    "confirm_unchecked": "Conferma prima di muovere modelli di braccio non verificati",
+    "confirm_unchecked_hint": "Solo il Parol6 è stato verificato su un braccio reale. Per gli altri, segni e limiti non sono confermati. STOP non viene mai trattenuto.",
+    "heartbeat": "Controlla che il server risponda ancora",
+    "heartbeat_hint": "Ogni 10 secondi. Dopo due controlli senza risposta lo schermo mostra il server scollegato e si ricollega.",
+    "table_drag": "Trascina i robot sul tavolo nella vista 3D",
+    "table_drag_hint": "Cambia la posizione mostrata, non quella della macchina.",
+    "file_buttons": "Pulsanti per salvare e caricare file",
+    "file_buttons_hint": "Carica i punti di un robot, esporta o importa la scena, scarica il registro del server e la tabella di telemetria.",
+    "scene_export": "Esporta scena",
+    "scene_import": "Importa scena",
+    "scene_import_confirm": "L'importazione di una scena sostituisce tutti i robot di questo controller con quelli del file.",
     "title": "Preferenze personali",
-    "intro": "Come si apre la Guida e come appare e si muove l'interfaccia. Sono salvate solo in questo browser e applicate subito; nulla viene inviato al server e nulla cambia ciò che fa un robot.",
+    "intro": "Come si apre la Guida, come appare e si muove l'interfaccia e cosa chiede questa finestra prima di agire. Vengono salvate solo in questo browser e applicate subito; nessuna viene inviata al server.",
     "tours": "Proponi le visite guidate",
     "tours_hint": "Mostra i pulsanti di visita guidata nella Guida e consente di aprire le visite. Disattivandola si chiude una visita aperta. Salvato solo in questo browser.",
     "help_level": "Livello di apertura della Guida",
@@ -3784,6 +3806,17 @@
     "error_wait": "Impossibile raggiungere il server. Riprova."
   },
   "tips": {
+    "pf_unchecked": "Chiede una volta per robot prima di muovere un braccio con cinematica non verificata.",
+    "pf_heartbeat": "Rileva una connessione bloccata che non si chiude.",
+    "pf_table_drag": "Consente al trascinamento nella vista 3D di scrivere la posizione di un robot sul tavolo.",
+    "pf_files": "Mostra i pulsanti per salvare e caricare file.",
+    "sf_export": "Salva in un file i robot di questo controller.",
+    "sf_import": "Carica un file di scena dopo conferma.",
+    "mc_allow": "Consente di muovere questo braccio fino al ricaricamento della pagina.",
+    "ar_load_points": "Carica da un file i punti di questo robot.",
+    "cp_retry": "Richiede di nuovo l'immagine alla telecamera.",
+    "lg_download": "Salva le righe mostrate in un file di testo.",
+    "tm_csv": "Salva i dati del grafico come tabella CSV.",
     "srv_port_save": "Salva la nuova porta di ascolto; il server in funzione tiene la vecchia fino al riavvio.",
     "srv_restart": "Riavvia il server dopo conferma; i dispositivi si riconnettono. Torna solo se un supervisore lo riavvia.",
     "srv_ai_access": "Chi può usare il relay IA locale: ogni account con accesso o solo gli amministratori. Si salva subito.",
@@ -4239,7 +4272,7 @@
     "tr_next": "Passa alla tappa successiva o chiude il tour.",
     "tr_skip": "Esce dal tour; lo puoi riavviare dalla guida.",
     "tr_never": "Non propone più tour in nessuna schermata.",
-    "ov_connect": "Segna il robot come connesso o disconnesso.",
+    "ov_connect": "Segno manuale: mostra questo robot in linea o non in linea. Non verifica la connessione.",
     "ov_card": "Apre la schermata riassunta da questa scheda.",
     "gz_scale": "Dimensione delle maniglie nella vista 3D.",
     "hai_vision": "Acceleratore che analizza le immagini delle telecamere.",

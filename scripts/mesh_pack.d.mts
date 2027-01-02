@@ -1,3 +1,8 @@
+// =============================================================================
+// HYDRA-UMC STUDIO - scripts/mesh_pack.d.mts
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
+// GPL-3.0-or-later - see LICENSE
+// =============================================================================
 // Types of scripts/mesh_pack.mjs for the tests (the script itself stays plain JavaScript).
 export const ROOT: string;
 export const MESH_DIR: string;

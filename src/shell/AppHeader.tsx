@@ -57,7 +57,7 @@ export function AppHeader({ onToggleSidebar, onSettings, onHelp, onAbout, title,
           {/* reads the real, live serverReachable signal,
               never activeController.status - see that field's own
               header comment in store.tsx for why. */}
-          <span className={cn("w-4 h-4 rounded-full animate-pulse", serverReachable ? "bg-emerald-500 shadow-[0_0_10px_#10b981]" : "bg-rose-500 shadow-[0_0_10px_#f43f5e]")} />
+          <span aria-hidden="true" data-state={serverReachable ? 'on' : 'off'} className={cn("w-4 text-center text-base font-black leading-none", serverReachable ? "text-emerald-400" : "text-rose-400")}>{serverReachable ? '●' : '✕'}</span>
           <span className={cn("tracking-widest font-bold text-xs uppercase 2xl:whitespace-nowrap", serverReachable ? "text-emerald-400" : "text-rose-400")}>{serverReachable ? t('dashboard.status.connected') : t('dashboard.status.disconnected')}</span>
           {!serverReachable && (
             <span className="ml-1 px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-widest bg-amber-500/20 text-amber-400 border border-amber-500/40" title={t('dashboard.example_data_hint')}>

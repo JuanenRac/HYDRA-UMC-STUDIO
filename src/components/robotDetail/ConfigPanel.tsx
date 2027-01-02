@@ -357,7 +357,7 @@ export function ConfigPanel(props: ConfigPanelProps) {
                 )}
               >
                 <Power size={20} className="mb-2" />
-                <span className="text-xs font-semibold uppercase tracking-wider">Vac 1</span>
+                <span className="text-xs font-semibold uppercase tracking-wider">{t('robot_detail.vac_1')}</span>
               </button>
               <button title={t('tips.rd_vac2')} 
                 onClick={() => togglePump(1)}
@@ -366,7 +366,7 @@ export function ConfigPanel(props: ConfigPanelProps) {
                 )}
               >
                 <Power size={20} className="mb-2" />
-                <span className="text-xs font-semibold uppercase tracking-wider">Vac 2</span>
+                <span className="text-xs font-semibold uppercase tracking-wider">{t('robot_detail.vac_2')}</span>
               </button>
             </div>
 

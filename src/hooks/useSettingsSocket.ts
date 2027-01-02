@@ -11,6 +11,8 @@ import { useEffect } from 'react';
 import { wsUrl } from '../lib/apiBase';
 import { routeSocketFrame, WS_AUTH_REJECTED, WS_RECONNECT_MS, type SocketHandlers } from '../lib/settingsSocket';
 import { resetStopStateFeed } from '../lib/stopStateFeed';
+import { HEARTBEAT_MISSES, HEARTBEAT_MS, serverAnswers } from '../lib/heartbeat';
+import { getStudioPrefs } from '../lib/studioPrefs';
 
 export interface SettingsSocketOptions extends SocketHandlers {
   authToken: string | null;
@@ -70,8 +72,37 @@ export function useSettingsSocket(o: SettingsSocketOptions): void {
     };
     if (authToken) openWs();
 
+    // A socket that looks open while the server no longer answers is dropped by hand and opened again.
+    let misses = 0;
+    let probing = false;
+    const beat = setInterval(async () => {
+      const probed = ws;
+      if (!getStudioPrefs().heartbeat || probing || !probed || probed.readyState !== 1) {
+        misses = 0;
+        return;
+      }
+      probing = true;
+      const alive = await serverAnswers();
+      probing = false;
+      if (cancelled || ws !== probed) return;
+      misses = alive ? 0 : misses + 1;
+      if (misses < HEARTBEAT_MISSES) return;
+      misses = 0;
+      ws = null;
+      probed.onopen = null;
+      probed.onmessage = null;
+      probed.onclose = null;
+      probed.close();
+      setServerReachable(false);
+      resetStopStateFeed();
+      openWs();
+    }, HEARTBEAT_MS);
+
     return () => {
       cancelled = true;
+      clearInterval(beat);
+      // Nothing of this session stays on screen after a sign-out or a change of account.
+      resetStopStateFeed();
       if (reconnectTimer) clearTimeout(reconnectTimer);
       ws?.close();
     };

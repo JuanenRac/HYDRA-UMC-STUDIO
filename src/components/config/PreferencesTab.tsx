@@ -4,8 +4,7 @@
 // GPL-3.0-or-later - see LICENSE
 // =============================================================================
 // The personal preferences of this browser: which level of the Help opens first, how dense the interface is, whether the animations
-// are reduced and whether this window only listens (Listen only: no robot command but STOP). Each change is saved at once in this browser and applied to the page at once; nothing here is sent to the server and no
-// preference changes what a robot does.
+// are reduced and whether this window only listens (Listen only: no robot command but STOP). Each change is saved at once in this browser and applied to the page at once; nothing here is sent to the server.
 import { useEffect } from 'react';
 import { setTourPrefs, useTourPrefs } from '../../tour/tourPrefs';
 import { useTranslation } from 'react-i18next';
@@ -13,6 +12,7 @@ import { SlidersHorizontal } from 'lucide-react';
 import { refreshMotionCapability, useMotionAnnounced } from '../../lib/motionRequest';
 import { DENSITIES, HELP_LEVELS, MOTION_PREF_PRESETS, resetStudioPrefs, setStudioPrefs, useStudioPrefs } from '../../lib/studioPrefs';
 import { currentServerOrigin } from '../../lib/listenOnlyGuard';
+import { SceneFileButtons } from './SceneFileButtons';
 
 export function PreferencesTab() {
   const { t } = useTranslation();
@@ -101,6 +101,27 @@ export function PreferencesTab() {
           <p role="status" data-testid="prefs-motion-server" className={`text-[10px] ${announced === 'yes' ? 'text-emerald-400' : 'text-amber-400'}`}>{t(announced === 'yes' ? 'prefs.motion_server_yes' : 'prefs.motion_server_no')}</p>
         )}
       </fieldset>
+
+      <label className="flex items-start gap-3 bg-slate-950 rounded-xl border border-slate-800 p-4 text-xs text-slate-300">
+        <input title={t('tips.pf_unchecked')} type="checkbox" data-testid="prefs-confirm-unchecked" checked={prefs.confirmUncheckedModels} onChange={(e) => setStudioPrefs({ confirmUncheckedModels: e.target.checked })} className="mt-0.5" />
+        <span><strong className="block text-slate-200">{t('prefs.confirm_unchecked')}</strong><span className="text-[10px] text-slate-500">{t('prefs.confirm_unchecked_hint')}</span></span>
+      </label>
+
+      <label className="flex items-start gap-3 bg-slate-950 rounded-xl border border-slate-800 p-4 text-xs text-slate-300">
+        <input title={t('tips.pf_heartbeat')} type="checkbox" data-testid="prefs-heartbeat" checked={prefs.heartbeat} onChange={(e) => setStudioPrefs({ heartbeat: e.target.checked })} className="mt-0.5" />
+        <span><strong className="block text-slate-200">{t('prefs.heartbeat')}</strong><span className="text-[10px] text-slate-500">{t('prefs.heartbeat_hint')}</span></span>
+      </label>
+
+      <label className="flex items-start gap-3 bg-slate-950 rounded-xl border border-slate-800 p-4 text-xs text-slate-300">
+        <input title={t('tips.pf_table_drag')} type="checkbox" data-testid="prefs-table-drag" checked={prefs.tableDrag} onChange={(e) => setStudioPrefs({ tableDrag: e.target.checked })} className="mt-0.5" />
+        <span><strong className="block text-slate-200">{t('prefs.table_drag')}</strong><span className="text-[10px] text-slate-500">{t('prefs.table_drag_hint')}</span></span>
+      </label>
+
+      <label className="flex items-start gap-3 bg-slate-950 rounded-xl border border-slate-800 p-4 text-xs text-slate-300">
+        <input title={t('tips.pf_files')} type="checkbox" data-testid="prefs-file-buttons" checked={prefs.fileButtons} onChange={(e) => setStudioPrefs({ fileButtons: e.target.checked })} className="mt-0.5" />
+        <span><strong className="block text-slate-200">{t('prefs.file_buttons')}</strong><span className="text-[10px] text-slate-500">{t('prefs.file_buttons_hint')}</span></span>
+      </label>
+      {prefs.fileButtons && <SceneFileButtons />}
 
       <div className="flex items-center justify-between">
         <span role="status" className="text-[10px] text-emerald-400">{t('prefs.saved')}</span>

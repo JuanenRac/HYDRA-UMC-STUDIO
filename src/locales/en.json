@@ -156,6 +156,8 @@
     "restored_after_restart": "Stopped after a server restart: an administrator must release it"
   },
   "command_issue": {
+    "model_unchecked": "Not sent: the kinematics of {{detail}} have not been checked on a real arm ({{robots}}). Check the space around it before allowing it.",
+    "allow_model": "Allow this arm in this window",
     "points_damaged": "The points file of {{robots}} is damaged: its recorded points are not shown. The server kept a copy and will not write over them until new points are recorded.",
     "points_unreadable": "The points file of {{robots}} cannot be read: what is shown may not be what is stored. It is left as it is until new points are recorded.",
     "session_renewed": "Your session had expired and has been renewed - the {{command}} command for robot {{robots}} was NOT sent. Press it again if you still want it.",
@@ -207,6 +209,8 @@
     "unconfirmed": "Unconfirmed - it may move the machine"
   },
   "dashboard": {
+    "manual_online": "Marked online",
+    "manual_offline": "Marked offline",
     "theme": "Theme",
     "language": "Language",
     "configure": "Config",
@@ -492,6 +496,11 @@
     "point": "Point {{index}}"
   },
   "robot_detail": {
+    "load_points": "Load points",
+    "vac_1": "Vacuum 1",
+    "vac_2": "Vacuum 2",
+    "gizmo_scale": "Scale: {{value}}x",
+    "camera_lost": "No picture from the camera",
     "confirm_moves": "Robots that will move: {{names}}.",
     "confirm_play": "Play the recorded points now?",
     "status": {
@@ -1069,6 +1078,8 @@
     "settings_only": "These controls only save settings: no command reaches the machine, and nothing here shows what it is doing."
   },
   "ecosystem": {
+    "logs_download": "Download",
+    "telemetry_csv": "Download CSV",
     "menu_section": "Ecosystem",
     "menu_clients": "Connected Apps",
     "menu_logs": "Server Logs",
@@ -2523,8 +2534,19 @@
     "cameras_1_b": "Each picture comes live from one camera of a robot."
   },
   "prefs": {
+    "confirm_unchecked": "Confirm before moving unchecked arm models",
+    "confirm_unchecked_hint": "Only the Parol6 has been checked on a real arm. For the others, signs and limits are unconfirmed. STOP is never held back.",
+    "heartbeat": "Check that the server still answers",
+    "heartbeat_hint": "Every 10 seconds. After two unanswered checks the screen shows the server as disconnected and connects again.",
+    "table_drag": "Drag robots over the table in the 3D view",
+    "table_drag_hint": "It changes the position shown, not the position of the machine.",
+    "file_buttons": "Buttons to save and load files",
+    "file_buttons_hint": "Load points of a robot, export or import the scene, download the server log and the telemetry table.",
+    "scene_export": "Export scene",
+    "scene_import": "Import scene",
+    "scene_import_confirm": "Importing a scene replaces every robot of this controller with those of the file.",
     "title": "Personal preferences",
-    "intro": "How the Help opens and how the interface looks and moves. They are saved in this browser only and applied at once; nothing is sent to the server and nothing changes what a robot does.",
+    "intro": "How the Help opens, how the interface looks and moves, and what this window asks before it acts. They are saved in this browser only and applied at once; none of them is sent to the server.",
     "tours": "Offer the guided tours",
     "tours_hint": "Shows the Guided tour buttons in the Help and lets the tours open. Turning it off closes a tour that is open. Kept in this browser only.",
     "help_level": "Level the Help opens at",
@@ -3784,6 +3806,17 @@
     "error_wait": "The server could not be reached. Try again."
   },
   "tips": {
+    "pf_unchecked": "Asks once per robot before moving an arm whose kinematics are unchecked.",
+    "pf_heartbeat": "Detects a connection that hangs without closing.",
+    "pf_table_drag": "Lets a drag in the 3D view write the position of a robot over its table.",
+    "pf_files": "Shows the buttons that save and load files.",
+    "sf_export": "Saves the robots of this controller to a file.",
+    "sf_import": "Loads a scene file, after asking.",
+    "mc_allow": "Allows this arm to move until the page is reloaded.",
+    "ar_load_points": "Loads the points of this robot from a file.",
+    "cp_retry": "Asks the camera for its picture again.",
+    "lg_download": "Saves the lines shown to a text file.",
+    "tm_csv": "Saves the data of the chart as a CSV table.",
     "srv_port_save": "Stores the new listening port; the running server keeps the old one until it restarts.",
     "srv_restart": "Restarts the server after a confirmation; connected devices drop and reconnect. It only comes back if a supervisor restarts it.",
     "srv_ai_access": "Who may use the local AI relay: every signed-in account or administrators only. Saved as soon as you choose.",
@@ -4239,7 +4272,7 @@
     "tr_next": "Moves to the next stop, or ends the tour at the last one.",
     "tr_skip": "Leaves the tour now; you can start it again from help.",
     "tr_never": "Stops offering tours on any screen.",
-    "ov_connect": "Marks this robot as connected or disconnected.",
+    "ov_connect": "A manual mark: shows this robot as online or offline on screen. It does not test the connection.",
     "ov_card": "Opens the screen this card summarises.",
     "gz_scale": "Size of the drag handles in the 3D view.",
     "hai_vision": "Accelerator used to analyse the camera pictures.",

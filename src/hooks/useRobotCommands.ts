@@ -163,7 +163,7 @@ export function useRobotCommands({ robot, jogStep, sendRobotCommand, updateRobot
       robot.id,
       'reset',
       { target: 'robot', joints: newJoints },
-      (r) => ({ pos: { x: 0, y: 0, z: 0, a: 0, b: 0, c: 0, tx: r.pos?.tx, ty: r.pos?.ty, trz: r.pos?.trz }, joints: newJoints })
+      (r) => ({ pos: { ...jointsToCartesianForModel(robot.model, newJoints), tx: r.pos?.tx, ty: r.pos?.ty, trz: r.pos?.trz }, joints: newJoints })
     );
   };
 

@@ -156,6 +156,8 @@
     "restored_after_restart": "Parado após o reinício do servidor: um administrador tem de o libertar"
   },
   "command_issue": {
+    "model_unchecked": "Não enviado: a cinemática de {{detail}} não foi verificada num braço real ({{robots}}). Verifique o espaço à volta antes de permitir.",
+    "allow_model": "Permitir este braço nesta janela",
     "points_damaged": "O ficheiro de pontos de {{robots}} está danificado: os pontos gravados não são mostrados. O servidor guardou uma cópia e não escreve por cima até se gravarem pontos novos.",
     "points_unreadable": "O ficheiro de pontos de {{robots}} não pode ser lido: o que se vê pode não ser o que está guardado. Fica como está até se gravarem pontos novos.",
     "session_renewed": "A sua sessão tinha expirado e foi renovada - o comando {{command}} para o robô {{robots}} NÃO foi enviado. Prima novamente se ainda o quiser.",
@@ -207,6 +209,8 @@
     "unconfirmed": "Por confirmar: pode mover a máquina"
   },
   "dashboard": {
+    "manual_online": "Marcado como ligado",
+    "manual_offline": "Marcado como desligado",
     "theme": "Tema",
     "language": "Idioma",
     "configure": "Config",
@@ -492,6 +496,11 @@
     "point": "Ponto {{index}}"
   },
   "robot_detail": {
+    "load_points": "Carregar pontos",
+    "vac_1": "Vácuo 1",
+    "vac_2": "Vácuo 2",
+    "gizmo_scale": "Escala: {{value}}x",
+    "camera_lost": "Sem imagem da câmara",
     "confirm_moves": "Robôs que se vão mover: {{names}}.",
     "confirm_play": "Reproduzir agora os pontos gravados?",
     "status": {
@@ -1069,6 +1078,8 @@
     "settings_only": "Estes controlos só guardam definições: nenhuma ordem chega à máquina e nada aqui mostra o que ela está a fazer."
   },
   "ecosystem": {
+    "logs_download": "Descarregar",
+    "telemetry_csv": "Descarregar CSV",
     "menu_section": "Ecossistema",
     "menu_clients": "Apps ligadas",
     "menu_logs": "Registos do servidor",
@@ -2523,8 +2534,19 @@
     "cameras_1_b": "Cada imagem chega em direto de uma câmara de um robô."
   },
   "prefs": {
+    "confirm_unchecked": "Confirmar antes de mover modelos de braço não verificados",
+    "confirm_unchecked_hint": "Só o Parol6 foi verificado num braço real. Nos outros, sinais e limites não estão confirmados. O STOP nunca é retido.",
+    "heartbeat": "Verificar se o servidor continua a responder",
+    "heartbeat_hint": "A cada 10 segundos. Após duas verificações sem resposta, o ecrã mostra o servidor desligado e volta a ligar.",
+    "table_drag": "Arrastar robôs sobre a mesa na vista 3D",
+    "table_drag_hint": "Altera a posição mostrada, não a da máquina.",
+    "file_buttons": "Botões para guardar e carregar ficheiros",
+    "file_buttons_hint": "Carregar os pontos de um robô, exportar ou importar a cena, descarregar o registo do servidor e a tabela de telemetria.",
+    "scene_export": "Exportar cena",
+    "scene_import": "Importar cena",
+    "scene_import_confirm": "Importar uma cena substitui todos os robôs deste controlador pelos do ficheiro.",
     "title": "Preferências pessoais",
-    "intro": "Como a Ajuda se abre e como a interface se apresenta e se move. Ficam guardadas só neste navegador e aplicam-se de imediato; nada é enviado ao servidor e nada altera o que um robô faz.",
+    "intro": "Como a Ajuda abre, o aspeto e o movimento da interface e o que esta janela pergunta antes de agir. São guardadas apenas neste navegador e aplicadas de imediato; nenhuma é enviada ao servidor.",
     "tours": "Propor as visitas guiadas",
     "tours_hint": "Mostra os botões de Visita guiada na Ajuda e permite abrir as visitas. Ao desativar fecha uma visita aberta. Guardado apenas neste navegador.",
     "help_level": "Nível com que a Ajuda abre",
@@ -3784,6 +3806,17 @@
     "error_wait": "Não foi possível contactar o servidor. Tente de novo."
   },
   "tips": {
+    "pf_unchecked": "Pergunta uma vez por robô antes de mover um braço com a cinemática não verificada.",
+    "pf_heartbeat": "Deteta uma ligação bloqueada que não se fecha.",
+    "pf_table_drag": "Permite que arrastar na vista 3D escreva a posição de um robô na sua mesa.",
+    "pf_files": "Mostra os botões para guardar e carregar ficheiros.",
+    "sf_export": "Guarda num ficheiro os robôs deste controlador.",
+    "sf_import": "Carrega um ficheiro de cena, após confirmação.",
+    "mc_allow": "Permite mover este braço até recarregar a página.",
+    "ar_load_points": "Carrega de um ficheiro os pontos deste robô.",
+    "cp_retry": "Volta a pedir a imagem à câmara.",
+    "lg_download": "Guarda num ficheiro de texto as linhas mostradas.",
+    "tm_csv": "Guarda os dados do gráfico como tabela CSV.",
     "srv_port_save": "Guarda a nova porta de escuta; o servidor em execução mantém a anterior até reiniciar.",
     "srv_restart": "Reinicia o servidor após confirmação; os dispositivos desligam e voltam a ligar. Só regressa se um supervisor o relançar.",
     "srv_ai_access": "Quem pode usar o retransmissor de IA local: qualquer conta com sessão ou só administradores. Guarda ao escolher.",
@@ -4239,7 +4272,7 @@
     "tr_next": "Avança para a paragem seguinte ou termina a visita.",
     "tr_skip": "Sai da visita; pode recomeçá-la na ajuda.",
     "tr_never": "Deixa de propor visitas em qualquer ecrã.",
-    "ov_connect": "Marca o robô como ligado ou desligado.",
+    "ov_connect": "Marca manual: mostra este robô como ligado ou desligado no ecrã. Não testa a ligação.",
     "ov_card": "Abre o ecrã que este cartão resume.",
     "gz_scale": "Tamanho das pegas de arrastar na vista 3D.",
     "hai_vision": "Acelerador que analisa as imagens das câmaras.",

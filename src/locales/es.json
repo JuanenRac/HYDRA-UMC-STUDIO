@@ -156,6 +156,8 @@
     "restored_after_restart": "Parado tras reiniciar el servidor: un administrador debe liberarlo"
   },
   "command_issue": {
+    "model_unchecked": "No enviado: la cinemática de {{detail}} no se ha comprobado en un brazo real ({{robots}}). Revisa el espacio a su alrededor antes de permitirlo.",
+    "allow_model": "Permitir este brazo en esta ventana",
     "points_damaged": "El fichero de puntos de {{robots}} está dañado: sus puntos grabados no se muestran. El servidor guardó una copia y no escribirá encima hasta que se graben puntos nuevos.",
     "points_unreadable": "El fichero de puntos de {{robots}} no se puede leer: lo que se ve puede no ser lo guardado. Se deja como está hasta que se graben puntos nuevos.",
     "session_renewed": "Tu sesión había caducado y se ha renovado: la orden {{command}} para el robot {{robots}} NO se ha enviado. Vuelve a pulsarla si aún la quieres.",
@@ -207,6 +209,8 @@
     "unconfirmed": "Sin confirmar: puede mover la máquina"
   },
   "dashboard": {
+    "manual_online": "Marcado en línea",
+    "manual_offline": "Marcado sin conexión",
     "theme": "Tema",
     "language": "Idioma",
     "configure": "Configuración",
@@ -492,6 +496,11 @@
     "point": "Punto {{index}}"
   },
   "robot_detail": {
+    "load_points": "Cargar puntos",
+    "vac_1": "Vacío 1",
+    "vac_2": "Vacío 2",
+    "gizmo_scale": "Escala: {{value}}x",
+    "camera_lost": "Sin imagen de la cámara",
     "confirm_moves": "Robots que se moverán: {{names}}.",
     "confirm_play": "¿Reproducir ahora los puntos grabados?",
     "status": {
@@ -1069,6 +1078,8 @@
     "settings_only": "Estos controles solo guardan ajustes: ninguna orden llega a la máquina y nada aquí muestra lo que está haciendo."
   },
   "ecosystem": {
+    "logs_download": "Descargar",
+    "telemetry_csv": "Descargar CSV",
     "menu_section": "Ecosistema",
     "menu_clients": "Apps conectadas",
     "menu_logs": "Logs del servidor",
@@ -2523,8 +2534,19 @@
     "cameras_1_b": "Cada imagen llega en directo desde una cámara de un robot."
   },
   "prefs": {
+    "confirm_unchecked": "Confirmar antes de mover modelos de brazo sin comprobar",
+    "confirm_unchecked_hint": "Solo el Parol6 se ha comprobado en un brazo real. En los demás, signos y límites están sin confirmar. STOP nunca se retiene.",
+    "heartbeat": "Comprobar que el servidor sigue respondiendo",
+    "heartbeat_hint": "Cada 10 segundos. Tras dos comprobaciones sin respuesta, la pantalla muestra el servidor desconectado y vuelve a conectar.",
+    "table_drag": "Arrastrar robots sobre la mesa en la vista 3D",
+    "table_drag_hint": "Cambia la posición mostrada, no la de la máquina.",
+    "file_buttons": "Botones para guardar y cargar archivos",
+    "file_buttons_hint": "Cargar los puntos de un robot, exportar o importar la escena, descargar el registro del servidor y la tabla de telemetría.",
+    "scene_export": "Exportar escena",
+    "scene_import": "Importar escena",
+    "scene_import_confirm": "Importar una escena sustituye todos los robots de este controlador por los del archivo.",
     "title": "Preferencias personales",
-    "intro": "Cómo se abre la Ayuda y cómo se ve y se mueve la interfaz. Se guardan solo en este navegador y se aplican al instante; no se envía nada al servidor y nada cambia lo que hace un robot.",
+    "intro": "Cómo se abre la Ayuda, cómo se ve y se mueve la interfaz y qué pregunta esta ventana antes de actuar. Se guardan solo en este navegador y se aplican al momento; ninguna se envía al servidor.",
     "tours": "Ofrecer las visitas guiadas",
     "tours_hint": "Muestra los botones de Visita guiada en la Ayuda y permite que se abran las visitas. Al desactivarlo se cierra una visita abierta. Se guarda solo en este navegador.",
     "help_level": "Nivel con el que se abre la Ayuda",
@@ -3784,6 +3806,17 @@
     "error_wait": "No se pudo conectar con el servidor. Inténtalo de nuevo."
   },
   "tips": {
+    "pf_unchecked": "Pregunta una vez por robot antes de mover un brazo con la cinemática sin comprobar.",
+    "pf_heartbeat": "Detecta una conexión colgada que no se cierra.",
+    "pf_table_drag": "Permite que arrastrar en la vista 3D escriba la posición de un robot sobre su mesa.",
+    "pf_files": "Muestra los botones para guardar y cargar archivos.",
+    "sf_export": "Guarda en un archivo los robots de este controlador.",
+    "sf_import": "Carga un archivo de escena, previa pregunta.",
+    "mc_allow": "Permite mover este brazo hasta recargar la página.",
+    "ar_load_points": "Carga desde un archivo los puntos de este robot.",
+    "cp_retry": "Vuelve a pedir la imagen a la cámara.",
+    "lg_download": "Guarda en un archivo de texto las líneas mostradas.",
+    "tm_csv": "Guarda los datos de la gráfica como tabla CSV.",
     "srv_port_save": "Guarda el nuevo puerto de escucha; el servidor en marcha sigue con el anterior hasta reiniciarse.",
     "srv_restart": "Reinicia el servidor tras confirmar; los equipos conectados se cortan y reconectan. Solo vuelve si un supervisor lo relanza.",
     "srv_ai_access": "Quién puede usar el relé de IA local: cualquier cuenta con sesión o solo administradores. Se guarda al elegir.",
@@ -4239,7 +4272,7 @@
     "tr_next": "Pasa a la siguiente parada o termina la visita en la última.",
     "tr_skip": "Abandona la visita; puedes repetirla desde la ayuda.",
     "tr_never": "Deja de ofrecer visitas en cualquier pantalla.",
-    "ov_connect": "Marca este robot como conectado o desconectado.",
+    "ov_connect": "Marca manual: muestra este robot en línea o sin conexión en pantalla. No prueba la conexión.",
     "ov_card": "Abre la pantalla que resume esta tarjeta.",
     "gz_scale": "Tamaño de los tiradores de arrastre en la vista 3D.",
     "hai_vision": "Acelerador que analiza las imágenes de las cámaras.",

@@ -1,6 +1,6 @@
 {
-  "name": "",
-  "description": "",
+  "name": "HYDRA-UMC STUDIO",
+  "description": "Web interface of the HYDRA-UMC robot controller: 3D view, jog, points, playback and configuration.",
   "requestFramePermissions": [],
-  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+  "majorCapabilities": []
 }

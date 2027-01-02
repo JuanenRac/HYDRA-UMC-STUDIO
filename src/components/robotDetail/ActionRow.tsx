@@ -8,6 +8,7 @@
 import type { Ref } from 'react';
 import { RotateCcw, Home, AlertOctagon, Play, Square, Pause, RefreshCw, Trash2, Repeat, Grid3x3, Plus } from 'lucide-react';
 import { cn } from './shared';
+import { useStudioPrefs } from '../../lib/studioPrefs';
 import { usePauseHold } from '../../hooks/usePlayback';
 import type { RobotState } from '../../store';
 import type { useFleet } from '../../storeContexts';
@@ -37,6 +38,7 @@ export function ActionRow({ t, robot, isStartAll, isAndroidApp, fileInputRef, lo
   sendRobotCommand: Fleet['sendRobotCommand'];
   updateRobot: Fleet['updateRobot'];
 }) {
+  const { fileButtons } = useStudioPrefs();
   const pauseHold = usePauseHold(robot.id);
   return (
     <div className="flex-1 flex flex-col gap-4 overflow-y-auto min-h-0 pr-2 pb-2">
@@ -160,6 +162,17 @@ export function ActionRow({ t, robot, isStartAll, isAndroidApp, fileInputRef, lo
         ref={fileInputRef} 
         onChange={(e) => loadKinematics(robot.id, e)}
       />
+      {fileButtons && (
+        <button
+          title={t('tips.ar_load_points')}
+          type="button"
+          data-testid="load-points"
+          onClick={() => { if (typeof fileInputRef === 'object') fileInputRef?.current?.click(); }}
+          className={cn("flex items-center justify-center gap-2 min-h-[48px] bg-slate-700 hover:bg-slate-600 text-white text-sm font-bold uppercase tracking-widest rounded-lg transition-all border border-slate-500", isAndroidApp ? "px-3 py-2 min-h-[40px]" : "px-4 py-3")}
+        >
+          {t('robot_detail.load_points')}
+        </button>
+      )}
       <button
         onClick={() => updateRobot(robot.id, { playbackState: { ...(robot.playbackState || { isPlaying: false, activeStep: 0, speed: 100 }), isLooping: !robot.playbackState?.isLooping } })}
         className={cn(

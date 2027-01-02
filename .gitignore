@@ -48,3 +48,5 @@ public/models/**/*.stl
 public/models/**/*.STL
 public/models/**/*.amf
 public/models/**/*.3mf
+# Written by scripts/third_party_notices.mjs before every build.
+public/THIRD_PARTY_NOTICES.md

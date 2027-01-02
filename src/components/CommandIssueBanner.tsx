@@ -17,6 +17,7 @@ import { AlertOctagon, X } from 'lucide-react';
 import { armJog } from '../lib/accessApi';
 import { currentServerOrigin, listenOnlyActiveFor } from '../lib/listenOnlyGuard';
 import { useStudioPrefs } from '../lib/studioPrefs';
+import { allowUncheckedModel } from '../lib/modelConfirm';
 import { useCommandFeedback, useFleet, useServerStatus } from '../storeContexts';
 
 export function CommandIssueBanner() {
@@ -58,7 +59,7 @@ export function CommandIssueBanner() {
           aria-live="assertive"
           className={
             'pointer-events-auto max-w-3xl w-full rounded-lg border px-4 py-3 shadow-2xl flex items-start gap-3 ' +
-            (commandIssue.code === 'warnings' || commandIssue.code === 'temperature_limit' || commandIssue.code === 'sim_blocked' || commandIssue.code === 'listen_only' || commandIssue.code === 'server_read_only' || commandIssue.code === 'settings_admin_only'
+            (commandIssue.code === 'warnings' || commandIssue.code === 'temperature_limit' || commandIssue.code === 'sim_blocked' || commandIssue.code === 'model_unchecked' || commandIssue.code === 'listen_only' || commandIssue.code === 'server_read_only' || commandIssue.code === 'settings_admin_only'
               ? 'border-amber-500/50 bg-amber-950/95 text-amber-100'
               : 'border-rose-500 bg-rose-950/95 text-rose-100')
           }
@@ -84,6 +85,22 @@ export function CommandIssueBanner() {
                 className="mt-2 px-3 py-1 rounded bg-amber-500 hover:bg-amber-400 text-slate-950 font-black uppercase tracking-widest"
               >
                 {t('command_issue.arm_jog')}
+              </button>
+            )}
+            {commandIssue.code === 'model_unchecked' && (
+              <button title={t('tips.mc_allow')}
+                type="button"
+                data-testid="allow-unchecked-model"
+                onClick={() => {
+                  for (const id of commandIssue.robotIds) {
+                    const model = robots.find((r) => r.id === id)?.model;
+                    if (model) allowUncheckedModel(id, model);
+                  }
+                  dismissCommandIssue();
+                }}
+                className="mt-2 px-3 py-1 rounded bg-amber-500 hover:bg-amber-400 text-slate-950 font-black uppercase tracking-widest"
+              >
+                {t('command_issue.allow_model')}
               </button>
             )}
             {commandIssue.code === 'estop_failed' && (

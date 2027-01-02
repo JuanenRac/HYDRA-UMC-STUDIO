@@ -11,6 +11,8 @@ import { applyRobotCommandMutation, rollbackRobotCommand } from '../robotCommand
 import { type CommandIssue, type CommandResult } from '../lib/commandResult';
 import { type CommandSequence } from '../lib/commandSequence';
 import { guardCommand } from '../lib/motionGuard';
+import { robotsToConfirm } from '../lib/modelConfirm';
+import { getStudioPrefs } from '../lib/studioPrefs';
 import { affectedRobotIds } from '../lib/liveSim';
 import { getModeState, getSafetyState } from '../lib/accessStore';
 import { fetchRobot } from '../lib/accessApi';
@@ -77,6 +79,13 @@ export function useRobotCommandSender({
     if (!verdict.ok) {
       reportCommandIssue(verdict.issue);
       return { ok: false, status: 0, code: 'rejected', detail: null, serverCode: verdict.serverCode, warnings: [] };
+    }
+    const unchecked = getStudioPrefs().confirmUncheckedModels
+      ? robotsToConfirm(command, params, allRobots.filter((r) => guardIds.includes(r.id)))
+      : [];
+    if (unchecked.length > 0) {
+      reportCommandIssue({ code: 'model_unchecked', command, robotIds: unchecked.map((r) => r.id), detail: unchecked.map((r) => r.model).join(', ') });
+      return { ok: false, status: 0, code: 'rejected', detail: null, serverCode: 'model-unchecked', warnings: [] };
     }
     // Snapshot (for rollback) and this call's own generation number for
     // every affected robot - captured BEFORE the optimistic mutation

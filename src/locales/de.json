@@ -156,6 +156,8 @@
     "restored_after_restart": "Nach einem Server-Neustart gestoppt: Ein Administrator muss ihn freigeben"
   },
   "command_issue": {
+    "model_unchecked": "Nicht gesendet: Die Kinematik von {{detail}} wurde nicht an einem echten Arm geprüft ({{robots}}). Vor dem Erlauben den Raum um den Arm prüfen.",
+    "allow_model": "Diesen Arm in diesem Fenster erlauben",
     "points_damaged": "Die Punktedatei von {{robots}} ist beschädigt: Die aufgezeichneten Punkte werden nicht angezeigt. Der Server hat eine Kopie behalten und überschreibt nichts, bis neue Punkte aufgezeichnet werden.",
     "points_unreadable": "Die Punktedatei von {{robots}} kann nicht gelesen werden: Die Anzeige entspricht vielleicht nicht dem Gespeicherten. Sie bleibt unverändert, bis neue Punkte aufgezeichnet werden.",
     "session_renewed": "Ihre Sitzung war abgelaufen und wurde erneuert - der Befehl {{command}} für Roboter {{robots}} wurde NICHT gesendet. Drücken Sie erneut, wenn Sie ihn noch wollen.",
@@ -207,6 +209,8 @@
     "unconfirmed": "Unbestätigt – kann die Maschine bewegen"
   },
   "dashboard": {
+    "manual_online": "Als online markiert",
+    "manual_offline": "Als offline markiert",
     "theme": "Thema",
     "language": "Sprache",
     "configure": "Konfigurieren",
@@ -492,6 +496,11 @@
     "point": "Punkt {{index}}"
   },
   "robot_detail": {
+    "load_points": "Punkte laden",
+    "vac_1": "Vakuum 1",
+    "vac_2": "Vakuum 2",
+    "gizmo_scale": "Maßstab: {{value}}x",
+    "camera_lost": "Kein Bild von der Kamera",
     "confirm_moves": "Diese Roboter werden sich bewegen: {{names}}.",
     "confirm_play": "Die aufgezeichneten Punkte jetzt abspielen?",
     "status": {
@@ -1069,6 +1078,8 @@
     "settings_only": "Diese Bedienelemente speichern nur Einstellungen: Kein Befehl erreicht die Maschine und nichts zeigt hier, was sie tut."
   },
   "ecosystem": {
+    "logs_download": "Herunterladen",
+    "telemetry_csv": "CSV herunterladen",
     "menu_section": "Ökosystem",
     "menu_clients": "Verbundene Apps",
     "menu_logs": "Server-Logs",
@@ -2523,8 +2534,19 @@
     "cameras_1_b": "Jedes Bild kommt live von einer Kamera eines Roboters."
   },
   "prefs": {
+    "confirm_unchecked": "Vor dem Bewegen ungeprüfter Armmodelle bestätigen",
+    "confirm_unchecked_hint": "Nur der Parol6 wurde an einem echten Arm geprüft. Bei den anderen sind Vorzeichen und Grenzen unbestätigt. STOP wird nie zurückgehalten.",
+    "heartbeat": "Prüfen, ob der Server noch antwortet",
+    "heartbeat_hint": "Alle 10 Sekunden. Nach zwei unbeantworteten Prüfungen zeigt der Bildschirm den Server als getrennt an und verbindet neu.",
+    "table_drag": "Roboter in der 3D-Ansicht über den Tisch ziehen",
+    "table_drag_hint": "Ändert die angezeigte Position, nicht die der Maschine.",
+    "file_buttons": "Schaltflächen zum Speichern und Laden von Dateien",
+    "file_buttons_hint": "Punkte eines Roboters laden, die Szene exportieren oder importieren, Serverprotokoll und Telemetrietabelle herunterladen.",
+    "scene_export": "Szene exportieren",
+    "scene_import": "Szene importieren",
+    "scene_import_confirm": "Beim Importieren einer Szene werden alle Roboter dieser Steuerung durch die der Datei ersetzt.",
     "title": "Persönliche Einstellungen",
-    "intro": "Wie die Hilfe sich öffnet und wie die Oberfläche aussieht und sich bewegt. Sie werden nur in diesem Browser gespeichert und sofort angewendet; nichts wird an den Server gesendet und nichts ändert, was ein Roboter tut.",
+    "intro": "Wie die Hilfe öffnet, wie die Oberfläche aussieht und sich bewegt und was dieses Fenster vor dem Handeln fragt. Sie werden nur in diesem Browser gespeichert und sofort angewendet; keine wird an den Server gesendet.",
     "tours": "Geführte Touren anbieten",
     "tours_hint": "Zeigt die Schaltflächen für geführte Touren in der Hilfe und lässt die Touren öffnen. Beim Ausschalten wird eine geöffnete Tour geschlossen. Nur in diesem Browser gespeichert.",
     "help_level": "Stufe, mit der die Hilfe öffnet",
@@ -3784,6 +3806,17 @@
     "error_wait": "Der Server ist nicht erreichbar. Versuche es erneut."
   },
   "tips": {
+    "pf_unchecked": "Fragt einmal je Roboter, bevor ein Arm mit ungeprüfter Kinematik bewegt wird.",
+    "pf_heartbeat": "Erkennt eine hängende Verbindung, die nicht geschlossen wird.",
+    "pf_table_drag": "Erlaubt, durch Ziehen in der 3D-Ansicht die Position eines Roboters auf dem Tisch zu schreiben.",
+    "pf_files": "Zeigt die Schaltflächen zum Speichern und Laden von Dateien.",
+    "sf_export": "Speichert die Roboter dieser Steuerung in eine Datei.",
+    "sf_import": "Lädt nach Rückfrage eine Szenendatei.",
+    "mc_allow": "Erlaubt Bewegungen dieses Arms bis zum Neuladen der Seite.",
+    "ar_load_points": "Lädt die Punkte dieses Roboters aus einer Datei.",
+    "cp_retry": "Fordert das Kamerabild erneut an.",
+    "lg_download": "Speichert die angezeigten Zeilen in eine Textdatei.",
+    "tm_csv": "Speichert die Diagrammdaten als CSV-Tabelle.",
     "srv_port_save": "Speichert den neuen Port; der laufende Server behält den alten bis zum Neustart.",
     "srv_restart": "Startet den Server nach Rückfrage neu; Geräte verbinden sich neu. Er kommt nur zurück, wenn ein Dienstwächter ihn startet.",
     "srv_ai_access": "Wer das lokale KI-Relais nutzen darf: alle angemeldeten Konten oder nur Administratoren. Wird sofort gespeichert.",
@@ -4239,7 +4272,7 @@
     "tr_next": "Nächste Station oder Ende der Führung.",
     "tr_skip": "Führung abbrechen; in der Hilfe neu startbar.",
     "tr_never": "Bietet auf keinem Bildschirm mehr Führungen an.",
-    "ov_connect": "Setzt den Roboter auf verbunden oder getrennt.",
+    "ov_connect": "Manuelle Markierung: zeigt diesen Roboter als online oder offline an. Die Verbindung wird nicht geprüft.",
     "ov_card": "Öffnet den Bildschirm hinter dieser Karte.",
     "gz_scale": "Größe der Ziehgriffe in der 3D-Ansicht.",
     "hai_vision": "Beschleuniger für die Bildanalyse der Kameras.",
