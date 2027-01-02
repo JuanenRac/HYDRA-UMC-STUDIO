@@ -15,7 +15,7 @@ export async function serverAnswers(timeoutMs = HEARTBEAT_TIMEOUT_MS): Promise<b
   const abort = new AbortController();
   const timer = setTimeout(() => abort.abort(), timeoutMs);
   try {
-    const res = await fetch(apiUrl('/api/health'), { cache: 'no-store', signal: abort.signal });
+    const res = await fetch(apiUrl('/health'), { cache: 'no-store', signal: abort.signal });
     return res.status < 502 || res.status > 504;
   } catch {
     return false;

@@ -122,7 +122,7 @@ describe('the panel', () => {
   it('shows the progress, a "?" for what the server does not report and opens the screen of a step', () => {
     const onGo = vi.fn();
     render(<NextStepsPanel state={stateOf(input({ cameraCount: 0 }))} onGo={onGo} />);
-    expect(screen.getByTestId('next-steps-progress').textContent).toContain('4 of 7');
+    expect(screen.getByTestId('next-steps-progress').textContent).toContain('4 of 6');
     expect(screen.getByTestId('next-step-phone').dataset.state).toBe('unknown');
     expect(screen.getByTestId('next-step-phone').textContent).toContain('counted neither as done nor as pending');
     expect(screen.queryByTestId('next-step-go-phone')).not.toBeNull(); // an unknown step can still be opened
