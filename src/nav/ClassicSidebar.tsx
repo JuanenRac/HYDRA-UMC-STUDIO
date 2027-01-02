@@ -60,7 +60,7 @@ export function ClassicSidebar({ open, view, setView, selectedRobotId }: Props) 
             {robots.map(r => (
               <button title={t('tips.nv_robot')} key={r.id} onClick={() => { setSelectedRobotId(r.id); setView('robot'); }} className={cn("flex items-center justify-between px-3 py-3 rounded-xl text-sm transition-all group shrink-0", view === 'robot' && selectedRobotId === r.id ? "bg-sky-500/10 text-sky-400 border border-sky-500/30 shadow-2xl" : "text-slate-400 hover:bg-slate-800 hover:text-slate-200")}>
                 <div className="flex items-center gap-3 truncate">
-                  <div className={cn("w-2 h-2 rounded-full shrink-0 shadow-[0_0_5px_currentColor]", r.online ? "bg-emerald-500" : "bg-slate-700")} />
+                  <span role="img" aria-label={r.online ? t('dashboard.manual_online') : t('dashboard.manual_offline')} data-state={r.online ? 'on' : 'off'} className={cn("w-3 shrink-0 text-center text-xs font-black leading-none", r.online ? "text-emerald-400" : "text-slate-500")}>{r.online ? '●' : '○'}</span>
                   <span className="font-bold tracking-tight">{r.name}</span>
                 </div>
                 <span className="text-[8px] uppercase font-black opacity-30">{r.model.split(" ")[0]}</span>

@@ -118,7 +118,7 @@ export default function DraggableGizmo({ position, controlMode, onMouseUp, child
           <Html position={[0, 0.4, 0]} center zIndexRange={[100, 0]}>
             {controlMode === 'scale' ? (
                <div className="bg-slate-950/90 backdrop-blur p-2 rounded border border-amber-500 shadow-lg pointer-events-auto flex flex-col items-center gap-1">
-                 <div className="text-amber-400 font-mono text-[10px] font-bold">Scale: {localScale.toFixed(2)}x</div>
+                 <div className="text-amber-400 font-mono text-[10px] font-bold">{t('robot_detail.gizmo_scale', { value: localScale.toFixed(2) })}</div>
                  <input title={t('tips.gz_scale')}
                     type="range"
                     min="0.10" max="3.00" step="0.05"

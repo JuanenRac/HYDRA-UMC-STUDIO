@@ -39,7 +39,7 @@ echo
 # window stays open until Enter is pressed, on success and on failure alike, but only when run from a terminal.
 set -euo pipefail
 trap '[ -t 0 ] && read -r -p "Press Enter to close..." _' EXIT
-npm install
+npm ci
 
 echo "========================================"
 echo " Compiling HYDRA-UMC STUDIO (Prod Mode) "

@@ -156,6 +156,8 @@
     "restored_after_restart": "Arrêté après un redémarrage du serveur : un administrateur doit le libérer"
   },
   "command_issue": {
+    "model_unchecked": "Non envoyé : la cinématique de {{detail}} n'a pas été vérifiée sur un bras réel ({{robots}}). Vérifiez l'espace autour avant d'autoriser.",
+    "allow_model": "Autoriser ce bras dans cette fenêtre",
     "points_damaged": "Le fichier de points de {{robots}} est endommagé : ses points enregistrés ne sont pas affichés. Le serveur en a gardé une copie et n'écrira rien par-dessus tant que de nouveaux points ne sont pas enregistrés.",
     "points_unreadable": "Le fichier de points de {{robots}} est illisible : ce qui est affiché n'est peut-être pas ce qui est stocké. Il est laissé tel quel tant que de nouveaux points ne sont pas enregistrés.",
     "session_renewed": "Votre session avait expiré et a été renouvelée - la commande {{command}} pour le robot {{robots}} n'a PAS été envoyée. Appuyez de nouveau si vous la voulez toujours.",
@@ -207,6 +209,8 @@
     "unconfirmed": "Non confirmé : la machine peut bouger"
   },
   "dashboard": {
+    "manual_online": "Marqué en ligne",
+    "manual_offline": "Marqué hors ligne",
     "theme": "Thème",
     "language": "Langue",
     "configure": "Configurer",
@@ -492,6 +496,11 @@
     "point": "Point {{index}}"
   },
   "robot_detail": {
+    "load_points": "Charger les points",
+    "vac_1": "Vide 1",
+    "vac_2": "Vide 2",
+    "gizmo_scale": "Échelle : {{value}}x",
+    "camera_lost": "Aucune image de la caméra",
     "confirm_moves": "Robots qui vont bouger : {{names}}.",
     "confirm_play": "Jouer maintenant les points enregistrés ?",
     "status": {
@@ -1069,6 +1078,8 @@
     "settings_only": "Ces commandes ne font qu'enregistrer des réglages : aucune commande n'atteint la machine et rien ici ne montre ce qu'elle fait."
   },
   "ecosystem": {
+    "logs_download": "Télécharger",
+    "telemetry_csv": "Télécharger le CSV",
     "menu_section": "Écosystème",
     "menu_clients": "Apps connectées",
     "menu_logs": "Logs du serveur",
@@ -2523,8 +2534,19 @@
     "cameras_1_b": "Chaque image arrive en direct d'une caméra d'un robot."
   },
   "prefs": {
+    "confirm_unchecked": "Confirmer avant de déplacer un modèle de bras non vérifié",
+    "confirm_unchecked_hint": "Seul le Parol6 a été vérifié sur un bras réel. Pour les autres, signes et limites ne sont pas confirmés. STOP n'est jamais retenu.",
+    "heartbeat": "Vérifier que le serveur répond toujours",
+    "heartbeat_hint": "Toutes les 10 secondes. Après deux vérifications sans réponse, l'écran affiche le serveur déconnecté et se reconnecte.",
+    "table_drag": "Faire glisser les robots sur la table dans la vue 3D",
+    "table_drag_hint": "Change la position affichée, pas celle de la machine.",
+    "file_buttons": "Boutons pour enregistrer et charger des fichiers",
+    "file_buttons_hint": "Charger les points d'un robot, exporter ou importer la scène, télécharger le journal du serveur et le tableau de télémétrie.",
+    "scene_export": "Exporter la scène",
+    "scene_import": "Importer la scène",
+    "scene_import_confirm": "L'importation d'une scène remplace tous les robots de ce contrôleur par ceux du fichier.",
     "title": "Préférences personnelles",
-    "intro": "Comment l'aide s'ouvre et comment l'interface s'affiche et bouge. Elles sont enregistrées dans ce navigateur seulement et appliquées aussitôt ; rien n'est envoyé au serveur et rien ne change ce que fait un robot.",
+    "intro": "Comment l'aide s'ouvre, l'apparence et les animations de l'interface, et ce que cette fenêtre demande avant d'agir. Ils sont enregistrés uniquement dans ce navigateur et appliqués aussitôt ; aucun n'est envoyé au serveur.",
     "tours": "Proposer les visites guidées",
     "tours_hint": "Affiche les boutons de visite guidée dans l'Aide et permet d'ouvrir les visites. La désactiver ferme une visite ouverte. Enregistré dans ce navigateur seulement.",
     "help_level": "Niveau d'ouverture de l'aide",
@@ -3784,6 +3806,17 @@
     "error_wait": "Le serveur est injoignable. Réessayez."
   },
   "tips": {
+    "pf_unchecked": "Demande une fois par robot avant de déplacer un bras à la cinématique non vérifiée.",
+    "pf_heartbeat": "Détecte une connexion bloquée qui ne se ferme pas.",
+    "pf_table_drag": "Permet qu'un glissement dans la vue 3D écrive la position d'un robot sur sa table.",
+    "pf_files": "Affiche les boutons d'enregistrement et de chargement de fichiers.",
+    "sf_export": "Enregistre les robots de ce contrôleur dans un fichier.",
+    "sf_import": "Charge un fichier de scène après confirmation.",
+    "mc_allow": "Autorise ce bras jusqu'au rechargement de la page.",
+    "ar_load_points": "Charge les points de ce robot depuis un fichier.",
+    "cp_retry": "Redemande l'image à la caméra.",
+    "lg_download": "Enregistre les lignes affichées dans un fichier texte.",
+    "tm_csv": "Enregistre les données du graphique en tableau CSV.",
     "srv_port_save": "Enregistre le nouveau port d'écoute ; le serveur en cours garde l'ancien jusqu'au redémarrage.",
     "srv_restart": "Redémarre le serveur après confirmation ; les appareils se reconnectent. Il ne revient que si un superviseur le relance.",
     "srv_ai_access": "Qui peut utiliser le relais d'IA locale : tout compte connecté ou les administrateurs seuls. Enregistré dès le choix.",
@@ -4239,7 +4272,7 @@
     "tr_next": "Passe à l'étape suivante ou termine la visite.",
     "tr_skip": "Quitte la visite ; relançable depuis l'aide.",
     "tr_never": "Ne propose plus de visites sur aucun écran.",
-    "ov_connect": "Marque ce robot comme connecté ou déconnecté.",
+    "ov_connect": "Marque manuelle : affiche ce robot en ligne ou hors ligne. La connexion n'est pas testée.",
     "ov_card": "Ouvre l'écran résumé par cette carte.",
     "gz_scale": "Taille des poignées dans la vue 3D.",
     "hai_vision": "Accélérateur qui analyse les images des caméras.",

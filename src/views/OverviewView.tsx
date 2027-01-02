@@ -76,7 +76,7 @@ export function OverviewView({ nextSteps, onGo, onGuide }: { nextSteps: NextStep
                   className={cn("px-6 py-3 rounded-full text-[11px] font-black tracking-widest uppercase transition-all shadow-[0_0_20px_rgba(16,185,129,0.3)] border-2",
                   r.online ? "bg-[#10b981] text-white border-[#34d399] hover:bg-[#059669]" : "bg-slate-800 text-slate-500 border-slate-700 hover:border-slate-500")}
                 >
-                  {r.online ? t('dashboard.status.online') : t('common.connect')}
+                  {r.online ? t('dashboard.manual_online') : t('dashboard.manual_offline')}
                 </button>
               </div>
 

@@ -2,6 +2,28 @@
 
 ## [Unreleased]
 
+### Added
+
+- Moving an arm whose kinematics have not been checked on a real arm asks once per robot in each window (Preferences, on by default). STOP is never held back.
+- The server is asked for an answer every 10 seconds, so a connection that hangs without closing is shown as lost and opened again (Preferences, on by default).
+- Buttons to load the points of a robot, export and import the scene and download the server log and the telemetry as CSV (Preferences, off by default).
+- A camera picture that fails says so and can be asked for again.
+- The built page carries the list of the libraries it distributes and their licences.
+
+### Changed
+
+- Dragging a robot over its table in the 3D view no longer rewrites its position unless Preferences allows it (off by default).
+- The button of the overview card says that the online mark is manual.
+- The connection and robot marks differ in shape, not only in colour.
+- The start screen no longer lists a backup step, as there is no backup function yet.
+- Build scripts install exactly what the lock file says.
+
+### Fixed
+
+- The position shown right after HOME or RESET is that of the home pose of the model, not zero.
+- The stop state of a previous session is forgotten on sign-out.
+- A few labels typed in English are translated.
+
 - Repository structure: the number of automated tests shown in the tree and in the picture is the current one (2212).
 ### Added
 

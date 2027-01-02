@@ -519,7 +519,7 @@ export interface HydraStoreContextType {
   login: (username: string, password: string, keepSignedIn?: boolean, totp?: string) => Promise<boolean>;
   logout: () => void;
   loginError: string | null;
-  /** True once a sign-in was answered with 	otpRequired: the account has the second step on and the form must ask for its code. */
+  /** True once a sign-in was answered with totpRequired: the account has the second step on and the form must ask for its code. */
   loginNeedsCode: boolean;
   /** Real, live per-page progress from a real POST /api/hardware/canota/flash cycle, pushed over WS as `{type: "canota_progress", payload}` (server.ts's own comment). Null until the first real message arrives; Flasher.tsx owns interpreting/clearing it, same as it already owns phase/percent for the mock transport. */
   canotaProgress: Record<string, unknown> | null;

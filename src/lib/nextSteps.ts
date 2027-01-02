@@ -11,12 +11,12 @@ import { installSteps } from './installationView';
 import type { StepState } from './installationView';
 import type { ServerInfo } from './updatesView';
 
-export const NEXT_STEP_IDS = ['server', 'controller', 'robot', 'second_factor', 'camera', 'phone', 'backup'] as const;
+export const NEXT_STEP_IDS = ['server', 'controller', 'robot', 'second_factor', 'camera', 'phone'] as const;
 export type NextStepId = (typeof NEXT_STEP_IDS)[number];
 
 /** Where each step is done: the key of a screen of the dashboard. */
 export const STEP_SCREEN: Record<NextStepId, string> = {
-  server: 'adminServer', controller: 'settings', robot: 'robot', second_factor: 'settings', camera: 'cameras', phone: 'settings', backup: 'adminServer',
+  server: 'adminServer', controller: 'settings', robot: 'robot', second_factor: 'settings', camera: 'cameras', phone: 'settings',
 };
 
 export interface NextStep { id: NextStepId; state: StepState; count?: number; screen: string }
@@ -46,7 +46,7 @@ export function evaluateSteps(input: NextStepsInput): NextStep[] {
     const known = byId.get(id as 'server' | 'controller' | 'robot' | 'second_factor');
     if (known) return { id, state: known.state, ...(known.count !== undefined ? { count: known.count } : {}), screen: STEP_SCREEN[id] };
     if (id === 'camera') return { id, state: cameraState, ...(input.cameraCount !== null ? { count: input.cameraCount } : {}), screen: STEP_SCREEN[id] };
-    // the server reports nothing about a paired phone or a copy of the settings yet
+    // the server reports nothing about a paired phone yet
     return { id, state: 'unknown', screen: STEP_SCREEN[id] };
   });
 }

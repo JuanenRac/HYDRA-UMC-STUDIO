@@ -22,6 +22,8 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Eraser, FileText, Pause, Play, Search } from 'lucide-react';
 import { makeTokenClient, settle } from '../lib/serverClient';
+import { downloadText } from '../lib/csv';
+import { useStudioPrefs } from '../lib/studioPrefs';
 import { useServerStatus, useSession } from '../storeContexts';
 
 const POLL_MS = 3000;
@@ -51,6 +53,7 @@ export function AdminLogs() {
   // silently un-clearing the view. See logsClearedAt's own doc comment on
   // the store's context type for the full reasoning.
   const { authToken, isAdmin } = useSession();
+  const { fileButtons } = useStudioPrefs();
   const { logsClearedAt: clearedAt, setLogsClearedAt: setClearedAt } = useServerStatus();
   const [lines, setLines] = useState<string[]>([]);
   const [live, setLive] = useState(true);
@@ -136,6 +139,16 @@ export function AdminLogs() {
       <div className="flex items-center justify-between shrink-0">
         <h3 className="text-sm font-black text-sky-400 uppercase tracking-widest border-b border-slate-800 pb-2 flex items-center gap-2"><FileText size={16} /> {t('ecosystem.logs_title')}</h3>
         <div className="flex items-center gap-2">
+          {fileButtons && (
+            <button title={t('tips.lg_download')}
+              type="button"
+              data-testid="logs-download"
+              onClick={() => downloadText('hydra_server_log.txt', filteredLines.join('\n'))}
+              className="px-4 py-2 bg-slate-900 hover:bg-slate-800 border border-slate-800 rounded-lg text-[10px] font-black uppercase tracking-widest text-slate-400 hover:text-sky-400 transition-colors"
+            >
+              {t('ecosystem.logs_download')}
+            </button>
+          )}
           <button title={t('tips.lg_clear')}
             onClick={handleClear}
             className="flex items-center gap-1.5 px-4 py-2 bg-slate-900 hover:bg-slate-800 border border-slate-800 rounded-lg text-[10px] font-black uppercase tracking-widest text-slate-400 hover:text-sky-400 transition-colors"

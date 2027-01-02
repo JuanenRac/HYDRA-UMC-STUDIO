@@ -49,7 +49,7 @@ if not defined HYDRA_UMC_VERSION_BUILT set "HYDRA_UMC_VERSION_BUILT=unknown"
 echo       Building v%HYDRA_UMC_VERSION_BUILT% (building never changes the version)
 echo.
 echo.
-call npm install
+call npm ci
 if errorlevel 1 goto :build_failed
 
 echo ========================================

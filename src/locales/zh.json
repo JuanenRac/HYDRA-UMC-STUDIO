@@ -156,6 +156,8 @@
     "restored_after_restart": "服务器重启后保持停止:需要管理员解除"
   },
   "command_issue": {
+    "model_unchecked": "未发送：{{detail}} 的运动学尚未在真实机械臂上验证（{{robots}}）。允许前请检查周围空间。",
+    "allow_model": "在此窗口中允许该机械臂",
     "points_damaged": "{{robots}} 的点位文件已损坏：已记录的点不会显示。服务器保留了一份副本，在记录新的点之前不会覆盖它。",
     "points_unreadable": "无法读取 {{robots}} 的点位文件：显示内容可能与已保存内容不一致。在记录新的点之前，该文件保持原样。",
     "session_renewed": "会话已过期并已续期：发给机器人 {{robots}} 的 {{command}} 指令没有发送。如仍需要，请再按一次。",
@@ -207,6 +209,8 @@
     "unconfirmed": "未确认：机器可能会动"
   },
   "dashboard": {
+    "manual_online": "已标记为在线",
+    "manual_offline": "已标记为离线",
     "theme": "主题",
     "language": "语言",
     "configure": "设置",
@@ -492,6 +496,11 @@
     "point": "第 {{index}} 点"
   },
   "robot_detail": {
+    "load_points": "加载点位",
+    "vac_1": "真空 1",
+    "vac_2": "真空 2",
+    "gizmo_scale": "缩放：{{value}}x",
+    "camera_lost": "摄像头无画面",
     "confirm_moves": "将会运动的机器人：{{names}}。",
     "confirm_play": "现在播放已记录的点吗？",
     "status": {
@@ -1069,6 +1078,8 @@
     "settings_only": "这些控件只保存设置：不会向机器发送任何命令，这里也不显示机器的实际状态。"
   },
   "ecosystem": {
+    "logs_download": "下载",
+    "telemetry_csv": "下载 CSV",
     "menu_section": "生态系统",
     "menu_clients": "已连接的应用",
     "menu_logs": "服务器日志",
@@ -2523,8 +2534,19 @@
     "cameras_1_b": "每个画面都实时来自机器人的一个摄像头。"
   },
   "prefs": {
+    "confirm_unchecked": "移动未经验证的机械臂型号前先确认",
+    "confirm_unchecked_hint": "只有 Parol6 在真实机械臂上验证过。其他型号的方向和限位尚未确认。STOP 从不会被拦截。",
+    "heartbeat": "检查服务器是否仍在响应",
+    "heartbeat_hint": "每 10 秒一次。连续两次无响应后，界面显示服务器已断开并重新连接。",
+    "table_drag": "在 3D 视图中沿工作台拖动机器人",
+    "table_drag_hint": "只改变显示的位置，不改变机器的实际位置。",
+    "file_buttons": "保存和加载文件的按钮",
+    "file_buttons_hint": "加载机器人的点位，导出或导入场景，下载服务器日志和遥测表格。",
+    "scene_export": "导出场景",
+    "scene_import": "导入场景",
+    "scene_import_confirm": "导入场景会用文件中的机器人替换此控制器的所有机器人。",
     "title": "个人偏好",
-    "intro": "帮助的打开方式，以及界面的外观和动效。仅保存在此浏览器并立即生效；不会发送到服务器，也不会改变机器人的任何动作。",
+    "intro": "帮助的打开方式、界面的外观与动画，以及本窗口在执行操作前的询问。仅保存在此浏览器中并立即生效；不会发送到服务器。",
     "tours": "提供引导游览",
     "tours_hint": "在帮助中显示引导游览按钮，并允许打开游览。关闭后会关闭已打开的游览。仅保存在此浏览器中。",
     "help_level": "帮助默认打开的级别",
@@ -3784,6 +3806,17 @@
     "error_wait": "无法连接到服务器。请重试。"
   },
   "tips": {
+    "pf_unchecked": "移动运动学未验证的机械臂前，每台机器人询问一次。",
+    "pf_heartbeat": "检测挂起但未关闭的连接。",
+    "pf_table_drag": "允许在 3D 视图中拖动以写入机器人在工作台上的位置。",
+    "pf_files": "显示保存和加载文件的按钮。",
+    "sf_export": "将此控制器的机器人保存到文件。",
+    "sf_import": "确认后加载场景文件。",
+    "mc_allow": "在页面重新加载前允许移动该机械臂。",
+    "ar_load_points": "从文件加载此机器人的点位。",
+    "cp_retry": "重新请求摄像头画面。",
+    "lg_download": "将显示的行保存到文本文件。",
+    "tm_csv": "将图表数据保存为 CSV 表格。",
     "srv_port_save": "保存新的监听端口；正在运行的服务器在重启前仍使用旧端口。",
     "srv_restart": "确认后重启服务器；设备会断开并重连。只有进程管理器负责拉起时它才会恢复运行。",
     "srv_ai_access": "选择谁可以使用本地 AI 中继：所有已登录账户或仅管理员。选择后立即保存。",
@@ -4239,7 +4272,7 @@
     "tr_next": "进入下一步，或在最后一步结束导览。",
     "tr_skip": "现在退出导览；可在帮助中重新开始。",
     "tr_never": "不再在任何界面提供导览。",
-    "ov_connect": "将此机器人标记为已连接或断开。",
+    "ov_connect": "手动标记：在界面上将此机器人显示为在线或离线，不会测试连接。",
     "ov_card": "打开此卡片概括的界面。",
     "gz_scale": "三维视图中拖动手柄的大小。",
     "hai_vision": "用于分析摄像头画面的加速器。",

@@ -149,7 +149,7 @@ export function PointsPanel(props: PointsPanelProps) {
                       updateRobot(robot.id, { recordedPoints: newPts });
                       setEditingPointKey(null);
                     }} className="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-500 text-white rounded text-xs font-bold shadow-lg shadow-emerald-900/20 transition-colors">
-                      Save
+                      {t('common.save')}
                     </button>
                   </div>
                 </div>

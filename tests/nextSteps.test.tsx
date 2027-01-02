@@ -33,7 +33,7 @@ describe('the steps', () => {
   });
 
   it('marks a finished installation as done, except what the server does not report', () => {
-    expect(states(input())).toEqual({ server: 'done', controller: 'done', robot: 'done', second_factor: 'done', camera: 'done', phone: 'unknown', backup: 'unknown' });
+    expect(states(input())).toEqual({ server: 'done', controller: 'done', robot: 'done', second_factor: 'done', camera: 'done', phone: 'unknown' });
   });
 
   it('marks what is missing as to do', () => {

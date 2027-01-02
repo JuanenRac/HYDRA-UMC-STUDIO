@@ -4,6 +4,7 @@
 // GPL-3.0 - see LICENSE
 // =============================================================================
 
+import { getStudioPrefs } from '../lib/studioPrefs';
 import React, { useRef, useMemo, useEffect } from 'react';
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import { OrbitControls, Box, Cylinder, PerspectiveCamera } from '@react-three/drei';
@@ -469,6 +470,8 @@ export function VirtualKinematics({ robot, controlMode, onSelectRobot, lowPower 
                 controlMode={controlMode}
                 onMouseUp={(e: any) => {
                   if (e.target.object) {
+                    // Dragging here rewrites the position shown without moving the machine: only when the preference asks for it.
+                    if (!getStudioPrefs().tableDrag) return;
                     const newX = e.target.object.position.x * 1000;
                     const newY = e.target.object.position.z * 1000;
                     updateRobot(robot.id, { 
